@@ -1,0 +1,4754 @@
+{
+  "levels": [
+    {
+      "id": "prologue",
+      "background": {
+        "path": "Assets/GameResource/Levels/Mountain/Art/bg1.5.png",
+        "fileId": "21300000",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 10
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "order": -10,
+        "drawMode": 0,
+        "size": {
+          "x": 40,
+          "y": 22.5
+        },
+        "source": {
+          "file": "Assets/Level/Level-Prologue.unity",
+          "line": 56238,
+          "fileID": "1315126813",
+          "overrides": []
+        }
+      },
+      "blend": {
+        "m_Style": 1,
+        "m_Time": 0.5,
+        "m_CustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "clearColor": {
+        "r": 0.19215687,
+        "g": 0.3019608,
+        "b": 0.4745098,
+        "a": 0
+      },
+      "bgm": {
+        "path": "Assets/GameResource/Levels/Mountain/Audio/wmh_event001-on-the-path-1.ogg",
+        "volume": 0.3,
+        "loop": true,
+        "source": {
+          "file": "Assets/Prefab/Bgm.prefab",
+          "line": 35,
+          "fileID": "8544814307602237246",
+          "overrides": []
+        }
+      }
+    },
+    {
+      "id": "forest",
+      "blend": {
+        "m_Style": 1,
+        "m_Time": 0.5,
+        "m_CustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "clearColor": {
+        "r": 0.19215687,
+        "g": 0.3019608,
+        "b": 0.4745098,
+        "a": 0
+      },
+      "background": {
+        "path": "Assets/GameResource/Levels/Mountain/Art/bg2-3.png",
+        "fileId": "21300000",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 10
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "order": -10,
+        "drawMode": 0,
+        "size": {
+          "x": 40,
+          "y": 22.5
+        },
+        "source": {
+          "file": "Assets/Level/Level-Forest/Level-Forest.unity",
+          "line": 360747,
+          "fileID": "833349404",
+          "overrides": []
+        }
+      },
+      "bgm": {
+        "path": "Assets/GameResource/Levels/Mountain/Audio/wmh_event006-Contrail-in-a-clear-sky.ogg",
+        "volume": 0.3,
+        "loop": true,
+        "source": {
+          "file": "Assets/Prefab/Bgm.prefab",
+          "line": 35,
+          "fileID": "8544814307602237246",
+          "overrides": [
+            {
+              "context": "forest",
+              "sourceFile": "Assets/Level/Level-Forest/Level-Forest.unity",
+              "instanceLine": 408143,
+              "property": "m_audioClip",
+              "value": {
+                "fileID": 8300000,
+                "guid": "d6bd065ede02c8f4abdf28737e661a5d",
+                "type": 3
+              },
+              "sourceTarget": {
+                "fileID": 8544814307602237246,
+                "guid": "a4ef59766ca2ccb44a96b846ec705a65",
+                "type": 3
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "summit",
+      "background": {
+        "path": "Assets/GameResource/Levels/Mountain/Art/bg3-1.png",
+        "fileId": "21300000",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 10
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        },
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        },
+        "order": -10,
+        "drawMode": 0,
+        "size": {
+          "x": 40,
+          "y": 22.5
+        },
+        "source": {
+          "file": "Assets/Level/Level-Top.unity",
+          "line": 187582,
+          "fileID": "1523324491",
+          "overrides": []
+        }
+      },
+      "blend": {
+        "m_Style": 1,
+        "m_Time": 0.5,
+        "m_CustomCurve": {
+          "serializedVersion": 2,
+          "m_Curve": [],
+          "m_PreInfinity": 2,
+          "m_PostInfinity": 2,
+          "m_RotationOrder": 4
+        }
+      },
+      "clearColor": {
+        "r": 0.19215687,
+        "g": 0.3019608,
+        "b": 0.4745098,
+        "a": 0
+      },
+      "bgm": {
+        "path": "Assets/GameResource/Levels/Mountain/Audio/wmh_inst032_d_mysterious.ogg",
+        "volume": 0.3,
+        "loop": true,
+        "source": {
+          "file": "Assets/Prefab/Bgm.prefab",
+          "line": 35,
+          "fileID": "8544814307602237246",
+          "overrides": [
+            {
+              "context": "summit",
+              "sourceFile": "Assets/Level/Level-Top.unity",
+              "instanceLine": 238281,
+              "property": "m_audioClip",
+              "value": {
+                "fileID": 8300000,
+                "guid": "42aaf657f3607b443b47615c5ac9c5fe",
+                "type": 3
+              },
+              "sourceTarget": {
+                "fileID": 8544814307602237246,
+                "guid": "a4ef59766ca2ccb44a96b846ec705a65",
+                "type": 3
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "cameraChecks": [
+    {
+      "id": "prologue/15945071/6271823671405316777/camera-6001296953506686644",
+      "levelId": "prologue",
+      "key": "prologue/15945071/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 40.0,
+        "y": 1.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 40.0,
+            "y": 1.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 20.75,
+              "y": -9.0
+            },
+            "max": {
+              "x": 59.25,
+              "y": 11.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "prologue/690271518/6271823671405316777/camera-6001296953506686644",
+      "levelId": "prologue",
+      "key": "prologue/690271518/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": -19.25,
+              "y": -10.0
+            },
+            "max": {
+              "x": 19.25,
+              "y": 10.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "prologue/1194812985/6271823671405316777/camera-6001296953506686644",
+      "levelId": "prologue",
+      "key": "prologue/1194812985/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 80.0,
+        "y": 6.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 80.0,
+            "y": 6.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 60.75,
+              "y": -4.0
+            },
+            "max": {
+              "x": 99.25,
+              "y": 16.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "prologue/1791416312/6271823671405316777/camera-6001296953506686644",
+      "levelId": "prologue",
+      "key": "prologue/1791416312/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 120.0,
+        "y": 13.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 120.0,
+            "y": 13.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 100.75,
+              "y": 3.0
+            },
+            "max": {
+              "x": 139.25,
+              "y": 23.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/75565365/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/75565365/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 40.0,
+        "y": 32.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 40.0,
+            "y": 32.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 20.75,
+              "y": 22.0
+            },
+            "max": {
+              "x": 59.25,
+              "y": 42.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/237546509/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/237546509/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 151.0,
+        "y": 83.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 151.0,
+            "y": 83.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 131.75,
+              "y": 73.0
+            },
+            "max": {
+              "x": 170.25,
+              "y": 93.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/518576824/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/518576824/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 40.0,
+        "y": 9.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 40.0,
+            "y": 9.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 20.75,
+              "y": -1.0
+            },
+            "max": {
+              "x": 59.25,
+              "y": 19.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/521500712/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 171.0,
+        "y": 106.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 171.0,
+            "y": 106.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 151.75,
+              "y": 96.0
+            },
+            "max": {
+              "x": 190.25,
+              "y": 116.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/572031565/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/572031565/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 223.0,
+        "y": 106.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 223.0,
+            "y": 106.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 203.75,
+              "y": 96.0
+            },
+            "max": {
+              "x": 242.25,
+              "y": 116.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/608916339/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/608916339/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 183.0,
+        "y": 164.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 183.0,
+            "y": 164.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 163.75,
+              "y": 154.0
+            },
+            "max": {
+              "x": 202.25,
+              "y": 174.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/754588450/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/754588450/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 111.0,
+        "y": 89.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 111.0,
+            "y": 89.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 91.75,
+              "y": 79.0
+            },
+            "max": {
+              "x": 130.25,
+              "y": 99.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/828152402/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/828152402/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 111.0,
+        "y": 66.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 111.0,
+            "y": 66.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 91.75,
+              "y": 56.0
+            },
+            "max": {
+              "x": 130.25,
+              "y": 76.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/1128353692/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/1128353692/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 183.0,
+        "y": 141.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 183.0,
+            "y": 141.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 163.75,
+              "y": 131.0
+            },
+            "max": {
+              "x": 202.25,
+              "y": 151.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/1399359012/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/1399359012/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 263.0,
+        "y": 126.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 263.0,
+            "y": 126.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 243.75,
+              "y": 116.0
+            },
+            "max": {
+              "x": 282.25,
+              "y": 136.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/1443000665/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/1443000665/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 303.0,
+        "y": 184.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 303.0,
+            "y": 184.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 283.75,
+              "y": 174.0
+            },
+            "max": {
+              "x": 322.25,
+              "y": 194.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/1490415776/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 263.0,
+        "y": 179.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 263.0,
+            "y": 179.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 243.75,
+              "y": 169.0
+            },
+            "max": {
+              "x": 282.25,
+              "y": 189.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/1547666139/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/1547666139/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 191.0,
+        "y": 83.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 191.0,
+            "y": 83.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 171.75,
+              "y": 73.0
+            },
+            "max": {
+              "x": 210.25,
+              "y": 93.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/1658144489/camera-5967125732469039379",
+      "levelId": "forest",
+      "key": "forest/1658144489/4419733976497592004/vcam-4602254655166140382",
+      "active": true,
+      "follow": true,
+      "position": {
+        "x": 223.0,
+        "y": 129.0,
+        "z": -10.0
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/LevelChip-Mushroom Forest.prefab",
+            "line": 209,
+            "fileID": "8771237536187497863",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 2702675850707762210
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 223.0,
+            "y": 147.625
+          },
+          "worldAabb": {
+            "min": {
+              "x": 203.75,
+              "y": 119.00025
+            },
+            "max": {
+              "x": 242.25,
+              "y": 176.24975
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 182521795878916001
+        },
+        "m_Enabled": 1,
+        "m_EditorHideFlags": 0,
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "6ad980451443d70438faac0bc6c235a0",
+          "type": 3
+        },
+        "m_Name": null,
+        "m_EditorClassIdentifier": null,
+        "m_TrackedObjectOffset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "m_LookaheadTime": 0,
+        "m_LookaheadSmoothing": 0,
+        "m_LookaheadIgnoreY": 0,
+        "m_XDamping": 1,
+        "m_YDamping": 1,
+        "m_ZDamping": 1,
+        "m_TargetMovementOnly": 1,
+        "m_ScreenX": 0.5,
+        "m_ScreenY": 0.716,
+        "m_CameraDistance": 10,
+        "m_DeadZoneWidth": 0,
+        "m_DeadZoneHeight": 0.04,
+        "m_DeadZoneDepth": 0,
+        "m_UnlimitedSoftZone": 0,
+        "m_SoftZoneWidth": 1.72,
+        "m_SoftZoneHeight": 0.8,
+        "m_BiasX": 0,
+        "m_BiasY": -7.058445e-07,
+        "m_CenterOnActivate": 1,
+        "m_GroupFramingMode": 2,
+        "m_AdjustmentMode": 0,
+        "m_GroupFramingSize": 0.8,
+        "m_MaxDollyIn": 5000,
+        "m_MaxDollyOut": 5000,
+        "m_MinimumDistance": 1,
+        "m_MaximumDistance": 5000,
+        "m_MinimumFOV": 3,
+        "m_MaximumFOV": 60,
+        "m_MinimumOrthoSize": 1,
+        "m_MaximumOrthoSize": 5000
+      },
+      "confiner": [
+        [
+          {
+            "x": 203.0,
+            "y": 177.75008
+          },
+          {
+            "x": 203.0,
+            "y": 117.74992
+          },
+          {
+            "x": 243.0,
+            "y": 117.74992
+          },
+          {
+            "x": 243.0,
+            "y": 177.75008
+          }
+        ]
+      ]
+    },
+    {
+      "id": "forest/1658144489/4419733976497592004/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/1658144489/4419733976497592004/vcam-4602254655166140382",
+      "active": false,
+      "follow": false,
+      "position": {
+        "x": 223.0,
+        "y": 129.0,
+        "z": -10.0
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 223.0,
+            "y": 129.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 203.75,
+              "y": 119.0
+            },
+            "max": {
+              "x": 242.25,
+              "y": 139.0
+            }
+          },
+          "activeInHierarchy": false,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": [
+        [
+          {
+            "x": 203.0,
+            "y": 177.75008
+          },
+          {
+            "x": 203.0,
+            "y": 117.74992
+          },
+          {
+            "x": 243.0,
+            "y": 117.74992
+          },
+          {
+            "x": 243.0,
+            "y": 177.75008
+          }
+        ]
+      ]
+    },
+    {
+      "id": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/1778836078/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 263.0,
+        "y": 154.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 263.0,
+            "y": 154.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 243.75,
+              "y": 144.0
+            },
+            "max": {
+              "x": 282.25,
+              "y": 164.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/1820702166/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/1820702166/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 71.0,
+        "y": 55.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 71.0,
+            "y": 55.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 51.75,
+              "y": 45.0
+            },
+            "max": {
+              "x": 90.25,
+              "y": 65.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/6271823672192556911/6271823671405316777/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/6271823672192556911/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": -19.25,
+              "y": -10.0
+            },
+            "max": {
+              "x": 19.25,
+              "y": 10.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "forest/7665112017050687200/camera-5967125732469039379",
+      "levelId": "forest",
+      "key": "forest/7665112017050687200/4419733976497592004/vcam-4602254655166140382",
+      "active": true,
+      "follow": true,
+      "position": {
+        "x": 62.349998,
+        "y": 27.2150002,
+        "z": -10.0
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/LevelChip-Mushroom Forest.prefab",
+            "line": 209,
+            "fileID": "8771237536187497863",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 2702675850707762210
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 80.0,
+            "y": 25.625
+          },
+          "worldAabb": {
+            "min": {
+              "x": 60.75,
+              "y": 11.25
+            },
+            "max": {
+              "x": 99.25,
+              "y": 40.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": {
+        "m_ObjectHideFlags": 0,
+        "m_CorrespondingSourceObject": {
+          "fileID": 0
+        },
+        "m_PrefabInstance": {
+          "fileID": 0
+        },
+        "m_PrefabAsset": {
+          "fileID": 0
+        },
+        "m_GameObject": {
+          "fileID": 182521795878916001
+        },
+        "m_Enabled": 1,
+        "m_EditorHideFlags": 0,
+        "m_Script": {
+          "fileID": 11500000,
+          "guid": "6ad980451443d70438faac0bc6c235a0",
+          "type": 3
+        },
+        "m_Name": null,
+        "m_EditorClassIdentifier": null,
+        "m_TrackedObjectOffset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "m_LookaheadTime": 0,
+        "m_LookaheadSmoothing": 0,
+        "m_LookaheadIgnoreY": 0,
+        "m_XDamping": 1,
+        "m_YDamping": 1,
+        "m_ZDamping": 1,
+        "m_TargetMovementOnly": 1,
+        "m_ScreenX": 0.5,
+        "m_ScreenY": 0.69,
+        "m_CameraDistance": 10,
+        "m_DeadZoneWidth": 0,
+        "m_DeadZoneHeight": 0.04,
+        "m_DeadZoneDepth": 0,
+        "m_UnlimitedSoftZone": 0,
+        "m_SoftZoneWidth": 1.72,
+        "m_SoftZoneHeight": 0.8,
+        "m_BiasX": 0,
+        "m_BiasY": -9.4112596e-07,
+        "m_CenterOnActivate": 1,
+        "m_GroupFramingMode": 2,
+        "m_AdjustmentMode": 0,
+        "m_GroupFramingSize": 0.8,
+        "m_MaxDollyIn": 5000,
+        "m_MaxDollyOut": 5000,
+        "m_MinimumDistance": 1,
+        "m_MaximumDistance": 5000,
+        "m_MinimumFOV": 3,
+        "m_MaximumFOV": 60,
+        "m_MinimumOrthoSize": 1,
+        "m_MaximumOrthoSize": 5000
+      },
+      "confiner": [
+        [
+          {
+            "x": 60.0,
+            "y": 43.7487775
+          },
+          {
+            "x": 60.0,
+            "y": 9.7512225
+          },
+          {
+            "x": 100.0,
+            "y": 9.7512225
+          },
+          {
+            "x": 100.0,
+            "y": 43.7487775
+          }
+        ]
+      ]
+    },
+    {
+      "id": "forest/7665112017050687200/4419733976497592004/camera-6001296953506686644",
+      "levelId": "forest",
+      "key": "forest/7665112017050687200/4419733976497592004/vcam-4602254655166140382",
+      "active": false,
+      "follow": false,
+      "position": {
+        "x": 62.349998,
+        "y": 27.2150002,
+        "z": -10.0
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 62.349998,
+            "y": 27.2150002
+          },
+          "worldAabb": {
+            "min": {
+              "x": 43.099998,
+              "y": 17.2150002
+            },
+            "max": {
+              "x": 81.599998,
+              "y": 37.2150002
+            }
+          },
+          "activeInHierarchy": false,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": [
+        [
+          {
+            "x": 60.0,
+            "y": 43.7487775
+          },
+          {
+            "x": 60.0,
+            "y": 9.7512225
+          },
+          {
+            "x": 100.0,
+            "y": 9.7512225
+          },
+          {
+            "x": 100.0,
+            "y": 43.7487775
+          }
+        ]
+      ]
+    },
+    {
+      "id": "summit/116232857/6271823671405316777/camera-6001296953506686644",
+      "levelId": "summit",
+      "key": "summit/116232857/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 200.0,
+        "y": 46.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 200.0,
+            "y": 46.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 180.75,
+              "y": 36.0
+            },
+            "max": {
+              "x": 219.25,
+              "y": 56.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "summit/519855983/6271823671405316777/camera-6001296953506686644",
+      "levelId": "summit",
+      "key": "summit/519855983/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 160.0,
+        "y": 37.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 160.0,
+            "y": 37.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 140.75,
+              "y": 27.0
+            },
+            "max": {
+              "x": 179.25,
+              "y": 47.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "summit/572574749/6271823671405316777/camera-6001296953506686644",
+      "levelId": "summit",
+      "key": "summit/572574749/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 80.0,
+        "y": 12.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 80.0,
+            "y": 12.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 60.75,
+              "y": 2.0
+            },
+            "max": {
+              "x": 99.25,
+              "y": 22.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "summit/811923621/6271823671405316777/camera-6001296953506686644",
+      "levelId": "summit",
+      "key": "summit/811923621/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 240.0,
+        "y": 52.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 240.0,
+            "y": 52.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 220.75,
+              "y": 42.0
+            },
+            "max": {
+              "x": 259.25,
+              "y": 62.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "summit/845093209/6271823671405316777/camera-6001296953506686644",
+      "levelId": "summit",
+      "key": "summit/845093209/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 40.0,
+        "y": 6.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 40.0,
+            "y": 6.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 20.75,
+              "y": -4.0
+            },
+            "max": {
+              "x": 59.25,
+              "y": 16.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "summit/1296493808/6271823671405316777/camera-6001296953506686644",
+      "levelId": "summit",
+      "key": "summit/1296493808/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 348.0,
+        "y": 92.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 348.0,
+            "y": 92.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 328.75,
+              "y": 82.0
+            },
+            "max": {
+              "x": 367.25,
+              "y": 102.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "summit/1352656841/6271823671405316777/camera-6001296953506686644",
+      "levelId": "summit",
+      "key": "summit/1352656841/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 120.0,
+        "y": 25.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 120.0,
+            "y": 25.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 100.75,
+              "y": 15.0
+            },
+            "max": {
+              "x": 139.25,
+              "y": 35.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "summit/1570297514/6271823671405316777/camera-6001296953506686644",
+      "levelId": "summit",
+      "key": "summit/1570297514/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 308.0,
+        "y": 82.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 308.0,
+            "y": 82.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 288.75,
+              "y": 72.0
+            },
+            "max": {
+              "x": 327.25,
+              "y": 92.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "summit/1873305656/6271823671405316777/camera-6001296953506686644",
+      "levelId": "summit",
+      "key": "summit/1873305656/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": -19.25,
+              "y": -10.0
+            },
+            "max": {
+              "x": 19.25,
+              "y": 10.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    },
+    {
+      "id": "summit/2115303512/6271823671405316777/camera-6001296953506686644",
+      "levelId": "summit",
+      "key": "summit/2115303512/6271823671405316777/vcam-4602254655166140382",
+      "active": true,
+      "follow": false,
+      "position": {
+        "x": 280.0,
+        "y": 59.0,
+        "z": -24.077927
+      },
+      "lens": {
+        "FieldOfView": 60,
+        "OrthographicSize": 11.25,
+        "NearClipPlane": 0.3,
+        "FarClipPlane": 1000,
+        "Dutch": 0,
+        "ModeOverride": 0,
+        "LensShift": {
+          "x": 0,
+          "y": 0
+        },
+        "GateFit": 2,
+        "m_SensorSize": {
+          "x": 1,
+          "y": 1
+        }
+      },
+      "boxes": [
+        {
+          "source": {
+            "file": "Assets/Prefab/Temp/CM vcam Static.prefab",
+            "line": 89,
+            "fileID": "5928311089102081226",
+            "overrides": []
+          },
+          "configuration": {
+            "m_ObjectHideFlags": 0,
+            "m_CorrespondingSourceObject": {
+              "fileID": 0
+            },
+            "m_PrefabInstance": {
+              "fileID": 0
+            },
+            "m_PrefabAsset": {
+              "fileID": 0
+            },
+            "m_GameObject": {
+              "fileID": 3642480897257524630
+            },
+            "m_Enabled": 1,
+            "m_Density": 1,
+            "m_Material": {
+              "fileID": 0
+            },
+            "m_IsTrigger": 1,
+            "m_UsedByEffector": 0,
+            "m_UsedByComposite": 0,
+            "m_Offset": {
+              "x": 0,
+              "y": 0
+            },
+            "m_SpriteTilingProperty": {
+              "border": {
+                "x": 0,
+                "y": 0,
+                "z": 0,
+                "w": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "oldSize": {
+                "x": 1,
+                "y": 1
+              },
+              "newSize": {
+                "x": 1,
+                "y": 1
+              },
+              "adaptiveTilingThreshold": 0.5,
+              "drawMode": 0,
+              "adaptiveTiling": 0
+            },
+            "m_AutoTiling": 0,
+            "serializedVersion": 2,
+            "m_Size": {
+              "x": 1,
+              "y": 1
+            },
+            "m_EdgeRadius": 0
+          },
+          "worldCenter": {
+            "x": 280.0,
+            "y": 59.0
+          },
+          "worldAabb": {
+            "min": {
+              "x": 260.75,
+              "y": 49.0
+            },
+            "max": {
+              "x": 299.25,
+              "y": 69.0
+            }
+          },
+          "activeInHierarchy": true,
+          "enabled": true,
+          "isTrigger": true
+        }
+      ],
+      "body": null,
+      "confiner": null
+    }
+  ],
+  "embeddedSprite": {
+    "source": "Assets/Level/Level-Top.unity",
+    "sourceHash": "11e553f63e981d1a397e1d31628cad3ec8b6ae7ae11a2f518a7b00615a507445",
+    "spriteFileId": "1124555655",
+    "texture": null,
+    "tile": {
+      "m_ObjectHideFlags": 0,
+      "m_CorrespondingSourceObject": {
+        "fileID": 0
+      },
+      "m_PrefabInstance": {
+        "fileID": 0
+      },
+      "m_PrefabAsset": {
+        "fileID": 0
+      },
+      "m_GameObject": {
+        "fileID": 0
+      },
+      "m_Enabled": 1,
+      "m_EditorHideFlags": 0,
+      "m_Script": {
+        "fileID": 13312,
+        "guid": "0000000000000000e000000000000000",
+        "type": 0
+      },
+      "m_Name": null,
+      "m_EditorClassIdentifier": null,
+      "m_Sprite": {
+        "fileID": 1124555655
+      },
+      "m_Color": {
+        "r": 0.74793357,
+        "g": 0.44824573,
+        "b": 0.45477465,
+        "a": 1
+      },
+      "m_Transform": {
+        "e00": 1,
+        "e01": 0,
+        "e02": 0,
+        "e03": 0,
+        "e10": 0,
+        "e11": 1,
+        "e12": 0,
+        "e13": 0,
+        "e20": 0,
+        "e21": 0,
+        "e22": 1,
+        "e23": 0,
+        "e30": 0,
+        "e31": 0,
+        "e32": 0,
+        "e33": 1
+      },
+      "m_InstancedGameObject": {
+        "fileID": 0
+      },
+      "m_Flags": 3,
+      "m_ColliderType": 1
+    },
+    "cells": [
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          -6,
+          -9,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          -11,
+          -8,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          -10,
+          -8,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          -6,
+          -8,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          -5,
+          -8,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          -4,
+          -8,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          -4,
+          -7,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          -13,
+          -5,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          9,
+          8,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          10,
+          8,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          -6,
+          10,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          -5,
+          10,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          -4,
+          10,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          10,
+          10,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          -7,
+          11,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          -6,
+          11,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      },
+      {
+        "map": "summit/845093209/tilemap-3292965875104999268",
+        "cell": [
+          10,
+          11,
+          0
+        ],
+        "spriteFileId": "1124555655"
+      }
+    ],
+    "decision": "Preserve exact native Sprite with null source texture; do not invent replacement art.",
+    "path": "Assets/GameResource/Levels/Mountain/EmbeddedTopSprite.asset"
+  },
+  "assets": [
+    {
+      "path": "Assets/GameResource/Levels/Mountain/Art/bg1.5.png",
+      "source": "Assets/Art/bg1.5.png",
+      "sha256": "ef64d4e513bb282657eb409c80715f4a5689a793f510bf71cd13bb65c5aae96c",
+      "guid": "55d0e89d97e088f46af168d3a753991a"
+    },
+    {
+      "path": "Assets/GameResource/Levels/Mountain/Audio/wmh_event001-on-the-path-1.ogg",
+      "source": "Assets/Audio/wmh_event001-on-the-path-1.ogg",
+      "sha256": "91a0428d1c1c25496a60ecd8a400076b0bf67c0fe20e5f2fd01966c6e39972c5",
+      "guid": "78e51046fdb8b8c4f8b1bf41b456b3c3"
+    },
+    {
+      "path": "Assets/GameResource/Levels/Mountain/Art/bg2-3.png",
+      "source": "Assets/Art/bg2-3.png",
+      "sha256": "29a454f723f8d0e59ba00dd30da6c484400cb2c7389aca7e95cc9801cf9272ae",
+      "guid": "245dec83a9c40984b928880a4b6e0ab6"
+    },
+    {
+      "path": "Assets/GameResource/Levels/Mountain/Audio/wmh_event006-Contrail-in-a-clear-sky.ogg",
+      "source": "Assets/Audio/wmh_event006-Contrail-in-a-clear-sky.ogg",
+      "sha256": "33da3a359202a054b11ce201f740d729b7dc6d77b35ef92a9fc6d6db676a4be6",
+      "guid": "d6bd065ede02c8f4abdf28737e661a5d"
+    },
+    {
+      "path": "Assets/GameResource/Levels/Mountain/Art/bg3-1.png",
+      "source": "Assets/Art/bg3-1.png",
+      "sha256": "823be407816d6091ce4a94cc417729b787710f5758383d794171e8c1c6830b48",
+      "guid": "506d318bf5701314c99c83c5a0a05c08"
+    },
+    {
+      "path": "Assets/GameResource/Levels/Mountain/Audio/wmh_inst032_d_mysterious.ogg",
+      "source": "Assets/Audio/wmh_inst032_d_mysterious.ogg",
+      "sha256": "3d23f9ec98518f19e4101e82ae3d95b510096165ac09e7d05ee6ad9fbf296854",
+      "guid": "42aaf657f3607b443b47615c5ac9c5fe"
+    }
+  ],
+  "sourceHashes": [
+    {
+      "path": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "sha256": "4f3d981d5f681ff778f5a82094bc5a80d8a78fe45e6dcdd7ece466444daa80e9"
+    },
+    {
+      "path": "Assets/Level/Level-Prologue.unity",
+      "sha256": "82800e40eb14d3e1728d3abcdc1f7c9ccda10364af6b43c632b6a4657d14e45a"
+    },
+    {
+      "path": "Assets/Level/Level-Top.unity",
+      "sha256": "11e553f63e981d1a397e1d31628cad3ec8b6ae7ae11a2f518a7b00615a507445"
+    },
+    {
+      "path": "Assets/Prefab/Bgm.prefab",
+      "sha256": "5e8185b648c58ffb4bd95f666badd6e50666b41248d05d345b6b54c66c7a04fc"
+    },
+    {
+      "path": "Assets/Prefab/Bgm.prefab.meta",
+      "sha256": "8b3ed82a19072bef114c6bb64888eb3ffc169735e786aa33f4829701026f9296"
+    },
+    {
+      "path": "Assets/Prefab/LevelChip-.prefab",
+      "sha256": "8994d1103fa32dedc3fa0f3770021f351ddb2486ba6a972b03ff6d659e094a38"
+    },
+    {
+      "path": "Assets/Prefab/LevelChip-.prefab.meta",
+      "sha256": "304a14b1607286912a51280e7422c6b48c402c14419c8b6ece2d5b94bfe292bc"
+    },
+    {
+      "path": "Assets/Prefab/Player.prefab",
+      "sha256": "1682983fe92544d85fb16ecd74179604921f98ad262c0355cc1bbb2118938172"
+    },
+    {
+      "path": "Assets/Prefab/Player.prefab.meta",
+      "sha256": "e014620c4efddaafc27d5f2b26190555e1d26d89c0b5dc60fcb811dd55bc54f9"
+    },
+    {
+      "path": "Assets/Prefab/Rebirth.prefab",
+      "sha256": "b979b6179723db6772cf6e76fb76eb443a959dedc4013ee4c4de8e85cf48b3a2"
+    },
+    {
+      "path": "Assets/Prefab/Rebirth.prefab.meta",
+      "sha256": "fb2b483292d6c44330d463c63980a81d85f2c8dd011b07a1845bd97819acab20"
+    },
+    {
+      "path": "Assets/Prefab/Temp/BrokenStone 1.prefab",
+      "sha256": "d945b2258c4057ab28573dd1610199002d10ae119c9a68ba1d31dcf8aa74004d"
+    },
+    {
+      "path": "Assets/Prefab/Temp/BrokenStone 1.prefab.meta",
+      "sha256": "e27c3ed8c6fa47c6d3dcdf06f3452aff0a7e0c1aefa1cf4803f8f443d1f0b507"
+    },
+    {
+      "path": "Assets/Prefab/Temp/BrokenStone.prefab",
+      "sha256": "cc291470ce346262a61a80c7ce7c40818b96f3c7eb0cc8bb44b5166e08c8a34e"
+    },
+    {
+      "path": "Assets/Prefab/Temp/BrokenStone.prefab.meta",
+      "sha256": "9894cc0279e9a7b3205bda599dab6ee8b30752a23979c0a7f27854ca962088f4"
+    },
+    {
+      "path": "Assets/Prefab/Temp/CM vcam Static.prefab",
+      "sha256": "0f7aa8b0f78ed91d4faba3977bdf1a4d0fd801f2deeed7a9bff60cd5f42f3eb5"
+    },
+    {
+      "path": "Assets/Prefab/Temp/CM vcam Static.prefab.meta",
+      "sha256": "1dc372c97ad45b2b40906162d5438cde4815b9f47428be4f647540f323a02ef5"
+    },
+    {
+      "path": "Assets/Prefab/Temp/Cloud.prefab",
+      "sha256": "96bce7ddf98de510bd63f9a73d654e17e9c736086eed279fd6bf216c9d588b18"
+    },
+    {
+      "path": "Assets/Prefab/Temp/Cloud.prefab.meta",
+      "sha256": "8884bee371b5cc8982ba0c638da3136cb128fd357d034a60f2b1c324737a133a"
+    },
+    {
+      "path": "Assets/Prefab/Temp/Danger.prefab",
+      "sha256": "3bd02966a04896fb7750fff84f3b7c66a092c580f554de4e65be456a3f70e24c"
+    },
+    {
+      "path": "Assets/Prefab/Temp/Danger.prefab.meta",
+      "sha256": "fac37c7c186d734940b693bacdb8763290392431fb410ebbc4ea704f954900e0"
+    },
+    {
+      "path": "Assets/Prefab/Temp/LevelChip-Mushroom Forest.prefab",
+      "sha256": "1d24e9f4de4a23f5c8c56faf86d299cb5f3c414d0d408832a613fb2b7ea66f9f"
+    },
+    {
+      "path": "Assets/Prefab/Temp/LevelChip-Mushroom Forest.prefab.meta",
+      "sha256": "143b0c4f6117e3445f33a39d352554436707b59f293788c20b8552cc2b540a27"
+    },
+    {
+      "path": "Assets/Prefab/Temp/Mantis.prefab",
+      "sha256": "5c9adbe05b3277b656b1fb10ed605d903a205e3aedf5efe3a1a7fc413ced60a5"
+    },
+    {
+      "path": "Assets/Prefab/Temp/Mantis.prefab.meta",
+      "sha256": "ccab57032910ff8d0d59407494524225d6fb25683abca46487e6b0df00f1d377"
+    },
+    {
+      "path": "Assets/Prefab/Temp/Pugy.prefab",
+      "sha256": "cb644e2b9bdc8428c0b22856b76e9e1c428ba8aff02b45dca27c31877a49ecb4"
+    },
+    {
+      "path": "Assets/Prefab/Temp/Pugy.prefab.meta",
+      "sha256": "4585e8a7315a1536e86ce779f3f5162578ed1bab199f736d300d32ada4f9bcc6"
+    },
+    {
+      "path": "Assets/Prefab/Temp/ReBirthArea.prefab",
+      "sha256": "8f2fa860e2cb54746aeb3504d0cfe05ffa1ae52a1e564913a5bc18bbcbd017af"
+    },
+    {
+      "path": "Assets/Prefab/Temp/ReBirthArea.prefab.meta",
+      "sha256": "357043fc5e27ce7f5bb19747e9029ad98282e3a2735123b7393b4f563fe871e1"
+    },
+    {
+      "path": "Assets/Prefab/Temp/temp-collection.prefab",
+      "sha256": "b59dd7206f41393c40d5baf5e1262e716d84e5273e08fc05448717c0d022561c"
+    },
+    {
+      "path": "Assets/Prefab/Temp/temp-collection.prefab.meta",
+      "sha256": "545f591def9a62df66daecaa39ce9365696fe8891c4e931762c8a323471c722b"
+    },
+    {
+      "path": "Assets/Prefab/Temp/temp-flag.prefab",
+      "sha256": "e6b0c0b9fed798f22c3d512670590a93434d06d5e0a17cfae49b580b3bb3f84c"
+    },
+    {
+      "path": "Assets/Prefab/Temp/temp-flag.prefab.meta",
+      "sha256": "d088344d5f68f4dd820fc0d030d3163653b3bc1613a6f8ecf6709303ece9be38"
+    },
+    {
+      "path": "Assets/Prefab/Tp.prefab",
+      "sha256": "3b94075070e6a2c30f7563dea382fc9383943a1e089e651e934e9e46bd933701"
+    },
+    {
+      "path": "Assets/Prefab/Tp.prefab.meta",
+      "sha256": "6277d9cb7882a1199c289f5f50edbef9366d978afbd404169044e3220f716c1f"
+    },
+    {
+      "path": "Assets/Prefab/machine/mashroomLeft.prefab",
+      "sha256": "b676e610e10deb68b58559e5cd16150e101c23f1bbccb18a8c5369444522779a"
+    },
+    {
+      "path": "Assets/Prefab/machine/mashroomLeft.prefab.meta",
+      "sha256": "017c133c5d76750a1e7b0df53d9a30bf09055bc75bce3450dd31cbf3e4f44fc1"
+    },
+    {
+      "path": "Assets/Prefab/machine/mashroomRight.prefab",
+      "sha256": "3906b1bf2d0e497f4090d477a7460ab96a6349135703880e7fb890aec92203ba"
+    },
+    {
+      "path": "Assets/Prefab/machine/mashroomRight.prefab.meta",
+      "sha256": "a5aa05ac4a2a35eac52b4b34726d09b128a5d7cba4724c957011d4891245a9bd"
+    },
+    {
+      "path": "Assets/Prefab/machine/mashroomUp.prefab",
+      "sha256": "53e9c04694f215fe747bc5eda79762d1ae21aa3b37b4f7c99ed4aa21e732f2d2"
+    },
+    {
+      "path": "Assets/Prefab/machine/mashroomUp.prefab.meta",
+      "sha256": "48d3dc2f4cbb57b738bd00b6edc8b7bea7bc2e10d76f030d217072ad535468fa"
+    }
+  ]
+}

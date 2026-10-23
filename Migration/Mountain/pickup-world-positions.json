@@ -1,0 +1,2190 @@
+{
+  "schemaVersion": 1,
+  "method": "Verified two-node translation chains; base TRS plus per-target scene overrides; reject other transforms",
+  "sourceRoot": "C:/Users/wuyu/My/Mountain",
+  "sources": [
+    {
+      "path": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "sha256": "4f3d981d5f681ff778f5a82094bc5a80d8a78fe45e6dcdd7ece466444daa80e9"
+    },
+    {
+      "path": "Assets/Level/Level-Prologue.unity",
+      "sha256": "82800e40eb14d3e1728d3abcdc1f7c9ccda10364af6b43c632b6a4657d14e45a"
+    },
+    {
+      "path": "Assets/Level/Level-Top.unity",
+      "sha256": "11e553f63e981d1a397e1d31628cad3ec8b6ae7ae11a2f518a7b00615a507445"
+    },
+    {
+      "path": "Assets/Prefab/LevelChip-.prefab",
+      "sha256": "8994d1103fa32dedc3fa0f3770021f351ddb2486ba6a972b03ff6d659e094a38"
+    },
+    {
+      "path": "Assets/Prefab/LevelChip-.prefab.meta",
+      "sha256": "304a14b1607286912a51280e7422c6b48c402c14419c8b6ece2d5b94bfe292bc"
+    },
+    {
+      "path": "Assets/Prefab/Temp/LevelChip-Mushroom Forest.prefab",
+      "sha256": "1d24e9f4de4a23f5c8c56faf86d299cb5f3c414d0d408832a613fb2b7ea66f9f"
+    },
+    {
+      "path": "Assets/Prefab/Temp/LevelChip-Mushroom Forest.prefab.meta",
+      "sha256": "143b0c4f6117e3445f33a39d352554436707b59f293788c20b8552cc2b540a27"
+    },
+    {
+      "path": "Assets/Prefab/Temp/temp-collection.prefab",
+      "sha256": "b59dd7206f41393c40d5baf5e1262e716d84e5273e08fc05448717c0d022561c"
+    },
+    {
+      "path": "Assets/Prefab/Temp/temp-collection.prefab.meta",
+      "sha256": "545f591def9a62df66daecaa39ce9365696fe8891c4e931762c8a323471c722b"
+    }
+  ],
+  "pickups": [
+    {
+      "pickupId": "prologue-sticker-13",
+      "stickerTypeId": 13,
+      "levelId": "prologue",
+      "sourceScene": "Assets/Level/Level-Prologue.unity",
+      "worldPosition": {
+        "x": 131.0,
+        "y": 6.75,
+        "z": 0.0
+      },
+      "chainRootToLeaf": [
+        {
+          "sourcePrefab": "Assets/Prefab/LevelChip-.prefab",
+          "guid": "96cc037d65a993d49b767b687e792a84",
+          "rootTransform": "6271823672180501265",
+          "sourceTransformLine": 1471,
+          "sourceTransformSerialization": "--- !u!4 &6271823672180501265\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6271823672180501266}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 6271823671477898829}\n  - {fileID: 7554648048988636532}\n  - {fileID: 3046929316714612047}\n  - {fileID: 4400901901352101349}\n  - {fileID: 6271823672125988805}\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "1791416312",
+          "sceneInstanceLine": 57101,
+          "parentTransform": "0",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 120\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 120.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 13\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 13.0
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 120.0,
+            "y": 13.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        {
+          "sourcePrefab": "Assets/Prefab/Temp/temp-collection.prefab",
+          "guid": "f53ec849d91c4694a82e45256eaa3169",
+          "rootTransform": "2671575898444952199",
+          "sourceTransformLine": 23,
+          "sourceTransformSerialization": "--- !u!4 &2671575898444952199\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "1025110105",
+          "sceneInstanceLine": 42492,
+          "parentTransform": "1786469677",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 11\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 11.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: -6.25\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": -6.25
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 11.0,
+            "y": -6.25,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        }
+      ],
+      "strippedParent": {
+        "serialization": "--- !u!4 &1786469677 stripped\nTransform:\n  m_CorrespondingSourceObject: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n  m_PrefabInstance: {fileID: 1791416312}\n  m_PrefabAsset: {fileID: 0}\n",
+        "line": 57096,
+        "fileId": "1786469677"
+      },
+      "validation": "Static serialized root position resolved; all chain rotations identity and scales unit. Not Unity placement, trigger-center, reachability or save acceptance."
+    },
+    {
+      "pickupId": "forest-sticker-12",
+      "stickerTypeId": 12,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "worldPosition": {
+        "x": 237.0,
+        "y": 162.75,
+        "z": 0.0
+      },
+      "chainRootToLeaf": [
+        {
+          "sourcePrefab": "Assets/Prefab/Temp/LevelChip-Mushroom Forest.prefab",
+          "guid": "1792b3577b201634dbb3d6a1e2ceb310",
+          "rootTransform": "4419733977203046268",
+          "sourceTransformLine": 470,
+          "sourceTransformSerialization": "--- !u!4 &4419733977203046268\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 4419733977203046271}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 80, y: 32, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 4419733976827990560}\n  - {fileID: 182521795386923289}\n  - {fileID: 4618209237047351586}\n  - {fileID: 8684219319343579340}\n  - {fileID: 4419733977391793064}\n  - {fileID: 7665112018585850248}\n  - {fileID: 2564942722142363207}\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "1658144489",
+          "sceneInstanceLine": 542425,
+          "parentTransform": "0",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 80.0,
+              "y": 32.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 223\n      objectReference: {fileID: 0}",
+              "sourceTransform": "4419733977203046268",
+              "value": 223.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 129\n      objectReference: {fileID: 0}",
+              "sourceTransform": "4419733977203046268",
+              "value": 129.0
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "4419733977203046268",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "4419733977203046268",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "4419733977203046268",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "4419733977203046268",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "4419733977203046268",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 223.0,
+            "y": 129.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        {
+          "sourcePrefab": "Assets/Prefab/Temp/temp-collection.prefab",
+          "guid": "f53ec849d91c4694a82e45256eaa3169",
+          "rootTransform": "2671575898444952199",
+          "sourceTransformLine": 23,
+          "sourceTransformSerialization": "--- !u!4 &2671575898444952199\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "24155465",
+          "sceneInstanceLine": 131,
+          "parentTransform": "171876459",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 14\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 14.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 33.75\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 33.75
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 14.0,
+            "y": 33.75,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        }
+      ],
+      "strippedParent": {
+        "serialization": "--- !u!4 &171876459 stripped\nTransform:\n  m_CorrespondingSourceObject: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n  m_PrefabInstance: {fileID: 1658144489}\n  m_PrefabAsset: {fileID: 0}\n",
+        "line": 18153,
+        "fileId": "171876459"
+      },
+      "validation": "Static serialized root position resolved; all chain rotations identity and scales unit. Not Unity placement, trigger-center, reachability or save acceptance."
+    },
+    {
+      "pickupId": "forest-sticker-5",
+      "stickerTypeId": 5,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "worldPosition": {
+        "x": 95.75,
+        "y": 34.25,
+        "z": 0.0
+      },
+      "chainRootToLeaf": [
+        {
+          "sourcePrefab": "Assets/Prefab/Temp/LevelChip-Mushroom Forest.prefab",
+          "guid": "1792b3577b201634dbb3d6a1e2ceb310",
+          "rootTransform": "4419733977203046268",
+          "sourceTransformLine": 470,
+          "sourceTransformSerialization": "--- !u!4 &4419733977203046268\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 4419733977203046271}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 80, y: 32, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 4419733976827990560}\n  - {fileID: 182521795386923289}\n  - {fileID: 4618209237047351586}\n  - {fileID: 8684219319343579340}\n  - {fileID: 4419733977391793064}\n  - {fileID: 7665112018585850248}\n  - {fileID: 2564942722142363207}\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "7665112017050687200",
+          "sceneInstanceLine": 734422,
+          "parentTransform": "0",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 80.0,
+              "y": 32.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 80\n      objectReference: {fileID: 0}",
+              "sourceTransform": "4419733977203046268",
+              "value": 80.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 30\n      objectReference: {fileID: 0}",
+              "sourceTransform": "4419733977203046268",
+              "value": 30.0
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "4419733977203046268",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "4419733977203046268",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "4419733977203046268",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "4419733977203046268",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "4419733977203046268",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 80.0,
+            "y": 30.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        {
+          "sourcePrefab": "Assets/Prefab/Temp/temp-collection.prefab",
+          "guid": "f53ec849d91c4694a82e45256eaa3169",
+          "rootTransform": "2671575898444952199",
+          "sourceTransformLine": 23,
+          "sourceTransformSerialization": "--- !u!4 &2671575898444952199\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "218673467",
+          "sceneInstanceLine": 18691,
+          "parentTransform": "6271823670852395420",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 15.75\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 15.75
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 4.25\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 4.25
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 15.75,
+            "y": 4.25,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        }
+      ],
+      "strippedParent": {
+        "serialization": "--- !u!4 &6271823670852395420 stripped\nTransform:\n  m_CorrespondingSourceObject: {fileID: 4419733977203046268, guid: 1792b3577b201634dbb3d6a1e2ceb310, type: 3}\n  m_PrefabInstance: {fileID: 7665112017050687200}\n  m_PrefabAsset: {fileID: 0}\n",
+        "line": 702936,
+        "fileId": "6271823670852395420"
+      },
+      "validation": "Static serialized root position resolved; all chain rotations identity and scales unit. Not Unity placement, trigger-center, reachability or save acceptance."
+    },
+    {
+      "pickupId": "forest-sticker-11",
+      "stickerTypeId": 11,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "worldPosition": {
+        "x": 166.25,
+        "y": 146.0,
+        "z": 0.0
+      },
+      "chainRootToLeaf": [
+        {
+          "sourcePrefab": "Assets/Prefab/LevelChip-.prefab",
+          "guid": "96cc037d65a993d49b767b687e792a84",
+          "rootTransform": "6271823672180501265",
+          "sourceTransformLine": 1471,
+          "sourceTransformSerialization": "--- !u!4 &6271823672180501265\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6271823672180501266}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 6271823671477898829}\n  - {fileID: 7554648048988636532}\n  - {fileID: 3046929316714612047}\n  - {fileID: 4400901901352101349}\n  - {fileID: 6271823672125988805}\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "1128353692",
+          "sceneInstanceLine": 373913,
+          "parentTransform": "0",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 183\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 183.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 141\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 141.0
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 183.0,
+            "y": 141.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        {
+          "sourcePrefab": "Assets/Prefab/Temp/temp-collection.prefab",
+          "guid": "f53ec849d91c4694a82e45256eaa3169",
+          "rootTransform": "2671575898444952199",
+          "sourceTransformLine": 23,
+          "sourceTransformSerialization": "--- !u!4 &2671575898444952199\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "472847776",
+          "sceneInstanceLine": 161181,
+          "parentTransform": "328913121",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: -16.75\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": -16.75
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 5\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 5.0
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": -16.75,
+            "y": 5.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        }
+      ],
+      "strippedParent": {
+        "serialization": "--- !u!4 &328913121 stripped\nTransform:\n  m_CorrespondingSourceObject: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n  m_PrefabInstance: {fileID: 1128353692}\n  m_PrefabAsset: {fileID: 0}\n",
+        "line": 57897,
+        "fileId": "328913121"
+      },
+      "validation": "Static serialized root position resolved; all chain rotations identity and scales unit. Not Unity placement, trigger-center, reachability or save acceptance."
+    },
+    {
+      "pickupId": "forest-sticker-7",
+      "stickerTypeId": 7,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "worldPosition": {
+        "x": 171.0,
+        "y": 110.75,
+        "z": 0.0
+      },
+      "chainRootToLeaf": [
+        {
+          "sourcePrefab": "Assets/Prefab/LevelChip-.prefab",
+          "guid": "96cc037d65a993d49b767b687e792a84",
+          "rootTransform": "6271823672180501265",
+          "sourceTransformLine": 1471,
+          "sourceTransformSerialization": "--- !u!4 &6271823672180501265\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6271823672180501266}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 6271823671477898829}\n  - {fileID: 7554648048988636532}\n  - {fileID: 3046929316714612047}\n  - {fileID: 4400901901352101349}\n  - {fileID: 6271823672125988805}\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "521500712",
+          "sceneInstanceLine": 194709,
+          "parentTransform": "0",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 171\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 171.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 106\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 106.0
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 171.0,
+            "y": 106.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        {
+          "sourcePrefab": "Assets/Prefab/Temp/temp-collection.prefab",
+          "guid": "f53ec849d91c4694a82e45256eaa3169",
+          "rootTransform": "2671575898444952199",
+          "sourceTransformLine": 23,
+          "sourceTransformSerialization": "--- !u!4 &2671575898444952199\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "610855015",
+          "sceneInstanceLine": 293221,
+          "parentTransform": "1536211297",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 4.75\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 4.75
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 0.0,
+            "y": 4.75,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        }
+      ],
+      "strippedParent": {
+        "serialization": "--- !u!4 &1536211297 stripped\nTransform:\n  m_CorrespondingSourceObject: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n  m_PrefabInstance: {fileID: 521500712}\n  m_PrefabAsset: {fileID: 0}\n",
+        "line": 509933,
+        "fileId": "1536211297"
+      },
+      "validation": "Static serialized root position resolved; all chain rotations identity and scales unit. Not Unity placement, trigger-center, reachability or save acceptance."
+    },
+    {
+      "pickupId": "forest-sticker-8",
+      "stickerTypeId": 8,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "worldPosition": {
+        "x": 247.0,
+        "y": 133.0,
+        "z": 0.0
+      },
+      "chainRootToLeaf": [
+        {
+          "sourcePrefab": "Assets/Prefab/LevelChip-.prefab",
+          "guid": "96cc037d65a993d49b767b687e792a84",
+          "rootTransform": "6271823672180501265",
+          "sourceTransformLine": 1471,
+          "sourceTransformSerialization": "--- !u!4 &6271823672180501265\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6271823672180501266}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 6271823671477898829}\n  - {fileID: 7554648048988636532}\n  - {fileID: 3046929316714612047}\n  - {fileID: 4400901901352101349}\n  - {fileID: 6271823672125988805}\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "1399359012",
+          "sceneInstanceLine": 411356,
+          "parentTransform": "0",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 263\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 263.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 126\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 126.0
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 263.0,
+            "y": 126.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        {
+          "sourcePrefab": "Assets/Prefab/Temp/temp-collection.prefab",
+          "guid": "f53ec849d91c4694a82e45256eaa3169",
+          "rootTransform": "2671575898444952199",
+          "sourceTransformLine": 23,
+          "sourceTransformSerialization": "--- !u!4 &2671575898444952199\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "717778383",
+          "sceneInstanceLine": 293551,
+          "parentTransform": "1935124646",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: -16\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": -16.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 7\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 7.0
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": -16.0,
+            "y": 7.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        }
+      ],
+      "strippedParent": {
+        "serialization": "--- !u!4 &1935124646 stripped\nTransform:\n  m_CorrespondingSourceObject: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n  m_PrefabInstance: {fileID: 1399359012}\n  m_PrefabAsset: {fileID: 0}\n",
+        "line": 698363,
+        "fileId": "1935124646"
+      },
+      "validation": "Static serialized root position resolved; all chain rotations identity and scales unit. Not Unity placement, trigger-center, reachability or save acceptance."
+    },
+    {
+      "pickupId": "forest-sticker-6",
+      "stickerTypeId": 6,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "worldPosition": {
+        "x": 97.5,
+        "y": 88.75,
+        "z": 0.0
+      },
+      "chainRootToLeaf": [
+        {
+          "sourcePrefab": "Assets/Prefab/LevelChip-.prefab",
+          "guid": "96cc037d65a993d49b767b687e792a84",
+          "rootTransform": "6271823672180501265",
+          "sourceTransformLine": 1471,
+          "sourceTransformSerialization": "--- !u!4 &6271823672180501265\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6271823672180501266}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 6271823671477898829}\n  - {fileID: 7554648048988636532}\n  - {fileID: 3046929316714612047}\n  - {fileID: 4400901901352101349}\n  - {fileID: 6271823672125988805}\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "754588450",
+          "sceneInstanceLine": 293677,
+          "parentTransform": "0",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 111\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 111.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 89\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 89.0
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 111.0,
+            "y": 89.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        {
+          "sourcePrefab": "Assets/Prefab/Temp/temp-collection.prefab",
+          "guid": "f53ec849d91c4694a82e45256eaa3169",
+          "rootTransform": "2671575898444952199",
+          "sourceTransformLine": 23,
+          "sourceTransformSerialization": "--- !u!4 &2671575898444952199\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "911487313",
+          "sceneInstanceLine": 362122,
+          "parentTransform": "1311678105",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: -13.5\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": -13.5
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: -0.25\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": -0.25
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": -13.5,
+            "y": -0.25,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        }
+      ],
+      "strippedParent": {
+        "serialization": "--- !u!4 &1311678105 stripped\nTransform:\n  m_CorrespondingSourceObject: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n  m_PrefabInstance: {fileID: 754588450}\n  m_PrefabAsset: {fileID: 0}\n",
+        "line": 408466,
+        "fileId": "1311678105"
+      },
+      "validation": "Static serialized root position resolved; all chain rotations identity and scales unit. Not Unity placement, trigger-center, reachability or save acceptance."
+    },
+    {
+      "pickupId": "forest-sticker-4",
+      "stickerTypeId": 4,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "worldPosition": {
+        "x": 52.5,
+        "y": 14.25,
+        "z": 0.0
+      },
+      "chainRootToLeaf": [
+        {
+          "sourcePrefab": "Assets/Prefab/LevelChip-.prefab",
+          "guid": "96cc037d65a993d49b767b687e792a84",
+          "rootTransform": "6271823672180501265",
+          "sourceTransformLine": 1471,
+          "sourceTransformSerialization": "--- !u!4 &6271823672180501265\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6271823672180501266}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 6271823671477898829}\n  - {fileID: 7554648048988636532}\n  - {fileID: 3046929316714612047}\n  - {fileID: 4400901901352101349}\n  - {fileID: 6271823672125988805}\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "518576824",
+          "sceneInstanceLine": 161551,
+          "parentTransform": "0",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 40\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 40.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 9\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 9.0
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 40.0,
+            "y": 9.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        {
+          "sourcePrefab": "Assets/Prefab/Temp/temp-collection.prefab",
+          "guid": "f53ec849d91c4694a82e45256eaa3169",
+          "rootTransform": "2671575898444952199",
+          "sourceTransformLine": 23,
+          "sourceTransformSerialization": "--- !u!4 &2671575898444952199\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "954080340",
+          "sceneInstanceLine": 362362,
+          "parentTransform": "1241723813",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 12.5\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 12.5
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 5.25\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 5.25
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 12.5,
+            "y": 5.25,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        }
+      ],
+      "strippedParent": {
+        "serialization": "--- !u!4 &1241723813 stripped\nTransform:\n  m_CorrespondingSourceObject: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n  m_PrefabInstance: {fileID: 518576824}\n  m_PrefabAsset: {fileID: 0}\n",
+        "line": 407967,
+        "fileId": "1241723813"
+      },
+      "validation": "Static serialized root position resolved; all chain rotations identity and scales unit. Not Unity placement, trigger-center, reachability or save acceptance."
+    },
+    {
+      "pickupId": "forest-sticker-9",
+      "stickerTypeId": 9,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "worldPosition": {
+        "x": 198.0,
+        "y": 158.25,
+        "z": 0.0
+      },
+      "chainRootToLeaf": [
+        {
+          "sourcePrefab": "Assets/Prefab/LevelChip-.prefab",
+          "guid": "96cc037d65a993d49b767b687e792a84",
+          "rootTransform": "6271823672180501265",
+          "sourceTransformLine": 1471,
+          "sourceTransformSerialization": "--- !u!4 &6271823672180501265\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6271823672180501266}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 6271823671477898829}\n  - {fileID: 7554648048988636532}\n  - {fileID: 3046929316714612047}\n  - {fileID: 4400901901352101349}\n  - {fileID: 6271823672125988805}\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "608916339",
+          "sceneInstanceLine": 260712,
+          "parentTransform": "0",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 183\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 183.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 164\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 164.0
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 183.0,
+            "y": 164.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        {
+          "sourcePrefab": "Assets/Prefab/Temp/temp-collection.prefab",
+          "guid": "f53ec849d91c4694a82e45256eaa3169",
+          "rootTransform": "2671575898444952199",
+          "sourceTransformLine": 23,
+          "sourceTransformSerialization": "--- !u!4 &2671575898444952199\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "1137518055",
+          "sceneInstanceLine": 407495,
+          "parentTransform": "990093151",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 15\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 15.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: -5.75\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": -5.75
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 15.0,
+            "y": -5.75,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        }
+      ],
+      "strippedParent": {
+        "serialization": "--- !u!4 &990093151 stripped\nTransform:\n  m_CorrespondingSourceObject: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n  m_PrefabInstance: {fileID: 608916339}\n  m_PrefabAsset: {fileID: 0}\n",
+        "line": 369222,
+        "fileId": "990093151"
+      },
+      "validation": "Static serialized root position resolved; all chain rotations identity and scales unit. Not Unity placement, trigger-center, reachability or save acceptance."
+    },
+    {
+      "pickupId": "forest-sticker-10",
+      "stickerTypeId": 10,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "worldPosition": {
+        "x": 24.25,
+        "y": 39.25,
+        "z": 0.0
+      },
+      "chainRootToLeaf": [
+        {
+          "sourcePrefab": "Assets/Prefab/LevelChip-.prefab",
+          "guid": "96cc037d65a993d49b767b687e792a84",
+          "rootTransform": "6271823672180501265",
+          "sourceTransformLine": 1471,
+          "sourceTransformSerialization": "--- !u!4 &6271823672180501265\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6271823672180501266}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 6271823671477898829}\n  - {fileID: 7554648048988636532}\n  - {fileID: 3046929316714612047}\n  - {fileID: 4400901901352101349}\n  - {fileID: 6271823672125988805}\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "75565365",
+          "sceneInstanceLine": 424,
+          "parentTransform": "0",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 40\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 40.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 32\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 32.0
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 40.0,
+            "y": 32.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        {
+          "sourcePrefab": "Assets/Prefab/Temp/temp-collection.prefab",
+          "guid": "f53ec849d91c4694a82e45256eaa3169",
+          "rootTransform": "2671575898444952199",
+          "sourceTransformLine": 23,
+          "sourceTransformSerialization": "--- !u!4 &2671575898444952199\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "1257307062",
+          "sceneInstanceLine": 408021,
+          "parentTransform": "248545661",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: -15.75\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": -15.75
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 7.25\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 7.25
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": -15.75,
+            "y": 7.25,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        }
+      ],
+      "strippedParent": {
+        "serialization": "--- !u!4 &248545661 stripped\nTransform:\n  m_CorrespondingSourceObject: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n  m_PrefabInstance: {fileID: 75565365}\n  m_PrefabAsset: {fileID: 0}\n",
+        "line": 57280,
+        "fileId": "248545661"
+      },
+      "validation": "Static serialized root position resolved; all chain rotations identity and scales unit. Not Unity placement, trigger-center, reachability or save acceptance."
+    },
+    {
+      "pickupId": "forest-sticker-1",
+      "stickerTypeId": 1,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "worldPosition": {
+        "x": 198.0,
+        "y": 146.5,
+        "z": 0.0
+      },
+      "chainRootToLeaf": [
+        {
+          "sourcePrefab": "Assets/Prefab/LevelChip-.prefab",
+          "guid": "96cc037d65a993d49b767b687e792a84",
+          "rootTransform": "6271823672180501265",
+          "sourceTransformLine": 1471,
+          "sourceTransformSerialization": "--- !u!4 &6271823672180501265\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 6271823672180501266}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children:\n  - {fileID: 6271823671477898829}\n  - {fileID: 7554648048988636532}\n  - {fileID: 3046929316714612047}\n  - {fileID: 4400901901352101349}\n  - {fileID: 6271823672125988805}\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "1128353692",
+          "sceneInstanceLine": 373913,
+          "parentTransform": "0",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 183\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 183.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 141\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 141.0
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "6271823672180501265",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 183.0,
+            "y": 141.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        },
+        {
+          "sourcePrefab": "Assets/Prefab/Temp/temp-collection.prefab",
+          "guid": "f53ec849d91c4694a82e45256eaa3169",
+          "rootTransform": "2671575898444952199",
+          "sourceTransformLine": 23,
+          "sourceTransformSerialization": "--- !u!4 &2671575898444952199\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 0, y: 0, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_RootOrder: 0\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n",
+          "sceneInstance": "1897040223",
+          "sceneInstanceLine": 692345,
+          "parentTransform": "328913121",
+          "base": {
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0,
+              "w": 1.0
+            },
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          },
+          "overrides": [
+            {
+              "property": "m_LocalPosition.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 15\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 15.0
+            },
+            {
+              "property": "m_LocalPosition.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 5.5\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 5.5
+            },
+            {
+              "property": "m_LocalPosition.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.w",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 1.0
+            },
+            {
+              "property": "m_LocalRotation.x",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.y",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            },
+            {
+              "property": "m_LocalRotation.z",
+              "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+              "sourceTransform": "2671575898444952199",
+              "value": 0.0
+            }
+          ],
+          "position": {
+            "x": 15.0,
+            "y": 5.5,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "w": 1.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+          }
+        }
+      ],
+      "strippedParent": {
+        "serialization": "--- !u!4 &328913121 stripped\nTransform:\n  m_CorrespondingSourceObject: {fileID: 6271823672180501265, guid: 96cc037d65a993d49b767b687e792a84, type: 3}\n  m_PrefabInstance: {fileID: 1128353692}\n  m_PrefabAsset: {fileID: 0}\n",
+        "line": 57897,
+        "fileId": "328913121"
+      },
+      "validation": "Static serialized root position resolved; all chain rotations identity and scales unit. Not Unity placement, trigger-center, reachability or save acceptance."
+    }
+  ]
+}

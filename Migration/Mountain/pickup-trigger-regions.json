@@ -1,0 +1,1826 @@
+{
+  "schemaVersion": 1,
+  "scope": "Static serialized trigger AABB and source parent ownership; not runtime overlap, reachability or gameplay-region acceptance",
+  "sourceRoot": "C:/Users/wuyu/My/Mountain",
+  "sources": [
+    {
+      "path": "Assets/Anim/Collection/Sticker-idle.anim",
+      "sha256": "678b54c68e73c6548cd9049f19cd4b428a04be869c4a45b0b22ebe3098a81bf6"
+    },
+    {
+      "path": "Assets/Anim/Collection/Sticker-idle.anim.meta",
+      "sha256": "d6408b282d4358042119a41caa1ee24550bccda546ed15c5e9133957cd472775"
+    },
+    {
+      "path": "Assets/Anim/Collection/temp-collection.controller",
+      "sha256": "e4b9321edaed004b32c6c3b0be9da9b4b8041ab062035f9b888a65b3b5625f13"
+    },
+    {
+      "path": "Assets/Anim/Collection/temp-collection.controller.meta",
+      "sha256": "8d3a3be3690f9b6963d5ecf909bd82bf8117165c6a648b22ef621393c414ac18"
+    },
+    {
+      "path": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "sha256": "4f3d981d5f681ff778f5a82094bc5a80d8a78fe45e6dcdd7ece466444daa80e9"
+    },
+    {
+      "path": "Assets/Level/Level-Prologue.unity",
+      "sha256": "82800e40eb14d3e1728d3abcdc1f7c9ccda10364af6b43c632b6a4657d14e45a"
+    },
+    {
+      "path": "Assets/Level/Level-Top.unity",
+      "sha256": "11e553f63e981d1a397e1d31628cad3ec8b6ae7ae11a2f518a7b00615a507445"
+    },
+    {
+      "path": "Assets/Prefab/LevelChip-.prefab",
+      "sha256": "8994d1103fa32dedc3fa0f3770021f351ddb2486ba6a972b03ff6d659e094a38"
+    },
+    {
+      "path": "Assets/Prefab/LevelChip-.prefab.meta",
+      "sha256": "304a14b1607286912a51280e7422c6b48c402c14419c8b6ece2d5b94bfe292bc"
+    },
+    {
+      "path": "Assets/Prefab/Temp/LevelChip-Mushroom Forest.prefab",
+      "sha256": "1d24e9f4de4a23f5c8c56faf86d299cb5f3c414d0d408832a613fb2b7ea66f9f"
+    },
+    {
+      "path": "Assets/Prefab/Temp/LevelChip-Mushroom Forest.prefab.meta",
+      "sha256": "143b0c4f6117e3445f33a39d352554436707b59f293788c20b8552cc2b540a27"
+    },
+    {
+      "path": "Assets/Prefab/Temp/temp-collection.prefab",
+      "sha256": "b59dd7206f41393c40d5baf5e1262e716d84e5273e08fc05448717c0d022561c"
+    },
+    {
+      "path": "Assets/Prefab/Temp/temp-collection.prefab.meta",
+      "sha256": "545f591def9a62df66daecaa39ce9365696fe8891c4e931762c8a323471c722b"
+    },
+    {
+      "path": "Assets/Script/CameraCheck.cs",
+      "sha256": "947ae8c6b82da2c19ec42d6f66ffff72a92e2f6a02803fc64d483ba4def0404f"
+    },
+    {
+      "path": "Assets/Script/RebirthArea.cs",
+      "sha256": "7d1c0d91a2824c78fd49abf434419692d5f8a85a1d0b6fdada7f6fe9b74b986c"
+    },
+    {
+      "path": "Assets/Script/StickerCollect.cs",
+      "sha256": "fe1f3c6e635bbf9681f4036a0ef90618ff82af3d5bfefdbaab8922af09e47ac8"
+    },
+    {
+      "path": "Assets/Script/StickerCollect.cs.meta",
+      "sha256": "d0582fc1a236c1ef003bc76df318d47b28ab94bd6494f1a203cf5accc4fd6b5e"
+    }
+  ],
+  "pickups": [
+    {
+      "pickupId": "prologue-sticker-13",
+      "stickerTypeId": 13,
+      "levelId": "prologue",
+      "sourceScene": "Assets/Level/Level-Prologue.unity",
+      "rootPosition": {
+        "x": 131.0,
+        "y": 6.75,
+        "z": 0.0
+      },
+      "trigger": {
+        "worldCenter": {
+          "x": 131.0,
+          "z": 0.0,
+          "y": 6.75
+        },
+        "flags": {
+          "m_Enabled": 1.0,
+          "m_UsedByComposite": 0.0,
+          "m_IsTrigger": 1.0,
+          "m_AutoTiling": 0.0,
+          "m_EdgeRadius": 0.0
+        },
+        "worldAabb": {
+          "min": {
+            "y": 5.75,
+            "x": 130.0
+          },
+          "max": {
+            "y": 7.75,
+            "x": 132.0
+          }
+        },
+        "size": {
+          "x": 2.0,
+          "y": 2.0
+        },
+        "relativeOffset": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "sceneOverrides": [],
+        "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+        "componentFileId": "2671575898444952193",
+        "sourceLine": 90,
+        "type": "BoxCollider2D"
+      },
+      "sourceRegion": {
+        "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+        "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+        "id": "prologue-source-block-1791416312",
+        "parentPosition": {
+          "x": 120.0,
+          "y": 13.0,
+          "z": 0.0
+        },
+        "parentInstance": "1791416312",
+        "parentTransform": "1786469677",
+        "sourceLine": 57101
+      },
+      "gameplayRegion": {
+        "regionId": null,
+        "classification": null,
+        "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+      },
+      "otherInstanceOverrides": [
+        {
+          "property": "stickerId",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952194, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: stickerId\n      value: 13\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952194",
+          "value": "13"
+        },
+        {
+          "property": "m_Name",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952195, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_Name\n      value: temp-collection\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952195",
+          "value": "temp-collection"
+        },
+        {
+          "property": "m_RootOrder",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_RootOrder\n      value: 5\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "5"
+        },
+        {
+          "property": "m_LocalPosition.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 11\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "11"
+        },
+        {
+          "property": "m_LocalPosition.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: -6.25\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "-6.25"
+        },
+        {
+          "property": "m_LocalPosition.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.w",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "1"
+        },
+        {
+          "property": "m_LocalRotation.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "pickupId": "forest-sticker-12",
+      "stickerTypeId": 12,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "rootPosition": {
+        "x": 237.0,
+        "y": 162.75,
+        "z": 0.0
+      },
+      "trigger": {
+        "worldCenter": {
+          "x": 237.0,
+          "z": 0.0,
+          "y": 162.75
+        },
+        "flags": {
+          "m_Enabled": 1.0,
+          "m_UsedByComposite": 0.0,
+          "m_IsTrigger": 1.0,
+          "m_AutoTiling": 0.0,
+          "m_EdgeRadius": 0.0
+        },
+        "worldAabb": {
+          "min": {
+            "y": 161.75,
+            "x": 236.0
+          },
+          "max": {
+            "y": 163.75,
+            "x": 238.0
+          }
+        },
+        "size": {
+          "x": 2.0,
+          "y": 2.0
+        },
+        "relativeOffset": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "sceneOverrides": [],
+        "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+        "componentFileId": "2671575898444952193",
+        "sourceLine": 90,
+        "type": "BoxCollider2D"
+      },
+      "sourceRegion": {
+        "parentPrefab": "Assets/Prefab/Temp/LevelChip-Mushroom Forest.prefab",
+        "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+        "id": "forest-source-block-1658144489",
+        "parentPosition": {
+          "x": 223.0,
+          "y": 129.0,
+          "z": 0.0
+        },
+        "parentInstance": "1658144489",
+        "parentTransform": "171876459",
+        "sourceLine": 542425
+      },
+      "gameplayRegion": {
+        "regionId": null,
+        "classification": null,
+        "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+      },
+      "otherInstanceOverrides": [
+        {
+          "property": "stickerId",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952194, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: stickerId\n      value: 12\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952194",
+          "value": "12"
+        },
+        {
+          "property": "m_Name",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952195, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_Name\n      value: temp-collection\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952195",
+          "value": "temp-collection"
+        },
+        {
+          "property": "m_RootOrder",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_RootOrder\n      value: 11\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "11"
+        },
+        {
+          "property": "m_LocalPosition.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 14\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "14"
+        },
+        {
+          "property": "m_LocalPosition.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 33.75\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "33.75"
+        },
+        {
+          "property": "m_LocalPosition.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.w",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "1"
+        },
+        {
+          "property": "m_LocalRotation.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "pickupId": "forest-sticker-5",
+      "stickerTypeId": 5,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "rootPosition": {
+        "x": 95.75,
+        "y": 34.25,
+        "z": 0.0
+      },
+      "trigger": {
+        "worldCenter": {
+          "x": 95.75,
+          "z": 0.0,
+          "y": 34.25
+        },
+        "flags": {
+          "m_Enabled": 1.0,
+          "m_UsedByComposite": 0.0,
+          "m_IsTrigger": 1.0,
+          "m_AutoTiling": 0.0,
+          "m_EdgeRadius": 0.0
+        },
+        "worldAabb": {
+          "min": {
+            "y": 33.25,
+            "x": 94.75
+          },
+          "max": {
+            "y": 35.25,
+            "x": 96.75
+          }
+        },
+        "size": {
+          "x": 2.0,
+          "y": 2.0
+        },
+        "relativeOffset": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "sceneOverrides": [],
+        "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+        "componentFileId": "2671575898444952193",
+        "sourceLine": 90,
+        "type": "BoxCollider2D"
+      },
+      "sourceRegion": {
+        "parentPrefab": "Assets/Prefab/Temp/LevelChip-Mushroom Forest.prefab",
+        "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+        "id": "forest-source-block-7665112017050687200",
+        "parentPosition": {
+          "x": 80.0,
+          "y": 30.0,
+          "z": 0.0
+        },
+        "parentInstance": "7665112017050687200",
+        "parentTransform": "6271823670852395420",
+        "sourceLine": 734422
+      },
+      "gameplayRegion": {
+        "regionId": null,
+        "classification": null,
+        "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+      },
+      "otherInstanceOverrides": [
+        {
+          "property": "stickerId",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952194, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: stickerId\n      value: 5\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952194",
+          "value": "5"
+        },
+        {
+          "property": "m_Name",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952195, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_Name\n      value: temp-collection\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952195",
+          "value": "temp-collection"
+        },
+        {
+          "property": "m_RootOrder",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_RootOrder\n      value: 12\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "12"
+        },
+        {
+          "property": "m_LocalPosition.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 15.75\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "15.75"
+        },
+        {
+          "property": "m_LocalPosition.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 4.25\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "4.25"
+        },
+        {
+          "property": "m_LocalPosition.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.w",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "1"
+        },
+        {
+          "property": "m_LocalRotation.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "pickupId": "forest-sticker-11",
+      "stickerTypeId": 11,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "rootPosition": {
+        "x": 166.25,
+        "y": 146.0,
+        "z": 0.0
+      },
+      "trigger": {
+        "worldCenter": {
+          "x": 166.25,
+          "z": 0.0,
+          "y": 146.0
+        },
+        "flags": {
+          "m_Enabled": 1.0,
+          "m_UsedByComposite": 0.0,
+          "m_IsTrigger": 1.0,
+          "m_AutoTiling": 0.0,
+          "m_EdgeRadius": 0.0
+        },
+        "worldAabb": {
+          "min": {
+            "y": 145.0,
+            "x": 165.25
+          },
+          "max": {
+            "y": 147.0,
+            "x": 167.25
+          }
+        },
+        "size": {
+          "x": 2.0,
+          "y": 2.0
+        },
+        "relativeOffset": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "sceneOverrides": [],
+        "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+        "componentFileId": "2671575898444952193",
+        "sourceLine": 90,
+        "type": "BoxCollider2D"
+      },
+      "sourceRegion": {
+        "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+        "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+        "id": "forest-source-block-1128353692",
+        "parentPosition": {
+          "x": 183.0,
+          "y": 141.0,
+          "z": 0.0
+        },
+        "parentInstance": "1128353692",
+        "parentTransform": "328913121",
+        "sourceLine": 373913
+      },
+      "gameplayRegion": {
+        "regionId": null,
+        "classification": null,
+        "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+      },
+      "otherInstanceOverrides": [
+        {
+          "property": "stickerId",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952194, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: stickerId\n      value: 11\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952194",
+          "value": "11"
+        },
+        {
+          "property": "m_Name",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952195, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_Name\n      value: temp-collection\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952195",
+          "value": "temp-collection"
+        },
+        {
+          "property": "m_RootOrder",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_RootOrder\n      value: 10\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "10"
+        },
+        {
+          "property": "m_LocalPosition.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: -16.75\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "-16.75"
+        },
+        {
+          "property": "m_LocalPosition.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 5\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "5"
+        },
+        {
+          "property": "m_LocalPosition.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.w",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "1"
+        },
+        {
+          "property": "m_LocalRotation.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "pickupId": "forest-sticker-7",
+      "stickerTypeId": 7,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "rootPosition": {
+        "x": 171.0,
+        "y": 110.75,
+        "z": 0.0
+      },
+      "trigger": {
+        "worldCenter": {
+          "x": 171.0,
+          "z": 0.0,
+          "y": 110.75
+        },
+        "flags": {
+          "m_Enabled": 1.0,
+          "m_UsedByComposite": 0.0,
+          "m_IsTrigger": 1.0,
+          "m_AutoTiling": 0.0,
+          "m_EdgeRadius": 0.0
+        },
+        "worldAabb": {
+          "min": {
+            "y": 109.75,
+            "x": 170.0
+          },
+          "max": {
+            "y": 111.75,
+            "x": 172.0
+          }
+        },
+        "size": {
+          "x": 2.0,
+          "y": 2.0
+        },
+        "relativeOffset": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "sceneOverrides": [],
+        "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+        "componentFileId": "2671575898444952193",
+        "sourceLine": 90,
+        "type": "BoxCollider2D"
+      },
+      "sourceRegion": {
+        "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+        "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+        "id": "forest-source-block-521500712",
+        "parentPosition": {
+          "x": 171.0,
+          "y": 106.0,
+          "z": 0.0
+        },
+        "parentInstance": "521500712",
+        "parentTransform": "1536211297",
+        "sourceLine": 194709
+      },
+      "gameplayRegion": {
+        "regionId": null,
+        "classification": null,
+        "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+      },
+      "otherInstanceOverrides": [
+        {
+          "property": "stickerId",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952194, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: stickerId\n      value: 7\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952194",
+          "value": "7"
+        },
+        {
+          "property": "m_Name",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952195, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_Name\n      value: temp-collection\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952195",
+          "value": "temp-collection"
+        },
+        {
+          "property": "m_RootOrder",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_RootOrder\n      value: 4\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "4"
+        },
+        {
+          "property": "m_LocalPosition.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalPosition.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 4.75\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "4.75"
+        },
+        {
+          "property": "m_LocalPosition.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.w",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "1"
+        },
+        {
+          "property": "m_LocalRotation.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "pickupId": "forest-sticker-8",
+      "stickerTypeId": 8,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "rootPosition": {
+        "x": 247.0,
+        "y": 133.0,
+        "z": 0.0
+      },
+      "trigger": {
+        "worldCenter": {
+          "x": 247.0,
+          "z": 0.0,
+          "y": 133.0
+        },
+        "flags": {
+          "m_Enabled": 1.0,
+          "m_UsedByComposite": 0.0,
+          "m_IsTrigger": 1.0,
+          "m_AutoTiling": 0.0,
+          "m_EdgeRadius": 0.0
+        },
+        "worldAabb": {
+          "min": {
+            "y": 132.0,
+            "x": 246.0
+          },
+          "max": {
+            "y": 134.0,
+            "x": 248.0
+          }
+        },
+        "size": {
+          "x": 2.0,
+          "y": 2.0
+        },
+        "relativeOffset": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "sceneOverrides": [],
+        "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+        "componentFileId": "2671575898444952193",
+        "sourceLine": 90,
+        "type": "BoxCollider2D"
+      },
+      "sourceRegion": {
+        "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+        "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+        "id": "forest-source-block-1399359012",
+        "parentPosition": {
+          "x": 263.0,
+          "y": 126.0,
+          "z": 0.0
+        },
+        "parentInstance": "1399359012",
+        "parentTransform": "1935124646",
+        "sourceLine": 411356
+      },
+      "gameplayRegion": {
+        "regionId": null,
+        "classification": null,
+        "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+      },
+      "otherInstanceOverrides": [
+        {
+          "property": "stickerId",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952194, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: stickerId\n      value: 8\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952194",
+          "value": "8"
+        },
+        {
+          "property": "m_Name",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952195, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_Name\n      value: temp-collection\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952195",
+          "value": "temp-collection"
+        },
+        {
+          "property": "m_RootOrder",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_RootOrder\n      value: 15\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "15"
+        },
+        {
+          "property": "m_LocalPosition.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: -16\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "-16"
+        },
+        {
+          "property": "m_LocalPosition.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 7\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "7"
+        },
+        {
+          "property": "m_LocalPosition.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.w",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "1"
+        },
+        {
+          "property": "m_LocalRotation.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "pickupId": "forest-sticker-6",
+      "stickerTypeId": 6,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "rootPosition": {
+        "x": 97.5,
+        "y": 88.75,
+        "z": 0.0
+      },
+      "trigger": {
+        "worldCenter": {
+          "x": 97.5,
+          "z": 0.0,
+          "y": 88.75
+        },
+        "flags": {
+          "m_Enabled": 1.0,
+          "m_UsedByComposite": 0.0,
+          "m_IsTrigger": 1.0,
+          "m_AutoTiling": 0.0,
+          "m_EdgeRadius": 0.0
+        },
+        "worldAabb": {
+          "min": {
+            "y": 87.75,
+            "x": 96.5
+          },
+          "max": {
+            "y": 89.75,
+            "x": 98.5
+          }
+        },
+        "size": {
+          "x": 2.0,
+          "y": 2.0
+        },
+        "relativeOffset": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "sceneOverrides": [],
+        "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+        "componentFileId": "2671575898444952193",
+        "sourceLine": 90,
+        "type": "BoxCollider2D"
+      },
+      "sourceRegion": {
+        "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+        "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+        "id": "forest-source-block-754588450",
+        "parentPosition": {
+          "x": 111.0,
+          "y": 89.0,
+          "z": 0.0
+        },
+        "parentInstance": "754588450",
+        "parentTransform": "1311678105",
+        "sourceLine": 293677
+      },
+      "gameplayRegion": {
+        "regionId": null,
+        "classification": null,
+        "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+      },
+      "otherInstanceOverrides": [
+        {
+          "property": "stickerId",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952194, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: stickerId\n      value: 6\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952194",
+          "value": "6"
+        },
+        {
+          "property": "m_Name",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952195, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_Name\n      value: temp-collection\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952195",
+          "value": "temp-collection"
+        },
+        {
+          "property": "m_RootOrder",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_RootOrder\n      value: 10\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "10"
+        },
+        {
+          "property": "m_LocalPosition.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: -13.5\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "-13.5"
+        },
+        {
+          "property": "m_LocalPosition.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: -0.25\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "-0.25"
+        },
+        {
+          "property": "m_LocalPosition.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.w",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "1"
+        },
+        {
+          "property": "m_LocalRotation.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "pickupId": "forest-sticker-4",
+      "stickerTypeId": 4,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "rootPosition": {
+        "x": 52.5,
+        "y": 14.25,
+        "z": 0.0
+      },
+      "trigger": {
+        "worldCenter": {
+          "x": 52.5,
+          "z": 0.0,
+          "y": 14.25
+        },
+        "flags": {
+          "m_Enabled": 1.0,
+          "m_UsedByComposite": 0.0,
+          "m_IsTrigger": 1.0,
+          "m_AutoTiling": 0.0,
+          "m_EdgeRadius": 0.0
+        },
+        "worldAabb": {
+          "min": {
+            "y": 13.25,
+            "x": 51.5
+          },
+          "max": {
+            "y": 15.25,
+            "x": 53.5
+          }
+        },
+        "size": {
+          "x": 2.0,
+          "y": 2.0
+        },
+        "relativeOffset": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "sceneOverrides": [],
+        "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+        "componentFileId": "2671575898444952193",
+        "sourceLine": 90,
+        "type": "BoxCollider2D"
+      },
+      "sourceRegion": {
+        "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+        "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+        "id": "forest-source-block-518576824",
+        "parentPosition": {
+          "x": 40.0,
+          "y": 9.0,
+          "z": 0.0
+        },
+        "parentInstance": "518576824",
+        "parentTransform": "1241723813",
+        "sourceLine": 161551
+      },
+      "gameplayRegion": {
+        "regionId": null,
+        "classification": null,
+        "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+      },
+      "otherInstanceOverrides": [
+        {
+          "property": "stickerId",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952194, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: stickerId\n      value: 4\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952194",
+          "value": "4"
+        },
+        {
+          "property": "m_Name",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952195, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_Name\n      value: temp-collection\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952195",
+          "value": "temp-collection"
+        },
+        {
+          "property": "m_RootOrder",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_RootOrder\n      value: 8\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "8"
+        },
+        {
+          "property": "m_LocalPosition.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 12.5\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "12.5"
+        },
+        {
+          "property": "m_LocalPosition.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 5.25\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "5.25"
+        },
+        {
+          "property": "m_LocalPosition.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.w",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "1"
+        },
+        {
+          "property": "m_LocalRotation.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "pickupId": "forest-sticker-9",
+      "stickerTypeId": 9,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "rootPosition": {
+        "x": 198.0,
+        "y": 158.25,
+        "z": 0.0
+      },
+      "trigger": {
+        "worldCenter": {
+          "x": 198.0,
+          "z": 0.0,
+          "y": 158.25
+        },
+        "flags": {
+          "m_Enabled": 1.0,
+          "m_UsedByComposite": 0.0,
+          "m_IsTrigger": 1.0,
+          "m_AutoTiling": 0.0,
+          "m_EdgeRadius": 0.0
+        },
+        "worldAabb": {
+          "min": {
+            "y": 157.25,
+            "x": 197.0
+          },
+          "max": {
+            "y": 159.25,
+            "x": 199.0
+          }
+        },
+        "size": {
+          "x": 2.0,
+          "y": 2.0
+        },
+        "relativeOffset": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "sceneOverrides": [],
+        "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+        "componentFileId": "2671575898444952193",
+        "sourceLine": 90,
+        "type": "BoxCollider2D"
+      },
+      "sourceRegion": {
+        "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+        "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+        "id": "forest-source-block-608916339",
+        "parentPosition": {
+          "x": 183.0,
+          "y": 164.0,
+          "z": 0.0
+        },
+        "parentInstance": "608916339",
+        "parentTransform": "990093151",
+        "sourceLine": 260712
+      },
+      "gameplayRegion": {
+        "regionId": null,
+        "classification": null,
+        "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+      },
+      "otherInstanceOverrides": [
+        {
+          "property": "stickerId",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952194, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: stickerId\n      value: 9\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952194",
+          "value": "9"
+        },
+        {
+          "property": "m_Name",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952195, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_Name\n      value: temp-collection\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952195",
+          "value": "temp-collection"
+        },
+        {
+          "property": "m_RootOrder",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_RootOrder\n      value: 13\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "13"
+        },
+        {
+          "property": "m_LocalPosition.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 15\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "15"
+        },
+        {
+          "property": "m_LocalPosition.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: -5.75\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "-5.75"
+        },
+        {
+          "property": "m_LocalPosition.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.w",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "1"
+        },
+        {
+          "property": "m_LocalRotation.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "pickupId": "forest-sticker-10",
+      "stickerTypeId": 10,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "rootPosition": {
+        "x": 24.25,
+        "y": 39.25,
+        "z": 0.0
+      },
+      "trigger": {
+        "worldCenter": {
+          "x": 24.25,
+          "z": 0.0,
+          "y": 39.25
+        },
+        "flags": {
+          "m_Enabled": 1.0,
+          "m_UsedByComposite": 0.0,
+          "m_IsTrigger": 1.0,
+          "m_AutoTiling": 0.0,
+          "m_EdgeRadius": 0.0
+        },
+        "worldAabb": {
+          "min": {
+            "y": 38.25,
+            "x": 23.25
+          },
+          "max": {
+            "y": 40.25,
+            "x": 25.25
+          }
+        },
+        "size": {
+          "x": 2.0,
+          "y": 2.0
+        },
+        "relativeOffset": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "sceneOverrides": [],
+        "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+        "componentFileId": "2671575898444952193",
+        "sourceLine": 90,
+        "type": "BoxCollider2D"
+      },
+      "sourceRegion": {
+        "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+        "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+        "id": "forest-source-block-75565365",
+        "parentPosition": {
+          "x": 40.0,
+          "y": 32.0,
+          "z": 0.0
+        },
+        "parentInstance": "75565365",
+        "parentTransform": "248545661",
+        "sourceLine": 424
+      },
+      "gameplayRegion": {
+        "regionId": null,
+        "classification": null,
+        "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+      },
+      "otherInstanceOverrides": [
+        {
+          "property": "stickerId",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952194, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: stickerId\n      value: 10\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952194",
+          "value": "10"
+        },
+        {
+          "property": "m_Name",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952195, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_Name\n      value: temp-collection\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952195",
+          "value": "temp-collection"
+        },
+        {
+          "property": "m_RootOrder",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_RootOrder\n      value: 8\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "8"
+        },
+        {
+          "property": "m_LocalPosition.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: -15.75\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "-15.75"
+        },
+        {
+          "property": "m_LocalPosition.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 7.25\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "7.25"
+        },
+        {
+          "property": "m_LocalPosition.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.w",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "1"
+        },
+        {
+          "property": "m_LocalRotation.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "pickupId": "forest-sticker-1",
+      "stickerTypeId": 1,
+      "levelId": "forest",
+      "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+      "rootPosition": {
+        "x": 198.0,
+        "y": 146.5,
+        "z": 0.0
+      },
+      "trigger": {
+        "worldCenter": {
+          "x": 198.0,
+          "z": 0.0,
+          "y": 146.5
+        },
+        "flags": {
+          "m_Enabled": 1.0,
+          "m_UsedByComposite": 0.0,
+          "m_IsTrigger": 1.0,
+          "m_AutoTiling": 0.0,
+          "m_EdgeRadius": 0.0
+        },
+        "worldAabb": {
+          "min": {
+            "y": 145.5,
+            "x": 197.0
+          },
+          "max": {
+            "y": 147.5,
+            "x": 199.0
+          }
+        },
+        "size": {
+          "x": 2.0,
+          "y": 2.0
+        },
+        "relativeOffset": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "sceneOverrides": [],
+        "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+        "componentFileId": "2671575898444952193",
+        "sourceLine": 90,
+        "type": "BoxCollider2D"
+      },
+      "sourceRegion": {
+        "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+        "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+        "id": "forest-source-block-1128353692",
+        "parentPosition": {
+          "x": 183.0,
+          "y": 141.0,
+          "z": 0.0
+        },
+        "parentInstance": "1128353692",
+        "parentTransform": "328913121",
+        "sourceLine": 373913
+      },
+      "gameplayRegion": {
+        "regionId": null,
+        "classification": null,
+        "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+      },
+      "otherInstanceOverrides": [
+        {
+          "property": "stickerId",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952194, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: stickerId\n      value: 1\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952194",
+          "value": "1"
+        },
+        {
+          "property": "m_Name",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952195, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_Name\n      value: temp-collection (1)\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952195",
+          "value": "temp-collection (1)"
+        },
+        {
+          "property": "m_RootOrder",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_RootOrder\n      value: 11\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "11"
+        },
+        {
+          "property": "m_LocalPosition.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.x\n      value: 15\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "15"
+        },
+        {
+          "property": "m_LocalPosition.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.y\n      value: 5.5\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "5.5"
+        },
+        {
+          "property": "m_LocalPosition.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalPosition.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.w",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.w\n      value: 1\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "1"
+        },
+        {
+          "property": "m_LocalRotation.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalRotation.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalRotation.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.x",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.x\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.y",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.y\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        },
+        {
+          "property": "m_LocalEulerAnglesHint.z",
+          "objectReference": "{fileID: 0}",
+          "serialization": "- target: {fileID: 2671575898444952199, guid: f53ec849d91c4694a82e45256eaa3169, type: 3}\n      propertyPath: m_LocalEulerAnglesHint.z\n      value: 0\n      objectReference: {fileID: 0}",
+          "target": "2671575898444952199",
+          "value": "0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "Two distinct continuous keyboard routes; ascent via adjacent original ledges; original checkpoint origin to lower geometric exit. No midroute placement. No S4 death/snapshot restoration acceptance.",
+  "framework": "0.20.5",
+  "template": "0.10.0",
+  "generatedPlatforms": 18,
+  "checkpointOrigin": [
+    226,
+    120.75
+  ],
+  "sourcePrefab": "Assets/Prefab/platform_5.prefab",
+  "sourcePrefabSha256": "606449fd5b06defc8958a043b4a4af446bc94334a2821330d706ee38df26a47f",
+  "results": [
+    {
+      "case": "collapse-ascent",
+      "report": "s3-mushroom-20261021-054942.txt",
+      "status": "PASS",
+      "reportAlsoContainsCheckpointFailure": true,
+      "actualFPS": 109.682
+    },
+    {
+      "case": "collapse-checkpoint",
+      "report": "s3-mushroom-20261021-055126.txt",
+      "status": "PASS",
+      "actualFPS": 106.221
+    }
+  ],
+  "fixedDt": 0.02,
+  "input": "synthetic keyboard",
+  "hashes": {
+    "Migration/Mountain/checkpoint-support-audit.json": "ffabc0028e1393a0b77b7a57c463c3d59dd82879a3a94f843aa431e41191394c",
+    "Migration/Mountain/s3-crossroad-generated-platforms.json": "8cb446e326b0603993ebe31899fe61a1fd9b69a8472d642d443614ba50400646",
+    "Assets/Game/Development/Windward/WindwardCrossroadCompleteGeometry.unity": "7b275470e002dc45c8ad65203437d0dd2987886850d9346bcfea5d8bc8727b74",
+    "Assets/Game/Development/Windward/WindwardCrossroadCompleteGeometryConfig.asset": "97500359a77e65b731ce11d0bb620eb49113a8b2185f3bcbc44e7dad3de1e838",
+    "Assets/Game/Module/WindwardPlayer/Editor/WindwardCollapseAscent.cs": "cc9e76371a1666d97b5c4dd2624eb2b3fb5ba0003e9bb4c0749df28f8f56453a",
+    "docs/implementation/evidence/s3-mushroom-20261021-054942.txt": "f2e9262a7ffafabdf25fddff7252f557fbed9b04194c28918d33da49b8f7951d",
+    "docs/implementation/evidence/s3-mushroom-20261021-054942-collapse-ascent.tsv": "f5dfd748a78b424c9326b3123b5bc8430e8229022c98dac3f48403853ce88c80",
+    "docs/implementation/evidence/s3-mushroom-20261021-055126.txt": "49b608aa2e0a34e45a0e6aa123c4826d7db1b9eb98e8791fee60640a75fd677c",
+    "docs/implementation/evidence/s3-mushroom-20261021-055126-collapse-checkpoint.tsv": "74dc261354932d93b3e77c7c497d20dbffcf5db3fb8aa7da11394b89a16163ea"
+  }
+}

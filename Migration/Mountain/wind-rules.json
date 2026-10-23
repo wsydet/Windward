@@ -1,0 +1,19 @@
+{
+  "status": "Source rule inventory only; not runtime implementation or S2 acceptance",
+  "authority": "02-new-project-implementation.md sections 5.2, 5.3 and Q05/Q08",
+  "sourceScripts": ["Assets/Script/PlayerControl.cs", "Assets/Script/WindArea.cs"],
+  "presenceOrder": ["none", "left", "right", "both"],
+  "playerWindDiffRowsStrongColumnsWeak": [[0, -5, 5, 0], [-8, -8, -3, -8], [8, 3, 8, 8], [0, -5, 5, 0]],
+  "playerSpeed": {"weak": 5, "strong": 8},
+  "machineSpeed": {"weak": 4, "strong": 8, "verticalInWind": -1.5, "verticalNormal": -4},
+  "cloudUsesSeparateDirectionRules": true,
+  "field": {"width": 14, "height": 6, "centerFacingOffset": 7.6, "centerUpFromOldFeet": 3, "weakLifetimeSeconds": 1.5, "lifetimeBeginsOnWeakening": true, "maxSelfFieldsPerPlayer": 1},
+  "flagTimelineInitialSeconds": {"direction": 0.033333, "generateAndRecoil": 0.15, "sound": 0.166667, "closeFlagJumpAndRebound": 0.216667, "partialRelease": 0.283333, "end": 0.45},
+  "flagJumpInputAgeInitialSeconds": 0.03333333333333333,
+  "flagRecoilHorizontalSpeed": 15,
+  "flagReboundVerticalSpeed": 14,
+  "dandelionMachineOverrides": {"right": {"xMultiplier": 0.5, "yMultiplier": 0.8}, "left": {"xMultiplier": 0.7, "yMultiplier": 0.5}},
+  "audio": {"existingFlagSoundEnabled": true, "extraFieldSoundEnabled": false},
+  "lifecycleRequirements": ["idempotent registration by source identity", "remove only the matching source", "recalculate on strength change, exit, disable and destroy", "same-kind source count never multiplies speed", "new self field replaces previous self field", "death and transition clear self field and contacts"],
+  "pendingVerification": ["current template T01 integration", "runtime sixteen-case matrix", "overlapping-source exit and destruction", "weaken timing at landing and launch", "action interrupt ownership", "field center conversion from feet to template root", "flag audio event once only"]
+}

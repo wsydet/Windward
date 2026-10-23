@@ -1,0 +1,1749 @@
+{
+  "schemaVersion": 12,
+  "scope": "Static source catalog including four forest respawn origins and RuleTile-generated one-way platform candidates, room checklists and Tilemap arrays. Direct component role excludes Tile-generated colliders; source ownership is not gameplay region policy. No Unity landing, Composite generation, binding, reachability or persistence acceptance. S2 remains gated.",
+  "verifiedAssetCount": 50,
+  "collectibleTarget": 11,
+  "initialBag": [],
+  "initialFlag": [],
+  "definitions": [
+    {
+      "id": 0,
+      "collectible": false,
+      "images": {
+        "little": {
+          "source": "Assets/Art/flag/sticker-cuc-icon.png",
+          "sourceGuid": "11a0de97e527456419f0332dd66d6960",
+          "sha256": "dab7298eb5423c29b6f52e564c1558d209e319e4abf1484f07609c0dd3b48832",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/flag/sticker-cuc-icon.png",
+          "rawPixels": {
+            "height": 128,
+            "width": 128
+          },
+          "sourceDisplaySize": {
+            "height": 128,
+            "width": 128
+          },
+          "unityTarget": null
+        },
+        "big": {
+          "source": "Assets/Art/flag/Sticker-cuc 1.png",
+          "sourceGuid": "fb793d25d410d464096ba8f2c6067246",
+          "sha256": "ea759c0fe5a9bd8aca501c472f62f8ba33955065be3c5c3b6343afd501e50c1a",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/flag/Sticker-cuc 1.png",
+          "rawPixels": {
+            "height": 65,
+            "width": 103
+          },
+          "sourceDisplaySize": {
+            "height": 195,
+            "width": 309
+          },
+          "unityTarget": null
+        }
+      },
+      "pickups": []
+    },
+    {
+      "id": 1,
+      "collectible": true,
+      "images": {
+        "little": {
+          "source": "Assets/Art/Sticker/icon2.png",
+          "sourceGuid": "b08eaf8afe9932c4d9dd3d9ca7b3b9cb",
+          "sha256": "af481b6909a475bcb182767dd295193dc22fe40997315fbf7f7d4761dc441ef3",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/icon2.png",
+          "rawPixels": {
+            "height": 32,
+            "width": 32
+          },
+          "sourceDisplaySize": {
+            "height": 96,
+            "width": 96
+          },
+          "unityTarget": null
+        },
+        "big": {
+          "source": "Assets/Art/Sticker/2.png",
+          "sourceGuid": "de1a5677dea379746b1b8c95acb9d45c",
+          "sha256": "ea73a0bf9471f9ee40bd7e471a7460f203fdeeed74498123aab6942bb0a71cd2",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/2.png",
+          "rawPixels": {
+            "height": 53,
+            "width": 50
+          },
+          "sourceDisplaySize": {
+            "height": 212,
+            "width": 200
+          },
+          "unityTarget": null
+        }
+      },
+      "pickups": [
+        {
+          "pickupId": "forest-sticker-1",
+          "levelId": "forest",
+          "sourcePrefabInstance": "1897040223",
+          "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+          "localPosition": {
+            "x": 15.0,
+            "y": 5.5,
+            "z": 0.0
+          },
+          "sourceParentTransform": "328913121",
+          "worldPosition": {
+            "x": 198.0,
+            "y": 146.5,
+            "z": 0.0
+          },
+          "coordinateEvidence": "Migration/Mountain/pickup-world-positions.json",
+          "coordinateValidation": "Static serialized pickup root only; runtime placement unverified",
+          "trigger": {
+            "worldCenter": {
+              "x": 198.0,
+              "z": 0.0,
+              "y": 146.5
+            },
+            "flags": {
+              "m_Enabled": 1.0,
+              "m_UsedByComposite": 0.0,
+              "m_IsTrigger": 1.0,
+              "m_AutoTiling": 0.0,
+              "m_EdgeRadius": 0.0
+            },
+            "worldAabb": {
+              "min": {
+                "y": 145.5,
+                "x": 197.0
+              },
+              "max": {
+                "y": 147.5,
+                "x": 199.0
+              }
+            },
+            "size": {
+              "x": 2.0,
+              "y": 2.0
+            },
+            "relativeOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "sceneOverrides": [],
+            "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+            "componentFileId": "2671575898444952193",
+            "sourceLine": 90,
+            "type": "BoxCollider2D"
+          },
+          "sourceRegion": {
+            "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+            "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+            "id": "forest-source-block-1128353692",
+            "parentPosition": {
+              "x": 183.0,
+              "y": 141.0,
+              "z": 0.0
+            },
+            "parentInstance": "1128353692",
+            "parentTransform": "328913121",
+            "sourceLine": 373913
+          },
+          "gameplayRegion": {
+            "regionId": null,
+            "classification": null,
+            "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+          },
+          "triggerEvidence": "Migration/Mountain/pickup-trigger-regions.json",
+          "spatialRelations": [
+            {
+              "regionId": "forest/1128353692/6271823671405316777/camera-6001296953506686644",
+              "kind": "camera",
+              "colliderIndex": 0,
+              "containsPickupCenter": true,
+              "containsEntirePickupBox": true,
+              "overlapsPickupBox": true,
+              "activeTrigger": true,
+              "scriptEnabled": true
+            }
+          ],
+          "spatialEvidence": "Migration/Mountain/camera-checkpoint-regions.json"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "collectible": false,
+      "images": {
+        "little": {
+          "source": "Assets/Art/Sticker/icon4.png",
+          "sourceGuid": "874957f97418bd042b28f7d0c1b3850c",
+          "sha256": "af0fbf2807bfba6395492c9fcd30444da3992a3a231dc56b0dc2333e264c8569",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/icon4.png",
+          "rawPixels": {
+            "height": 32,
+            "width": 32
+          },
+          "sourceDisplaySize": {
+            "height": 96,
+            "width": 96
+          },
+          "unityTarget": null
+        },
+        "big": {
+          "source": "Assets/Art/Sticker/4.png",
+          "sourceGuid": "6a04db510f099ed448a8b69dfcf5934b",
+          "sha256": "8942b49cb6190752009d9a1a2ed7f559a960cd6491441ec94b63b9e88c00ead2",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/4.png",
+          "rawPixels": {
+            "height": 23,
+            "width": 19
+          },
+          "sourceDisplaySize": {
+            "height": 138,
+            "width": 114
+          },
+          "unityTarget": null
+        }
+      },
+      "pickups": []
+    },
+    {
+      "id": 4,
+      "collectible": true,
+      "images": {
+        "little": {
+          "source": "Assets/Art/Sticker/icon-broken road.png",
+          "sourceGuid": "dbc5b46da72643845b8857d417d26b33",
+          "sha256": "ada1faacefc6b551c24b44bef8938d23439f32b29aeb43e57c9578c46cb2b184",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/icon-broken road.png",
+          "rawPixels": {
+            "height": 32,
+            "width": 32
+          },
+          "sourceDisplaySize": {
+            "height": 64,
+            "width": 64
+          },
+          "unityTarget": null
+        },
+        "big": {
+          "source": "Assets/Art/Sticker/brokenroad.png",
+          "sourceGuid": "80c1a9a9a664815429730a1425ebf5d4",
+          "sha256": "b865bd4aff3d0536752dc425d8eb20e923bef977a1be1372a1f72bb192d4b02a",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/brokenroad.png",
+          "rawPixels": {
+            "height": 60,
+            "width": 60
+          },
+          "sourceDisplaySize": {
+            "height": 180,
+            "width": 180
+          },
+          "unityTarget": null
+        }
+      },
+      "pickups": [
+        {
+          "pickupId": "forest-sticker-4",
+          "levelId": "forest",
+          "sourcePrefabInstance": "954080340",
+          "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+          "localPosition": {
+            "x": 12.5,
+            "y": 5.25,
+            "z": 0.0
+          },
+          "sourceParentTransform": "1241723813",
+          "worldPosition": {
+            "x": 52.5,
+            "y": 14.25,
+            "z": 0.0
+          },
+          "coordinateEvidence": "Migration/Mountain/pickup-world-positions.json",
+          "coordinateValidation": "Static serialized pickup root only; runtime placement unverified",
+          "trigger": {
+            "worldCenter": {
+              "x": 52.5,
+              "z": 0.0,
+              "y": 14.25
+            },
+            "flags": {
+              "m_Enabled": 1.0,
+              "m_UsedByComposite": 0.0,
+              "m_IsTrigger": 1.0,
+              "m_AutoTiling": 0.0,
+              "m_EdgeRadius": 0.0
+            },
+            "worldAabb": {
+              "min": {
+                "y": 13.25,
+                "x": 51.5
+              },
+              "max": {
+                "y": 15.25,
+                "x": 53.5
+              }
+            },
+            "size": {
+              "x": 2.0,
+              "y": 2.0
+            },
+            "relativeOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "sceneOverrides": [],
+            "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+            "componentFileId": "2671575898444952193",
+            "sourceLine": 90,
+            "type": "BoxCollider2D"
+          },
+          "sourceRegion": {
+            "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+            "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+            "id": "forest-source-block-518576824",
+            "parentPosition": {
+              "x": 40.0,
+              "y": 9.0,
+              "z": 0.0
+            },
+            "parentInstance": "518576824",
+            "parentTransform": "1241723813",
+            "sourceLine": 161551
+          },
+          "gameplayRegion": {
+            "regionId": null,
+            "classification": null,
+            "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+          },
+          "triggerEvidence": "Migration/Mountain/pickup-trigger-regions.json",
+          "spatialRelations": [
+            {
+              "regionId": "forest/518576824/6271823671405316777/camera-6001296953506686644",
+              "kind": "camera",
+              "colliderIndex": 0,
+              "containsPickupCenter": true,
+              "containsEntirePickupBox": true,
+              "overlapsPickupBox": true,
+              "activeTrigger": true,
+              "scriptEnabled": true
+            }
+          ],
+          "spatialEvidence": "Migration/Mountain/camera-checkpoint-regions.json"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "collectible": true,
+      "images": {
+        "little": {
+          "source": "Assets/Art/Sticker/icon-mushroom forest.png",
+          "sourceGuid": "726c6032dd7e280469a4500bf11386a3",
+          "sha256": "b5059e7455e190f38725bb64c4d52f73fd7761b2cf05cd59fd42db94abf79903",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/icon-mushroom forest.png",
+          "rawPixels": {
+            "height": 32,
+            "width": 32
+          },
+          "sourceDisplaySize": {
+            "height": 64,
+            "width": 64
+          },
+          "unityTarget": null
+        },
+        "big": {
+          "source": "Assets/Art/Sticker/mushroomforest.png",
+          "sourceGuid": "531bd1696507e0d478cae9d9e5adbde4",
+          "sha256": "c9fc6d57ed80140c0dc20a619418ede5845b41b51479da05e2397b1fe981c931",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/mushroomforest.png",
+          "rawPixels": {
+            "height": 60,
+            "width": 60
+          },
+          "sourceDisplaySize": {
+            "height": 240,
+            "width": 240
+          },
+          "unityTarget": null
+        }
+      },
+      "pickups": [
+        {
+          "pickupId": "forest-sticker-5",
+          "levelId": "forest",
+          "sourcePrefabInstance": "218673467",
+          "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+          "localPosition": {
+            "x": 15.75,
+            "y": 4.25,
+            "z": 0.0
+          },
+          "sourceParentTransform": "6271823670852395420",
+          "worldPosition": {
+            "x": 95.75,
+            "y": 34.25,
+            "z": 0.0
+          },
+          "coordinateEvidence": "Migration/Mountain/pickup-world-positions.json",
+          "coordinateValidation": "Static serialized pickup root only; runtime placement unverified",
+          "trigger": {
+            "worldCenter": {
+              "x": 95.75,
+              "z": 0.0,
+              "y": 34.25
+            },
+            "flags": {
+              "m_Enabled": 1.0,
+              "m_UsedByComposite": 0.0,
+              "m_IsTrigger": 1.0,
+              "m_AutoTiling": 0.0,
+              "m_EdgeRadius": 0.0
+            },
+            "worldAabb": {
+              "min": {
+                "y": 33.25,
+                "x": 94.75
+              },
+              "max": {
+                "y": 35.25,
+                "x": 96.75
+              }
+            },
+            "size": {
+              "x": 2.0,
+              "y": 2.0
+            },
+            "relativeOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "sceneOverrides": [],
+            "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+            "componentFileId": "2671575898444952193",
+            "sourceLine": 90,
+            "type": "BoxCollider2D"
+          },
+          "sourceRegion": {
+            "parentPrefab": "Assets/Prefab/Temp/LevelChip-Mushroom Forest.prefab",
+            "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+            "id": "forest-source-block-7665112017050687200",
+            "parentPosition": {
+              "x": 80.0,
+              "y": 30.0,
+              "z": 0.0
+            },
+            "parentInstance": "7665112017050687200",
+            "parentTransform": "6271823670852395420",
+            "sourceLine": 734422
+          },
+          "gameplayRegion": {
+            "regionId": null,
+            "classification": null,
+            "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+          },
+          "triggerEvidence": "Migration/Mountain/pickup-trigger-regions.json",
+          "spatialRelations": [
+            {
+              "regionId": "forest/315962002/checkpoint-9025530827235013759",
+              "kind": "checkpoint",
+              "colliderIndex": 0,
+              "containsPickupCenter": true,
+              "containsEntirePickupBox": true,
+              "overlapsPickupBox": true,
+              "activeTrigger": true,
+              "scriptEnabled": true
+            },
+            {
+              "regionId": "forest/7665112017050687200/camera-5967125732469039379",
+              "kind": "camera",
+              "colliderIndex": 0,
+              "containsPickupCenter": true,
+              "containsEntirePickupBox": true,
+              "overlapsPickupBox": true,
+              "activeTrigger": true,
+              "scriptEnabled": true
+            }
+          ],
+          "spatialEvidence": "Migration/Mountain/camera-checkpoint-regions.json"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "collectible": true,
+      "images": {
+        "little": {
+          "source": "Assets/Art/Sticker/icon-sticker behind.png",
+          "sourceGuid": "8426636868e38b44ab34ad0b08f4267f",
+          "sha256": "df9388ee09cf5559d8f3841e6099888953885adfd4c3491147a4585aee42fa28",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/icon-sticker behind.png",
+          "rawPixels": {
+            "height": 32,
+            "width": 32
+          },
+          "sourceDisplaySize": {
+            "height": 64,
+            "width": 64
+          },
+          "unityTarget": null
+        },
+        "big": {
+          "source": "Assets/Art/Sticker/sticker behind.png",
+          "sourceGuid": "0cd751634a467b848a340d62888e8829",
+          "sha256": "294bba568478bec85c418b2aaed15c7d4529f86d79dfd64668feb40e629cbec1",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/sticker behind.png",
+          "rawPixels": {
+            "height": 60,
+            "width": 60
+          },
+          "sourceDisplaySize": {
+            "height": 180,
+            "width": 180
+          },
+          "unityTarget": null
+        }
+      },
+      "pickups": [
+        {
+          "pickupId": "forest-sticker-6",
+          "levelId": "forest",
+          "sourcePrefabInstance": "911487313",
+          "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+          "localPosition": {
+            "x": -13.5,
+            "y": -0.25,
+            "z": 0.0
+          },
+          "sourceParentTransform": "1311678105",
+          "worldPosition": {
+            "x": 97.5,
+            "y": 88.75,
+            "z": 0.0
+          },
+          "coordinateEvidence": "Migration/Mountain/pickup-world-positions.json",
+          "coordinateValidation": "Static serialized pickup root only; runtime placement unverified",
+          "trigger": {
+            "worldCenter": {
+              "x": 97.5,
+              "z": 0.0,
+              "y": 88.75
+            },
+            "flags": {
+              "m_Enabled": 1.0,
+              "m_UsedByComposite": 0.0,
+              "m_IsTrigger": 1.0,
+              "m_AutoTiling": 0.0,
+              "m_EdgeRadius": 0.0
+            },
+            "worldAabb": {
+              "min": {
+                "y": 87.75,
+                "x": 96.5
+              },
+              "max": {
+                "y": 89.75,
+                "x": 98.5
+              }
+            },
+            "size": {
+              "x": 2.0,
+              "y": 2.0
+            },
+            "relativeOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "sceneOverrides": [],
+            "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+            "componentFileId": "2671575898444952193",
+            "sourceLine": 90,
+            "type": "BoxCollider2D"
+          },
+          "sourceRegion": {
+            "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+            "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+            "id": "forest-source-block-754588450",
+            "parentPosition": {
+              "x": 111.0,
+              "y": 89.0,
+              "z": 0.0
+            },
+            "parentInstance": "754588450",
+            "parentTransform": "1311678105",
+            "sourceLine": 293677
+          },
+          "gameplayRegion": {
+            "regionId": null,
+            "classification": null,
+            "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+          },
+          "triggerEvidence": "Migration/Mountain/pickup-trigger-regions.json",
+          "spatialRelations": [
+            {
+              "regionId": "forest/754588450/6271823671405316777/camera-6001296953506686644",
+              "kind": "camera",
+              "colliderIndex": 0,
+              "containsPickupCenter": true,
+              "containsEntirePickupBox": true,
+              "overlapsPickupBox": true,
+              "activeTrigger": true,
+              "scriptEnabled": true
+            }
+          ],
+          "spatialEvidence": "Migration/Mountain/camera-checkpoint-regions.json"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "collectible": true,
+      "images": {
+        "little": {
+          "source": "Assets/Art/Sticker/icon-lonlysticker.png",
+          "sourceGuid": "cbb5fb345f2c722499e4000c56a6243a",
+          "sha256": "3ea16e1ac7a49e67e8fd5f1e35aa840621b2645cb4b7d163d01d29e103e6478f",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/icon-lonlysticker.png",
+          "rawPixels": {
+            "height": 32,
+            "width": 32
+          },
+          "sourceDisplaySize": {
+            "height": 64,
+            "width": 64
+          },
+          "unityTarget": null
+        },
+        "big": {
+          "source": "Assets/Art/Sticker/lonely sticker.png",
+          "sourceGuid": "46050a80e187b6b45963818e867d6555",
+          "sha256": "44e4e7619b930b0ea099d72c5948459cdbd4944ccb93bac96ce90f0561699c5e",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/lonely sticker.png",
+          "rawPixels": {
+            "height": 60,
+            "width": 60
+          },
+          "sourceDisplaySize": {
+            "height": 240,
+            "width": 240
+          },
+          "unityTarget": null
+        }
+      },
+      "pickups": [
+        {
+          "pickupId": "forest-sticker-7",
+          "levelId": "forest",
+          "sourcePrefabInstance": "610855015",
+          "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+          "localPosition": {
+            "x": 0.0,
+            "y": 4.75,
+            "z": 0.0
+          },
+          "sourceParentTransform": "1536211297",
+          "worldPosition": {
+            "x": 171.0,
+            "y": 110.75,
+            "z": 0.0
+          },
+          "coordinateEvidence": "Migration/Mountain/pickup-world-positions.json",
+          "coordinateValidation": "Static serialized pickup root only; runtime placement unverified",
+          "trigger": {
+            "worldCenter": {
+              "x": 171.0,
+              "z": 0.0,
+              "y": 110.75
+            },
+            "flags": {
+              "m_Enabled": 1.0,
+              "m_UsedByComposite": 0.0,
+              "m_IsTrigger": 1.0,
+              "m_AutoTiling": 0.0,
+              "m_EdgeRadius": 0.0
+            },
+            "worldAabb": {
+              "min": {
+                "y": 109.75,
+                "x": 170.0
+              },
+              "max": {
+                "y": 111.75,
+                "x": 172.0
+              }
+            },
+            "size": {
+              "x": 2.0,
+              "y": 2.0
+            },
+            "relativeOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "sceneOverrides": [],
+            "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+            "componentFileId": "2671575898444952193",
+            "sourceLine": 90,
+            "type": "BoxCollider2D"
+          },
+          "sourceRegion": {
+            "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+            "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+            "id": "forest-source-block-521500712",
+            "parentPosition": {
+              "x": 171.0,
+              "y": 106.0,
+              "z": 0.0
+            },
+            "parentInstance": "521500712",
+            "parentTransform": "1536211297",
+            "sourceLine": 194709
+          },
+          "gameplayRegion": {
+            "regionId": null,
+            "classification": null,
+            "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+          },
+          "triggerEvidence": "Migration/Mountain/pickup-trigger-regions.json",
+          "spatialRelations": [
+            {
+              "regionId": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+              "kind": "camera",
+              "colliderIndex": 0,
+              "containsPickupCenter": true,
+              "containsEntirePickupBox": true,
+              "overlapsPickupBox": true,
+              "activeTrigger": true,
+              "scriptEnabled": true
+            }
+          ],
+          "spatialEvidence": "Migration/Mountain/camera-checkpoint-regions.json"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "collectible": true,
+      "images": {
+        "little": {
+          "source": "Assets/Art/Sticker/icon-between wall and dandelion.png",
+          "sourceGuid": "c937cc0b1fa912f4da0a2a2f53875f0d",
+          "sha256": "7a7350814297fcd9ac5471b442aab2ee783dfa08a106624ad50f693ec3386740",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/icon-between wall and dandelion.png",
+          "rawPixels": {
+            "height": 32,
+            "width": 32
+          },
+          "sourceDisplaySize": {
+            "height": 64,
+            "width": 64
+          },
+          "unityTarget": null
+        },
+        "big": {
+          "source": "Assets/Art/Sticker/between wall and dandelion.png",
+          "sourceGuid": "b21f52841fd24784da89220fec42ada8",
+          "sha256": "84613b59c7cbe42e3e8c9bcbf0bcf56e274f278fa95792ffcb40f89112372d30",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/between wall and dandelion.png",
+          "rawPixels": {
+            "height": 60,
+            "width": 60
+          },
+          "sourceDisplaySize": {
+            "height": 240,
+            "width": 240
+          },
+          "unityTarget": null
+        }
+      },
+      "pickups": [
+        {
+          "pickupId": "forest-sticker-8",
+          "levelId": "forest",
+          "sourcePrefabInstance": "717778383",
+          "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+          "localPosition": {
+            "x": -16.0,
+            "y": 7.0,
+            "z": 0.0
+          },
+          "sourceParentTransform": "1935124646",
+          "worldPosition": {
+            "x": 247.0,
+            "y": 133.0,
+            "z": 0.0
+          },
+          "coordinateEvidence": "Migration/Mountain/pickup-world-positions.json",
+          "coordinateValidation": "Static serialized pickup root only; runtime placement unverified",
+          "trigger": {
+            "worldCenter": {
+              "x": 247.0,
+              "z": 0.0,
+              "y": 133.0
+            },
+            "flags": {
+              "m_Enabled": 1.0,
+              "m_UsedByComposite": 0.0,
+              "m_IsTrigger": 1.0,
+              "m_AutoTiling": 0.0,
+              "m_EdgeRadius": 0.0
+            },
+            "worldAabb": {
+              "min": {
+                "y": 132.0,
+                "x": 246.0
+              },
+              "max": {
+                "y": 134.0,
+                "x": 248.0
+              }
+            },
+            "size": {
+              "x": 2.0,
+              "y": 2.0
+            },
+            "relativeOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "sceneOverrides": [],
+            "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+            "componentFileId": "2671575898444952193",
+            "sourceLine": 90,
+            "type": "BoxCollider2D"
+          },
+          "sourceRegion": {
+            "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+            "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+            "id": "forest-source-block-1399359012",
+            "parentPosition": {
+              "x": 263.0,
+              "y": 126.0,
+              "z": 0.0
+            },
+            "parentInstance": "1399359012",
+            "parentTransform": "1935124646",
+            "sourceLine": 411356
+          },
+          "gameplayRegion": {
+            "regionId": null,
+            "classification": null,
+            "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+          },
+          "triggerEvidence": "Migration/Mountain/pickup-trigger-regions.json",
+          "spatialRelations": [
+            {
+              "regionId": "forest/1399359012/6271823671405316777/camera-6001296953506686644",
+              "kind": "camera",
+              "colliderIndex": 0,
+              "containsPickupCenter": true,
+              "containsEntirePickupBox": true,
+              "overlapsPickupBox": true,
+              "activeTrigger": true,
+              "scriptEnabled": true
+            }
+          ],
+          "spatialEvidence": "Migration/Mountain/camera-checkpoint-regions.json"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "collectible": true,
+      "images": {
+        "little": {
+          "source": "Assets/Art/Sticker/icon-falling mantis.png",
+          "sourceGuid": "672100959003ca14f8a06554bd062d18",
+          "sha256": "490cdb8bce9500500564bb13138714b7998d9166c184a4a31a66669f41d6a244",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/icon-falling mantis.png",
+          "rawPixels": {
+            "height": 32,
+            "width": 32
+          },
+          "sourceDisplaySize": {
+            "height": 64,
+            "width": 64
+          },
+          "unityTarget": null
+        },
+        "big": {
+          "source": "Assets/Art/Sticker/falling mantis.png",
+          "sourceGuid": "e0497f8ca1100ff49b21e6a637d89145",
+          "sha256": "84b0e56d406606f895d95b15d0e1b5e0919bfbbf7b52123cfd1d8c831ee2f263",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/falling mantis.png",
+          "rawPixels": {
+            "height": 60,
+            "width": 60
+          },
+          "sourceDisplaySize": {
+            "height": 180,
+            "width": 180
+          },
+          "unityTarget": null
+        }
+      },
+      "pickups": [
+        {
+          "pickupId": "forest-sticker-9",
+          "levelId": "forest",
+          "sourcePrefabInstance": "1137518055",
+          "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+          "localPosition": {
+            "x": 15.0,
+            "y": -5.75,
+            "z": 0.0
+          },
+          "sourceParentTransform": "990093151",
+          "worldPosition": {
+            "x": 198.0,
+            "y": 158.25,
+            "z": 0.0
+          },
+          "coordinateEvidence": "Migration/Mountain/pickup-world-positions.json",
+          "coordinateValidation": "Static serialized pickup root only; runtime placement unverified",
+          "trigger": {
+            "worldCenter": {
+              "x": 198.0,
+              "z": 0.0,
+              "y": 158.25
+            },
+            "flags": {
+              "m_Enabled": 1.0,
+              "m_UsedByComposite": 0.0,
+              "m_IsTrigger": 1.0,
+              "m_AutoTiling": 0.0,
+              "m_EdgeRadius": 0.0
+            },
+            "worldAabb": {
+              "min": {
+                "y": 157.25,
+                "x": 197.0
+              },
+              "max": {
+                "y": 159.25,
+                "x": 199.0
+              }
+            },
+            "size": {
+              "x": 2.0,
+              "y": 2.0
+            },
+            "relativeOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "sceneOverrides": [],
+            "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+            "componentFileId": "2671575898444952193",
+            "sourceLine": 90,
+            "type": "BoxCollider2D"
+          },
+          "sourceRegion": {
+            "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+            "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+            "id": "forest-source-block-608916339",
+            "parentPosition": {
+              "x": 183.0,
+              "y": 164.0,
+              "z": 0.0
+            },
+            "parentInstance": "608916339",
+            "parentTransform": "990093151",
+            "sourceLine": 260712
+          },
+          "gameplayRegion": {
+            "regionId": null,
+            "classification": null,
+            "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+          },
+          "triggerEvidence": "Migration/Mountain/pickup-trigger-regions.json",
+          "spatialRelations": [
+            {
+              "regionId": "forest/608916339/6271823671405316777/camera-6001296953506686644",
+              "kind": "camera",
+              "colliderIndex": 0,
+              "containsPickupCenter": true,
+              "containsEntirePickupBox": true,
+              "overlapsPickupBox": true,
+              "activeTrigger": true,
+              "scriptEnabled": true
+            }
+          ],
+          "spatialEvidence": "Migration/Mountain/camera-checkpoint-regions.json"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "collectible": true,
+      "images": {
+        "little": {
+          "source": "Assets/Art/Sticker/icon-jump using mushroom.png",
+          "sourceGuid": "4d0e78d812c2e864bbfec25332d3ec29",
+          "sha256": "f26480498599e3741d9784c8a60a2aff06ecf93e216cef9ccdb8c9368ad61544",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/icon-jump using mushroom.png",
+          "rawPixels": {
+            "height": 32,
+            "width": 32
+          },
+          "sourceDisplaySize": {
+            "height": 64,
+            "width": 64
+          },
+          "unityTarget": null
+        },
+        "big": {
+          "source": "Assets/Art/Sticker/jump using mushroom.png",
+          "sourceGuid": "97ba8e33e479a2745a57f03f98f4b06a",
+          "sha256": "1d67e68036ca267867ab17a0f60d18121b33bf4e6362545991cb9cf141e36fdb",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/jump using mushroom.png",
+          "rawPixels": {
+            "height": 60,
+            "width": 60
+          },
+          "sourceDisplaySize": {
+            "height": 240,
+            "width": 240
+          },
+          "unityTarget": null
+        }
+      },
+      "pickups": [
+        {
+          "pickupId": "forest-sticker-10",
+          "levelId": "forest",
+          "sourcePrefabInstance": "1257307062",
+          "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+          "localPosition": {
+            "x": -15.75,
+            "y": 7.25,
+            "z": 0.0
+          },
+          "sourceParentTransform": "248545661",
+          "worldPosition": {
+            "x": 24.25,
+            "y": 39.25,
+            "z": 0.0
+          },
+          "coordinateEvidence": "Migration/Mountain/pickup-world-positions.json",
+          "coordinateValidation": "Static serialized pickup root only; runtime placement unverified",
+          "trigger": {
+            "worldCenter": {
+              "x": 24.25,
+              "z": 0.0,
+              "y": 39.25
+            },
+            "flags": {
+              "m_Enabled": 1.0,
+              "m_UsedByComposite": 0.0,
+              "m_IsTrigger": 1.0,
+              "m_AutoTiling": 0.0,
+              "m_EdgeRadius": 0.0
+            },
+            "worldAabb": {
+              "min": {
+                "y": 38.25,
+                "x": 23.25
+              },
+              "max": {
+                "y": 40.25,
+                "x": 25.25
+              }
+            },
+            "size": {
+              "x": 2.0,
+              "y": 2.0
+            },
+            "relativeOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "sceneOverrides": [],
+            "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+            "componentFileId": "2671575898444952193",
+            "sourceLine": 90,
+            "type": "BoxCollider2D"
+          },
+          "sourceRegion": {
+            "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+            "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+            "id": "forest-source-block-75565365",
+            "parentPosition": {
+              "x": 40.0,
+              "y": 32.0,
+              "z": 0.0
+            },
+            "parentInstance": "75565365",
+            "parentTransform": "248545661",
+            "sourceLine": 424
+          },
+          "gameplayRegion": {
+            "regionId": null,
+            "classification": null,
+            "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+          },
+          "triggerEvidence": "Migration/Mountain/pickup-trigger-regions.json",
+          "spatialRelations": [
+            {
+              "regionId": "forest/75565365/6271823671405316777/camera-6001296953506686644",
+              "kind": "camera",
+              "colliderIndex": 0,
+              "containsPickupCenter": true,
+              "containsEntirePickupBox": true,
+              "overlapsPickupBox": true,
+              "activeTrigger": true,
+              "scriptEnabled": true
+            }
+          ],
+          "spatialEvidence": "Migration/Mountain/camera-checkpoint-regions.json"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "collectible": true,
+      "images": {
+        "little": {
+          "source": "Assets/Art/Sticker/icon-caidan1.png",
+          "sourceGuid": "dc439d9430866054fa450126ca75da8b",
+          "sha256": "d9922683b075ff86342cb63cd26a0e51758929030027fe5171df707b355dc82e",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/icon-caidan1.png",
+          "rawPixels": {
+            "height": 32,
+            "width": 32
+          },
+          "sourceDisplaySize": {
+            "height": 64,
+            "width": 64
+          },
+          "unityTarget": null
+        },
+        "big": {
+          "source": "Assets/Art/Sticker/caidan1.png",
+          "sourceGuid": "b64f539c2048cc34a806d5c4422b733d",
+          "sha256": "c601cef5234f6418557cd0d8b1740080e0e92caf92f8267a1e4606a801dd94bb",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/caidan1.png",
+          "rawPixels": {
+            "height": 60,
+            "width": 60
+          },
+          "sourceDisplaySize": {
+            "height": 240,
+            "width": 240
+          },
+          "unityTarget": null
+        }
+      },
+      "pickups": [
+        {
+          "pickupId": "forest-sticker-11",
+          "levelId": "forest",
+          "sourcePrefabInstance": "472847776",
+          "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+          "localPosition": {
+            "x": -16.75,
+            "y": 5.0,
+            "z": 0.0
+          },
+          "sourceParentTransform": "328913121",
+          "worldPosition": {
+            "x": 166.25,
+            "y": 146.0,
+            "z": 0.0
+          },
+          "coordinateEvidence": "Migration/Mountain/pickup-world-positions.json",
+          "coordinateValidation": "Static serialized pickup root only; runtime placement unverified",
+          "trigger": {
+            "worldCenter": {
+              "x": 166.25,
+              "z": 0.0,
+              "y": 146.0
+            },
+            "flags": {
+              "m_Enabled": 1.0,
+              "m_UsedByComposite": 0.0,
+              "m_IsTrigger": 1.0,
+              "m_AutoTiling": 0.0,
+              "m_EdgeRadius": 0.0
+            },
+            "worldAabb": {
+              "min": {
+                "y": 145.0,
+                "x": 165.25
+              },
+              "max": {
+                "y": 147.0,
+                "x": 167.25
+              }
+            },
+            "size": {
+              "x": 2.0,
+              "y": 2.0
+            },
+            "relativeOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "sceneOverrides": [],
+            "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+            "componentFileId": "2671575898444952193",
+            "sourceLine": 90,
+            "type": "BoxCollider2D"
+          },
+          "sourceRegion": {
+            "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+            "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+            "id": "forest-source-block-1128353692",
+            "parentPosition": {
+              "x": 183.0,
+              "y": 141.0,
+              "z": 0.0
+            },
+            "parentInstance": "1128353692",
+            "parentTransform": "328913121",
+            "sourceLine": 373913
+          },
+          "gameplayRegion": {
+            "regionId": null,
+            "classification": null,
+            "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+          },
+          "triggerEvidence": "Migration/Mountain/pickup-trigger-regions.json",
+          "spatialRelations": [
+            {
+              "regionId": "forest/1128353692/6271823671405316777/camera-6001296953506686644",
+              "kind": "camera",
+              "colliderIndex": 0,
+              "containsPickupCenter": true,
+              "containsEntirePickupBox": true,
+              "overlapsPickupBox": true,
+              "activeTrigger": true,
+              "scriptEnabled": true
+            }
+          ],
+          "spatialEvidence": "Migration/Mountain/camera-checkpoint-regions.json"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "collectible": true,
+      "images": {
+        "little": {
+          "source": "Assets/Art/Sticker/icon-caidan2.png",
+          "sourceGuid": "c000d71bf3777fe4ca4e4159793cec86",
+          "sha256": "eec4d77264f713d8b070be80df5891a1e45d91423732bb91ed9d4e47ac1388aa",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/icon-caidan2.png",
+          "rawPixels": {
+            "height": 32,
+            "width": 32
+          },
+          "sourceDisplaySize": {
+            "height": 64,
+            "width": 64
+          },
+          "unityTarget": null
+        },
+        "big": {
+          "source": "Assets/Art/Sticker/caidan2.png",
+          "sourceGuid": "fd6d6c3dbca190e418fc6ff500323ef9",
+          "sha256": "e6495c2d13fb7408dd295063cd786d0a40f6455efeaeac4111e97e1286810438",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/caidan2.png",
+          "rawPixels": {
+            "height": 60,
+            "width": 60
+          },
+          "sourceDisplaySize": {
+            "height": 240,
+            "width": 240
+          },
+          "unityTarget": null
+        }
+      },
+      "pickups": [
+        {
+          "pickupId": "forest-sticker-12",
+          "levelId": "forest",
+          "sourcePrefabInstance": "24155465",
+          "sourceScene": "Assets/Level/Level-Forest/Level-Forest.unity",
+          "localPosition": {
+            "x": 14.0,
+            "y": 33.75,
+            "z": 0.0
+          },
+          "sourceParentTransform": "171876459",
+          "worldPosition": {
+            "x": 237.0,
+            "y": 162.75,
+            "z": 0.0
+          },
+          "coordinateEvidence": "Migration/Mountain/pickup-world-positions.json",
+          "coordinateValidation": "Static serialized pickup root only; runtime placement unverified",
+          "trigger": {
+            "worldCenter": {
+              "x": 237.0,
+              "z": 0.0,
+              "y": 162.75
+            },
+            "flags": {
+              "m_Enabled": 1.0,
+              "m_UsedByComposite": 0.0,
+              "m_IsTrigger": 1.0,
+              "m_AutoTiling": 0.0,
+              "m_EdgeRadius": 0.0
+            },
+            "worldAabb": {
+              "min": {
+                "y": 161.75,
+                "x": 236.0
+              },
+              "max": {
+                "y": 163.75,
+                "x": 238.0
+              }
+            },
+            "size": {
+              "x": 2.0,
+              "y": 2.0
+            },
+            "relativeOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "sceneOverrides": [],
+            "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+            "componentFileId": "2671575898444952193",
+            "sourceLine": 90,
+            "type": "BoxCollider2D"
+          },
+          "sourceRegion": {
+            "parentPrefab": "Assets/Prefab/Temp/LevelChip-Mushroom Forest.prefab",
+            "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+            "id": "forest-source-block-1658144489",
+            "parentPosition": {
+              "x": 223.0,
+              "y": 129.0,
+              "z": 0.0
+            },
+            "parentInstance": "1658144489",
+            "parentTransform": "171876459",
+            "sourceLine": 542425
+          },
+          "gameplayRegion": {
+            "regionId": null,
+            "classification": null,
+            "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+          },
+          "triggerEvidence": "Migration/Mountain/pickup-trigger-regions.json",
+          "spatialRelations": [
+            {
+              "regionId": "forest/1658144489/camera-5967125732469039379",
+              "kind": "camera",
+              "colliderIndex": 0,
+              "containsPickupCenter": true,
+              "containsEntirePickupBox": true,
+              "overlapsPickupBox": true,
+              "activeTrigger": true,
+              "scriptEnabled": true
+            }
+          ],
+          "spatialEvidence": "Migration/Mountain/camera-checkpoint-regions.json"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "collectible": true,
+      "images": {
+        "little": {
+          "source": "Assets/Art/Sticker/icon-game.png",
+          "sourceGuid": "7ed94ac8bbc493d41ba4e33826c69685",
+          "sha256": "91d0a0d508fc1ee511beb6bb41cc21fe194f295b67a29b29318ec5828ba8a55d",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/icon-game.png",
+          "rawPixels": {
+            "height": 32,
+            "width": 32
+          },
+          "sourceDisplaySize": {
+            "height": 64,
+            "width": 64
+          },
+          "unityTarget": null
+        },
+        "big": {
+          "source": "Assets/Art/Sticker/logo.png",
+          "sourceGuid": "03c4b473d71bb0e43b4318ebeeac95a1",
+          "sha256": "56d9ff02a2d234bed93283f8792274b1b1eabeb113cadc5307aa7c78ed597338",
+          "stagedPath": "Migration/Mountain/Sources/Assets/Art/Sticker/logo.png",
+          "rawPixels": {
+            "height": 60,
+            "width": 60
+          },
+          "sourceDisplaySize": {
+            "height": 240,
+            "width": 240
+          },
+          "unityTarget": null
+        }
+      },
+      "pickups": [
+        {
+          "pickupId": "prologue-sticker-13",
+          "levelId": "prologue",
+          "sourcePrefabInstance": "1025110105",
+          "sourceScene": "Assets/Level/Level-Prologue.unity",
+          "localPosition": {
+            "x": 11.0,
+            "y": -6.25,
+            "z": 0.0
+          },
+          "sourceParentTransform": "1786469677",
+          "worldPosition": {
+            "x": 131.0,
+            "y": 6.75,
+            "z": 0.0
+          },
+          "coordinateEvidence": "Migration/Mountain/pickup-world-positions.json",
+          "coordinateValidation": "Static serialized pickup root only; runtime placement unverified",
+          "trigger": {
+            "worldCenter": {
+              "x": 131.0,
+              "z": 0.0,
+              "y": 6.75
+            },
+            "flags": {
+              "m_Enabled": 1.0,
+              "m_UsedByComposite": 0.0,
+              "m_IsTrigger": 1.0,
+              "m_AutoTiling": 0.0,
+              "m_EdgeRadius": 0.0
+            },
+            "worldAabb": {
+              "min": {
+                "y": 5.75,
+                "x": 130.0
+              },
+              "max": {
+                "y": 7.75,
+                "x": 132.0
+              }
+            },
+            "size": {
+              "x": 2.0,
+              "y": 2.0
+            },
+            "relativeOffset": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "sceneOverrides": [],
+            "sourceSerialization": "--- !u!61 &2671575898444952193\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2671575898444952195}\n  m_Enabled: 1\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_UsedByComposite: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0.5, y: 0.5}\n    oldSize: {x: 2, y: 2}\n    newSize: {x: 3.2, y: 3.2}\n    adaptiveTilingThreshold: 0.5\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  serializedVersion: 2\n  m_Size: {x: 2, y: 2}\n  m_EdgeRadius: 0\n",
+            "componentFileId": "2671575898444952193",
+            "sourceLine": 90,
+            "type": "BoxCollider2D"
+          },
+          "sourceRegion": {
+            "parentPrefab": "Assets/Prefab/LevelChip-.prefab",
+            "basis": "Serialized parent ownership, not geometric containment or gameplay policy",
+            "id": "prologue-source-block-1791416312",
+            "parentPosition": {
+              "x": 120.0,
+              "y": 13.0,
+              "z": 0.0
+            },
+            "parentInstance": "1791416312",
+            "parentTransform": "1786469677",
+            "sourceLine": 57101
+          },
+          "gameplayRegion": {
+            "regionId": null,
+            "classification": null,
+            "status": "Pending explicit S4/S7 boundary and challenge/safe configuration; camera/checkpoint/parent ownership does not imply safety"
+          },
+          "triggerEvidence": "Migration/Mountain/pickup-trigger-regions.json",
+          "spatialRelations": [
+            {
+              "regionId": "prologue/1791416312/6271823671405316777/camera-6001296953506686644",
+              "kind": "camera",
+              "colliderIndex": 0,
+              "containsPickupCenter": true,
+              "containsEntirePickupBox": true,
+              "overlapsPickupBox": true,
+              "activeTrigger": true,
+              "scriptEnabled": true
+            }
+          ],
+          "spatialEvidence": "Migration/Mountain/camera-checkpoint-regions.json"
+        }
+      ]
+    }
+  ],
+  "levelGeometryEvidence": "Migration/Mountain/confiner-entry-exit.json",
+  "mechanismEvidence": "Migration/Mountain/mechanism-source-catalog.json",
+  "mushroomWallEvidence": "Migration/Mountain/mushroom-secret-wall-catalog.json",
+  "audioEvidence": "Migration/Mountain/audio-source-catalog.json",
+  "visualEvidence": "Migration/Mountain/visual-source-catalog.json",
+  "visualCounts": {
+    "textures": 87,
+    "tileAssets": 1235,
+    "ruleTiles": 3,
+    "spriteMappings": 1492,
+    "resolvedSpriteMappings": 1418,
+    "unresolvedSpriteMappings": 72,
+    "textureObjectMappings": 2,
+    "rendererDeclarations": 90,
+    "tilemapDeclarations": 36,
+    "prefabVisualOverrideBlocks": 32,
+    "tileReferences": 4580,
+    "imageReferences": 6513,
+    "missingVisualGuidReferences": 0,
+    "resolvedPackageSpriteIdentities": 1,
+    "resolvedPackageSpriteReferences": 13,
+    "hashedSources": 2894
+  },
+  "tilemapInstanceEvidence": "Migration/Mountain/tilemap-instance-catalog.json",
+  "tilemapInstanceCounts": {
+    "prologue": {
+      "maps": 40,
+      "nonempty": 22,
+      "cells": 3071
+    },
+    "forest": {
+      "maps": 194,
+      "nonempty": 135,
+      "cells": 37229
+    },
+    "summit": {
+      "maps": 100,
+      "nonempty": 73,
+      "cells": 11168
+    }
+  },
+  "roomReconstructionEvidence": "Migration/Mountain/room-reconstruction-catalog.json",
+  "roomReconstructionIntegrity": "docs/implementation/evidence/room-reconstruction-integrity.json",
+  "roomReconstructionSummary": {
+    "groups": 33,
+    "sourceRooms": 32,
+    "sceneRootGroups": 1,
+    "maps": 334,
+    "cells": 51468,
+    "objects": 217,
+    "objectsByKind": {
+      "dandelion": 19,
+      "collapsing-platform": 17,
+      "wind-machine": 5,
+      "cloud": 6,
+      "collapse-occupancy": 48,
+      "dandelion-sensor": 19,
+      "secret-wall": 33,
+      "directional-mushroom": 19,
+      "checkpoint": 40,
+      "sticker-pickup": 11
+    },
+    "unassignedObjects": [],
+    "sourceHashes": 132,
+    "solidConfiguredCells": 10034,
+    "activeSolidCandidateCells": 9702,
+    "objectsWithActiveGridAreaOverlap": 44,
+    "objectsWithCrossRoomGridContact": 18
+  },
+  "checkpointSupportEvidence": "Migration/Mountain/checkpoint-support-audit.json",
+  "checkpointSupportIntegrity": "docs/implementation/evidence/checkpoint-support-integrity.json",
+  "checkpointSupportSummary": {
+    "targetCheckpoints": 4,
+    "forestSerializedBoxes": 242,
+    "expandedSpawnCandidatesInFourRooms": 34,
+    "allSceneSpawnCellReferences": {
+      "prologue": 4,
+      "forest": 95,
+      "summit": 15
+    },
+    "allSceneMapsWithSpawnReferences": 23,
+    "sourcesVerified": 154,
+    "runtimeVerified": false
+  },
+  "verifiedAudioClipCount": 16,
+  "verifiedUniqueStagedAssetCount": 129,
+  "acceptedMissingAudio": {
+    "guid": "fbc9534f630b414458503889e9c636b5",
+    "decision": "Q08: extra wind field audio disabled; never replace with player flag sound",
+    "unityTarget": null
+  },
+  "levels": [
+    {
+      "levelId": "prologue",
+      "sourceEntryId": "prologue/2117129099/1642164962057194344",
+      "serializedEntryPosition": {
+        "x": -18.25,
+        "y": -7.25,
+        "z": 0.0
+      },
+      "sourceExitId": "prologue/5265945346394733504/4487490556760851171",
+      "route": {
+        "fromLevelId": "prologue",
+        "nextLevelId": "forest",
+        "status": "Explicit source-derived route data only; formal level entry/exit not connected"
+      },
+      "sourceConfinerIds": [],
+      "sourceMechanismIds": [],
+      "sourceDirectionalMushroomIds": [],
+      "sourceSecretWallIds": [
+        "prologue/15945071/secret-wall-6758363641896236044",
+        "prologue/690271518/secret-wall-6758363641896236044",
+        "prologue/1194812985/secret-wall-6758363641896236044",
+        "prologue/1791416312/secret-wall-6758363641896236044"
+      ],
+      "gameplayRegionClassification": null
+    },
+    {
+      "levelId": "forest",
+      "sourceEntryId": "forest/225324692/1642164962057194344",
+      "serializedEntryPosition": {
+        "x": -16.69,
+        "y": -7.2599983,
+        "z": 0.0
+      },
+      "sourceExitId": "forest/431508047/4487490556760851171",
+      "route": {
+        "fromLevelId": "forest",
+        "nextLevelId": "summit",
+        "status": "Explicit source-derived route data only; formal level entry/exit not connected"
+      },
+      "sourceConfinerIds": [
+        "forest/1658144489/7665112018152350066",
+        "forest/7665112017050687200/7665112018152350066"
+      ],
+      "sourceMechanismIds": [
+        "forest/24614580/dandelion-5119023265160500952",
+        "forest/84070461/collapsing-platform-2576857570966069325",
+        "forest/89930769/collapsing-platform-2576857570966069325",
+        "forest/105719513/wind-machine-7338410049439587099",
+        "forest/106561083/collapsing-platform-2576857570966069325",
+        "forest/177000620/collapsing-platform-2576857570966069325",
+        "forest/282293835/wind-machine-7338410049439587099",
+        "forest/283921825/dandelion-5119023265160500952",
+        "forest/294689761/collapsing-platform-2576857570966069325",
+        "forest/313498079/dandelion-5119023265160500952",
+        "forest/432494100/dandelion-5119023265160500952",
+        "forest/476195035/dandelion-5119023265160500952",
+        "forest/510565179/collapsing-platform-3726028958213126783",
+        "forest/516585867/dandelion-5119023265160500952",
+        "forest/555435747/dandelion-5119023265160500952",
+        "forest/578296993/collapsing-platform-2576857570966069325",
+        "forest/584422933/dandelion-5119023265160500952",
+        "forest/645529785/dandelion-5119023265160500952",
+        "forest/755032477/collapsing-platform-3726028958213126783",
+        "forest/880314573/collapsing-platform-3726028958213126783",
+        "forest/916617620/dandelion-5119023265160500952",
+        "forest/950470810/wind-machine-7338410049439587099",
+        "forest/1055567370/collapsing-platform-2576857570966069325",
+        "forest/1070059494/dandelion-5119023265160500952",
+        "forest/1137387767/collapsing-platform-3726028958213126783",
+        "forest/1202079908/dandelion-5119023265160500952",
+        "forest/1225952782/dandelion-5119023265160500952",
+        "forest/1286459600/dandelion-5119023265160500952",
+        "forest/1332977773/dandelion-5119023265160500952",
+        "forest/1342380493/dandelion-5119023265160500952",
+        "forest/1547821031/collapsing-platform-3726028958213126783",
+        "forest/1550652704/collapsing-platform-2576857570966069325",
+        "forest/1682250494/wind-machine-7338410049439587099",
+        "forest/1706001060/dandelion-5119023265160500952",
+        "forest/1851599756/wind-machine-7338410049439587099",
+        "forest/1861572191/dandelion-5119023265160500952",
+        "forest/2032080436/dandelion-5119023265160500952",
+        "forest/1517040715414756448/collapsing-platform-2576857570966069325"
+      ],
+      "sourceDirectionalMushroomIds": [
+        "forest/31322592/directional-mushroom-7376168520802427316",
+        "forest/56593674/directional-mushroom-7376168520802427316",
+        "forest/61974402/directional-mushroom-9037270167134032688",
+        "forest/279250985/directional-mushroom-4205716329157744143",
+        "forest/329732681/directional-mushroom-7376168520802427316",
+        "forest/334394813/directional-mushroom-9037270167134032688",
+        "forest/334431509/directional-mushroom-7376168520802427316",
+        "forest/449786399/directional-mushroom-4205716329157744143",
+        "forest/548690551/directional-mushroom-9037270167134032688",
+        "forest/792353620/directional-mushroom-7376168520802427316",
+        "forest/812767135/directional-mushroom-7376168520802427316",
+        "forest/948052429/directional-mushroom-9037270167134032688",
+        "forest/1009842111/directional-mushroom-4205716329157744143",
+        "forest/1215955169/directional-mushroom-7376168520802427316",
+        "forest/1325978952/directional-mushroom-7376168520802427316",
+        "forest/1368918420/directional-mushroom-7376168520802427316",
+        "forest/1697807787/directional-mushroom-9037270167134032688",
+        "forest/1951360969/directional-mushroom-7376168520802427316"
+      ],
+      "sourceSecretWallIds": [
+        "forest/secret-wall-1397888986",
+        "forest/75565365/secret-wall-6758363641896236044",
+        "forest/237546509/secret-wall-6758363641896236044",
+        "forest/518576824/secret-wall-6758363641896236044",
+        "forest/521500712/secret-wall-6758363641896236044",
+        "forest/572031565/secret-wall-6758363641896236044",
+        "forest/608916339/secret-wall-6758363641896236044",
+        "forest/754588450/secret-wall-6758363641896236044",
+        "forest/828152402/secret-wall-6758363641896236044",
+        "forest/1128353692/secret-wall-6758363641896236044",
+        "forest/1399359012/secret-wall-6758363641896236044",
+        "forest/1443000665/secret-wall-6758363641896236044",
+        "forest/1490415776/secret-wall-6758363641896236044",
+        "forest/1547666139/secret-wall-6758363641896236044",
+        "forest/1658144489/secret-wall-4005236258291771489",
+        "forest/1778836078/secret-wall-6758363641896236044",
+        "forest/1820702166/secret-wall-6758363641896236044",
+        "forest/6271823672192556911/secret-wall-6758363641896236044",
+        "forest/7665112017050687200/secret-wall-4005236258291771489"
+      ],
+      "gameplayRegionClassification": null
+    },
+    {
+      "levelId": "summit",
+      "sourceEntryId": "summit/1642164963088410977/1642164962057194344",
+      "serializedEntryPosition": {
+        "x": -18.5,
+        "y": -6.25,
+        "z": 0.0
+      },
+      "sourceExitId": "summit/2063209844/4487490556760851171",
+      "route": {
+        "fromLevelId": "summit",
+        "nextLevelId": "ending",
+        "status": "Explicit source-derived route data only; formal level entry/exit not connected"
+      },
+      "sourceConfinerIds": [],
+      "sourceMechanismIds": [
+        "summit/76595666/cloud-6456879110428914513",
+        "summit/146416902/collapsing-platform-3726028958213126783",
+        "summit/385420183/cloud-6456879110428914513",
+        "summit/396141561/cloud-6456879110428914513",
+        "summit/613322934/cloud-6456879110428914513",
+        "summit/712251813/collapsing-platform-3726028958213126783",
+        "summit/1208950963/cloud-6456879110428914513",
+        "summit/1576456167/cloud-6456879110428914513",
+        "summit/1928488932/collapsing-platform-2576857570966069325"
+      ],
+      "sourceDirectionalMushroomIds": [
+        "summit/151652960/directional-mushroom-9037270167134032688"
+      ],
+      "sourceSecretWallIds": [
+        "summit/116232857/secret-wall-6758363641896236044",
+        "summit/519855983/secret-wall-6758363641896236044",
+        "summit/572574749/secret-wall-6758363641896236044",
+        "summit/811923621/secret-wall-6758363641896236044",
+        "summit/845093209/secret-wall-6758363641896236044",
+        "summit/1296493808/secret-wall-6758363641896236044",
+        "summit/1352656841/secret-wall-6758363641896236044",
+        "summit/1570297514/secret-wall-6758363641896236044",
+        "summit/1873305656/secret-wall-6758363641896236044",
+        "summit/2115303512/secret-wall-6758363641896236044"
+      ],
+      "gameplayRegionClassification": null
+    }
+  ],
+  "pending": [
+    "Validate resolved roots and trigger contact in rebuilt Unity levels",
+    "Define explicit gameplay RegionId and safe/challenge boundaries in S4/S7",
+    "Import and bind through formal EUI workflow",
+    "Validate flag coordinate conversion and aspect ratios",
+    "Reachability and save round-trip in S5/S7"
+  ]
+}
