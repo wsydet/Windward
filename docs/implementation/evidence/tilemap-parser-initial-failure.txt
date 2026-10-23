@@ -1,0 +1,16 @@
+Static parser attempt 1 failed before catalog completion (2026-10-19).
+AssertionError: ('Array index outside effective size', 'm_Tiles.Array.data[294].first.x', 294)
+Cause: source Prefab modification lists retain element diffs beyond the same layer's final Array.size.
+Correction: explicit final size governs the effective array; retain out-of-range diffs in truncatedArrayOverrides, never enlarge the array to accommodate them. No source or gameplay files changed.
+This is parser-development evidence, not a Unity runtime failure or stage acceptance.
+
+Additional parser-development cases encountered and resolved before successful extraction:
+- Composite generated-cache nested array overrides cannot be treated as Tilemap value arrays. Preserve original cache modifications separately; exclude them from effective collision configuration. Do not claim regenerated collider polygons.
+- Numeric conversion encountered source literal NaN in color overrides. Preserve the literal explicitly instead of coercing it. Final usage audit: 16 channel overrides, 4 color slots, 3 maps, zero effective cells using those slots.
+- External-GUID-only lookup could not resolve summit scene-local Tile fileID 106383120. Resolve local object references in the context supplying the override, not the source Prefab. Preserve Tile and Sprite raw YAML; Sprite texture is null. Final audit identifies 17 affected cells, without inventing a replacement texture.
+All corrections apply only to Windward static parsing/evidence. No Mountain or gameplay assets were modified.
+
+Content catalog integration attempts (after successful Tilemap extraction):
+1. powershell -NoProfile -File Tools/Build-WindwardContentCatalog.ps1: AuthorizationManager check failed; process exit 1.
+2. Windows PowerShell with process-scoped ExecutionPolicy Bypass: null Hash at line 42 (audio source hashes), caused by default non-UTF8 reading of source paths containing Chinese. No new catalog output written.
+3. Existing PowerShell 7: pwsh -NoProfile -File Tools/Build-WindwardContentCatalog.ps1: exit 0; complete source/staging audit and schema 10 catalog written. Use pwsh for this workflow. No persistent execution-policy change.

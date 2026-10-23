@@ -1,0 +1,38 @@
+DIAGNOSTIC COMPLETE; inspect carrier gaps; no S3 signoff
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-from-wall-cloud-route; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending
+CASE BEGIN product-from-wall-cloud-route
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+FROM WALL CLOUD original checkpoint 62,6.5; original terrain and frozen scheme; no post-entry placement
+PASS From wall cloud stable 0
+PASS From wall cloud stable 1
+PASS From wall cloud stable 2
+PASS From wall cloud stable 3
+PASS From wall cloud stable 4
+PASS From wall cloud stable 5
+PASS From wall cloud stable 6
+PASS From wall cloud stable 7
+FROM WALL CLOUD boarding PASS (76.81, 17.64, 0.00)
+INPUT From wall cloud actual flag jump queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+FROM WALL CLOUD driven rider (88.51, 17.47, 0.00) cloud=(89.07, 16.08, 0.00)
+PASS From wall cloud right stable 0
+PASS From wall cloud right stable 1
+PASS From wall cloud right stable 2
+PASS From wall cloud right stable 3
+PASS From wall cloud right stable 4
+PASS From wall cloud right stable 5
+PASS From wall cloud right stable 6
+PASS From wall cloud right stable 7
+FROM WALL CLOUD continuous right landing PASS (96.09, 19.64, 0.00); original exit separate
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-from-wall-cloud-route
+PERF product-from-wall-cloud-route target=120 actualFPS=72.491 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=1 failed=0
+PASS selected product carrier cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

@@ -1,0 +1,54 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-falling-exit; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending
+CASE BEGIN product-falling-exit
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+FALLING original checkpoint Transform193,167; no S4 restore; independent approach only
+PASS actual carrier stable support 0
+PASS actual carrier stable support 1
+PASS actual carrier stable support 2
+PASS actual carrier stable support 3
+PASS actual carrier stable support 4
+PASS actual carrier stable support 5
+PASS actual carrier stable support 6
+PASS actual carrier stable support 7
+PASS Falling actual wave and actual boarding
+FALLING approach PASS (180.36, 159.29, 0.00); not whole-room exit
+FALLING onward flower=forest/916617620/dandelion-5119023265160500952 p=(185.90, 158.34, 0.00)
+FLOWER scan press height=157 p=(183.10, 156.89, 0.00) v=(6.60, -20.00)
+FALLING onward flower=forest/916617620/dandelion-5119023265160500952 p=(188.10, 159.49, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 157.64, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 155.79, 0.00)
+FALLING onward flower=forest/916617620/dandelion-5119023265160500952 p=(188.10, 159.56, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 157.71, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 155.86, 0.00)
+FALLING onward flower=forest/916617620/dandelion-5119023265160500952 p=(188.10, 159.56, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 157.71, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 155.86, 0.00)
+FALLING onward flower=forest/916617620/dandelion-5119023265160500952 p=(188.10, 159.56, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 157.71, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 155.86, 0.00)
+FALLING onward flower=forest/916617620/dandelion-5119023265160500952 p=(188.10, 159.56, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 157.71, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 155.86, 0.00)
+FALLING onward flower=forest/916617620/dandelion-5119023265160500952 p=(188.10, 159.56, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 157.71, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 155.86, 0.00)
+FALLING onward flower=forest/916617620/dandelion-5119023265160500952 p=(188.10, 159.56, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 157.71, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 155.86, 0.00)
+FALLING onward flower=forest/916617620/dandelion-5119023265160500952 p=(188.10, 159.56, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 157.71, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 155.86, 0.00)
+FALLING onward flower=forest/916617620/dandelion-5119023265160500952 p=(188.10, 159.56, 0.00)
+FALLING onward flower=forest/645529785/dandelion-5119023265160500952 p=(188.22, 157.71, 0.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-falling-exit
+System.TimeoutException: falling onward checkpoint ledge p=(189.42, 158.51, 0.00) flowers=27
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FallingMantisApproach (System.Single brake, System.Single clearance, System.Boolean onward, System.Single flowerWaveHeight, System.Boolean steerLedge, System.Single ledgeTurnX, System.Boolean ledgeWave, System.Boolean exitRoute) [0x0177f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFallingMantis.cs:97 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FallingMantisApproach (System.Single brake, System.Single clearance, System.Boolean onward, System.Single flowerWaveHeight, System.Boolean steerLedge, System.Single ledgeTurnX, System.Boolean ledgeWave, System.Boolean exitRoute) [0x01fc9] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFallingMantis.cs:118 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass223_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-falling-exit target=120 actualFPS=80.699 fixedDelta=0.01999999 input=synthetic-keyboard

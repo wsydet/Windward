@@ -1,0 +1,59 @@
+FAILED System.InvalidOperationException: selected product carrier cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyProductCarriers (System.String filter) [0x00cc3] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:71 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3CarrierProbes (System.String filter) [0x00072] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3CarrierProbes.cs:27 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0021b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:64 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:135 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-cloudleft-; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-cloudleft-auto
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+CLOUD WINDOW board-first-left frozen feel/source geometry; sole PlayerModule; actual keyboard wave; no injected wind/motor placement/wall jumps in scan
+BOARD FIRST contact feet=32.765 cloudTop=32.75
+WIND MOVED board-first-left generated=5.299998 c=(151.48, 32.25, 0.00)
+WINDOW RESULT board-first-left windMoved=True boarded=False requested=-1 effective=-1 p=(155.28, 27.78, 0.00) c=(149.50, 32.25, 0.00) expired=False
+PASS scan real wave drive board-first-left
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-cloudleft-auto
+System.InvalidOperationException: scan same-session cloud boarding board-first-left
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CloudKeyboardWindow (System.Single startX, System.Int32 holdSteps, System.Boolean boardFirst, System.Boolean flagJump, System.Int32 direction) [0x00e2a] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCloudWindowScan.cs:60 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CloudKeyboardWindow (System.Single startX, System.Int32 holdSteps, System.Boolean boardFirst, System.Boolean flagJump, System.Int32 direction) [0x01016] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCloudWindowScan.cs:63 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass191_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-cloudleft-auto target=120 actualFPS=59.462 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-cloudleft-flag
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+CLOUD WINDOW board-flagjump-h8-left frozen feel/source geometry; sole PlayerModule; actual keyboard wave; no injected wind/motor placement/wall jumps in scan
+BOARD FIRST contact feet=32.765 cloudTop=32.75
+INPUT cloud original flag jump board-flagjump-h8-left queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+FLAG JUMP accepted=1 position=(152.34, 35.63, 0.00)
+WIND MOVED board-flagjump-h8-left generated=13.66 c=(150.94, 32.25, 0.00)
+WINDOW RESULT board-flagjump-h8-left windMoved=True boarded=True requested=2 effective=45 p=(147.95, 33.64, 0.00) c=(147.10, 32.25, 0.00) expired=False
+PASS scan real wave drive board-flagjump-h8-left
+PASS scan same-session cloud boarding board-flagjump-h8-left
+PASS scan sustained cloud support board-flagjump-h8-left 0
+PASS scan sustained cloud support board-flagjump-h8-left 1
+PASS scan sustained cloud support board-flagjump-h8-left 2
+PASS scan sustained cloud support board-flagjump-h8-left 3
+PASS scan sustained cloud support board-flagjump-h8-left 4
+PASS scan sustained cloud support board-flagjump-h8-left 5
+PASS scan sustained cloud support board-flagjump-h8-left 6
+PASS scan sustained cloud support board-flagjump-h8-left 7
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-cloudleft-flag
+PERF product-cloudleft-flag target=120 actualFPS=90.825 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=1 failed=1
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

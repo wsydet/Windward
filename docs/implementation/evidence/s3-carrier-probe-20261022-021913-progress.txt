@@ -1,0 +1,65 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-cloudflag-; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-cloudflag-h4
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+CLOUD WINDOW board-flagjump-h4 frozen feel/source geometry; sole PlayerModule; actual keyboard wave; no injected wind/motor placement/wall jumps in scan
+BOARD FIRST contact feet=32.765 cloudTop=32.75
+INPUT cloud original flag jump board-flagjump-h4 queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+FLAG JUMP accepted=1 position=(150.36, 34.86, 0.00)
+WIND MOVED board-flagjump-h4 generated=5.359998 c=(151.74, 32.25, 0.00)
+WINDOW RESULT board-flagjump-h4 windMoved=True boarded=False requested=39 effective=40 p=(158.15, 27.69, 0.00) c=(158.70, 32.25, 0.00) expired=False
+PASS scan real wave drive board-flagjump-h4
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-cloudflag-h4
+System.InvalidOperationException: scan same-session cloud boarding board-flagjump-h4
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CloudKeyboardWindow (System.Single startX, System.Int32 holdSteps, System.Boolean boardFirst, System.Boolean flagJump) [0x00dc0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCloudWindowScan.cs:59 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CloudKeyboardWindow (System.Single startX, System.Int32 holdSteps, System.Boolean boardFirst, System.Boolean flagJump) [0x00fac] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCloudWindowScan.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass191_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-cloudflag-h4 target=120 actualFPS=82.566 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-cloudflag-h8
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+CLOUD WINDOW board-flagjump-h8 frozen feel/source geometry; sole PlayerModule; actual keyboard wave; no injected wind/motor placement/wall jumps in scan
+BOARD FIRST contact feet=32.765 cloudTop=32.75
+INPUT cloud original flag jump board-flagjump-h8 queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+FLAG JUMP accepted=1 position=(149.79, 35.63, 0.00)
+WIND MOVED board-flagjump-h8 generated=14.93999 c=(152.06, 32.25, 0.00)
+WINDOW RESULT board-flagjump-h8 windMoved=True boarded=False requested=40 effective=41 p=(158.15, 27.69, 0.00) c=(158.70, 32.25, 0.00) expired=False
+PASS scan real wave drive board-flagjump-h8
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-cloudflag-h8
+System.InvalidOperationException: scan same-session cloud boarding board-flagjump-h8
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CloudKeyboardWindow (System.Single startX, System.Int32 holdSteps, System.Boolean boardFirst, System.Boolean flagJump) [0x00dc0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCloudWindowScan.cs:59 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CloudKeyboardWindow (System.Single startX, System.Int32 holdSteps, System.Boolean boardFirst, System.Boolean flagJump) [0x00fac] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCloudWindowScan.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass191_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-cloudflag-h8 target=120 actualFPS=111.345 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-cloudflag-h12
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+CLOUD WINDOW board-flagjump-h12 frozen feel/source geometry; sole PlayerModule; actual keyboard wave; no injected wind/motor placement/wall jumps in scan
+BOARD FIRST contact feet=32.765 cloudTop=32.75
+INPUT cloud original flag jump board-flagjump-h12 queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+FLAG JUMP accepted=1 position=(149.60, 36.21, 0.00)
+WIND MOVED board-flagjump-h12 generated=23.97999 c=(152.38, 32.25, 0.00)
+WINDOW RESULT board-flagjump-h12 windMoved=True boarded=False requested=39 effective=40 p=(158.15, 27.69, 0.00) c=(158.70, 32.25, 0.00) expired=False
+PASS scan real wave drive board-flagjump-h12
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-cloudflag-h12
+System.InvalidOperationException: scan same-session cloud boarding board-flagjump-h12
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CloudKeyboardWindow (System.Single startX, System.Int32 holdSteps, System.Boolean boardFirst, System.Boolean flagJump) [0x00dc0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCloudWindowScan.cs:59 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CloudKeyboardWindow (System.Single startX, System.Int32 holdSteps, System.Boolean boardFirst, System.Boolean flagJump) [0x00fac] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCloudWindowScan.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass191_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-cloudflag-h12 target=120 actualFPS=91.571 fixedDelta=0.01999999 input=synthetic-keyboard

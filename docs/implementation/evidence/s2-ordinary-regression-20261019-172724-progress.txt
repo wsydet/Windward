@@ -1,0 +1,15 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=manual-observer; fixedStep=0.01999999
+CASE BEGIN manual-observer
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT observer flag jump queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS flag-jump recorder captures press and release in gameplay input buffer
+PASS flag-jump recorder excludes editor input buffer
+PASS flag-jump recorder captures J
+PASS flag-jump one accepted wind/sound with correct flag jump count
+PASS flag-jump full descent and landing recorded
+DIAGNOSTIC flag-jump rows=7 samples=61 fallingGravityScales=3.00000 minVy=-13.07559; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS manual-observer

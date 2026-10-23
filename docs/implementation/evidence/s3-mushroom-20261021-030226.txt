@@ -1,0 +1,26 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:dandelion-side-instance-1070059494; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN dandelion-side-instance-1070059494
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS side entry-ready target=1070059494 position=(201.70, 78.64, 0.00) spawn=(201.70, 78.64)
+OBS side target=forest/1070059494/dandelion-5119023265160500952 accepted=forest/1070059494/dandelion-5119023265160500952 spawn=(201.70, 78.64) contact=(202.38, 78.64, 0.00)
+PASS specific original side-entry source 1070059494
+PASS side entry has real upward velocity
+OBS source counts total=2 targetAccepted=1 targetImpulse=1
+PASS one target source launch and presentation
+PASS source geometry unchanged
+OBS side-entry targetFPS=120 actualFPS=104.398 fixedDt=0.0200000; diagnostic public Motor.Apply placement after transition; no direct TryEnter; source geometry unchanged
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-side-instance-1070059494
+RESULT selected passed=1 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

@@ -1,0 +1,59 @@
+FAILED System.InvalidOperationException: candidate original stair 1
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyRestoreRoute (System.String label, System.String traceLabel) [0x00332] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFeelAcceptance.cs:158 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryCandidate () [0x003e1] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryJumpAcceptance.cs:67 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryCandidate () [0x009d1] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryJumpAcceptance.cs:96 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x00315] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:139 
+PASS formal diff contains ordinary-jump fields only
+PASS complete candidate has independent configuration closure
+OBS ordinary spec={"_enabled":true,"_launchSpeed":14.0,"_minimumHold":0.06666667014360428,"_maximumHold":0.23333333432674409,"_riseGravity":120.0,"_fallGravity":120.0,"_fallLimit":20.0,"_release":0,"_releaseValue":0.0,"_apexEnabled":true,"_apexRequiresHeld":true,"_apexSpeed":5.0,"_apexMultiplier":0.5}
+OBS incremental subset=recovery-final; retained A/B remains in 20261019-160543 report
+PASS Formal Main -> S2 whitebox
+PASS candidate-120-40 flight source isolated
+OBS candidate-120-40 origin=OrdinaryJump
+OBS candidate-120-40 holdMs=40 height=1.60800 rise=0.13970 fall=0.18021 air=0.31991 inputToAir=0.05194 fixedDt=0.02000 fps=107.07 maxFrameMs=24.46
+PASS candidate-120-40 full fixed-step flight captured
+PHYS candidate-120-40 height=1.60800 rise=0.18000 fall=0.16000 air=0.34000 start=3.16000 apex=3.34000 land=3.50000
+PASS candidate-120-40 original-reference height envelope
+PASS candidate-120-40 original-reference ascent envelope
+PASS candidate-120-40 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS candidate-120-120 flight source isolated
+OBS candidate-120-120 origin=OrdinaryJump
+OBS candidate-120-120 holdMs=120 height=2.36000 rise=0.17622 fall=0.24576 air=0.42198 inputToAir=0.05193 fixedDt=0.02000 fps=107.42 maxFrameMs=22.30
+PASS candidate-120-120 full fixed-step flight captured
+PHYS candidate-120-120 height=2.36000 rise=0.22000 fall=0.22000 air=0.44000 start=3.56000 apex=3.78000 land=4.00000
+PASS candidate-120-120 original-reference height envelope
+PASS candidate-120-120 original-reference ascent envelope
+PASS candidate-120-120 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS candidate-120-600 flight source isolated
+OBS candidate-120-600 origin=OrdinaryJump
+OBS candidate-120-600 holdMs=600 height=3.99200 rise=0.33916 fall=0.34863 air=0.68779 inputToAir=0.05170 fixedDt=0.02000 fps=103.00 maxFrameMs=25.24
+PASS candidate-120-600 full fixed-step flight captured
+PHYS candidate-120-600 height=3.99200 rise=0.38000 fall=0.32000 air=0.70000 start=2.36000 apex=2.74000 land=3.06000
+PASS candidate-120-600 original-reference height envelope
+PASS candidate-120-600 original-reference ascent envelope
+PASS candidate-120-600 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS candidate-final-flag flight source isolated
+OBS candidate-final-flag origin=External
+OBS candidate-final-flag holdMs=-1 height=3.19093 rise=0.42072 fall=0.49992 air=0.92064 inputToAir=0.04178 fixedDt=0.02000 fps=110.66 maxFrameMs=20.73
+PASS candidate-final-flag full fixed-step flight captured
+PHYS candidate-final-flag height=3.19093 rise=0.46000 fall=0.48000 air=0.94000 start=3.68000 apex=4.14000 land=4.62000
+PASS candidate-final-flag single flag jump wind and sound
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox

@@ -1,0 +1,117 @@
+COMPLETED independent wall candidate diagnostics; inspect GAP entries; S2 not signed off
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=wall-restore:candidate-,route-120,corner-,edge-offground; fixedStep=0.01999999
+CASE BEGIN candidate-movement scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wall-candidate ground speed10 and stop
+OBS wall-candidate movement speed=10.00000 stop=0.46000 airBefore=-6.60000 airAfterRequested40=-4.20000 actualPhysicsSeconds=0.04000 measuredBraking=60.00002
+PASS wall-candidate airborne recoil brakes without instant stop
+PASS wall-candidate actual fixed-step airborne braking is 60
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-movement
+CASE BEGIN candidate-wall-40 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate wall slide 5 with no added fast-slide branch
+PASS candidate commits configured wall launch
+PASS candidate no longer zeroes upward speed at old return window
+CURVE candidate wall holdRequested=40 slide=-5.00000 downHeldSlide=-5.00000 launch=(15.00000,14.00000) observedPeakRise=3.19093 timeToPeak=0.46000; collision/support recorded in observer trace
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-wall-40
+CASE BEGIN candidate-wall-600 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate wall slide 5 with no added fast-slide branch
+PASS candidate commits configured wall launch
+PASS candidate no longer zeroes upward speed at old return window
+CURVE candidate wall holdRequested=600 slide=-5.00000 downHeldSlide=-5.00000 launch=(15.00000,14.00000) observedPeakRise=3.19093 timeToPeak=0.46000; collision/support recorded in observer trace
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-wall-600
+CASE BEGIN candidate-air-wave scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate-air-wave ordinary flight before air wave
+PASS candidate-air-wave single wind/sound and expected flag count
+CURVE candidate-air-wave height=3.19093 rise=0.46000 fallToLanding=0.62000 minVy=-17.19580 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-air-wave
+CASE BEGIN candidate-flag scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT candidate-flag queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS candidate-flag single wind/sound and expected flag count
+CURVE candidate-flag height=3.19093 rise=0.46000 fallToLanding=0.48000 minVy=-13.07559 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-flag
+CASE BEGIN route-120 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate original stair 1
+PASS candidate original stair 2
+PASS candidate gap flag supported
+INPUT route flag queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS candidate original flag gap
+PASS candidate original wall top
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS route-120
+CASE BEGIN corner--1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wall-candidate--1 correct action leaf
+PASS wall-candidate--1 action cancels ordinary policy
+OBS wall-candidate--1 measuredFPS=105.47 maxFrameMs=26.01 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=0
+PASS wall-candidate--1 no ceiling or recoil-wall penetration
+PASS wall-candidate--1 one wind/sound and qualified flag jump
+PASS wall-candidate--1 no action or ordinary policy residue
+PASS wall-candidate--1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner--1
+CASE BEGIN corner-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wall-candidate-1 correct action leaf
+PASS wall-candidate-1 action cancels ordinary policy
+OBS wall-candidate-1 measuredFPS=102.58 maxFrameMs=28.99 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=0
+PASS wall-candidate-1 no ceiling or recoil-wall penetration
+PASS wall-candidate-1 one wind/sound and qualified flag jump
+PASS wall-candidate-1 no action or ordinary policy residue
+PASS wall-candidate-1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-1
+CASE BEGIN edge-offground scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-120-2
+OBS edge-120-2 startX=0.27999 pressX=0.87999 elapsed=0.1800 grounded=False frameMs=8.869
+PASS offground negative occurs inside flag jump window edge-120-2
+PASS edge jump obeys live ground qualification edge-120-2
+PASS edge emits one wind and one sound edge-120-2
+PASS edge wave faces left and recoils toward right edge edge-120-2
+PASS edge action releases owner edge-120-2
+OBS edge-120-2 recovery position=(3.99, 4.04, 0.00) rightWall=True direction=-1
+PASS edge restores movement away from obstruction edge-120-2
+PASS edge flag does not acquire ordinary jump policy edge-120-2
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS edge-offground
+PASS reproduced wall jump ignoring tap versus hold
+GAP wall parameters cannot select old first straight-wall jump / later outward jump or held-rise policy; candidate remains partial
+OBS wallCandidateCases passed=9 failed=0; GAP is not acceptance PASS
+PASS selected wall candidate diagnostic execution complete

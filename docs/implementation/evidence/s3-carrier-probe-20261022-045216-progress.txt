@@ -1,0 +1,732 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-travel-scan-; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-travel-scan-d12-w-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS original room launch rider step 0
+PASS original room launch submitted Y 0
+PASS original room launch rider step 1
+PASS original room launch submitted Y 1
+PASS original room launch rider step 2
+PASS original room launch submitted Y 2
+PASS original room launch rider step 3
+PASS original room launch submitted Y 3
+PASS original room launch rider step 4
+PASS original room launch submitted Y 4
+PASS original room launch rider step 5
+PASS original room launch submitted Y 5
+PASS original room launch rider step 6
+PASS original room launch submitted Y 6
+PASS original room launch rider step 7
+PASS original room launch submitted Y 7
+PASS original room launch rider step 8
+PASS original room launch submitted Y 8
+PASS original room launch rider step 9
+PASS original room launch submitted Y 9
+PASS original room launch rider step 10
+PASS original room launch submitted Y 10
+PASS original room launch rider step 11
+PASS original room launch submitted Y 11
+PASS original room launch physical rise expiry descent
+TRAVEL departure-request tick=84 fixed=4.759998 p=(184.17, 140.36, 0.00) v=(-4.00, 15.20) carrier=(183.47, 138.94, 0.00) generated=1 canWave=True
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-travel-scan-d12-w-1
+System.TimeoutException: actual departure after original mushroom ride p=(191.49, 132.64, 0.00) c=(178.98, 135.41, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass28_0.<TravelMantisRiderLaunch>g__Until|4 (System.Func`1[TResult] condition, System.String label, System.Single seconds) [0x00094] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x0102e] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:96 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x01f25] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:137 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass211_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-travel-scan-d12-w-1 target=120 actualFPS=81.018 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-scan-d12-w8
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS original room launch rider step 0
+PASS original room launch submitted Y 0
+PASS original room launch rider step 1
+PASS original room launch submitted Y 1
+PASS original room launch rider step 2
+PASS original room launch submitted Y 2
+PASS original room launch rider step 3
+PASS original room launch submitted Y 3
+PASS original room launch rider step 4
+PASS original room launch submitted Y 4
+PASS original room launch rider step 5
+PASS original room launch submitted Y 5
+PASS original room launch rider step 6
+PASS original room launch submitted Y 6
+PASS original room launch rider step 7
+PASS original room launch submitted Y 7
+PASS original room launch rider step 8
+PASS original room launch submitted Y 8
+PASS original room launch rider step 9
+PASS original room launch submitted Y 9
+PASS original room launch rider step 10
+PASS original room launch submitted Y 10
+PASS original room launch rider step 11
+PASS original room launch submitted Y 11
+PASS original room launch physical rise expiry descent
+TRAVEL departure-request tick=83 fixed=21.419990 p=(184.18, 140.36, 0.00) v=(-4.00, 15.20) carrier=(183.47, 138.94, 0.00) generated=1 canWave=True
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-travel-scan-d12-w8
+System.TimeoutException: actual departure after original mushroom ride p=(191.49, 132.64, 0.00) c=(178.98, 135.41, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass28_0.<TravelMantisRiderLaunch>g__Until|4 (System.Func`1[TResult] condition, System.String label, System.Single seconds) [0x00094] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x0102e] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:96 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x01f25] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:137 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass211_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-travel-scan-d12-w8 target=120 actualFPS=109.330 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-scan-d12-w16
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS original room launch rider step 0
+PASS original room launch submitted Y 0
+PASS original room launch rider step 1
+PASS original room launch submitted Y 1
+PASS original room launch rider step 2
+PASS original room launch submitted Y 2
+PASS original room launch rider step 3
+PASS original room launch submitted Y 3
+PASS original room launch rider step 4
+PASS original room launch submitted Y 4
+PASS original room launch rider step 5
+PASS original room launch submitted Y 5
+PASS original room launch rider step 6
+PASS original room launch submitted Y 6
+PASS original room launch rider step 7
+PASS original room launch submitted Y 7
+PASS original room launch rider step 8
+PASS original room launch submitted Y 8
+PASS original room launch rider step 9
+PASS original room launch submitted Y 9
+PASS original room launch rider step 10
+PASS original room launch submitted Y 10
+PASS original room launch rider step 11
+PASS original room launch submitted Y 11
+PASS original room launch physical rise expiry descent
+TRAVEL departure-request tick=83 fixed=37.979990 p=(184.18, 140.36, 0.00) v=(-4.00, 15.20) carrier=(183.47, 138.94, 0.00) generated=1 canWave=True
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-travel-scan-d12-w16
+System.TimeoutException: actual departure after original mushroom ride p=(191.49, 132.64, 0.00) c=(178.98, 135.41, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass28_0.<TravelMantisRiderLaunch>g__Until|4 (System.Func`1[TResult] condition, System.String label, System.Single seconds) [0x00094] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x0102e] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:96 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x01f25] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:137 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass211_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-travel-scan-d12-w16 target=120 actualFPS=109.135 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-scan-d12-w24
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS original room launch rider step 0
+PASS original room launch submitted Y 0
+PASS original room launch rider step 1
+PASS original room launch submitted Y 1
+PASS original room launch rider step 2
+PASS original room launch submitted Y 2
+PASS original room launch rider step 3
+PASS original room launch submitted Y 3
+PASS original room launch rider step 4
+PASS original room launch submitted Y 4
+PASS original room launch rider step 5
+PASS original room launch submitted Y 5
+PASS original room launch rider step 6
+PASS original room launch submitted Y 6
+PASS original room launch rider step 7
+PASS original room launch submitted Y 7
+PASS original room launch rider step 8
+PASS original room launch submitted Y 8
+PASS original room launch rider step 9
+PASS original room launch submitted Y 9
+PASS original room launch rider step 10
+PASS original room launch submitted Y 10
+PASS original room launch rider step 11
+PASS original room launch submitted Y 11
+PASS original room launch physical rise expiry descent
+TRAVEL departure-request tick=84 fixed=54.539980 p=(184.18, 140.36, 0.00) v=(-4.00, 15.20) carrier=(183.47, 138.94, 0.00) generated=1 canWave=True
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-travel-scan-d12-w24
+System.TimeoutException: actual departure after original mushroom ride p=(191.49, 132.64, 0.00) c=(178.98, 135.41, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass28_0.<TravelMantisRiderLaunch>g__Until|4 (System.Func`1[TResult] condition, System.String label, System.Single seconds) [0x00094] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x0102e] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:96 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x01f25] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:137 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass211_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-travel-scan-d12-w24 target=120 actualFPS=108.965 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-scan-d20-w-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS original room launch rider step 0
+PASS original room launch submitted Y 0
+PASS original room launch rider step 1
+PASS original room launch submitted Y 1
+PASS original room launch rider step 2
+PASS original room launch submitted Y 2
+PASS original room launch rider step 3
+PASS original room launch submitted Y 3
+PASS original room launch rider step 4
+PASS original room launch submitted Y 4
+PASS original room launch rider step 5
+PASS original room launch submitted Y 5
+PASS original room launch rider step 6
+PASS original room launch submitted Y 6
+PASS original room launch rider step 7
+PASS original room launch submitted Y 7
+PASS original room launch rider step 8
+PASS original room launch submitted Y 8
+PASS original room launch rider step 9
+PASS original room launch submitted Y 9
+PASS original room launch rider step 10
+PASS original room launch submitted Y 10
+PASS original room launch rider step 11
+PASS original room launch submitted Y 11
+PASS original room launch rider step 12
+PASS original room launch submitted Y 12
+PASS original room launch rider step 13
+PASS original room launch submitted Y 13
+PASS original room launch rider step 14
+PASS original room launch submitted Y 14
+PASS original room launch rider step 15
+PASS original room launch submitted Y 15
+PASS original room launch rider step 16
+PASS original room launch submitted Y 16
+PASS original room launch rider step 17
+PASS original room launch submitted Y 17
+PASS original room launch rider step 18
+PASS original room launch submitted Y 18
+PASS original room launch rider step 19
+PASS original room launch submitted Y 19
+PASS original room launch physical rise expiry descent
+TRAVEL departure-request tick=91 fixed=71.239970 p=(183.54, 141.11, 0.00) v=(-4.00, -1.50) carrier=(182.83, 139.70, 0.00) generated=1 canWave=True
+SCAN departed tick=93 p=(183.48, 141.64, 0.00) v=(-1.40, 14.00) d=20 w=-1 lead=2
+SCAN outcome d=20 w=-1 lead=2 departureTick=93 actionTick=-1 maxY=145.072100 contactY=133.436300 generatedDelta=0 highContact=False
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-travel-scan-d20-w-1
+System.InvalidOperationException: scan original high wall contact (diagnostic, not exit)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x015df] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:113 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x01f25] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:137 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass211_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-travel-scan-d20-w-1 target=120 actualFPS=110.067 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-scan-d20-w8
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS original room launch rider step 0
+PASS original room launch submitted Y 0
+PASS original room launch rider step 1
+PASS original room launch submitted Y 1
+PASS original room launch rider step 2
+PASS original room launch submitted Y 2
+PASS original room launch rider step 3
+PASS original room launch submitted Y 3
+PASS original room launch rider step 4
+PASS original room launch submitted Y 4
+PASS original room launch rider step 5
+PASS original room launch submitted Y 5
+PASS original room launch rider step 6
+PASS original room launch submitted Y 6
+PASS original room launch rider step 7
+PASS original room launch submitted Y 7
+PASS original room launch rider step 8
+PASS original room launch submitted Y 8
+PASS original room launch rider step 9
+PASS original room launch submitted Y 9
+PASS original room launch rider step 10
+PASS original room launch submitted Y 10
+PASS original room launch rider step 11
+PASS original room launch submitted Y 11
+PASS original room launch rider step 12
+PASS original room launch submitted Y 12
+PASS original room launch rider step 13
+PASS original room launch submitted Y 13
+PASS original room launch rider step 14
+PASS original room launch submitted Y 14
+PASS original room launch rider step 15
+PASS original room launch submitted Y 15
+PASS original room launch rider step 16
+PASS original room launch submitted Y 16
+PASS original room launch rider step 17
+PASS original room launch submitted Y 17
+PASS original room launch rider step 18
+PASS original room launch submitted Y 18
+PASS original room launch rider step 19
+PASS original room launch submitted Y 19
+PASS original room launch physical rise expiry descent
+TRAVEL departure-request tick=92 fixed=83.299970 p=(182.70, 141.11, 0.00) v=(-4.00, -1.50) carrier=(182.83, 139.70, 0.00) generated=1 canWave=True
+SCAN departed tick=94 p=(182.64, 141.64, 0.00) v=(-1.40, 14.00) d=20 w=8 lead=2
+SCAN wave-request tick=102 p=(183.78, 143.74, 0.00) faceRight=False canWave=True
+SCAN action-start tick=103 p=(183.90, 143.87, 0.00) faceRight=False
+SCAN outcome d=20 w=8 lead=2 departureTick=94 actionTick=103 maxY=145.880100 contactY=-999.000000 generatedDelta=1 highContact=False
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-travel-scan-d20-w8
+System.InvalidOperationException: scan original high wall contact (diagnostic, not exit)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x015df] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:113 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x01f25] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:137 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass211_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-travel-scan-d20-w8 target=120 actualFPS=108.744 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-scan-d20-w16
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS original room launch rider step 0
+PASS original room launch submitted Y 0
+PASS original room launch rider step 1
+PASS original room launch submitted Y 1
+PASS original room launch rider step 2
+PASS original room launch submitted Y 2
+PASS original room launch rider step 3
+PASS original room launch submitted Y 3
+PASS original room launch rider step 4
+PASS original room launch submitted Y 4
+PASS original room launch rider step 5
+PASS original room launch submitted Y 5
+PASS original room launch rider step 6
+PASS original room launch submitted Y 6
+PASS original room launch rider step 7
+PASS original room launch submitted Y 7
+PASS original room launch rider step 8
+PASS original room launch submitted Y 8
+PASS original room launch rider step 9
+PASS original room launch submitted Y 9
+PASS original room launch rider step 10
+PASS original room launch submitted Y 10
+PASS original room launch rider step 11
+PASS original room launch submitted Y 11
+PASS original room launch rider step 12
+PASS original room launch submitted Y 12
+PASS original room launch rider step 13
+PASS original room launch submitted Y 13
+PASS original room launch rider step 14
+PASS original room launch submitted Y 14
+PASS original room launch rider step 15
+PASS original room launch submitted Y 15
+PASS original room launch rider step 16
+PASS original room launch submitted Y 16
+PASS original room launch rider step 17
+PASS original room launch submitted Y 17
+PASS original room launch rider step 18
+PASS original room launch submitted Y 18
+PASS original room launch rider step 19
+PASS original room launch submitted Y 19
+PASS original room launch physical rise expiry descent
+TRAVEL departure-request tick=92 fixed=95.259960 p=(183.54, 141.11, 0.00) v=(-4.00, -1.50) carrier=(182.83, 139.70, 0.00) generated=1 canWave=True
+SCAN departed tick=94 p=(183.48, 141.64, 0.00) v=(-1.40, 14.00) d=20 w=16 lead=2
+SCAN wave-request tick=110 p=(186.22, 145.00, 0.00) faceRight=False canWave=True
+SCAN action-start tick=111 p=(186.34, 145.00, 0.00) faceRight=False
+SCAN outcome d=20 w=16 lead=2 departureTick=94 actionTick=111 maxY=146.864100 contactY=-999.000000 generatedDelta=1 highContact=False
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-travel-scan-d20-w16
+System.InvalidOperationException: scan original high wall contact (diagnostic, not exit)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x015df] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:113 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x01f25] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:137 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass211_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-travel-scan-d20-w16 target=120 actualFPS=105.905 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-scan-d20-w24
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS original room launch rider step 0
+PASS original room launch submitted Y 0
+PASS original room launch rider step 1
+PASS original room launch submitted Y 1
+PASS original room launch rider step 2
+PASS original room launch submitted Y 2
+PASS original room launch rider step 3
+PASS original room launch submitted Y 3
+PASS original room launch rider step 4
+PASS original room launch submitted Y 4
+PASS original room launch rider step 5
+PASS original room launch submitted Y 5
+PASS original room launch rider step 6
+PASS original room launch submitted Y 6
+PASS original room launch rider step 7
+PASS original room launch submitted Y 7
+PASS original room launch rider step 8
+PASS original room launch submitted Y 8
+PASS original room launch rider step 9
+PASS original room launch submitted Y 9
+PASS original room launch rider step 10
+PASS original room launch submitted Y 10
+PASS original room launch rider step 11
+PASS original room launch submitted Y 11
+PASS original room launch rider step 12
+PASS original room launch submitted Y 12
+PASS original room launch rider step 13
+PASS original room launch submitted Y 13
+PASS original room launch rider step 14
+PASS original room launch submitted Y 14
+PASS original room launch rider step 15
+PASS original room launch submitted Y 15
+PASS original room launch rider step 16
+PASS original room launch submitted Y 16
+PASS original room launch rider step 17
+PASS original room launch submitted Y 17
+PASS original room launch rider step 18
+PASS original room launch submitted Y 18
+PASS original room launch rider step 19
+PASS original room launch submitted Y 19
+PASS original room launch physical rise expiry descent
+TRAVEL departure-request tick=92 fixed=107.220000 p=(183.47, 141.11, 0.00) v=(-4.00, -1.50) carrier=(182.83, 139.70, 0.00) generated=1 canWave=True
+SCAN departed tick=94 p=(183.41, 141.64, 0.00) v=(-1.40, 14.00) d=20 w=24 lead=2
+SCAN wave-request tick=118 p=(187.76, 143.54, 0.00) faceRight=False canWave=True
+SCAN action-start tick=120 p=(187.98, 142.78, 0.00) faceRight=False
+SCAN outcome d=20 w=24 lead=2 departureTick=94 actionTick=120 maxY=145.072100 contactY=143.076100 generatedDelta=1 highContact=True
+PASS scan original high wall contact (diagnostic, not exit)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-travel-scan-d20-w24
+PERF product-travel-scan-d20-w24 target=120 actualFPS=103.318 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-scan-d28-w-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS original room launch rider step 0
+PASS original room launch submitted Y 0
+PASS original room launch rider step 1
+PASS original room launch submitted Y 1
+PASS original room launch rider step 2
+PASS original room launch submitted Y 2
+PASS original room launch rider step 3
+PASS original room launch submitted Y 3
+PASS original room launch rider step 4
+PASS original room launch submitted Y 4
+PASS original room launch rider step 5
+PASS original room launch submitted Y 5
+PASS original room launch rider step 6
+PASS original room launch submitted Y 6
+PASS original room launch rider step 7
+PASS original room launch submitted Y 7
+PASS original room launch rider step 8
+PASS original room launch submitted Y 8
+PASS original room launch rider step 9
+PASS original room launch submitted Y 9
+PASS original room launch rider step 10
+PASS original room launch submitted Y 10
+PASS original room launch rider step 11
+PASS original room launch submitted Y 11
+PASS original room launch rider step 12
+PASS original room launch submitted Y 12
+PASS original room launch rider step 13
+PASS original room launch submitted Y 13
+PASS original room launch rider step 14
+PASS original room launch submitted Y 14
+PASS original room launch rider step 15
+PASS original room launch submitted Y 15
+PASS original room launch rider step 16
+PASS original room launch submitted Y 16
+PASS original room launch rider step 17
+PASS original room launch submitted Y 17
+PASS original room launch rider step 18
+PASS original room launch submitted Y 18
+PASS original room launch rider step 19
+PASS original room launch submitted Y 19
+PASS original room launch rider step 20
+PASS original room launch submitted Y 20
+PASS original room launch rider step 21
+PASS original room launch submitted Y 21
+PASS original room launch rider step 22
+PASS original room launch submitted Y 22
+PASS original room launch rider step 23
+PASS original room launch submitted Y 23
+PASS original room launch rider step 24
+PASS original room launch submitted Y 24
+PASS original room launch rider step 25
+PASS original room launch submitted Y 25
+PASS original room launch rider step 26
+PASS original room launch submitted Y 26
+PASS original room launch rider step 27
+PASS original room launch submitted Y 27
+PASS original room launch physical rise expiry descent
+TRAVEL departure-request tick=99 fixed=117.600000 p=(182.90, 140.87, 0.00) v=(-4.00, -1.50) carrier=(182.19, 139.46, 0.00) generated=1 canWave=True
+SCAN departed tick=101 p=(182.84, 141.40, 0.00) v=(-1.40, 14.00) d=28 w=-1 lead=2
+SCAN outcome d=28 w=-1 lead=2 departureTick=101 actionTick=-1 maxY=144.832100 contactY=133.596300 generatedDelta=0 highContact=False
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-travel-scan-d28-w-1
+System.InvalidOperationException: scan original high wall contact (diagnostic, not exit)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x015df] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:113 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x01f25] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:137 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass211_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-travel-scan-d28-w-1 target=120 actualFPS=93.235 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-scan-d28-w8
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS original room launch rider step 0
+PASS original room launch submitted Y 0
+PASS original room launch rider step 1
+PASS original room launch submitted Y 1
+PASS original room launch rider step 2
+PASS original room launch submitted Y 2
+PASS original room launch rider step 3
+PASS original room launch submitted Y 3
+PASS original room launch rider step 4
+PASS original room launch submitted Y 4
+PASS original room launch rider step 5
+PASS original room launch submitted Y 5
+PASS original room launch rider step 6
+PASS original room launch submitted Y 6
+PASS original room launch rider step 7
+PASS original room launch submitted Y 7
+PASS original room launch rider step 8
+PASS original room launch submitted Y 8
+PASS original room launch rider step 9
+PASS original room launch submitted Y 9
+PASS original room launch rider step 10
+PASS original room launch submitted Y 10
+PASS original room launch rider step 11
+PASS original room launch submitted Y 11
+PASS original room launch rider step 12
+PASS original room launch submitted Y 12
+PASS original room launch rider step 13
+PASS original room launch submitted Y 13
+PASS original room launch rider step 14
+PASS original room launch submitted Y 14
+PASS original room launch rider step 15
+PASS original room launch submitted Y 15
+PASS original room launch rider step 16
+PASS original room launch submitted Y 16
+PASS original room launch rider step 17
+PASS original room launch submitted Y 17
+PASS original room launch rider step 18
+PASS original room launch submitted Y 18
+PASS original room launch rider step 19
+PASS original room launch submitted Y 19
+PASS original room launch rider step 20
+PASS original room launch submitted Y 20
+PASS original room launch rider step 21
+PASS original room launch submitted Y 21
+PASS original room launch rider step 22
+PASS original room launch submitted Y 22
+PASS original room launch rider step 23
+PASS original room launch submitted Y 23
+PASS original room launch rider step 24
+PASS original room launch submitted Y 24
+PASS original room launch rider step 25
+PASS original room launch submitted Y 25
+PASS original room launch rider step 26
+PASS original room launch submitted Y 26
+PASS original room launch rider step 27
+PASS original room launch submitted Y 27
+PASS original room launch physical rise expiry descent
+TRAVEL departure-request tick=99 fixed=129.700000 p=(182.90, 140.87, 0.00) v=(-4.00, -1.50) carrier=(182.19, 139.46, 0.00) generated=1 canWave=True
+SCAN departed tick=101 p=(182.84, 141.40, 0.00) v=(-1.40, 14.00) d=28 w=8 lead=2
+SCAN wave-request tick=109 p=(183.98, 143.50, 0.00) faceRight=False canWave=True
+SCAN action-start tick=110 p=(184.10, 143.63, 0.00) faceRight=False
+SCAN outcome d=28 w=8 lead=2 departureTick=101 actionTick=110 maxY=145.640100 contactY=-999.000000 generatedDelta=1 highContact=False
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-travel-scan-d28-w8
+System.InvalidOperationException: scan original high wall contact (diagnostic, not exit)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x015df] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:113 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x01f25] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:137 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass211_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-travel-scan-d28-w8 target=120 actualFPS=103.487 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-scan-d28-w16
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS original room launch rider step 0
+PASS original room launch submitted Y 0
+PASS original room launch rider step 1
+PASS original room launch submitted Y 1
+PASS original room launch rider step 2
+PASS original room launch submitted Y 2
+PASS original room launch rider step 3
+PASS original room launch submitted Y 3
+PASS original room launch rider step 4
+PASS original room launch submitted Y 4
+PASS original room launch rider step 5
+PASS original room launch submitted Y 5
+PASS original room launch rider step 6
+PASS original room launch submitted Y 6
+PASS original room launch rider step 7
+PASS original room launch submitted Y 7
+PASS original room launch rider step 8
+PASS original room launch submitted Y 8
+PASS original room launch rider step 9
+PASS original room launch submitted Y 9
+PASS original room launch rider step 10
+PASS original room launch submitted Y 10
+PASS original room launch rider step 11
+PASS original room launch submitted Y 11
+PASS original room launch rider step 12
+PASS original room launch submitted Y 12
+PASS original room launch rider step 13
+PASS original room launch submitted Y 13
+PASS original room launch rider step 14
+PASS original room launch submitted Y 14
+PASS original room launch rider step 15
+PASS original room launch submitted Y 15
+PASS original room launch rider step 16
+PASS original room launch submitted Y 16
+PASS original room launch rider step 17
+PASS original room launch submitted Y 17
+PASS original room launch rider step 18
+PASS original room launch submitted Y 18
+PASS original room launch rider step 19
+PASS original room launch submitted Y 19
+PASS original room launch rider step 20
+PASS original room launch submitted Y 20
+PASS original room launch rider step 21
+PASS original room launch submitted Y 21
+PASS original room launch rider step 22
+PASS original room launch submitted Y 22
+PASS original room launch rider step 23
+PASS original room launch submitted Y 23
+PASS original room launch rider step 24
+PASS original room launch submitted Y 24
+PASS original room launch rider step 25
+PASS original room launch submitted Y 25
+PASS original room launch rider step 26
+PASS original room launch submitted Y 26
+PASS original room launch rider step 27
+PASS original room launch submitted Y 27
+PASS original room launch physical rise expiry descent
+TRAVEL departure-request tick=99 fixed=141.879900 p=(182.90, 140.87, 0.00) v=(-4.00, -1.50) carrier=(182.19, 139.46, 0.00) generated=1 canWave=True
+SCAN departed tick=101 p=(182.84, 141.40, 0.00) v=(-1.40, 14.00) d=28 w=16 lead=2
+SCAN wave-request tick=117 p=(185.58, 144.76, 0.00) faceRight=False canWave=True
+SCAN action-start tick=118 p=(185.70, 144.76, 0.00) faceRight=False
+SCAN outcome d=28 w=16 lead=2 departureTick=101 actionTick=118 maxY=146.640100 contactY=-999.000000 generatedDelta=1 highContact=False
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-travel-scan-d28-w16
+System.InvalidOperationException: scan original high wall contact (diagnostic, not exit)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x015df] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:113 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead) [0x01f25] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:137 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass211_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-travel-scan-d28-w16 target=120 actualFPS=108.115 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-scan-d28-w24
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS original room launch rider step 0
+PASS original room launch submitted Y 0
+PASS original room launch rider step 1
+PASS original room launch submitted Y 1
+PASS original room launch rider step 2
+PASS original room launch submitted Y 2
+PASS original room launch rider step 3
+PASS original room launch submitted Y 3
+PASS original room launch rider step 4
+PASS original room launch submitted Y 4
+PASS original room launch rider step 5
+PASS original room launch submitted Y 5
+PASS original room launch rider step 6
+PASS original room launch submitted Y 6
+PASS original room launch rider step 7
+PASS original room launch submitted Y 7
+PASS original room launch rider step 8
+PASS original room launch submitted Y 8
+PASS original room launch rider step 9
+PASS original room launch submitted Y 9
+PASS original room launch rider step 10
+PASS original room launch submitted Y 10
+PASS original room launch rider step 11
+PASS original room launch submitted Y 11
+PASS original room launch rider step 12
+PASS original room launch submitted Y 12
+PASS original room launch rider step 13
+PASS original room launch submitted Y 13
+PASS original room launch rider step 14
+PASS original room launch submitted Y 14
+PASS original room launch rider step 15
+PASS original room launch submitted Y 15
+PASS original room launch rider step 16
+PASS original room launch submitted Y 16
+PASS original room launch rider step 17
+PASS original room launch submitted Y 17
+PASS original room launch rider step 18
+PASS original room launch submitted Y 18
+PASS original room launch rider step 19
+PASS original room launch submitted Y 19
+PASS original room launch rider step 20
+PASS original room launch submitted Y 20
+PASS original room launch rider step 21
+PASS original room launch submitted Y 21
+PASS original room launch rider step 22
+PASS original room launch submitted Y 22
+PASS original room launch rider step 23
+PASS original room launch submitted Y 23
+PASS original room launch rider step 24
+PASS original room launch submitted Y 24
+PASS original room launch rider step 25
+PASS original room launch submitted Y 25
+PASS original room launch rider step 26
+PASS original room launch submitted Y 26
+PASS original room launch rider step 27
+PASS original room launch submitted Y 27
+PASS original room launch physical rise expiry descent
+TRAVEL departure-request tick=99 fixed=153.999900 p=(182.82, 140.87, 0.00) v=(-4.00, -1.50) carrier=(182.03, 139.46, 0.00) generated=1 canWave=True
+SCAN departed tick=101 p=(182.76, 141.40, 0.00) v=(-1.40, 14.00) d=28 w=24 lead=2
+SCAN wave-request tick=125 p=(187.11, 143.30, 0.00) faceRight=False canWave=True
+SCAN action-start tick=126 p=(187.23, 142.98, 0.00) faceRight=False
+SCAN outcome d=28 w=24 lead=2 departureTick=101 actionTick=126 maxY=144.832100 contactY=142.836100 generatedDelta=1 highContact=True
+PASS scan original high wall contact (diagnostic, not exit)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-travel-scan-d28-w24
+PERF product-travel-scan-d28-w24 target=120 actualFPS=110.359 fixedDelta=0.01999999 input=synthetic-keyboard

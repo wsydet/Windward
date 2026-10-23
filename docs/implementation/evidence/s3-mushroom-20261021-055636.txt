@@ -1,0 +1,82 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-checkpoint-roundtrip; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-checkpoint-roundtrip
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original checkpoint settles on generated one-way support
+OBS ascent checkpoint jump contacts right original wall pos=(229.44, 124.51, 0.00)
+OBS ascent checkpoint first wall jump pos=(229.44, 124.39, 0.00)
+OBS ascent checkpoint wall jump apex pos=(229.49, 127.88, 0.00)
+OBS ascent checkpoint air wave direction locked left pos=(229.49, 127.88, 0.00)
+OBS ascent wave finishes against original wall pos=(229.49, 129.59, 0.00)
+OBS ascent second real wall jump uses diagonal branch pos=(229.19, 129.47, 0.00)
+OBS ascent reach first upper original ledge pos=(225.95, 130.87, 0.00)
+OBS ascent checkpoint diagonal jump lands on left original ledge pos=(218.97, 127.64, 0.00)
+PASS left original ledge support verified
+OBS ascent clear left ledge overhang pos=(220.66, 127.63, 0.00)
+OBS ascent jump clear of overhang before reversing pos=(221.26, 129.31, 0.00)
+OBS ascent contact left tall ledge pos=(220.52, 131.50, 0.00)
+OBS ascent left ledge vertical wall jump pos=(220.52, 131.38, 0.00)
+OBS ascent above left ledge top pos=(220.44, 134.83, 0.00)
+OBS ascent over left ledge pos=(218.85, 134.64, 0.00)
+OBS ascent left ledge landing pos=(218.85, 134.64, 0.00)
+OBS ascent jump toward narrow step pos=(215.65, 138.56, 0.00)
+OBS ascent narrow step landing pos=(214.34, 137.64, 0.00)
+OBS ascent narrow step right edge pos=(216.54, 137.64, 0.00)
+OBS ascent clear upper hanging ledge side pos=(219.73, 140.62, 0.00)
+OBS ascent hanging ledge approach wave left pos=(220.19, 140.57, 0.00)
+OBS ascent upper hanging ledge wall contact pos=(219.52, 143.00, 0.00)
+OBS ascent upper hanging ledge wall jump pos=(219.52, 143.28, 0.00)
+OBS ascent above hanging ledge pos=(219.52, 145.80, 0.00)
+OBS ascent over hanging ledge pos=(218.44, 146.78, 0.00)
+OBS ascent hanging ledge landing pos=(217.44, 145.64, 0.00)
+OBS ascent hanging ledge edge before flower jump pos=(218.62, 145.64, 0.00)
+OBS ascent approach original central flower pos=(224.42, 147.15, 0.00)
+OBS ascent original flower launches checkpoint route pos=(225.06, 145.15, 0.00)
+OBS ascent cross flower corridor toward first collapse pos=(231.02, 145.82, 0.00)
+OBS ascent stand lower collapse pos=(231.34, 145.64, 0.00)
+OBS ascent jump onto restored one-way ledge pos=(236.32, 149.10, 0.00)
+OBS ascent first one-way landing pos=(237.01, 147.64, 0.00)
+OBS ascent cross lower opening toward adjacent step pos=(247.23, 147.64, 0.00)
+OBS ascent jump onto adjacent lower step pos=(249.75, 150.12, 0.00)
+OBS ascent adjacent lower step landing pos=(250.43, 148.64, 0.00)
+OBS ascent clear adjacent upper overhang pos=(251.65, 148.64, 0.00)
+OBS ascent rise outside adjacent wall pos=(252.25, 149.48, 0.00)
+OBS ascent adjacent upper wall contact pos=(251.52, 152.29, 0.00)
+OBS ascent adjacent upper wall jump pos=(251.52, 152.27, 0.00)
+OBS ascent over adjacent upper ledge pos=(250.22, 155.64, 0.00)
+OBS ascent adjacent upper ledge landing pos=(250.22, 155.64, 0.00)
+OBS ascent jump onto adjacent high step pos=(246.62, 159.63, 0.00)
+OBS ascent adjacent high step landing pos=(246.52, 158.64, 0.00)
+OBS ascent return through Crossroad upper side opening pos=(240.65, 160.64, 0.00)
+OBS ascent upper opening landing pos=(240.65, 160.64, 0.00)
+OBS ascent hop onto upper shaft lip pos=(239.05, 162.12, 0.00)
+OBS ascent upper ledge landing pos=(238.61, 161.64, 0.00)
+OBS ascent enter upper shaft pos=(237.64, 161.64, 0.00)
+OBS ascent reverse ascent reaches second collapse pos=(237.00, 159.64, 0.00)
+OBS ascent roundtrip upper platform collapses pos=(237.00, 159.63, 0.00)
+OBS ascent roundtrip descend toward recovered lower platform pos=(232.25, 150.48, 0.00)
+OBS ascent roundtrip lower platform accepts second standing pos=(231.52, 145.64, 0.00)
+OBS ascent roundtrip jump back onto one-way ledge pos=(236.36, 148.62, 0.00)
+OBS ascent roundtrip supported on restored one-way geometry pos=(236.90, 147.64, 0.00)
+OBS ascent roundtrip crosses original exit pos=(245.03, 147.64, 0.00)
+OBS ascent roundtrip stops on adjacent original terrain pos=(245.49, 147.64, 0.00)
+PASS roundtrip final original exit landing height
+OBS ascent roundtrip both platforms recover pos=(245.49, 147.64, 0.00)
+PASS roundtrip lower platform exactly two audible collapse events
+PASS roundtrip upper platform exactly one audible collapse event
+OBS original checkpoint -> lower collapse -> adjacent original ledges -> upper collapse -> lower collapse -> original lower exit; no midroute placement, no S4 revival or P01/P04 carrier signoff
+OBS ascent targetFPS=120 actualFPS=112.397 fixedDt=0.0200000; keyboard only no midroute placement
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-checkpoint-roundtrip
+RESULT selected passed=1 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

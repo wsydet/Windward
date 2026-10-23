@@ -1,0 +1,49 @@
+FAILED System.InvalidOperationException: selected product carrier cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyProductCarriers (System.String filter) [0x00899] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:66 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3CarrierProbes (System.String filter) [0x00072] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3CarrierProbes.cs:27 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0021b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:64 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:135 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-wave-Cloud,product-onward-; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-wave-Cloud
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+REAL WAVE original room Cloud diagnostic ledge (148.60, 31.65); no injected wind, no motor placement, no direct wave invocation
+PASS actual keyboard wave creates sole source field
+PASS actual self wind drives original carrier right
+ROUTE original right wall jump (152.49, 34.83, 0.00)
+ROUTE original right wall jump (152.49, 35.45, 0.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-wave-Cloud
+System.TimeoutException: real wave carrier boarding Cloud p=(167.47, -131.74, 0.00) c=(167.42, 32.42, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductWaveRoute (Game.WindwardPlayer.WindwardCarrierKind kind, System.Boolean onward) [0x00880] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierWaveRoutes.cs:40 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductWaveRoute (Game.WindwardPlayer.WindwardCarrierKind kind, System.Boolean onward) [0x00d02] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierWaveRoutes.cs:48 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass190_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-wave-Cloud target=120 actualFPS=84.334 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-onward-Mantis
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+REAL WAVE original room Mantis diagnostic ledge (62.00, 53.65); no injected wind, no motor placement, no direct wave invocation
+PASS actual keyboard wave creates sole source field
+PASS actual self wind drives original carrier right
+PASS same-session real wave to carrier keyboard boarding
+PASS original carrier displacement after actual player wave
+PASS same-session wave boarding departure original adjacent terrain landing
+Local continuous wave-to-board segment only; full original exit still pending
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-onward-Mantis
+PERF product-onward-Mantis target=120 actualFPS=97.547 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=1 failed=1
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

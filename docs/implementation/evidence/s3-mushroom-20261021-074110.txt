@@ -1,0 +1,16 @@
+FAILED System.InvalidOperationException: selected mushroom player-trigger cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3Mushrooms (System.String filter) [0x02ed9] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:193 
+  at Cysharp.Threading.Tasks.UniTask+ExceptionResultSource.GetResult (System.Int16 token) [0x00015] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\UniTask.Factory.cs:326 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0016f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:62 
+  at Cysharp.Threading.Tasks.UniTask+ExceptionResultSource.GetResult (System.Int16 token) [0x00015] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\UniTask.Factory.cs:326 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:135 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-flying-local; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+RESULT selected passed=0 failed=0
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

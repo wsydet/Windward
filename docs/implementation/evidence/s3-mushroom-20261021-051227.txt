@@ -1,0 +1,21 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-original-room-layers; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-original-room-layers
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS player terrain collision pair remains enabled
+PASS source platform recovers at unchanged position
+OBS original Crossroad first collapse platform; player layer8 terrain0; matrix unchanged; diagnostic motor placements and diagnostic terrain; no full route or carrier signoff
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-original-room-layers
+RESULT selected passed=1 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

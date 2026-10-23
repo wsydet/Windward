@@ -1,0 +1,96 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=s3-carrier:rider-; fixedStep=0.01999999
+Carrier contract diagnostics; Ember0.20.4/template0.9.0; real Unity Play physics; no production wiring
+S2 listening pending; controller deferred; frozen Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+CASE BEGIN rider--1-False
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS rider--1-False accepted
+PASS rider--1-False rose then completed
+PASS rider--1-False final carrier Y zero
+OBS rider--1-False samples=22 firstZero=0.22000 sameStepYMismatch=1 actualFPS=106.34 fixedDt=0.02000 targetFPS=120
+REPRODUCED GAP P04 rider--1-False: carrier final Y differs from player's same-step observed support Y
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS rider--1-False
+CASE BEGIN rider--1-True
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS rider--1-True accepted
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True actual rider below ceiling
+PASS rider--1-True rose then completed
+PASS rider--1-True final carrier Y zero
+PASS rider--1-True actual rider headroom constrained before expiry
+OBS rider--1-True samples=22 firstZero=0.08000 sameStepYMismatch=0 actualFPS=112.21 fixedDt=0.02000 targetFPS=120
+OBS rider--1-True current-step final Y agrees with rider support; this case only
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS rider--1-True
+CASE BEGIN rider-1-False
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS rider-1-False accepted
+PASS rider-1-False rose then completed
+PASS rider-1-False final carrier Y zero
+OBS rider-1-False samples=21 firstZero=0.22000 sameStepYMismatch=1 actualFPS=109.79 fixedDt=0.02000 targetFPS=120
+REPRODUCED GAP P04 rider-1-False: carrier final Y differs from player's same-step observed support Y
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS rider-1-False
+CASE BEGIN rider-1-True
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS rider-1-True accepted
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True actual rider below ceiling
+PASS rider-1-True rose then completed
+PASS rider-1-True final carrier Y zero
+PASS rider-1-True actual rider headroom constrained before expiry
+OBS rider-1-True samples=21 firstZero=0.08000 sameStepYMismatch=0 actualFPS=106.80 fixedDt=0.02000 targetFPS=120
+OBS rider-1-True current-step final Y agrees with rider support; this case only
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS rider-1-True

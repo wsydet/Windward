@@ -1,0 +1,138 @@
+FAILED System.InvalidOperationException: selected mushroom player-trigger cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3Mushrooms (System.String filter) [0x02266] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:171 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0016f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:135 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:dandelion-side-instance-283921825,dandelion-side-instance-516585867,dandelion-side-instance-2032080436,dandelion-side-instance-1286459600,dandelion-side-instance-313498079,dandelion-side-instance-584422933,dandelion-side-instance-1070059494,dandelion-side-instance-645529785; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN dandelion-side-instance-283921825
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS side entry-ready target=283921825 position=(258.49, 116.64, 0.00) spawn=(258.50, 130.75)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL dandelion-side-instance-283921825
+System.TimeoutException: side approach real collision
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x0034b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:36 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x006c6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:48 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass145_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN dandelion-side-instance-516585867
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS side entry-ready target=516585867 position=(274.50, -56.43, 0.00) spawn=(274.50, 120.75)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL dandelion-side-instance-516585867
+System.TimeoutException: side approach real collision
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x0034b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:36 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x006c6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:48 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass145_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN dandelion-side-instance-2032080436
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS side entry-ready target=2032080436 position=(274.49, -58.04, 0.00) spawn=(274.50, 123.25)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL dandelion-side-instance-2032080436
+System.TimeoutException: side approach real collision
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x0034b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:36 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x006c6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:48 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass145_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN dandelion-side-instance-1286459600
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS side entry-ready target=1286459600 position=(269.00, 178.64, 0.00) spawn=(269.00, 183.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL dandelion-side-instance-1286459600
+System.TimeoutException: side approach real collision
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x0034b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:36 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x006c6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:48 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass145_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN dandelion-side-instance-313498079
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS side entry-ready target=313498079 position=(208.49, 81.64, 0.00) spawn=(206.00, 83.75)
+OBS side target=forest/313498079/dandelion-5119023265160500952 accepted=forest/1332977773/dandelion-5119023265160500952 spawn=(206.00, 83.75) contact=(206.22, 78.64, 0.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL dandelion-side-instance-313498079
+System.InvalidOperationException: specific original side-entry source 313498079
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x00432] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:38 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x006c6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:48 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass145_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN dandelion-side-instance-584422933
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS side entry-ready target=584422933 position=(201.50, 78.64, 0.00) spawn=(201.50, 83.00)
+OBS side target=forest/584422933/dandelion-5119023265160500952 accepted=forest/1070059494/dandelion-5119023265160500952 spawn=(201.50, 83.00) contact=(202.38, 78.64, 0.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL dandelion-side-instance-584422933
+System.InvalidOperationException: specific original side-entry source 584422933
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x00432] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:38 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x006c6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:48 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass145_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN dandelion-side-instance-1070059494
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS side entry-ready target=1070059494 position=(199.52, 78.64, 0.00) spawn=(202.00, 81.25)
+OBS side target=forest/1070059494/dandelion-5119023265160500952 accepted=forest/1070059494/dandelion-5119023265160500952 spawn=(202.00, 81.25) contact=(202.40, 78.64, 0.00)
+PASS specific original side-entry source 1070059494
+PASS side entry has real upward velocity
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL dandelion-side-instance-1070059494
+System.InvalidOperationException: one real source launch and presentation
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x0057f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x006c6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:48 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass145_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN dandelion-side-instance-645529785
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS side entry-ready target=645529785 position=(185.50, 154.64, 0.00) spawn=(185.50, 159.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL dandelion-side-instance-645529785
+System.TimeoutException: side approach real collision
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x0034b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:36 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionSideEntry (System.String spec) [0x006c6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:48 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass145_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+RESULT selected passed=0 failed=8
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

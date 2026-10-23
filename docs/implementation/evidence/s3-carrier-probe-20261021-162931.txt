@@ -1,0 +1,377 @@
+DIAGNOSTIC COMPLETE; inspect carrier gaps; no S3 signoff
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=s3-carrier:accept-edge-; fixedStep=0.01999999
+BEHAVIOR ACCEPTANCE Ember0.21.1 / platformer-2d0.11.0; sole PlayerModule; synthetic keyboard; no manual physics; no S3 signoff
+CASE BEGIN accept-edge-expiry-roof--1-StopVertical
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS P04 accepted original timing and Y20
+PASS P04 support source retained step 1
+PASS P04 same-step allowed/support/command Y step 1
+PASS P04 horizontal composed once step 1
+PASS P04 support source retained step 2
+PASS P04 same-step allowed/support/command Y step 2
+PASS P04 horizontal composed once step 2
+PASS P04 support source retained step 3
+PASS P04 same-step allowed/support/command Y step 3
+PASS P04 horizontal composed once step 3
+PASS P04 support source retained step 4
+PASS P04 same-step allowed/support/command Y step 4
+PASS P04 horizontal composed once step 4
+PASS P04 support source retained step 5
+PASS P04 same-step allowed/support/command Y step 5
+PASS P04 horizontal composed once step 5
+PASS P04 support source retained step 6
+PASS P04 same-step allowed/support/command Y step 6
+PASS P04 horizontal composed once step 6
+PASS P04 support source retained step 7
+PASS P04 same-step allowed/support/command Y step 7
+PASS P04 horizontal composed once step 7
+PASS P04 support source retained step 8
+PASS P04 same-step allowed/support/command Y step 8
+PASS P04 horizontal composed once step 8
+PASS P04 support source retained step 9
+PASS P04 same-step allowed/support/command Y step 9
+PASS P04 horizontal composed once step 9
+PASS P04 support source retained step 10
+PASS P04 same-step allowed/support/command Y step 10
+PASS P04 horizontal composed once step 10
+P04 roof introduced in host -1000 at step11 accept-edge-expiry-roof--1-StopVertical
+PASS P04 support source retained step 11
+PASS P04 same-step allowed/support/command Y step 11
+PASS P04 horizontal composed once step 11
+PASS P04 rider headroom
+PASS P04 exact step11 expiry expected 0
+P04 STEP11 accept-edge-expiry-roof--1-StopVertical allowed=0 support=0 command=0
+PASS P04 support source retained step 12
+PASS P04 same-step allowed/support/command Y step 12
+PASS P04 horizontal composed once step 12
+PASS P04 rider headroom
+PASS P04 support source retained step 13
+PASS P04 same-step allowed/support/command Y step 13
+PASS P04 horizontal composed once step 13
+PASS P04 rider headroom
+PASS P04 support source retained step 14
+PASS P04 same-step allowed/support/command Y step 14
+PASS P04 horizontal composed once step 14
+PASS P04 rider headroom
+PASS P04 support source retained step 15
+PASS P04 same-step allowed/support/command Y step 15
+PASS P04 horizontal composed once step 15
+PASS P04 rider headroom
+PASS P04 support source retained step 16
+PASS P04 same-step allowed/support/command Y step 16
+PASS P04 horizontal composed once step 16
+PASS P04 rider headroom
+PASS P04 support source retained step 17
+PASS P04 same-step allowed/support/command Y step 17
+PASS P04 horizontal composed once step 17
+PASS P04 rider headroom
+PASS P04 support source retained step 18
+PASS P04 same-step allowed/support/command Y step 18
+PASS P04 horizontal composed once step 18
+PASS P04 rider headroom
+PASS P04 support source retained step 19
+PASS P04 same-step allowed/support/command Y step 19
+PASS P04 horizontal composed once step 19
+PASS P04 rider headroom
+PASS P04 support source retained step 20
+PASS P04 same-step allowed/support/command Y step 20
+PASS P04 horizontal composed once step 20
+PASS P04 rider headroom
+PASS P04 support source retained step 21
+PASS P04 same-step allowed/support/command Y step 21
+PASS P04 horizontal composed once step 21
+PASS P04 rider headroom
+PASS P04 support source retained step 22
+PASS P04 same-step allowed/support/command Y step 22
+PASS P04 horizontal composed once step 22
+PASS P04 rider headroom
+PASS P04 captured all22 steps including expiry step11
+PASS P04 expiry and headroom first stop occur same step11
+P04 accept-edge-expiry-roof--1-StopVertical samples=22 actualFPS=113.893 targetFPS=120 fixedDt=0.01999999 uniqueDriver=PlayerModule
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS accept-edge-expiry-roof--1-StopVertical
+CASE BEGIN accept-edge-expiry-roof--1-ContinueVelocity
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS P04 accepted original timing and Y20
+PASS P04 support source retained step 1
+PASS P04 same-step allowed/support/command Y step 1
+PASS P04 horizontal composed once step 1
+PASS P04 support source retained step 2
+PASS P04 same-step allowed/support/command Y step 2
+PASS P04 horizontal composed once step 2
+PASS P04 support source retained step 3
+PASS P04 same-step allowed/support/command Y step 3
+PASS P04 horizontal composed once step 3
+PASS P04 support source retained step 4
+PASS P04 same-step allowed/support/command Y step 4
+PASS P04 horizontal composed once step 4
+PASS P04 support source retained step 5
+PASS P04 same-step allowed/support/command Y step 5
+PASS P04 horizontal composed once step 5
+PASS P04 support source retained step 6
+PASS P04 same-step allowed/support/command Y step 6
+PASS P04 horizontal composed once step 6
+PASS P04 support source retained step 7
+PASS P04 same-step allowed/support/command Y step 7
+PASS P04 horizontal composed once step 7
+PASS P04 support source retained step 8
+PASS P04 same-step allowed/support/command Y step 8
+PASS P04 horizontal composed once step 8
+PASS P04 support source retained step 9
+PASS P04 same-step allowed/support/command Y step 9
+PASS P04 horizontal composed once step 9
+PASS P04 support source retained step 10
+PASS P04 same-step allowed/support/command Y step 10
+PASS P04 horizontal composed once step 10
+P04 roof introduced in host -1000 at step11 accept-edge-expiry-roof--1-ContinueVelocity
+PASS P04 support source retained step 11
+PASS P04 same-step allowed/support/command Y step 11
+PASS P04 horizontal composed once step 11
+PASS P04 rider headroom
+PASS P04 exact step11 expiry expected 0
+P04 STEP11 accept-edge-expiry-roof--1-ContinueVelocity allowed=0 support=0 command=0
+PASS P04 support source retained step 12
+PASS P04 same-step allowed/support/command Y step 12
+PASS P04 horizontal composed once step 12
+PASS P04 rider headroom
+PASS P04 support source retained step 13
+PASS P04 same-step allowed/support/command Y step 13
+PASS P04 horizontal composed once step 13
+PASS P04 rider headroom
+PASS P04 support source retained step 14
+PASS P04 same-step allowed/support/command Y step 14
+PASS P04 horizontal composed once step 14
+PASS P04 rider headroom
+PASS P04 support source retained step 15
+PASS P04 same-step allowed/support/command Y step 15
+PASS P04 horizontal composed once step 15
+PASS P04 rider headroom
+PASS P04 support source retained step 16
+PASS P04 same-step allowed/support/command Y step 16
+PASS P04 horizontal composed once step 16
+PASS P04 rider headroom
+PASS P04 support source retained step 17
+PASS P04 same-step allowed/support/command Y step 17
+PASS P04 horizontal composed once step 17
+PASS P04 rider headroom
+PASS P04 support source retained step 18
+PASS P04 same-step allowed/support/command Y step 18
+PASS P04 horizontal composed once step 18
+PASS P04 rider headroom
+PASS P04 support source retained step 19
+PASS P04 same-step allowed/support/command Y step 19
+PASS P04 horizontal composed once step 19
+PASS P04 rider headroom
+PASS P04 support source retained step 20
+PASS P04 same-step allowed/support/command Y step 20
+PASS P04 horizontal composed once step 20
+PASS P04 rider headroom
+PASS P04 support source retained step 21
+PASS P04 same-step allowed/support/command Y step 21
+PASS P04 horizontal composed once step 21
+PASS P04 rider headroom
+PASS P04 support source retained step 22
+PASS P04 same-step allowed/support/command Y step 22
+PASS P04 horizontal composed once step 22
+PASS P04 rider headroom
+PASS P04 captured all22 steps including expiry step11
+PASS P04 expiry and headroom first stop occur same step11
+P04 accept-edge-expiry-roof--1-ContinueVelocity samples=22 actualFPS=113.419 targetFPS=120 fixedDt=0.01999999 uniqueDriver=PlayerModule
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS accept-edge-expiry-roof--1-ContinueVelocity
+CASE BEGIN accept-edge-expiry-roof-1-StopVertical
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS P04 accepted original timing and Y20
+PASS P04 support source retained step 1
+PASS P04 same-step allowed/support/command Y step 1
+PASS P04 horizontal composed once step 1
+PASS P04 support source retained step 2
+PASS P04 same-step allowed/support/command Y step 2
+PASS P04 horizontal composed once step 2
+PASS P04 support source retained step 3
+PASS P04 same-step allowed/support/command Y step 3
+PASS P04 horizontal composed once step 3
+PASS P04 support source retained step 4
+PASS P04 same-step allowed/support/command Y step 4
+PASS P04 horizontal composed once step 4
+PASS P04 support source retained step 5
+PASS P04 same-step allowed/support/command Y step 5
+PASS P04 horizontal composed once step 5
+PASS P04 support source retained step 6
+PASS P04 same-step allowed/support/command Y step 6
+PASS P04 horizontal composed once step 6
+PASS P04 support source retained step 7
+PASS P04 same-step allowed/support/command Y step 7
+PASS P04 horizontal composed once step 7
+PASS P04 support source retained step 8
+PASS P04 same-step allowed/support/command Y step 8
+PASS P04 horizontal composed once step 8
+PASS P04 support source retained step 9
+PASS P04 same-step allowed/support/command Y step 9
+PASS P04 horizontal composed once step 9
+PASS P04 support source retained step 10
+PASS P04 same-step allowed/support/command Y step 10
+PASS P04 horizontal composed once step 10
+P04 roof introduced in host -1000 at step11 accept-edge-expiry-roof-1-StopVertical
+PASS P04 support source retained step 11
+PASS P04 same-step allowed/support/command Y step 11
+PASS P04 horizontal composed once step 11
+PASS P04 rider headroom
+PASS P04 exact step11 expiry expected 0
+P04 STEP11 accept-edge-expiry-roof-1-StopVertical allowed=0 support=0 command=0
+PASS P04 support source retained step 12
+PASS P04 same-step allowed/support/command Y step 12
+PASS P04 horizontal composed once step 12
+PASS P04 rider headroom
+PASS P04 support source retained step 13
+PASS P04 same-step allowed/support/command Y step 13
+PASS P04 horizontal composed once step 13
+PASS P04 rider headroom
+PASS P04 support source retained step 14
+PASS P04 same-step allowed/support/command Y step 14
+PASS P04 horizontal composed once step 14
+PASS P04 rider headroom
+PASS P04 support source retained step 15
+PASS P04 same-step allowed/support/command Y step 15
+PASS P04 horizontal composed once step 15
+PASS P04 rider headroom
+PASS P04 support source retained step 16
+PASS P04 same-step allowed/support/command Y step 16
+PASS P04 horizontal composed once step 16
+PASS P04 rider headroom
+PASS P04 support source retained step 17
+PASS P04 same-step allowed/support/command Y step 17
+PASS P04 horizontal composed once step 17
+PASS P04 rider headroom
+PASS P04 support source retained step 18
+PASS P04 same-step allowed/support/command Y step 18
+PASS P04 horizontal composed once step 18
+PASS P04 rider headroom
+PASS P04 support source retained step 19
+PASS P04 same-step allowed/support/command Y step 19
+PASS P04 horizontal composed once step 19
+PASS P04 rider headroom
+PASS P04 support source retained step 20
+PASS P04 same-step allowed/support/command Y step 20
+PASS P04 horizontal composed once step 20
+PASS P04 rider headroom
+PASS P04 support source retained step 21
+PASS P04 same-step allowed/support/command Y step 21
+PASS P04 horizontal composed once step 21
+PASS P04 rider headroom
+PASS P04 support source retained step 22
+PASS P04 same-step allowed/support/command Y step 22
+PASS P04 horizontal composed once step 22
+PASS P04 rider headroom
+PASS P04 captured all22 steps including expiry step11
+PASS P04 expiry and headroom first stop occur same step11
+P04 accept-edge-expiry-roof-1-StopVertical samples=22 actualFPS=115.145 targetFPS=120 fixedDt=0.01999999 uniqueDriver=PlayerModule
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS accept-edge-expiry-roof-1-StopVertical
+CASE BEGIN accept-edge-expiry-roof-1-ContinueVelocity
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS P04 accepted original timing and Y20
+PASS P04 support source retained step 1
+PASS P04 same-step allowed/support/command Y step 1
+PASS P04 horizontal composed once step 1
+PASS P04 support source retained step 2
+PASS P04 same-step allowed/support/command Y step 2
+PASS P04 horizontal composed once step 2
+PASS P04 support source retained step 3
+PASS P04 same-step allowed/support/command Y step 3
+PASS P04 horizontal composed once step 3
+PASS P04 support source retained step 4
+PASS P04 same-step allowed/support/command Y step 4
+PASS P04 horizontal composed once step 4
+PASS P04 support source retained step 5
+PASS P04 same-step allowed/support/command Y step 5
+PASS P04 horizontal composed once step 5
+PASS P04 support source retained step 6
+PASS P04 same-step allowed/support/command Y step 6
+PASS P04 horizontal composed once step 6
+PASS P04 support source retained step 7
+PASS P04 same-step allowed/support/command Y step 7
+PASS P04 horizontal composed once step 7
+PASS P04 support source retained step 8
+PASS P04 same-step allowed/support/command Y step 8
+PASS P04 horizontal composed once step 8
+PASS P04 support source retained step 9
+PASS P04 same-step allowed/support/command Y step 9
+PASS P04 horizontal composed once step 9
+PASS P04 support source retained step 10
+PASS P04 same-step allowed/support/command Y step 10
+PASS P04 horizontal composed once step 10
+P04 roof introduced in host -1000 at step11 accept-edge-expiry-roof-1-ContinueVelocity
+PASS P04 support source retained step 11
+PASS P04 same-step allowed/support/command Y step 11
+PASS P04 horizontal composed once step 11
+PASS P04 rider headroom
+PASS P04 exact step11 expiry expected 0
+P04 STEP11 accept-edge-expiry-roof-1-ContinueVelocity allowed=0 support=0 command=0
+PASS P04 support source retained step 12
+PASS P04 same-step allowed/support/command Y step 12
+PASS P04 horizontal composed once step 12
+PASS P04 rider headroom
+PASS P04 support source retained step 13
+PASS P04 same-step allowed/support/command Y step 13
+PASS P04 horizontal composed once step 13
+PASS P04 rider headroom
+PASS P04 support source retained step 14
+PASS P04 same-step allowed/support/command Y step 14
+PASS P04 horizontal composed once step 14
+PASS P04 rider headroom
+PASS P04 support source retained step 15
+PASS P04 same-step allowed/support/command Y step 15
+PASS P04 horizontal composed once step 15
+PASS P04 rider headroom
+PASS P04 support source retained step 16
+PASS P04 same-step allowed/support/command Y step 16
+PASS P04 horizontal composed once step 16
+PASS P04 rider headroom
+PASS P04 support source retained step 17
+PASS P04 same-step allowed/support/command Y step 17
+PASS P04 horizontal composed once step 17
+PASS P04 rider headroom
+PASS P04 support source retained step 18
+PASS P04 same-step allowed/support/command Y step 18
+PASS P04 horizontal composed once step 18
+PASS P04 rider headroom
+PASS P04 support source retained step 19
+PASS P04 same-step allowed/support/command Y step 19
+PASS P04 horizontal composed once step 19
+PASS P04 rider headroom
+PASS P04 support source retained step 20
+PASS P04 same-step allowed/support/command Y step 20
+PASS P04 horizontal composed once step 20
+PASS P04 rider headroom
+PASS P04 support source retained step 21
+PASS P04 same-step allowed/support/command Y step 21
+PASS P04 horizontal composed once step 21
+PASS P04 rider headroom
+PASS P04 support source retained step 22
+PASS P04 same-step allowed/support/command Y step 22
+PASS P04 horizontal composed once step 22
+PASS P04 rider headroom
+PASS P04 captured all22 steps including expiry step11
+PASS P04 expiry and headroom first stop occur same step11
+P04 accept-edge-expiry-roof-1-ContinueVelocity samples=22 actualFPS=117.109 targetFPS=120 fixedDt=0.01999999 uniqueDriver=PlayerModule
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS accept-edge-expiry-roof-1-ContinueVelocity
+RESULT behavior passed=4 failed=0; framework repair not product-route signoff
+PASS selected P01/P04 behavior acceptance complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

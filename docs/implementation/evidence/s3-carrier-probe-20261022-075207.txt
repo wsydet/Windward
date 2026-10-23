@@ -1,0 +1,77 @@
+DIAGNOSTIC COMPLETE; inspect carrier gaps; no S3 signoff
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-above-scan-; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending
+CASE BEGIN product-above-scan-183
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+ABOVE original checkpoint initial249.5,178.5; no checkpoint restore; real keyboard route, no injected wind/direct launch/teleport
+ABOVE boarded (254.30, 181.82, 0.00)
+PASS second onboard wave naturally departs carrier
+ABOVE original wind ride reached (256.66, 176.67, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.35, 184.24, 0.00)
+SCAN ready height=183 t=12.16 p=(267.87, 184.84, 0.00) v=(-13.80, -1.20)
+SCAN press t=12.36 p=(266.43, 182.78, 0.00) v=(-1.80, -20.00)
+SCAN height=183 bothCovered=True p=(278.55, 182.62, 0.00)
+PASS both original probes actually covered and disabled; diagnostic only
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-above-scan-183
+PERF product-above-scan-183 target=120 actualFPS=85.157 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-above-scan-182
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+ABOVE original checkpoint initial249.5,178.5; no checkpoint restore; real keyboard route, no injected wind/direct launch/teleport
+ABOVE boarded (254.30, 181.82, 0.00)
+PASS second onboard wave naturally departs carrier
+ABOVE original wind ride reached (256.66, 176.67, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.35, 184.24, 0.00)
+SCAN ready height=182 t=29.61999 p=(267.87, 184.84, 0.00) v=(-13.80, -1.20)
+SCAN press t=29.85999 p=(266.43, 181.98, 0.00) v=(0.60, -20.00)
+SCAN height=182 bothCovered=True p=(279.05, 182.14, 0.00)
+PASS both original probes actually covered and disabled; diagnostic only
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-above-scan-182
+PERF product-above-scan-182 target=120 actualFPS=106.129 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-above-scan-181
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+ABOVE original checkpoint initial249.5,178.5; no checkpoint restore; real keyboard route, no injected wind/direct launch/teleport
+ABOVE boarded (254.30, 181.82, 0.00)
+PASS second onboard wave naturally departs carrier
+ABOVE original wind ride reached (256.66, 176.67, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.35, 184.24, 0.00)
+SCAN ready height=181 t=47.03998 p=(267.87, 184.84, 0.00) v=(-13.80, -1.20)
+SCAN press t=47.33998 p=(266.61, 180.78, 0.00) v=(4.20, -20.00)
+SCAN height=181 bothCovered=True p=(278.95, 182.14, 0.00)
+PASS both original probes actually covered and disabled; diagnostic only
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-above-scan-181
+PERF product-above-scan-181 target=120 actualFPS=96.266 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-above-scan-180
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+ABOVE original checkpoint initial249.5,178.5; no checkpoint restore; real keyboard route, no injected wind/direct launch/teleport
+ABOVE boarded (254.27, 181.82, 0.00)
+PASS second onboard wave naturally departs carrier
+ABOVE original wind ride reached (256.59, 176.67, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.35, 184.01, 0.00)
+SCAN ready height=180 t=64.47998 p=(267.85, 184.86, 0.00) v=(-15.00, 0.00)
+SCAN press t=64.83997 p=(266.55, 179.98, 0.00) v=(6.60, -20.00)
+SCAN height=180 bothCovered=True p=(278.85, 182.14, 0.00)
+PASS both original probes actually covered and disabled; diagnostic only
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-above-scan-180
+PERF product-above-scan-180 target=120 actualFPS=96.651 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=4 failed=0
+PASS selected product carrier cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

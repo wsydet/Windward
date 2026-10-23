@@ -1,0 +1,84 @@
+FAILED System.InvalidOperationException: selected mushroom player-trigger cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3Mushrooms (System.String filter) [0x05420] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:259 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0016f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:135 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:upper-margin-; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN upper-margin-low-10
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS minimal one diagnostic Motor.Apply after entry; real upper trigger; not full route; continuous=False
+GEOMETRY upper forest/283921825/dandelion-5119023265160500952 center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+GEOMETRY upper WindProbe center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+LOWER accepted=1 pos=(258.76, 125.25, 0.00)
+ENTRY sample=upper-margin-low-10 x=258.85600 y=128.34880 vx=11.40000 vy=4.40000 state=jump field=(248.10, 128.71, 0.00) remaining=1.50000
+OBS minimal upper accepted=1 pos=(258.86, 128.35, 0.00)
+NORMALIZED corrected=True x=258.85000 y=128.30000 vx=11.40000 vy=4.40000; diagnostic post-acceptance position only; launch velocity remains contract-owned
+WINDOW requested=10 queuedAt=11
+GEOMETRY generated field=(263.39, 131.76, 0.00) size=(14.00, 6.00, 0.00)
+OBS minimal landing=(258.61, 123.64, 0.00) waves=2 accepted=1 lowerAccepted=1
+PASS minimal original pedestal top landing
+PASS minimal one upper launch and two real waves including precursor
+OBS minimal actualFPS=28.706 target=30 fixedDt=0.01999999
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS upper-margin-low-10
+CASE BEGIN upper-margin-mid-13
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS minimal one diagnostic Motor.Apply after entry; real upper trigger; not full route; continuous=False
+GEOMETRY upper forest/283921825/dandelion-5119023265160500952 center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+GEOMETRY upper WindProbe center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+LOWER accepted=1 pos=(258.76, 125.17, 0.00)
+ENTRY sample=upper-margin-mid-13 x=258.85600 y=128.26640 vx=11.40000 vy=4.40000 state=jump field=(248.10, 128.63, 0.00) remaining=1.50000
+OBS minimal upper accepted=1 pos=(258.86, 128.27, 0.00)
+NORMALIZED corrected=True x=258.85000 y=128.52000 vx=11.40000 vy=4.40000; diagnostic post-acceptance position only; launch velocity remains contract-owned
+WINDOW requested=13 queuedAt=13
+GEOMETRY generated field=(263.31, 131.86, 0.00) size=(14.00, 6.00, 0.00)
+OBS minimal landing=(258.48, 116.64, 0.00) waves=2 accepted=1 lowerAccepted=1
+OBS minimal actualFPS=29.595 target=30 fixedDt=0.01999999
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL upper-margin-mid-13
+System.InvalidOperationException: minimal original pedestal top landing
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.UpperFlowerProbe (System.Boolean continuous, System.Single spawnY, System.Single initialVX, System.Boolean removeWind, System.String sample, System.Single normalizedY, System.Boolean keepReturnInput, System.Int32 waveStep, System.Single returnX) [0x00dea] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardUpperFlowerProbe.cs:69 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.UpperFlowerProbe (System.Boolean continuous, System.Single spawnY, System.Single initialVX, System.Boolean removeWind, System.String sample, System.Single normalizedY, System.Boolean keepReturnInput, System.Int32 waveStep, System.Single returnX) [0x0101c] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardUpperFlowerProbe.cs:77 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass198_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN upper-margin-high-12
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS minimal one diagnostic Motor.Apply after entry; real upper trigger; not full route; continuous=False
+GEOMETRY upper forest/283921825/dandelion-5119023265160500952 center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+GEOMETRY upper WindProbe center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+LOWER accepted=1 pos=(258.76, 125.25, 0.00)
+ENTRY sample=upper-margin-high-12 x=258.85600 y=128.34880 vx=11.40000 vy=4.40000 state=jump field=(248.10, 128.71, 0.00) remaining=1.50000
+OBS minimal upper accepted=1 pos=(258.86, 128.35, 0.00)
+NORMALIZED corrected=True x=258.85000 y=128.83000 vx=11.40000 vy=4.40000; diagnostic post-acceptance position only; launch velocity remains contract-owned
+WINDOW requested=12 queuedAt=12
+GEOMETRY generated field=(263.34, 132.25, 0.00) size=(14.00, 6.00, 0.00)
+OBS minimal landing=(258.49, 116.64, 0.00) waves=2 accepted=1 lowerAccepted=1
+OBS minimal actualFPS=29.490 target=30 fixedDt=0.01999999
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL upper-margin-high-12
+System.InvalidOperationException: minimal original pedestal top landing
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.UpperFlowerProbe (System.Boolean continuous, System.Single spawnY, System.Single initialVX, System.Boolean removeWind, System.String sample, System.Single normalizedY, System.Boolean keepReturnInput, System.Int32 waveStep, System.Single returnX) [0x00dea] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardUpperFlowerProbe.cs:69 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.UpperFlowerProbe (System.Boolean continuous, System.Single spawnY, System.Single initialVX, System.Boolean removeWind, System.String sample, System.Single normalizedY, System.Boolean keepReturnInput, System.Int32 waveStep, System.Single returnX) [0x0101c] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardUpperFlowerProbe.cs:77 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass198_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+RESULT selected passed=1 failed=2
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

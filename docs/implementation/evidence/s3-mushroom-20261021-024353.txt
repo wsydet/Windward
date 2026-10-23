@@ -1,0 +1,29 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:dandelion-crossroad-chain; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN dandelion-crossroad-chain
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS all original room flowers present 1658144489
+PASS source position and original presentation forest/476195035/dandelion-5119023265160500952
+PASS source position and original presentation forest/1861572191/dandelion-5119023265160500952
+PASS single real callback on initial descent
+PASS keyboard horizontal control after original central bounce
+OBS crossroad intermediate support=(219.31, 145.64, 0.00)
+OBS crossroad end=(223.84, 143.18, 0.00) accepted=forest/1861572191/dandelion-5119023265160500952 count=2
+PASS crossroad second original flower accepted
+PASS crossroad exactly two source flower entries
+PASS original crossroad first-to-second keyboard segment; no substitute collapse support
+OBS room=1658144489 accepted=forest/1861572191/dandelion-5119023265160500952 diagnosticSpawn=(210.25, 153.75) targetFPS=120 actualFPS=116.015 fixedDt=0.0200000; local descent/bounce only, excluded mechanisms and full route pending
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-crossroad-chain
+RESULT selected passed=1 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

@@ -1,0 +1,99 @@
+FAILED System.InvalidOperationException: selected product carrier cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyProductCarriers (System.String filter) [0x01123] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:79 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3CarrierProbes (System.String filter) [0x00072] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3CarrierProbes.cs:27 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0021b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:64 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:135 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-presentation-; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-presentation-mantis
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+REAL WAVE original room Mantis diagnostic ledge (59.96, 61.93); no injected wind, no motor placement, no direct wave invocation
+CHECKPOINT source world origin (59.96,61.93); formal initial entry only; no S4 checkpoint restore claim
+CHECKPOINT descent support=original mantis p=(65.10, 54.84, 0.00)
+CHECKPOINT continuous arrival to carrier approach (61.32, 54.07, 0.00)
+PASS actual keyboard wave creates sole source field
+PASS actual self wind drives original carrier right
+PASS same-session real wave to carrier keyboard boarding
+PASS original carrier displacement after actual player wave
+PASS same-session wave boarding departure original adjacent terrain landing
+NEW COMBINATION right original stair ascent; no carrier launch/descent; original geometry retained
+STAIR original landing target=(85.30, 52.75) p=(85.06, 53.64, 0.00) collider=SourceDandelionRoomGrid
+STAIR original landing target=(87.80, 54.75) p=(87.66, 55.64, 0.00) collider=SourceDandelionRoomGrid
+STAIR original landing target=(90.00, 57.75) p=(89.60, 58.64, 0.00) collider=SourceDandelionRoomGrid
+PASS mantis right upper original terrain stable 0
+PASS mantis right upper original terrain stable 1
+PASS mantis right upper original terrain stable 2
+PASS mantis right upper original terrain stable 3
+PASS mantis right upper original terrain stable 4
+PASS mantis right upper original terrain stable 5
+PASS mantis right upper original terrain stable 6
+PASS mantis right upper original terrain stable 7
+PASS new stair route independent of P04-D01 launch descent
+Same player session wave ride departure three original stairs; not original checkpoint/full exit acceptance
+EXIT original physical seam X91; neighboring source floor57.75 and ceiling61.75 retained
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-presentation-mantis
+System.TimeoutException: mantis adjacent original exit landing (90.48, 58.64, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductWaveRoute (Game.WindwardPlayer.WindwardCarrierKind kind, System.Boolean onward, System.Boolean upperRoute, System.Boolean fullExit, System.Boolean presentation) [0x019a9] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierWaveRoutes.cs:92 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductWaveRoute (Game.WindwardPlayer.WindwardCarrierKind kind, System.Boolean onward, System.Boolean upperRoute, System.Boolean fullExit, System.Boolean presentation) [0x01fb4] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierWaveRoutes.cs:109 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass200_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-presentation-mantis target=120 actualFPS=75.946 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-presentation-cloud
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+CLOUD WINDOW board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit-presentation frozen feel/source geometry; sole PlayerModule; actual keyboard wave; no injected wind/motor placement; wall jumps only in explicitly named wall-chain
+CHAIN source checkpoint approach (148.15, 31.64, 0.00)
+BOARD FIRST contact feet=32.765 cloudTop=32.75
+INPUT cloud original flag jump board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit-presentation queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+FLAG JUMP accepted=1 position=(149.78, 35.63, 0.00)
+WIND MOVED board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit-presentation generated=25.67999 c=(152.06, 32.25, 0.00)
+CHAIN wall jump (152.49, 36.38, 0.00)
+WINDOW RESULT board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit-presentation windMoved=True boarded=True requested=98 effective=98 p=(158.43, 33.64, 0.00) c=(158.78, 32.25, 0.00) expired=False
+PASS scan real wave drive board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit-presentation
+PASS scan same-session cloud boarding board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit-presentation
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit-presentation 0
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit-presentation 1
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit-presentation 2
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit-presentation 3
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit-presentation 4
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit-presentation 5
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit-presentation 6
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit-presentation 7
+CHAIN original collapse landing (168.24, 36.64, 0.00)
+PASS continuous cloud to original collapse landing
+CHAIN final original wall jump (172.49, 39.88, 0.00)
+CHAIN original upper terrain landing (175.35, 40.64, 0.00)
+PASS original checkpoint cloud collapse upper-terrain continuous keyboard chain
+EXIT original approach landing (177.67, 41.64, 0.00)
+EXIT crossed original seam X180 (180.11, 45.49, 0.00)
+PASS adjacent original landing stable 0
+PASS adjacent original landing stable 1
+PASS adjacent original landing stable 2
+PASS adjacent original landing stable 3
+PASS adjacent original landing stable 4
+PASS adjacent original landing stable 5
+PASS adjacent original landing stable 6
+PASS adjacent original landing stable 7
+EXIT adjacent landing (182.25, 41.64, 0.00) collider=SourceCloudExitAdjacentGrid-5 actor=568105589212559522; same session from checkpoint; no placement/respawn; physical passage only, not S4 transition
+PASS checkpoint cloud collapse upper exit adjacent continuous keyboard route
+PASS cloud source return restores original colliders once
+PASS cloud returns to original origin
+PRESENTATION cloud returns=1 originEvents=1 c=(151.50, 32.42, 0.00) source=(151.50, 32.25)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-presentation-cloud
+PERF product-presentation-cloud target=120 actualFPS=99.216 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=1 failed=1
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

@@ -1,0 +1,78 @@
+FAILED System.InvalidOperationException: selected product carrier cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyProductCarriers (System.String filter) [0x029a3] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:119 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3CarrierProbes (System.String filter) [0x00072] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3CarrierProbes.cs:27 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0021b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:64 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:135 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-from-wall-cloud-route,product-two-cloud-route; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending
+CASE BEGIN product-from-wall-cloud-route
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+FROM WALL CLOUD original checkpoint 62,6.5; original terrain and frozen scheme; no post-entry placement
+PASS From wall cloud stable 0
+PASS From wall cloud stable 1
+PASS From wall cloud stable 2
+PASS From wall cloud stable 3
+PASS From wall cloud stable 4
+PASS From wall cloud stable 5
+PASS From wall cloud stable 6
+PASS From wall cloud stable 7
+FROM WALL CLOUD boarding PASS (76.81, 17.64, 0.00)
+INPUT From wall cloud actual flag jump queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+FROM WALL CLOUD driven rider (88.51, 17.47, 0.00) cloud=(89.07, 16.08, 0.00)
+PASS From wall cloud right stable 0
+PASS From wall cloud right stable 1
+PASS From wall cloud right stable 2
+PASS From wall cloud right stable 3
+PASS From wall cloud right stable 4
+PASS From wall cloud right stable 5
+PASS From wall cloud right stable 6
+PASS From wall cloud right stable 7
+FROM WALL CLOUD continuous right landing PASS (96.13, 19.64, 0.00)
+PASS From wall adjacent stable 0
+PASS From wall adjacent stable 1
+PASS From wall adjacent stable 2
+PASS From wall adjacent stable 3
+PASS From wall adjacent stable 4
+PASS From wall adjacent stable 5
+PASS From wall adjacent stable 6
+PASS From wall adjacent stable 7
+FROM WALL CLOUD full physical exit and original adjacent landing PASS (102.07, 19.64, 0.00); not S4
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-from-wall-cloud-route
+PERF product-from-wall-cloud-route target=120 actualFPS=65.113 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-two-cloud-route
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TWO CLOUD original checkpoint 106,18; frozen scheme and source geometry; no post-entry placement
+PASS Two cloud first stable 0
+PASS Two cloud first stable 1
+PASS Two cloud first stable 2
+PASS Two cloud first stable 3
+PASS Two cloud first stable 4
+PASS Two cloud first stable 5
+PASS Two cloud first stable 6
+PASS Two cloud first stable 7
+INPUT Two cloud actual flag jump queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+TWO CLOUD lower driven rider (125.52, 17.97, 0.00) cloud=(126.05, 16.58, 0.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-two-cloud-route
+System.TimeoutException: Two cloud upper boarding p=(127.86, -543.16, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TwoCloudRoute () [0x00c8e] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardRemainingClouds.cs:101 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TwoCloudRoute () [0x00eee] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardRemainingClouds.cs:103 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass227_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-two-cloud-route target=120 actualFPS=96.330 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=1 failed=1
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

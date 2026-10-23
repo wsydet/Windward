@@ -1,0 +1,78 @@
+DIAGNOSTIC COMPLETE; inspect carrier gaps; no S3 signoff
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-dandelion-0,product-closeout-cloud30; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending
+CASE BEGIN product-closeout-cloud30
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+CLOSEOUT RATE target=30 applied before Enter; asserted every sampled physical step; actual FPS reported separately
+FOLLOW OTHER CLOUD original checkpoint 226,47; frozen scheme, original geometry and supports; no post-entry placement
+PASS Follow other first rider 0
+PASS Follow other first rider 1
+PASS Follow other first rider 2
+PASS Follow other first rider 3
+PASS Follow other first rider 4
+PASS Follow other first rider 5
+PASS Follow other first rider 6
+PASS Follow other first rider 7
+INPUT Follow other cloud actual flag jump queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+FOLLOW OTHER CLOUD driven rider (237.02, 47.97, 0.00) cloud=(237.54, 46.58, 0.00)
+PASS Follow other first pillar stable 0
+PASS Follow other first pillar stable 1
+PASS Follow other first pillar stable 2
+PASS Follow other first pillar stable 3
+PASS Follow other first pillar stable 4
+PASS Follow other first pillar stable 5
+PASS Follow other first pillar stable 6
+PASS Follow other first pillar stable 7
+Follow other first pillar (241.79, 52.64, 0.00)
+PASS Follow other second pillar stable 0
+PASS Follow other second pillar stable 1
+PASS Follow other second pillar stable 2
+PASS Follow other second pillar stable 3
+PASS Follow other second pillar stable 4
+PASS Follow other second pillar stable 5
+PASS Follow other second pillar stable 6
+PASS Follow other second pillar stable 7
+Follow other second pillar (250.47, 53.64, 0.00)
+PASS Follow other original right bank stable 0
+PASS Follow other original right bank stable 1
+PASS Follow other original right bank stable 2
+PASS Follow other original right bank stable 3
+PASS Follow other original right bank stable 4
+PASS Follow other original right bank stable 5
+PASS Follow other original right bank stable 6
+PASS Follow other original right bank stable 7
+Follow other original right bank (257.97, 53.64, 0.00)
+PASS Follow other Near top adjacent stable 0
+PASS Follow other Near top adjacent stable 1
+PASS Follow other Near top adjacent stable 2
+PASS Follow other Near top adjacent stable 3
+PASS Follow other Near top adjacent stable 4
+PASS Follow other Near top adjacent stable 5
+PASS Follow other Near top adjacent stable 6
+PASS Follow other Near top adjacent stable 7
+Follow other Near top adjacent (262.31, 53.64, 0.00)
+PASS Follow other crossed original exit
+FOLLOW OTHER CLOUD full physical exit and adjacent landing PASS (262.31, 53.64, 0.00); not S4
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-closeout-cloud30
+PERF product-closeout-cloud30 target=30 actualFPS=18.106 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-dandelion-0
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original carrier mushroom/dandelion asymmetric velocity (7.50, 8.00)
+PASS carrier continues original launch velocity
+PASS multiple original body shapes share one mechanism occupancy
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-dandelion-0
+PERF product-dandelion-0 target=30 actualFPS=29.192 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=2 failed=0
+PASS selected product carrier cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

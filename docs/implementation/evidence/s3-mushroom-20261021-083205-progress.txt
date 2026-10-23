@@ -1,0 +1,32 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-remaining-bounce,collapse-remaining-sticker-low; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-remaining-bounce
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original platform ready from original ledge start
+OBS original side mushroom trigger pos=(125.12, 68.56, 0.00)
+OBS keyboard original platform landing pos=(116.02, 69.64, 0.00)
+OBS keyboard return to original ledge pos=(121.59, 64.64, 0.00)
+PASS one original audible collapse event
+PASS original platform solid restored
+PASS original side mushroom accepted exactly once
+OBS targetFPS=120 actualFPS=104.727 fixedDt=0.01999999; synthetic keyboard, no motor placement; local original ledge return only; key=forest_828152402; index=0; P01/P04 not signed
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-remaining-bounce
+CASE BEGIN collapse-remaining-sticker-low
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original platform ready from original ledge start
+OBS keyboard original platform landing pos=(96.96, 87.64, 0.00)
+OBS original lower support landing=(97.42, 81.64, 0.00)
+PASS one original audible collapse event
+PASS original platform solid restored
+OBS targetFPS=120 actualFPS=102.502 fixedDt=0.01999999; synthetic keyboard, no motor placement; local original ledge return only; key=forest_754588450; index=0; P01/P04 not signed
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-remaining-sticker-low

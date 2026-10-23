@@ -1,0 +1,44 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:dandelion-instance-; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN dandelion-instance-432494100
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS all original room flowers present 608916339
+PASS source position and original presentation forest/432494100/dandelion-5119023265160500952
+PASS source position and original presentation forest/645529785/dandelion-5119023265160500952
+PASS source position and original presentation forest/916617620/dandelion-5119023265160500952
+PASS selected original flower actually accepted 432494100
+PASS single real callback on initial descent
+PASS keyboard horizontal control after original central bounce
+OBS room=608916339 accepted=forest/432494100/dandelion-5119023265160500952 diagnosticSpawn=(177.25, 161.00) targetFPS=120 actualFPS=115.174 fixedDt=0.0200000; local descent/bounce only, excluded mechanisms and full route pending
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-instance-432494100
+CASE BEGIN dandelion-instance-1225952782
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS all original room flowers present 1547666139
+PASS source position and original presentation forest/313498079/dandelion-5119023265160500952
+PASS source position and original presentation forest/584422933/dandelion-5119023265160500952
+PASS source position and original presentation forest/1070059494/dandelion-5119023265160500952
+PASS source position and original presentation forest/1202079908/dandelion-5119023265160500952
+PASS source position and original presentation forest/1225952782/dandelion-5119023265160500952
+PASS source position and original presentation forest/1332977773/dandelion-5119023265160500952
+PASS selected original flower actually accepted 1225952782
+PASS single real callback on initial descent
+PASS keyboard horizontal control after original central bounce
+OBS room=1547666139 accepted=forest/1225952782/dandelion-5119023265160500952 diagnosticSpawn=(178.75, 79.50) targetFPS=120 actualFPS=117.870 fixedDt=0.0200000; local descent/bounce only, excluded mechanisms and full route pending
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-instance-1225952782
+RESULT selected passed=2 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

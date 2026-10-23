@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-23",
+  "stage": "S4 death/rebirth implementation",
+  "status": "Sources written; correction compile pending; no candidate assets or Play run",
+  "firstCompileErrors": [
+    "WindwardLife.cs(30,93): CS1503 string cannot convert to UnityEngine.AudioClip",
+    "WindwardLife.cs(87,67): CS1503 string cannot convert to UnityEngine.AudioClip",
+    "WindwardRebirthDefinition.cs(43,59): CS1061 PlayerExternalMotion.Clear unavailable",
+    "WindwardRebirthDefinition.cs(43,84): CS1061 PlayerSupportMotion.Clear unavailable",
+    "WindwardRebirthDefinition.cs(57,59): CS1061 PlayerExternalMotion.Clear unavailable"
+  ],
+  "correction": "Load project AudioClip for owned playback; use public project wind receiver Clear/Bind; action lease owns movement; no internal API calls",
+  "reconnect": {
+    "initial": "Windward editor/state ping not answered after compile request",
+    "queries": 2,
+    "result": "Both instance inventories contained only ember-unity-framework@b23e9b768e85ed30, no Windward",
+    "stop": "60s budget exhausted before third query; no commands sent to framework editor"
+  },
+  "candidateExists": false,
+  "protectedCount": 82,
+  "protectedMatch": true,
+  "notImplemented": [
+    "EUI original screen wipe",
+    "original death camera impulse"
+  ],
+  "next": "Confirm Windward instance and corrected compilation; execute InstallCandidate once only if Life directory absent; inspect actual results; ApplyToA; LaunchLifePresentation once; preserve first failure if any"
+}

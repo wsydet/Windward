@@ -1,0 +1,23 @@
+2026-10-17 Windward / Unity 6000.5.4f1
+
+Latest editor-state query after force refresh:
+{"success":false,"message":null,"error":"Unity session not ready for 'get_editor_state' (ping not answered); please retry","data":null,"hint":"retry"}
+
+Stopped automated Unity validation under the framework rule. No batchmode, dotnet or editor-log polling used as a substitute.
+The subsequent empty console response in the same tool batch does not prove final compilation success.
+Manual Refresh / compilation result requested from user.
+
+Earlier screenshot failure (separate from gameplay assertion failure):
+An abnormal situation has occurred: the PlayerLoop internal function has been called recursively.
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+MCPForUnity.Runtime.Helpers.ScreenshotUtility:CaptureCompositedAfterFrame (int,int) (at ./LocalPackages/com.coplaydev.unity-mcp/Runtime/Helpers/ScreenshotUtility.cs:196)
+MCPForUnity.Runtime.Helpers.ScreenshotUtility:CaptureComposited (string,int,bool,bool,int,string) (at ./LocalPackages/com.coplaydev.unity-mcp/Runtime/Helpers/ScreenshotUtility.cs:232)
+MCPForUnity.Editor.Tools.ManageScene:CaptureScreenshot (MCPForUnity.Editor.Tools.ManageScene/SceneCommand) (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Tools/ManageScene.cs:618)
+MCPForUnity.Editor.Tools.ManageScene:HandleCommand (Newtonsoft.Json.Linq.JObject) (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Tools/ManageScene.cs:278)
+MCPForUnity.Editor.Tools.Cameras.ManageCamera:HandleCommand (Newtonsoft.Json.Linq.JObject) (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Tools/Cameras/ManageCamera.cs:74)
+
+No screenshot-plugin changes made. s1-whitebox.png is not accepted visual evidence.
+
+Follow-up: manual Refresh restored MCP and successful 17-assertion input / 6-assertion route runs. Latest artwork rerun compiles but remains at Play frame 2 with runInBackground=true, isPaused=false, timeScale=1. MCP remains responsive. User asked to restore Unity foreground/Game. No claim of artwork rerun success; last s1-keyboard.txt is prior run. Play retained for inspection.
+
+2026-10-18: User restored foreground. Expired run preserved. Restarted basic artwork/input passed 26; original wall route passed 9. T01 runtime probe completed and exited; final Console error query empty. Background project setting restored false. Current gate is documented T01 action contract, not the historic frame-2 stall.

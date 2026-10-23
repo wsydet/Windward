@@ -1,0 +1,52 @@
+{
+  "finalReport": "s3-carrier-probe-20261022-052120.txt",
+  "result": "complete keyboard candidate route passed",
+  "actualFPS": 81.443,
+  "targetFPS": 120,
+  "fixedDelta": 0.01999999,
+  "input": "synthetic-keyboard",
+  "start": [
+    201,
+    135.25
+  ],
+  "lowerNeighborLanding": [
+    209.81,
+    136.64
+  ],
+  "intermediateOriginalLanding": [
+    213.92,
+    144.64
+  ],
+  "finalUpperLanding": [
+    197.08,
+    144.64
+  ],
+  "stableSteps": 8,
+  "diagnosticScan": {
+    "attempts": 12,
+    "passHighContactOnly": 2,
+    "fail": 10
+  },
+  "continuousAttempts": {
+    "attempts": 7,
+    "passed": 1,
+    "failed": 6
+  },
+  "protected": true,
+  "protectedCount": 82,
+  "travelMapHashesMatch": true,
+  "crossroadMapHashesMatch": true,
+  "routeCorrection": "Sealed Travel pillar is not traversable; real route goes through lower opening to Crossroad then upper opening back into Travel upper chamber.",
+  "signoff": {
+    "P01": false,
+    "P04": false,
+    "S3": false
+  },
+  "limits": [
+    "No identical-state causal proof: natural input approach has offsets",
+    "No S4 checkpoint restore/save business",
+    "Controller deferred",
+    "No visual/audio manual signoff",
+    "No product movement changes"
+  ]
+}

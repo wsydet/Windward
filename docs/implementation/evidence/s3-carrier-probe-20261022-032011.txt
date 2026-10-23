@@ -1,0 +1,53 @@
+FAILED System.InvalidOperationException: selected product carrier cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyProductCarriers (System.String filter) [0x01123] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:79 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3CarrierProbes (System.String filter) [0x00072] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3CarrierProbes.cs:27 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0021b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:64 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:135 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-presentation-mantis; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-presentation-mantis
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+REAL WAVE original room Mantis diagnostic ledge (59.96, 61.93); no injected wind, no motor placement, no direct wave invocation
+CHECKPOINT source world origin (59.96,61.93); formal initial entry only; no S4 checkpoint restore claim
+CHECKPOINT descent support=original mantis p=(65.10, 54.84, 0.00)
+CHECKPOINT continuous arrival to carrier approach (61.32, 54.07, 0.00)
+PASS actual keyboard wave creates sole source field
+PASS actual self wind drives original carrier right
+PASS same-session real wave to carrier keyboard boarding
+PASS original carrier displacement after actual player wave
+PASS same-session wave boarding departure original adjacent terrain landing
+NEW COMBINATION right original stair ascent; no carrier launch/descent; original geometry retained
+STAIR original landing target=(85.30, 52.75) p=(85.11, 53.64, 0.00) collider=SourceDandelionRoomGrid
+STAIR original landing target=(87.80, 54.75) p=(87.88, 55.64, 0.00) collider=SourceDandelionRoomGrid
+STAIR original landing target=(90.00, 57.75) p=(90.38, 58.64, 0.00) collider=SourceDandelionRoomGrid
+PASS mantis right upper original terrain stable 0
+PASS mantis right upper original terrain stable 1
+PASS mantis right upper original terrain stable 2
+PASS mantis right upper original terrain stable 3
+PASS mantis right upper original terrain stable 4
+PASS mantis right upper original terrain stable 5
+PASS mantis right upper original terrain stable 6
+PASS mantis right upper original terrain stable 7
+PASS new stair route independent of P04-D01 launch descent
+Same player session wave ride departure three original stairs; not original checkpoint/full exit acceptance
+EXIT original physical seam X91; neighboring source floor57.75 and ceiling61.75 retained
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-presentation-mantis
+System.TimeoutException: mantis adjacent original exit landing (90.48, 58.64, 0.00) input=1 key=True state=accelerate right=none ground=SourceDandelionRoomGrid
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductWaveRoute (Game.WindwardPlayer.WindwardCarrierKind kind, System.Boolean onward, System.Boolean upperRoute, System.Boolean fullExit, System.Boolean presentation) [0x019e5] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierWaveRoutes.cs:93 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductWaveRoute (Game.WindwardPlayer.WindwardCarrierKind kind, System.Boolean onward, System.Boolean upperRoute, System.Boolean fullExit, System.Boolean presentation) [0x02112] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierWaveRoutes.cs:110 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass200_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-presentation-mantis target=120 actualFPS=79.926 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=0 failed=1
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

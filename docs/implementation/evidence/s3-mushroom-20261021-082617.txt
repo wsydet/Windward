@@ -1,0 +1,87 @@
+FAILED System.InvalidOperationException: selected mushroom player-trigger cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3Mushrooms (System.String filter) [0x03869] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:210 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0016f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:135 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-remaining; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-remaining-bounce
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original platform ready from original ledge start
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL collapse-remaining-bounce
+System.TimeoutException: keyboard original platform landing pos=(115.54, 63.64, 0.00) state=idle phase=Ready
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass168_0.<RemainingCollapseRoute>g__MoveTo|3 (System.Single target, System.Boolean jump, System.Func`1[TResult] finish, System.String label) [0x002d0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardRemainingCollapse.cs:89 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.RemainingCollapseRoute (System.String key, System.Int32 index, UnityEngine.Vector2 start, System.Boolean walk) [0x0024c] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardRemainingCollapse.cs:97 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.RemainingCollapseRoute (System.String key, System.Int32 index, UnityEngine.Vector2 start, System.Boolean walk) [0x00556] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardRemainingCollapse.cs:104 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass196_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN collapse-remaining-sticker-low
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original platform ready from original ledge start
+OBS keyboard original platform landing pos=(95.66, 87.64, 0.00)
+OBS keyboard return to original ledge pos=(95.53, 87.64, 0.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL collapse-remaining-sticker-low
+System.TimeoutException: original platform recovers
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.RemainingCollapseRoute (System.String key, System.Int32 index, UnityEngine.Vector2 start, System.Boolean walk) [0x00356] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardRemainingCollapse.cs:99 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.RemainingCollapseRoute (System.String key, System.Int32 index, UnityEngine.Vector2 start, System.Boolean walk) [0x00556] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardRemainingCollapse.cs:104 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass196_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN collapse-remaining-between
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original platform ready from original ledge start
+OBS keyboard original platform landing pos=(248.05, 126.64, 0.00)
+OBS keyboard return to original ledge pos=(247.13, 128.64, 0.00)
+PASS one original audible collapse event
+PASS original platform solid restored
+OBS targetFPS=120 actualFPS=94.960 fixedDt=0.01999999; synthetic keyboard, no motor placement; local original ledge return only; key=forest_1399359012; index=0; P01/P04 not signed
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-remaining-between
+CASE BEGIN collapse-remaining-summit-other
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original platform ready from original ledge start
+OBS keyboard original platform landing pos=(200.99, 43.64, 0.00)
+OBS keyboard return to original ledge pos=(196.46, 46.64, 0.00)
+PASS one original audible collapse event
+PASS original platform solid restored
+OBS targetFPS=120 actualFPS=101.162 fixedDt=0.01999999; synthetic keyboard, no motor placement; local original ledge return only; key=summit_116232857; index=0; P01/P04 not signed
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-remaining-summit-other
+CASE BEGIN collapse-remaining-summit-wall
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original platform ready from original ledge start
+OBS keyboard original platform landing pos=(34.32, 3.64, 0.00)
+OBS keyboard return to original ledge pos=(28.11, 4.64, 0.00)
+PASS one original audible collapse event
+PASS original platform solid restored
+OBS targetFPS=120 actualFPS=82.544 fixedDt=0.01999999; synthetic keyboard, no motor placement; local original ledge return only; key=summit_845093209; index=0; P01/P04 not signed
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-remaining-summit-wall
+RESULT selected passed=3 failed=2
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

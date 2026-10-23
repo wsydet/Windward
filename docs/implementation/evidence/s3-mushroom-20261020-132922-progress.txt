@@ -1,0 +1,46 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:tail-route-chain-; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN tail-route-chain-jump
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS source mushroom world placement
+PASS land on original right ledge x42..44 top29.75
+PASS route uses single mushroom, no substituted flag jump
+OBS original room forest/75565365 local route completed; source grid333, start33.5 -> mushroom36 -> ledge42..44; not full room/level
+PASS original ledge snapshot available
+PASS ordinary jump has no stale mushroom policy
+PASS followup does not fabricate second mushroom trigger or audio
+OBS route followup=jump targetFPS=120 actualFPS=102.711 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-route-chain-jump
+CASE BEGIN tail-route-chain-wave
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS source mushroom world placement
+PASS land on original right ledge x42..44 top29.75
+PASS route uses single mushroom, no substituted flag jump
+OBS original room forest/75565365 local route completed; source grid333, start33.5 -> mushroom36 -> ledge42..44; not full room/level
+PASS original ledge snapshot available
+PASS route chain one flag sound and live own wind
+PASS followup does not fabricate second mushroom trigger or audio
+OBS route followup=wave targetFPS=120 actualFPS=110.452 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-route-chain-wave
+CASE BEGIN tail-route-chain-30
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS source mushroom world placement
+PASS land on original right ledge x42..44 top29.75
+PASS route uses single mushroom, no substituted flag jump
+OBS original room forest/75565365 local route completed; source grid333, start33.5 -> mushroom36 -> ledge42..44; not full room/level
+OBS route followup=rate30 targetFPS=30 actualFPS=28.094 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-route-chain-30

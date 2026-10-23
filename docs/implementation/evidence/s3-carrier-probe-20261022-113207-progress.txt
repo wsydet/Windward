@@ -1,0 +1,28 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-move-cloud-route; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending
+CASE BEGIN product-move-cloud-route
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+MOVE CLOUD original checkpoint -15,-5; no post-entry placement; original geometry, frozen scheme
+PASS Move cloud initial stable 0
+PASS Move cloud initial stable 1
+PASS Move cloud initial stable 2
+PASS Move cloud initial stable 3
+PASS Move cloud initial stable 4
+PASS Move cloud initial stable 5
+PASS Move cloud initial stable 6
+PASS Move cloud initial stable 7
+INPUT Move with Cloud actual flag jump queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+MOVE CLOUD actual driven rider (5.05, -5.33, 0.00) cloud=(5.57, -6.72, 0.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-move-cloud-route
+System.TimeoutException: Move cloud original right ledge p=(10.49, -1.36, 0.00) cloud=(-8.75, -6.38, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass235_0.<MoveWithCloudRoute>g__Until|3 (System.Func`1[TResult] done, System.String label, System.Single seconds) [0x00094] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardRemainingClouds.cs:36 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.MoveWithCloudRoute () [0x00a48] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardRemainingClouds.cs:51 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.MoveWithCloudRoute () [0x00d13] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardRemainingClouds.cs:54 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass227_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-move-cloud-route target=120 actualFPS=84.497 fixedDelta=0.01999999 input=synthetic-keyboard

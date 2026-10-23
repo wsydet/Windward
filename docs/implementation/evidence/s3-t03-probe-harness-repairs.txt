@@ -1,0 +1,6 @@
+Diagnostic harness compile attempt 1:
+WindwardS3ContractProbe.cs(179,41), (216,62): CS0029 System.Action cannot convert to UnityEditor.EditorApplication.CallbackFunction.
+Fixed record delegate type to the API's CallbackFunction. No player/runtime/contract changes.
+Runtime attempt 1: s3-t03-probe-20261020-050003.txt retained (FAILED harness summary).
+P02 left baseline render observer recorded only 6 reverse samples within 0.20s; threshold >=7 failed. TSV skips 0.12/0.14/0.16s during a render gap, while the full MotionTrace retains physics steps. The two gaps reproduced in both directions; the control observation was incomplete.
+Repair: P02 observer now yields LastFixedUpdate; P03 monitor also uses LastFixedUpdate, deduplicated by MotionTrace.Time. No lower sample threshold and no gameplay change. Rerun affected P02 left baseline and P03 coverage only; original successful P02 launch cases retained.

@@ -1,0 +1,78 @@
+PASSED ordinary jump candidate runtime subset; manual feel and full S2 gate pending
+PASS formal diff contains ordinary-jump fields only
+PASS complete candidate has independent configuration closure
+OBS ordinary spec={"_enabled":true,"_launchSpeed":14.0,"_minimumHold":0.06666667014360428,"_maximumHold":0.23333333432674409,"_riseGravity":120.0,"_fallGravity":120.0,"_fallLimit":20.0,"_release":0,"_releaseValue":0.0,"_apexEnabled":true,"_apexRequiresHeld":true,"_apexSpeed":5.0,"_apexMultiplier":0.5}
+OBS incremental subset=rates; retained A/B remains in 20261019-160543 report
+PASS Formal Main -> S2 whitebox
+PASS candidate-30-40 flight source isolated
+OBS candidate-30-40 origin=OrdinaryJump
+OBS candidate-30-40 holdMs=40 height=1.60800 rise=0.14492 fall=0.18958 air=0.33451 inputToAir=0.06484 fixedDt=0.02000 fps=29.89 maxFrameMs=44.29
+PASS candidate-30-40 full fixed-step flight captured
+PHYS candidate-30-40 height=1.60800 rise=0.18000 fall=0.16000 air=0.34000 start=3.56000 apex=3.74000 land=3.90000
+PASS candidate-30-40 original-reference height envelope
+PASS candidate-30-40 original-reference ascent envelope
+PASS candidate-30-40 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS candidate-30-120 flight source isolated
+OBS candidate-30-120 origin=OrdinaryJump
+OBS candidate-30-120 holdMs=120 height=2.64000 rise=0.19872 fall=0.26710 air=0.46581 inputToAir=0.05758 fixedDt=0.02000 fps=30.01 maxFrameMs=36.53
+PASS candidate-30-120 full fixed-step flight captured
+PHYS candidate-30-120 height=2.64000 rise=0.24000 fall=0.24000 air=0.48000 start=3.56000 apex=3.80000 land=4.04000
+PASS candidate-30-120 original-reference height envelope
+PASS candidate-30-120 original-reference ascent envelope
+PASS candidate-30-120 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS candidate-30-600 flight source isolated
+OBS candidate-30-600 origin=OrdinaryJump
+OBS candidate-30-600 holdMs=600 height=3.99200 rise=0.33330 fall=0.36440 air=0.69771 inputToAir=0.07081 fixedDt=0.02000 fps=29.98 maxFrameMs=40.63
+PASS candidate-30-600 full fixed-step flight captured
+PHYS candidate-30-600 height=3.99200 rise=0.38000 fall=0.34000 air=0.72000 start=3.58000 apex=3.96000 land=4.30000
+PASS candidate-30-600 original-reference height envelope
+PASS candidate-30-600 original-reference ascent envelope
+PASS candidate-30-600 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS candidate-240-40 flight source isolated
+OBS candidate-240-40 origin=OrdinaryJump
+OBS candidate-240-40 holdMs=40 height=1.60800 rise=0.14060 fall=0.18127 air=0.32186 inputToAir=0.03604 fixedDt=0.02000 fps=174.47 maxFrameMs=17.42
+PASS candidate-240-40 full fixed-step flight captured
+PHYS candidate-240-40 height=1.60800 rise=0.18000 fall=0.16000 air=0.34000 start=3.56000 apex=3.74000 land=3.90000
+PASS candidate-240-40 original-reference height envelope
+PASS candidate-240-40 original-reference ascent envelope
+PASS candidate-240-40 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS candidate-240-120 flight source isolated
+OBS candidate-240-120 origin=OrdinaryJump
+OBS candidate-240-120 holdMs=120 height=2.36000 rise=0.18101 fall=0.24376 air=0.42477 inputToAir=0.04863 fixedDt=0.02000 fps=165.27 maxFrameMs=22.97
+PASS candidate-240-120 full fixed-step flight captured
+PHYS candidate-240-120 height=2.36000 rise=0.22000 fall=0.22000 air=0.44000 start=3.52000 apex=3.74000 land=3.96000
+PASS candidate-240-120 original-reference height envelope
+PASS candidate-240-120 original-reference ascent envelope
+PASS candidate-240-120 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS candidate-240-600 flight source isolated
+OBS candidate-240-600 origin=OrdinaryJump
+OBS candidate-240-600 holdMs=600 height=3.99200 rise=0.33712 fall=0.34362 air=0.68073 inputToAir=0.03703 fixedDt=0.02000 fps=161.95 maxFrameMs=85.96
+PASS candidate-240-600 full fixed-step flight captured
+PHYS candidate-240-600 height=3.99200 rise=0.38000 fall=0.32000 air=0.70000 start=3.50000 apex=3.88000 land=4.20000
+PASS candidate-240-600 original-reference height envelope
+PASS candidate-240-600 original-reference ascent envelope
+PASS candidate-240-600 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS candidate leaves physics timestep unchanged

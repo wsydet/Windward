@@ -1,0 +1,52 @@
+FAILED System.InvalidOperationException: selected mushroom player-trigger cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3Mushrooms (System.String filter) [0x02058] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:167 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0016f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:134 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:dandelion-crossroad-chain,dandelion-local-entry-1547666139; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN dandelion-local-entry-1547666139
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS all original room flowers present 1547666139
+PASS source position and original presentation forest/313498079/dandelion-5119023265160500952
+PASS source position and original presentation forest/584422933/dandelion-5119023265160500952
+PASS source position and original presentation forest/1070059494/dandelion-5119023265160500952
+PASS source position and original presentation forest/1202079908/dandelion-5119023265160500952
+PASS source position and original presentation forest/1225952782/dandelion-5119023265160500952
+PASS source position and original presentation forest/1332977773/dandelion-5119023265160500952
+PASS single real callback on initial descent
+PASS keyboard horizontal control after original central bounce
+OBS room=1547666139 accepted=forest/1202079908/dandelion-5119023265160500952 diagnosticSpawn=(192.00, 80.00) targetFPS=120 actualFPS=106.522 fixedDt=0.0200000; local descent/bounce only, excluded mechanisms and full route pending
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-local-entry-1547666139
+CASE BEGIN dandelion-crossroad-chain
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS all original room flowers present 1658144489
+PASS source position and original presentation forest/476195035/dandelion-5119023265160500952
+PASS source position and original presentation forest/1861572191/dandelion-5119023265160500952
+PASS single real callback on initial descent
+PASS keyboard horizontal control after original central bounce
+OBS crossroad end=(224.86, 40.31, 0.00) accepted=forest/476195035/dandelion-5119023265160500952 count=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL dandelion-crossroad-chain
+System.InvalidOperationException: crossroad second original flower accepted
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionOtherRoomEntry (System.String id, System.Boolean crossroadChain) [0x006cd] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:56 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionOtherRoomEntry (System.String id, System.Boolean crossroadChain) [0x00856] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionOtherRooms.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass143_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+RESULT selected passed=1 failed=1
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

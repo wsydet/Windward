@@ -1,0 +1,85 @@
+{
+  "scope": "S2 current-candidate targeted synthetic keyboard tests; no manual audio or controller signoff",
+  "candidate": "WindwardWaveTrajectoryCandidate",
+  "uniqueCases": 15,
+  "runs": [
+    {
+      "report": "s2-ordinary-regression-20261020-044217.txt",
+      "pass": 13,
+      "fail": 2
+    },
+    {
+      "report": "s2-ordinary-regression-20261020-044557.txt",
+      "pass": 4,
+      "fail": 0
+    }
+  ],
+  "latest": {
+    "remaining-edge-120-0": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044217.txt"
+    },
+    "remaining-edge-120-1": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044217.txt"
+    },
+    "remaining-edge-120-2": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044557.txt"
+    },
+    "remaining-edge-240-0": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044217.txt"
+    },
+    "remaining-edge-240-1": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044217.txt"
+    },
+    "remaining-edge-240-2": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044557.txt"
+    },
+    "remaining-corner--1-1": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044217.txt"
+    },
+    "remaining-corner--1-2": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044217.txt"
+    },
+    "remaining-handoff--1": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044217.txt"
+    },
+    "remaining-owner-impulse--1": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044557.txt"
+    },
+    "remaining-corner-1-1": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044217.txt"
+    },
+    "remaining-corner-1-2": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044217.txt"
+    },
+    "remaining-handoff-1": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044217.txt"
+    },
+    "remaining-owner-impulse-1": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044557.txt"
+    },
+    "remaining-input": {
+      "status": "PASS",
+      "report": "s2-ordinary-regression-20261020-044217.txt"
+    }
+  },
+  "unchangedRuntimeAndCandidateFiles": 20,
+  "notes": [
+    "First-run negative edge cases were strengthened after coverage audit; use rerun evidence",
+    "Sound assertion timing corrected to .1666667 instead of generation .15; runtime untouched",
+    "target 120/240 are not measured stable frame rates"
+  ]
+}

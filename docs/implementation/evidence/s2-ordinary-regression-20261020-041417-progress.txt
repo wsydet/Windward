@@ -1,0 +1,61 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=wave-trajectory:wind-120; fixedStep=0.01999999
+CASE BEGIN wind-120--1-False scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS unassisted return misses own field consistently with old-source estimate
+CURVE wind-120--1-False rise=1.88000 time=0.22000 contact=False wind=0.000 fixedDt=0.02000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-120--1-False
+CASE BEGIN wind-120--1-True scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS support landing then enters own weak wind
+CURVE wind-120--1-True rise=1.88000 time=0.22000 contact=True wind=-5.000 fixedDt=0.02000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-120--1-True
+CASE BEGIN wind-120-1-False scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS unassisted return misses own field consistently with old-source estimate
+CURVE wind-120-1-False rise=1.88000 time=0.22000 contact=False wind=0.000 fixedDt=0.02000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-120-1-False
+CASE BEGIN wind-120-1-True scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS support landing then enters own weak wind
+CURVE wind-120-1-True rise=1.88000 time=0.22000 contact=True wind=5.000 fixedDt=0.02000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-120-1-True

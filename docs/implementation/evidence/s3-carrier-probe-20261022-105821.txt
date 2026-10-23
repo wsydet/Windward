@@ -1,0 +1,38 @@
+DIAGNOSTIC COMPLETE; inspect carrier gaps; no S3 signoff
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-flying-route; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending
+CASE BEGIN product-flying-route
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+FLYING original checkpoint Transform133,88.75; no S4 restore or post-entry placement
+PASS actual wave before carrier support
+FLYING actual boarding (159.43, 75.84, 0.00)
+PASS Flying stable rider 0
+PASS Flying stable rider 1
+PASS Flying stable rider 2
+PASS Flying stable rider 3
+PASS Flying stable rider 4
+PASS Flying stable rider 5
+PASS Flying stable rider 6
+PASS Flying stable rider 7
+FLYING real original up mushroom (156.36, 75.85, 0.00)
+PASS Flying right checkpoint stable 0
+PASS Flying right checkpoint stable 1
+PASS Flying right checkpoint stable 2
+PASS Flying right checkpoint stable 3
+PASS Flying right checkpoint stable 4
+PASS Flying right checkpoint stable 5
+PASS Flying right checkpoint stable 6
+PASS Flying right checkpoint stable 7
+FLYING original checkpoint terrain (163.55, 85.64, 0.00); physical exit and S4 remain separate
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-flying-route
+PERF product-flying-route target=120 actualFPS=75.467 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=1 failed=0
+PASS selected product carrier cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

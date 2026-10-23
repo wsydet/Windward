@@ -1,0 +1,53 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-cloudchain-; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-cloudchain-left-landing
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+CLOUD WINDOW board-flagjump-h8-left-landing frozen feel/source geometry; sole PlayerModule; actual keyboard wave; no injected wind/motor placement/wall jumps in scan
+BOARD FIRST contact feet=32.765 cloudTop=32.75
+INPUT cloud original flag jump board-flagjump-h8-left-landing queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+FLAG JUMP accepted=1 position=(151.46, 35.63, 0.00)
+WIND MOVED board-flagjump-h8-left-landing generated=5.339998 c=(150.94, 32.25, 0.00)
+WINDOW RESULT board-flagjump-h8-left-landing windMoved=True boarded=True requested=46 effective=46 p=(147.95, 33.64, 0.00) c=(147.10, 32.25, 0.00) expired=False
+PASS scan real wave drive board-flagjump-h8-left-landing
+PASS scan same-session cloud boarding board-flagjump-h8-left-landing
+PASS scan sustained cloud support board-flagjump-h8-left-landing 0
+PASS scan sustained cloud support board-flagjump-h8-left-landing 1
+PASS scan sustained cloud support board-flagjump-h8-left-landing 2
+PASS scan sustained cloud support board-flagjump-h8-left-landing 3
+PASS scan sustained cloud support board-flagjump-h8-left-landing 4
+PASS scan sustained cloud support board-flagjump-h8-left-landing 5
+PASS scan sustained cloud support board-flagjump-h8-left-landing 6
+PASS scan sustained cloud support board-flagjump-h8-left-landing 7
+PASS cloud continuous chain lands on original adjacent terrain
+CHAIN original static landing (140.43, 30.64, 0.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-cloudchain-left-landing
+PERF product-cloudchain-left-landing target=120 actualFPS=64.351 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-cloudchain-right-wall
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+CLOUD WINDOW board-flagjump-h8-wall-chain frozen feel/source geometry; sole PlayerModule; actual keyboard wave; no injected wind/motor placement/wall jumps in scan
+BOARD FIRST contact feet=32.765 cloudTop=32.75
+INPUT cloud original flag jump board-flagjump-h8-wall-chain queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+FLAG JUMP accepted=1 position=(149.79, 35.63, 0.00)
+WIND MOVED board-flagjump-h8-wall-chain generated=15.39999 c=(152.06, 32.25, 0.00)
+CHAIN wall jump (152.49, 36.38, 0.00)
+WINDOW RESULT board-flagjump-h8-wall-chain windMoved=True boarded=True requested=45 effective=45 p=(158.46, 33.64, 0.00) c=(158.78, 32.25, 0.00) expired=False
+PASS scan real wave drive board-flagjump-h8-wall-chain
+PASS scan same-session cloud boarding board-flagjump-h8-wall-chain
+PASS scan sustained cloud support board-flagjump-h8-wall-chain 0
+PASS scan sustained cloud support board-flagjump-h8-wall-chain 1
+PASS scan sustained cloud support board-flagjump-h8-wall-chain 2
+PASS scan sustained cloud support board-flagjump-h8-wall-chain 3
+PASS scan sustained cloud support board-flagjump-h8-wall-chain 4
+PASS scan sustained cloud support board-flagjump-h8-wall-chain 5
+PASS scan sustained cloud support board-flagjump-h8-wall-chain 6
+PASS scan sustained cloud support board-flagjump-h8-wall-chain 7
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-cloudchain-right-wall
+PERF product-cloudchain-right-wall target=120 actualFPS=101.289 fixedDelta=0.01999999 input=synthetic-keyboard

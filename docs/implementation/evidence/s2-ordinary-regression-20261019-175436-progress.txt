@@ -1,0 +1,46 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=wall-restore:corner-,edge-offground; fixedStep=0.01999999
+CASE BEGIN corner--1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wall-candidate--1 correct action leaf
+PASS wall-candidate--1 action cancels ordinary policy
+OBS wall-candidate--1 measuredFPS=114.36 maxFrameMs=19.43 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=0
+PASS wall-candidate--1 no ceiling or recoil-wall penetration
+PASS wall-candidate--1 one wind/sound and qualified flag jump
+PASS wall-candidate--1 no action or ordinary policy residue
+PASS wall-candidate--1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner--1
+CASE BEGIN corner-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wall-candidate-1 correct action leaf
+PASS wall-candidate-1 action cancels ordinary policy
+OBS wall-candidate-1 measuredFPS=104.01 maxFrameMs=99.87 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=0
+PASS wall-candidate-1 no ceiling or recoil-wall penetration
+PASS wall-candidate-1 one wind/sound and qualified flag jump
+PASS wall-candidate-1 no action or ordinary policy residue
+PASS wall-candidate-1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-1
+CASE BEGIN edge-offground scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-120-2
+OBS edge-120-2 startX=0.27999 pressX=0.87999 elapsed=0.1800 grounded=False frameMs=8.023
+PASS offground negative occurs inside flag jump window edge-120-2
+PASS edge jump obeys live ground qualification edge-120-2
+PASS edge emits one wind and one sound edge-120-2
+PASS edge wave faces left and recoils toward right edge edge-120-2
+PASS edge action releases owner edge-120-2
+OBS edge-120-2 recovery position=(3.99, 4.04, 0.00) rightWall=True direction=-1
+PASS edge restores movement away from obstruction edge-120-2
+PASS edge flag does not acquire ordinary jump policy edge-120-2
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS edge-offground

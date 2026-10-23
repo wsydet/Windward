@@ -1,0 +1,152 @@
+{
+  "stage": "S3 independent route candidate; no full S3 acceptance",
+  "framework": "0.20.5",
+  "template": "0.10.0",
+  "case": "bounce-relay-exit",
+  "report": "s3-mushroom-20261021-125236.txt",
+  "trace": "s3-mushroom-20261021-125236-bounce-relay-exit.tsv",
+  "passed": true,
+  "cleanupComplete": true,
+  "targetFPS": 120,
+  "actualAverageFPS": 95.4,
+  "fixedDeltaTime": 0.01999999,
+  "input": "synthetic keyboard only",
+  "traceRows": 623,
+  "traceMaxGap": 0.020000000000003126,
+  "playerIds": [
+    "568105589212732742"
+  ],
+  "counts": {
+    "central": 1,
+    "lower": 1,
+    "left": 1,
+    "upper": 1,
+    "right": 1,
+    "waves": 3
+  },
+  "finalTraceRow": {
+    "time": "17.27999",
+    "x": "209.95500",
+    "y": "97.63998",
+    "vx": "0.00000",
+    "vy": "0.00000",
+    "state": "idle",
+    "ground": "True",
+    "central": "1",
+    "lower": "1",
+    "left": "1",
+    "upper": "1",
+    "right": "1",
+    "waves": "3",
+    "playerId": "568105589212732742"
+  },
+  "attempts": [
+    {
+      "report": "s3-mushroom-20261021-121020.txt",
+      "passed": false,
+      "cleanupComplete": true,
+      "failure": "central original flower pos=(191.97, 75.64, 0.00) state=idle"
+    },
+    {
+      "report": "s3-mushroom-20261021-121339.txt",
+      "passed": false,
+      "cleanupComplete": true,
+      "failure": "central flower original floor approach pos=(184.49, 76.64, 0.00) state=accelerate"
+    },
+    {
+      "report": "s3-mushroom-20261021-121827.txt",
+      "passed": false,
+      "cleanupComplete": true,
+      "failure": "middle original column pos=(196.49, 75.64, 0.00) state=accelerate"
+    },
+    {
+      "report": "s3-mushroom-20261021-122133.txt",
+      "passed": false,
+      "cleanupComplete": true,
+      "failure": "middle original column pos=(196.49, 75.64, 0.00) state=accelerate"
+    },
+    {
+      "report": "s3-mushroom-20261021-122412.txt",
+      "passed": false,
+      "cleanupComplete": true,
+      "failure": "middle original column pos=(196.49, 75.64, 0.00) state=accelerate"
+    },
+    {
+      "report": "s3-mushroom-20261021-122633.txt",
+      "passed": false,
+      "cleanupComplete": true,
+      "failure": "lower cluster side apex pos=(201.78, 78.64, 0.00) state=move"
+    },
+    {
+      "report": "s3-mushroom-20261021-122933.txt",
+      "passed": false,
+      "cleanupComplete": true,
+      "failure": "upper cluster flower pos=(201.61, 82.06, 0.00) state=fall"
+    },
+    {
+      "report": "s3-mushroom-20261021-123213.txt",
+      "passed": false,
+      "cleanupComplete": true,
+      "failure": "upper cluster flower pos=(202.49, 85.64, 0.00) state=wall-slide"
+    },
+    {
+      "report": "s3-mushroom-20261021-123710.txt",
+      "passed": false,
+      "cleanupComplete": true,
+      "failure": "cross original underside while flowers folded pos=(196.49, 75.64, 0.00) state=accelerate"
+    },
+    {
+      "report": "s3-mushroom-20261021-124047.txt",
+      "passed": false,
+      "cleanupComplete": true,
+      "failure": "original intermediate one-way landing pos=(207.86, 78.64, 0.00) state=idle"
+    },
+    {
+      "report": "s3-mushroom-20261021-124417.txt",
+      "passed": false,
+      "cleanupComplete": true,
+      "failure": "exit shaft wall pos=(208.49, 86.64, 0.00) state=idle"
+    },
+    {
+      "report": "s3-mushroom-20261021-124933.txt",
+      "passed": false,
+      "cleanupComplete": true,
+      "failure": "exit shaft keyboard wall jump 1 pos=(208.77, 97.64, 0.00) state=idle"
+    },
+    {
+      "report": "s3-mushroom-20261021-125236.txt",
+      "passed": true,
+      "cleanupComplete": true,
+      "failure": null
+    }
+  ],
+  "files": [
+    {
+      "path": "Assets/Game/Module/WindwardPlayer/Editor/WindwardBounceExit.cs",
+      "sha256": "509e89627b2e6c484973afecdb2d74a6e441c3f4133ea534155045f8deaf385b"
+    },
+    {
+      "path": "Assets/Game/Development/Windward/WindwardBounceExit.unity",
+      "sha256": "8c45b2ff5292cd8a431d3dfae1fd351787257d782deae9b1e9ce7f1de197d0c4"
+    },
+    {
+      "path": "Assets/Game/Development/Windward/WindwardBounceExitConfig.asset",
+      "sha256": "9cb98a1d422f01d191a6dce13669b72d9c7dd9113cacc7f84513b216563e9c6a"
+    },
+    {
+      "path": "Migration/Mountain/s3-bounce-exit-extension.json",
+      "sha256": "d51f899a9e0501af0188504b42d8ad803b96d238e18f26d1ca362c62ce141def"
+    },
+    {
+      "path": "Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset",
+      "sha256": "8bf97d52a6e1ec3cba375b65e66546d213ec4804cfa9461540ad9f2f70170667"
+    }
+  ],
+  "boundaries": [
+    "initial entry at184,77 after previous local chain, not same session as upper collapse evidence",
+    "geometric Bounce to Rest entrance only; S4 transitions/checkpoints pending",
+    "P01/P04 not bypassed",
+    "controller deferred; manual listening unaccepted",
+    "no runtime player or mechanism parameter edits"
+  ]
+}

@@ -1,0 +1,107 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=wave-trajectory:baseline-move,candidate-move,tail-held,interrupt,fixed60; fixedStep=0.01999999
+CASE BEGIN baseline-move scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS baseline ground speed10 and stop
+INPUT baseline inertia flag setup queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+OBS baseline movement speed=10.00000 stop=0.46000 airBefore=-7.80000 airAfterRequested40=-5.40000 actualPhysicsSeconds=0.04000 measuredBraking=60.00002
+PASS baseline airborne recoil brakes without instant stop
+PASS baseline actual fixed-step airborne braking is 60
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS baseline-move
+CASE BEGIN candidate-move scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate ground speed10 and stop
+INPUT candidate inertia flag setup queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+OBS candidate movement speed=10.00000 stop=0.46000 airBefore=-7.80000 airAfterRequested40=-5.40000 actualPhysicsSeconds=0.04000 measuredBraking=60.00002
+PASS candidate airborne recoil brakes without instant stop
+PASS candidate actual fixed-step airborne braking is 60
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-move
+CASE BEGIN fixed60--1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS unassisted return misses own field consistently with old-source estimate
+CURVE fixed60--1 rise=1.70000 time=0.20000 contact=False wind=0.000 fixedDt=0.01667 actualFPS=84.32
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS fixed60--1
+CASE BEGIN fixed60-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS unassisted return misses own field consistently with old-source estimate
+CURVE fixed60-1 rise=1.70000 time=0.20000 contact=False wind=0.000 fixedDt=0.01667 actualFPS=88.70
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS fixed60-1
+CASE BEGIN tail-held scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-held-120 explicit source and owner
+PASS lifecycle-held-120 flight survives action end
+PASS lifecycle-held-120 flight snapshot rejected after action
+PASS lifecycle-held-120 module
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 held-slow policy isolation
+OBS lifecycle-held-120 slow60=True fast120=True actualFPS=83.96 fixedDt=0.02000
+PASS lifecycle-held-120 landing clears policy
+PASS lifecycle-held-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-held
+CASE BEGIN interrupt-False scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS grounded preparation snapshot rejected
+PASS airborne wave snapshot rejected by wall qualification first
+PASS interrupted wave does not create late descent flight
+PASS interrupted wave removes field
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS interrupt-False
+CASE BEGIN interrupt-True scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS grounded preparation snapshot rejected
+PASS airborne wave snapshot rejected by wall qualification first
+PASS interrupted wave does not create late descent flight
+PASS interrupted wave removes field
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS interrupt-True

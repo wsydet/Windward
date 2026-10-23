@@ -1,0 +1,70 @@
+FAILED System.InvalidOperationException: death interrupts animation action and owned sound
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyPresentation () [0x00d15] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagPresentationAcceptance.cs:87 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@3ad29ca2ba8f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x00257] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:106 
+PASS clip frames/nonloop/no gameplay events ground facing=1
+PASS Formal Main -> S2 whitebox
+OBS ground facing=1 elapsed=0.0000 sprite=flag_00
+OBS ground facing=1 elapsed=0.0200 sprite=flag_01
+OBS ground facing=1 elapsed=0.0800 sprite=flag_02
+OBS ground facing=1 elapsed=0.1400 sprite=flag_03
+PASS owned audible 2D one-shot source ground facing=1
+OBS ground facing=1 elapsed=0.2000 sprite=flag_04
+OBS ground facing=1 elapsed=0.2600 sprite=flag_05
+OBS ground facing=1 elapsed=0.3800 sprite=flag_06
+OBS ground facing=1 elapsed=0.4600 sprite=jump6_00
+PASS normal completion and actual audio playback ground facing=1
+PASS all rendered animation frames ground facing=1 observed=flag_00,flag_01,flag_02,flag_03,flag_04,flag_05,flag_06,jump6_00
+PASS natural audio source released ground facing=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events ground facing=-1
+PASS Formal Main -> S2 whitebox
+OBS ground facing=-1 elapsed=0.0000 sprite=flag_00
+OBS ground facing=-1 elapsed=0.0200 sprite=flag_01
+OBS ground facing=-1 elapsed=0.0800 sprite=flag_02
+OBS ground facing=-1 elapsed=0.1400 sprite=flag_03
+PASS owned audible 2D one-shot source ground facing=-1
+OBS ground facing=-1 elapsed=0.2000 sprite=flag_04
+OBS ground facing=-1 elapsed=0.2800 sprite=flag_05
+OBS ground facing=-1 elapsed=0.3800 sprite=flag_06
+OBS ground facing=-1 elapsed=0.4600 sprite=jump6_04
+PASS normal completion and actual audio playback ground facing=-1
+PASS all rendered animation frames ground facing=-1 observed=flag_00,flag_01,flag_02,flag_03,flag_04,flag_05,flag_06,jump6_04
+PASS natural audio source released ground facing=-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events air facing=1
+PASS Formal Main -> S2 whitebox
+OBS air facing=1 elapsed=0.0000 sprite=flag-sky_00
+OBS air facing=1 elapsed=0.1400 sprite=flag-sky_01
+PASS owned audible 2D one-shot source air facing=1
+OBS air facing=1 elapsed=0.2800 sprite=flag-sky_02
+OBS air facing=1 elapsed=0.4600 sprite=jump6_00
+PASS normal completion and actual audio playback air facing=1
+PASS all rendered animation frames air facing=1 observed=flag-sky_00,flag-sky_01,flag-sky_02,jump6_00
+PASS natural audio source released air facing=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events air facing=-1
+PASS Formal Main -> S2 whitebox
+OBS air facing=-1 elapsed=0.0000 sprite=flag-sky_00
+OBS air facing=-1 elapsed=0.1400 sprite=flag-sky_01
+PASS owned audible 2D one-shot source air facing=-1
+OBS air facing=-1 elapsed=0.2800 sprite=flag-sky_02
+OBS air facing=-1 elapsed=0.4600 sprite=jump6_04
+PASS normal completion and actual audio playback air facing=-1
+PASS all rendered animation frames air facing=-1 observed=flag-sky_00,flag-sky_01,flag-sky_02,jump6_04
+PASS natural audio source released air facing=-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS pause module available
+PASS pause freezes owned audio sample
+PASS pause freezes sprite and action time
+PASS audio resumes after pause

@@ -1,0 +1,37 @@
+FAILED System.TimeoutException: wall top reached
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@3ad29ca2ba8f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyRestoreRoute (System.String label) [0x00cf1] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFeelAcceptance.cs:169 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@3ad29ca2ba8f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyFeelComparison () [0x01427] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFeelAcceptance.cs:138 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@3ad29ca2ba8f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x00260] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:121 
+OBS movement/jump results retained in previous comparison reports; resume free-air and route only
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+PASS candidate air probe has no wall contact
+OBS candidate airBeforeRelease=7.200 after40ms=4.800
+PASS candidate air braking mode
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+OBS candidate special launch maxY=14
+PASS candidate special launch preserved at 14
+PASS candidate special single wind and audio
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+PASS candidate original stair 1
+PASS candidate original stair 2
+PASS candidate gap flag supported
+PASS candidate original flag gap

@@ -1,0 +1,48 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-presentation-lifecycle,collapse-real-; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-real-countdown
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS collapse disables actual solid
+PASS source delay or immediate early leave
+PASS recovery keeps source minimum two seconds
+PASS original three tiles emit one audible break event
+PASS original solid position and dimensions retained
+OBS collapse earlyLeave=False collapseSeconds=0.6799998 recoverySeconds=2.03999927721088 fixedDt=0.01999999; public motor diagnostic placement, real player probes, no private Advance calls
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-real-countdown
+CASE BEGIN collapse-real-early-leave
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS collapse disables actual solid
+PASS source delay or immediate early leave
+PASS recovery keeps source minimum two seconds
+PASS original three tiles emit one audible break event
+PASS original solid position and dimensions retained
+OBS collapse earlyLeave=True collapseSeconds=0.03999998 recoverySeconds=2.03999927721089 fixedDt=0.01999999; public motor diagnostic placement, real player probes, no private Advance calls
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-real-early-leave
+CASE BEGIN collapse-presentation-lifecycle
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS global pause freezes all three original animators
+PASS public pause freezes countdown
+PASS component disable stops owned collapse audio
+PASS occupied clearance never restores solid
+PASS second collider preserves occupancy after first disabled
+PASS destroy final collider restores without Exit dependency
+PASS explicit reset cannot restore into occupied space
+PASS owner disable closes solid
+PASS reenable still waits for occupied clearance
+PASS clear recovery restores real collider
+OBS collapse occupancy uses two diagnostic non-trigger colliders, not player/vehicle acceptance; public Pause/RequestReset; fixedDt=0.01999999
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-presentation-lifecycle

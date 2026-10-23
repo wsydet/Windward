@@ -1,0 +1,85 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:upper-control-; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN upper-control-low-on
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS minimal one diagnostic Motor.Apply after entry; real upper trigger; not full route; continuous=False
+GEOMETRY upper forest/283921825/dandelion-5119023265160500952 center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+GEOMETRY upper WindProbe center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+ENTRY sample=upper-control-low-on x=258.80800 y=128.22640 vx=11.40000 vy=4.40000 state=jump field=(248.05, 128.59, 0.00) remaining=1.50000
+OBS minimal upper accepted=1 pos=(258.81, 128.23, 0.00)
+NORMALIZED corrected=True x=258.85000 y=128.52000 vx=11.40000 vy=4.40000; diagnostic post-acceptance position only; launch velocity remains contract-owned
+GEOMETRY generated field=(263.39, 131.98, 0.00) size=(14.00, 6.00, 0.00)
+OBS minimal landing=(258.74, 123.64, 0.00) waves=2 accepted=1
+PASS minimal original pedestal top landing
+PASS minimal one upper launch and two real waves including precursor
+OBS minimal actualFPS=27.653 target=30 fixedDt=0.01999999
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS upper-control-low-on
+CASE BEGIN upper-control-low-off
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS minimal one diagnostic Motor.Apply after entry; real upper trigger; not full route; continuous=False
+GEOMETRY upper forest/283921825/dandelion-5119023265160500952 center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+GEOMETRY upper WindProbe center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+ENTRY sample=upper-control-low-off x=258.80800 y=128.22640 vx=11.40000 vy=4.40000 state=jump field=(248.05, 128.59, 0.00) remaining=1.50000
+OBS minimal upper accepted=1 pos=(258.81, 128.23, 0.00)
+NORMALIZED corrected=True x=258.85000 y=128.52000 vx=11.40000 vy=4.40000; diagnostic post-acceptance position only; launch velocity remains contract-owned
+COUNTERFACTUAL expire previous self wind after upper acceptance; diagnostic only
+GEOMETRY generated field=(263.39, 131.98, 0.00) size=(14.00, 6.00, 0.00)
+OBS minimal landing=(258.74, 123.64, 0.00) waves=2 accepted=1
+PASS minimal original pedestal top landing
+PASS minimal one upper launch and two real waves including precursor
+OBS minimal actualFPS=29.180 target=30 fixedDt=0.01999999
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS upper-control-low-off
+CASE BEGIN upper-control-high-on
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS minimal one diagnostic Motor.Apply after entry; real upper trigger; not full route; continuous=False
+GEOMETRY upper forest/283921825/dandelion-5119023265160500952 center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+GEOMETRY upper WindProbe center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+ENTRY sample=upper-control-high-on x=258.80800 y=128.22640 vx=11.40000 vy=4.40000 state=jump field=(248.05, 128.59, 0.00) remaining=1.50000
+OBS minimal upper accepted=1 pos=(258.81, 128.23, 0.00)
+NORMALIZED corrected=True x=258.85000 y=128.69600 vx=11.40000 vy=4.40000; diagnostic post-acceptance position only; launch velocity remains contract-owned
+GEOMETRY generated field=(263.39, 132.16, 0.00) size=(14.00, 6.00, 0.00)
+OBS minimal landing=(258.74, 123.64, 0.00) waves=2 accepted=1
+PASS minimal original pedestal top landing
+PASS minimal one upper launch and two real waves including precursor
+OBS minimal actualFPS=30.045 target=30 fixedDt=0.01999999
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS upper-control-high-on
+CASE BEGIN upper-control-high-off
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS minimal one diagnostic Motor.Apply after entry; real upper trigger; not full route; continuous=False
+GEOMETRY upper forest/283921825/dandelion-5119023265160500952 center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+GEOMETRY upper WindProbe center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+ENTRY sample=upper-control-high-off x=258.91600 y=128.36480 vx=11.40000 vy=4.40000 state=jump field=(248.16, 128.73, 0.00) remaining=1.50000
+OBS minimal upper accepted=1 pos=(258.92, 128.36, 0.00)
+NORMALIZED corrected=True x=258.85000 y=128.69600 vx=11.40000 vy=4.40000; diagnostic post-acceptance position only; launch velocity remains contract-owned
+COUNTERFACTUAL expire previous self wind after upper acceptance; diagnostic only
+GEOMETRY generated field=(263.39, 132.16, 0.00) size=(14.00, 6.00, 0.00)
+OBS minimal landing=(258.74, 123.64, 0.00) waves=2 accepted=1
+PASS minimal original pedestal top landing
+PASS minimal one upper launch and two real waves including precursor
+OBS minimal actualFPS=30.013 target=30 fixedDt=0.01999999
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS upper-control-high-off
+RESULT selected passed=4 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

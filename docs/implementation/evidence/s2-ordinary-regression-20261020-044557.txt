@@ -1,0 +1,70 @@
+PASSED selected independent wave trajectory cases; manual acceptance and full S2 gate pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=wave-trajectory:remaining-edge-120-2,remaining-edge-240-2,remaining-owner-impulse; fixedStep=0.01999999
+CASE BEGIN remaining-edge-120-2 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-120-2
+OBS edge-120-2 startX=0.71999 pressX=1.03999 elapsed=0.1600 grounded=False frameMs=7.716
+PASS offground negative occurs inside flag jump window edge-120-2
+PASS offground rejection tests live input before rebound edge-120-2
+OBS edge-120-2 processedElapsed=0.16 buffer=0.12 grounded=False
+PASS edge jump obeys live ground qualification edge-120-2
+PASS edge emits one wind and one sound edge-120-2
+PASS edge wave faces left and recoils toward right edge edge-120-2
+PASS edge action releases owner edge-120-2
+OBS edge-120-2 recovery position=(3.99, 0.89, 0.00) rightWall=True direction=-1
+PASS edge restores movement away from obstruction edge-120-2
+PASS edge flag does not acquire ordinary jump policy edge-120-2
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-edge-120-2
+CASE BEGIN remaining-edge-240-2 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-240-2
+OBS edge-240-2 startX=0.71999 pressX=1.03999 elapsed=0.1600 grounded=False frameMs=5.188
+PASS offground negative occurs inside flag jump window edge-240-2
+PASS offground rejection tests live input before rebound edge-240-2
+OBS edge-240-2 processedElapsed=0.16 buffer=0.12 grounded=False
+PASS edge jump obeys live ground qualification edge-240-2
+PASS edge emits one wind and one sound edge-240-2
+PASS edge wave faces left and recoils toward right edge edge-240-2
+PASS edge action releases owner edge-240-2
+OBS edge-240-2 recovery position=(3.99, 0.89, 0.00) rightWall=True direction=-1
+PASS edge restores movement away from obstruction edge-240-2
+PASS edge flag does not acquire ordinary jump policy edge-240-2
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-edge-240-2
+CASE BEGIN remaining-owner-impulse--1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS current trajectory impulse follows facing -1
+OBS wave impulse facing=-1 request=(-0.50, 0.00, 0.00) correction=(0.16, 0.00, 0.00)
+PASS current tail rejects instantaneous capture
+PASS stable landing restores snapshot capture
+PASS old action lease cannot affect new current trajectory action
+OBS replacement generated elapsed=0.16 soundTime=0.1666667
+PASS new wave has one additional sound
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-owner-impulse--1
+CASE BEGIN remaining-owner-impulse-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS current trajectory impulse follows facing 1
+OBS wave impulse facing=1 request=(0.50, 0.00, 0.00) correction=(-0.16, 0.00, 0.00)
+PASS current tail rejects instantaneous capture
+PASS stable landing restores snapshot capture
+PASS old action lease cannot affect new current trajectory action
+OBS replacement generated elapsed=0.16 soundTime=0.1666667
+PASS new wave has one additional sound
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-owner-impulse-1
+OBS wave cases passed=4 failed=0; source-based restoration and synthetic keyboard; not old Unity runtime or manual signoff
+PASS selected wave trajectory cases complete

@@ -1,0 +1,163 @@
+FAILED System.InvalidOperationException: selected product carrier cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyProductCarriers (System.String filter) [0x004ca] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:61 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3CarrierProbes (System.String filter) [0x00072] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3CarrierProbes.cs:27 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0021b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:64 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:135 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-mantis-wind-matrix
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original Mantis matrix 0/0
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 0/1
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 0/2
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 0/3
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 1/0
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 1/1
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 1/2
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 1/3
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 2/0
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 2/1
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 2/2
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 2/3
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 3/0
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 3/1
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 3/2
+PASS Mantis grounded wind preserves horizontal drive
+PASS original Mantis matrix 3/3
+PASS Mantis grounded wind preserves horizontal drive
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-mantis-wind-matrix
+PERF product-mantis-wind-matrix target=120 actualFPS=89.210 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-cloud-wind--1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original cloud direction and speed4
+PASS original cloud initial one-source-tick bob displacement
+PASS original cloud240-frame lifetime disables original shapes
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-cloud-wind--1
+PERF product-cloud-wind--1 target=120 actualFPS=112.355 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-cloud-wind-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original cloud direction and speed4
+PASS original cloud initial one-source-tick bob displacement
+PASS original cloud240-frame lifetime disables original shapes
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-cloud-wind-1
+PERF product-cloud-wind-1 target=120 actualFPS=112.170 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-rider-Mantis
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-rider-Mantis
+System.TimeoutException: real carrier boarding jump clears original top
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductRider (Game.WindwardPlayer.WindwardCarrierKind kind) [0x001d4] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:96 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductRider (Game.WindwardPlayer.WindwardCarrierKind kind) [0x008bf] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:102 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass182_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-rider-Mantis target=120 actualFPS=96.945 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-rider-Cloud
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-rider-Cloud
+System.TimeoutException: real carrier boarding jump clears original top
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductRider (Game.WindwardPlayer.WindwardCarrierKind kind) [0x001d4] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:96 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductRider (Game.WindwardPlayer.WindwardCarrierKind kind) [0x008bf] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:102 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass182_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-rider-Cloud target=120 actualFPS=104.218 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-mushroom--1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original carrier mushroom/dandelion asymmetric velocity (-15.00, 10.00)
+PASS carrier continues original launch velocity
+PASS multiple original body shapes share one mechanism occupancy
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-mushroom--1
+PERF product-mushroom--1 target=120 actualFPS=113.302 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-mushroom-0
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original carrier mushroom/dandelion asymmetric velocity (0.00, 20.00)
+PASS carrier continues original launch velocity
+PASS multiple original body shapes share one mechanism occupancy
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-mushroom-0
+PERF product-mushroom-0 target=120 actualFPS=110.013 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-mushroom-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original carrier mushroom/dandelion asymmetric velocity (15.00, 10.00)
+PASS carrier continues original launch velocity
+PASS multiple original body shapes share one mechanism occupancy
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-mushroom-1
+PERF product-mushroom-1 target=120 actualFPS=112.924 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-dandelion--1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original carrier mushroom/dandelion asymmetric velocity (-10.50, 5.00)
+PASS carrier continues original launch velocity
+PASS multiple original body shapes share one mechanism occupancy
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-dandelion--1
+PERF product-dandelion--1 target=120 actualFPS=110.553 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-dandelion-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original carrier mushroom/dandelion asymmetric velocity (7.50, 8.00)
+PASS carrier continues original launch velocity
+PASS multiple original body shapes share one mechanism occupancy
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-dandelion-1
+PERF product-dandelion-1 target=120 actualFPS=110.950 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=8 failed=2
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

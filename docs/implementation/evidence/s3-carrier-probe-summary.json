@@ -1,0 +1,117 @@
+{
+  "scope": "diagnostics only; GAP reproduction is not product acceptance",
+  "protectedExistingFiles": 111,
+  "changedProtected": [],
+  "mountainCatalogSources": 113,
+  "changedMountainSources": [],
+  "reports": [
+    {
+      "path": "s3-carrier-probe-20261020-074237-progress.txt",
+      "sha256": "89a3cf14f928e7b4170090a002eac524050ac806cbac16a9eed422a35fa95248",
+      "partialProgress": true,
+      "gaps": []
+    },
+    {
+      "path": "s3-carrier-probe-20261020-074513-progress.txt",
+      "sha256": "bafa1766fcb95e9f1d0c5bbea78659578d2b06910a1401710dbc521843dc5d21",
+      "partialProgress": true,
+      "gaps": [
+        "REPRODUCED GAP P01 collision-floor-False: SetVelocity alone does not stop empty carrier",
+        "REPRODUCED GAP P01 collision-side-False: SetVelocity alone does not stop empty carrier",
+        "REPRODUCED GAP P01 collision-roof-False: SetVelocity alone does not stop empty carrier",
+        "REPRODUCED GAP P01 collision-diagonal-False: SetVelocity alone does not stop empty carrier",
+        "REPRODUCED GAP P01 diagonal: whole-vector sweep cannot preserve grounded horizontal wind drive"
+      ]
+    },
+    {
+      "path": "s3-carrier-probe-20261020-074959-progress.txt",
+      "sha256": "8f802e28cdfde08c0736bb85eed5c3e79f641974d0df3b8ce3e71ed56f611945",
+      "partialProgress": true,
+      "gaps": []
+    },
+    {
+      "path": "s3-carrier-probe-20261020-080108-progress.txt",
+      "sha256": "ae0324e8b892b246209d4f0643c1c84cf23a71ec570bbff037196e6591de1a71",
+      "partialProgress": true,
+      "gaps": [
+        "REPRODUCED GAP P04 rider--1-False: carrier final Y differs from player's same-step observed support Y",
+        "REPRODUCED GAP P04 rider-1-False: carrier final Y differs from player's same-step observed support Y"
+      ]
+    },
+    {
+      "path": "s3-carrier-probe-20261020-080108.txt",
+      "sha256": "91954e46dc40f4478c4c2bc0d3788df0a93f7c03a579f00c01d87bce743ce14b",
+      "partialProgress": false,
+      "gaps": [
+        "REPRODUCED GAP P04 rider--1-False: carrier final Y differs from player's same-step observed support Y",
+        "REPRODUCED GAP P04 rider-1-False: carrier final Y differs from player's same-step observed support Y"
+      ]
+    }
+  ],
+  "latestCases": {
+    "collision-floor-False": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-074513-progress.txt"
+    },
+    "collision-floor-True": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-074513-progress.txt"
+    },
+    "collision-side-False": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-074513-progress.txt"
+    },
+    "collision-side-True": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-074513-progress.txt"
+    },
+    "collision-roof-False": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-074513-progress.txt"
+    },
+    "collision-roof-True": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-074513-progress.txt"
+    },
+    "collision-diagonal-False": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-074513-progress.txt"
+    },
+    "collision-diagonal-True": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-074513-progress.txt"
+    },
+    "launch--1": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-074513-progress.txt"
+    },
+    "launch-1": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-074513-progress.txt"
+    },
+    "support-order": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-074959-progress.txt"
+    },
+    "rider--1-False": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-080108.txt"
+    },
+    "rider--1-True": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-080108.txt"
+    },
+    "rider-1-False": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-080108.txt"
+    },
+    "rider-1-True": {
+      "status": "PASS",
+      "report": "s3-carrier-probe-20261020-080108.txt"
+    }
+  },
+  "expectedUniqueCases": 15,
+  "runFooterPresent": true,
+  "finalEditorCleanupVerified": true,
+  "complete": true
+}

@@ -1,0 +1,309 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=flight-restore:matrix--1-0,matrix--1-1,matrix--1-repeat,matrix-1-repeat,lifecycle-replace,rates-,new-presentation,new-observer; fixedStep=0.01999999
+CASE BEGIN matrix--1-0 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix--1-0-branch-120 direction branch
+PASS matrix--1-0-branch-120 qualification state
+PASS matrix--1-0-branch-120 airborne snapshot forbidden
+PASS matrix--1-0-branch-120 landing resets qualification and flight
+PASS matrix--1-0-branch-120 ground snapshot allowed
+OBS matrix--1-0-branch-120 actualFPS=110.13 fixedDt=0.02000 launch=(15.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS matrix--1-0
+CASE BEGIN matrix--1-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix--1-1-branch-120 direction branch
+PASS matrix--1-1-branch-120 qualification state
+PASS matrix--1-1-branch-120 airborne snapshot forbidden
+PASS matrix--1-1-branch-120 landing resets qualification and flight
+PASS matrix--1-1-branch-120 ground snapshot allowed
+OBS matrix--1-1-branch-120 actualFPS=78.71 fixedDt=0.02000 launch=(15.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS matrix--1-1
+CASE BEGIN matrix--1-repeat scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix--1--1-repeat-120 direction branch
+PASS matrix--1--1-repeat-120 qualification state
+PASS matrix--1--1-repeat-120 airborne snapshot forbidden
+PASS matrix--1--1-repeat-120 no airborne qualification refill
+PASS matrix--1--1-repeat-120 exhausted branch outward15
+PASS matrix--1--1-repeat-120 landing resets qualification and flight
+PASS matrix--1--1-repeat-120 ground snapshot allowed
+OBS matrix--1--1-repeat-120 actualFPS=105.27 fixedDt=0.02000 launch=(0.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS matrix--1-repeat
+CASE BEGIN matrix-1-repeat scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix-1-1-repeat-120 direction branch
+PASS matrix-1-1-repeat-120 qualification state
+PASS matrix-1-1-repeat-120 airborne snapshot forbidden
+PASS matrix-1-1-repeat-120 no airborne qualification refill
+PASS matrix-1-1-repeat-120 exhausted branch outward15
+PASS matrix-1-1-repeat-120 landing resets qualification and flight
+PASS matrix-1-1-repeat-120 ground snapshot allowed
+OBS matrix-1-1-repeat-120 actualFPS=110.96 fixedDt=0.02000 launch=(0.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS matrix-1-repeat
+CASE BEGIN lifecycle-replace scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-replace-120 explicit source and owner
+PASS lifecycle-replace-120 flight survives action end
+PASS lifecycle-replace-120 flight snapshot rejected after action
+PASS lifecycle-replace-120 module
+PASS lifecycle-replace-120 stale lease cannot clear replacement
+PASS lifecycle-replace-120 landing clears policy
+PASS lifecycle-replace-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS lifecycle-replace
+CASE BEGIN rates-30-wall--1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix--1--1-branch-30 direction branch
+PASS matrix--1--1-branch-30 qualification state
+PASS matrix--1--1-branch-30 airborne snapshot forbidden
+PASS matrix--1--1-branch-30 landing resets qualification and flight
+PASS matrix--1--1-branch-30 ground snapshot allowed
+OBS matrix--1--1-branch-30 actualFPS=29.91 fixedDt=0.02000 launch=(0.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS rates-30-wall--1
+CASE BEGIN rates-30-wall-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix-1-1-branch-30 direction branch
+PASS matrix-1-1-branch-30 qualification state
+PASS matrix-1-1-branch-30 airborne snapshot forbidden
+PASS matrix-1-1-branch-30 landing resets qualification and flight
+PASS matrix-1-1-branch-30 ground snapshot allowed
+OBS matrix-1-1-branch-30 actualFPS=30.55 fixedDt=0.02000 launch=(0.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS rates-30-wall-1
+CASE BEGIN rates-30-wave scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-ground-30 explicit source and owner
+PASS lifecycle-ground-30 flight survives action end
+PASS lifecycle-ground-30 flight snapshot rejected after action
+PASS lifecycle-ground-30 module
+PASS lifecycle-ground-30 terminal speed bounded
+PASS lifecycle-ground-30 terminal speed bounded
+PASS lifecycle-ground-30 terminal speed bounded
+PASS lifecycle-ground-30 terminal speed bounded
+PASS lifecycle-ground-30 terminal speed bounded
+PASS lifecycle-ground-30 terminal speed bounded
+PASS lifecycle-ground-30 terminal speed bounded
+PASS lifecycle-ground-30 terminal speed bounded
+PASS lifecycle-ground-30 held-slow policy isolation
+OBS lifecycle-ground-30 slow60=False fast120=True actualFPS=30.05 fixedDt=0.02000
+PASS lifecycle-ground-30 landing clears policy
+PASS lifecycle-ground-30 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS rates-30-wave
+CASE BEGIN rates-240-wall--1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix--1--1-branch-240 direction branch
+PASS matrix--1--1-branch-240 qualification state
+PASS matrix--1--1-branch-240 airborne snapshot forbidden
+PASS matrix--1--1-branch-240 landing resets qualification and flight
+PASS matrix--1--1-branch-240 ground snapshot allowed
+OBS matrix--1--1-branch-240 actualFPS=149.44 fixedDt=0.02000 launch=(0.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS rates-240-wall--1
+CASE BEGIN rates-240-wall-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix-1-1-branch-240 direction branch
+PASS matrix-1-1-branch-240 qualification state
+PASS matrix-1-1-branch-240 airborne snapshot forbidden
+PASS matrix-1-1-branch-240 landing resets qualification and flight
+PASS matrix-1-1-branch-240 ground snapshot allowed
+OBS matrix-1-1-branch-240 actualFPS=146.60 fixedDt=0.02000 launch=(0.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS rates-240-wall-1
+CASE BEGIN rates-240-wave scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-ground-240 explicit source and owner
+PASS lifecycle-ground-240 flight survives action end
+PASS lifecycle-ground-240 flight snapshot rejected after action
+PASS lifecycle-ground-240 module
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 terminal speed bounded
+PASS lifecycle-ground-240 held-slow policy isolation
+OBS lifecycle-ground-240 slow60=False fast120=True actualFPS=141.47 fixedDt=0.02000
+PASS lifecycle-ground-240 landing clears policy
+PASS lifecycle-ground-240 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS rates-240-wave
+CASE BEGIN new-presentation scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS clip frames/nonloop/no gameplay events ground facing=1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS ground facing=1 elapsed=0.0000 sprite=flag_00
+OBS ground facing=1 elapsed=0.0400 sprite=flag_01
+OBS ground facing=1 elapsed=0.1000 sprite=flag_02
+OBS ground facing=1 elapsed=0.1400 sprite=flag_03
+PASS owned nonzero-volume 2D one-shot source ground facing=1
+OBS ground facing=1 elapsed=0.2200 sprite=flag_04
+OBS ground facing=1 elapsed=0.2800 sprite=flag_05
+OBS ground facing=1 elapsed=0.3800 sprite=flag_06
+OBS ground facing=1 elapsed=0.4600 sprite=jump6_00
+PASS normal completion and actual audio playback ground facing=1
+PASS all rendered animation frames ground facing=1 observed=flag_00,flag_01,flag_02,flag_03,flag_04,flag_05,flag_06,jump6_00
+PASS natural audio source released ground facing=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events ground facing=-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS ground facing=-1 elapsed=0.0000 sprite=flag_00
+OBS ground facing=-1 elapsed=0.0200 sprite=flag_01
+OBS ground facing=-1 elapsed=0.0800 sprite=flag_02
+OBS ground facing=-1 elapsed=0.1400 sprite=flag_03
+PASS owned nonzero-volume 2D one-shot source ground facing=-1
+OBS ground facing=-1 elapsed=0.2000 sprite=flag_04
+OBS ground facing=-1 elapsed=0.2800 sprite=flag_05
+OBS ground facing=-1 elapsed=0.3800 sprite=flag_06
+OBS ground facing=-1 elapsed=0.4600 sprite=jump6_04
+PASS normal completion and actual audio playback ground facing=-1
+PASS all rendered animation frames ground facing=-1 observed=flag_00,flag_01,flag_02,flag_03,flag_04,flag_05,flag_06,jump6_04
+PASS natural audio source released ground facing=-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events air facing=1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS air facing=1 elapsed=0.0000 sprite=flag-sky_00
+OBS air facing=1 elapsed=0.1400 sprite=flag-sky_01
+PASS owned nonzero-volume 2D one-shot source air facing=1
+OBS air facing=1 elapsed=0.2800 sprite=flag-sky_02
+OBS air facing=1 elapsed=0.4600 sprite=jump6_00
+PASS normal completion and actual audio playback air facing=1
+PASS all rendered animation frames air facing=1 observed=flag-sky_00,flag-sky_01,flag-sky_02,jump6_00
+PASS natural audio source released air facing=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events air facing=-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS air facing=-1 elapsed=0.3000 sprite=flag-sky_02
+PASS owned nonzero-volume 2D one-shot source air facing=-1
+OBS air facing=-1 elapsed=0.4600 sprite=jump6_00
+PASS normal completion and actual audio playback air facing=-1
+CASE FAIL new-presentation
+System.InvalidOperationException: all rendered animation frames air facing=-1 observed=flag-sky_02,jump6_00
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyPresentation () [0x0068f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagPresentationAcceptance.cs:61 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass44_0.<VerifyFlightRestoreCandidate>g__Case|0 (System.String name, System.String scheme, System.Func`1[TResult] run) [0x000b2] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightRestoreAcceptance.cs:92 
+CASE BEGIN new-observer scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS short recorder captures press and release in gameplay input buffer
+PASS short recorder excludes editor input buffer
+PASS short full descent and landing recorded
+DIAGNOSTIC short rows=5 samples=22 fallingGravityScales=12.23242 minVy=-16.39999; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS long recorder captures press and release in gameplay input buffer
+PASS long recorder excludes editor input buffer
+PASS long full descent and landing recorded
+DIAGNOSTIC long rows=5 samples=41 fallingGravityScales=6.11621,12.23242,10.19377,0.00000 minVy=-20.00000; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS air-wave recorder captures press and release in gameplay input buffer
+PASS air-wave recorder excludes editor input buffer
+PASS air-wave recorder captures J
+PASS air-wave one accepted wind/sound with correct flag jump count
+PASS air-wave full descent and landing recorded
+DIAGNOSTIC air-wave rows=11 samples=69 fallingGravityScales=12.23242,3.43327,0.00000 minVy=-20.00000; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT observer flag jump queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS flag-jump recorder captures press and release in gameplay input buffer
+PASS flag-jump recorder excludes editor input buffer
+PASS flag-jump recorder captures J
+PASS flag-jump one accepted wind/sound with correct flag jump count
+PASS flag-jump full descent and landing recorded
+DIAGNOSTIC flag-jump rows=7 samples=62 fallingGravityScales=3.00000 minVy=-13.07559; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wall-toward recorder captures press and release in gameplay input buffer
+PASS wall-toward recorder excludes editor input buffer
+PASS recorder captures held direction
+DIAGNOSTIC wall-toward rows=10 samples=67 fallingGravityScales=3.00000 minVy=-6.17720; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS new-observer

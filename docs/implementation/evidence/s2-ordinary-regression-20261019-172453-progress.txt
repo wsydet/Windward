@@ -1,0 +1,49 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=manual-observer; fixedStep=0.01999999
+CASE BEGIN manual-observer
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS short recorder captures press and release in gameplay input buffer
+PASS short recorder excludes editor input buffer
+DIAGNOSTIC short rows=5 samples=23 fallingGravityScales=12.23242 minVy=-16.39999; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS long recorder captures press and release in gameplay input buffer
+PASS long recorder excludes editor input buffer
+DIAGNOSTIC long rows=5 samples=40 fallingGravityScales=6.11621,12.23242,10.19377,0.00000 minVy=-20.00000; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS air-wave recorder captures press and release in gameplay input buffer
+PASS air-wave recorder excludes editor input buffer
+PASS air-wave recorder captures J
+PASS air-wave one accepted wind/sound with correct flag jump count
+DIAGNOSTIC air-wave rows=11 samples=82 fallingGravityScales=3.00000 minVy=-17.78440; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT observer flag jump queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS flag-jump recorder captures press and release in gameplay input buffer
+PASS flag-jump recorder excludes editor input buffer
+PASS flag-jump recorder captures J
+PASS flag-jump one accepted wind/sound with correct flag jump count
+DIAGNOSTIC flag-jump rows=6 samples=13 fallingGravityScales= minVy=0.00000; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wall-toward recorder captures press and release in gameplay input buffer
+PASS wall-toward recorder excludes editor input buffer
+PASS recorder captures held direction
+DIAGNOSTIC wall-toward rows=11 samples=68 fallingGravityScales=1.92000,3.00000 minVy=-2.26580; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS manual-observer

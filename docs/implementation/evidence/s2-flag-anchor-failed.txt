@@ -1,0 +1,61 @@
+FAILED System.InvalidOperationException: base animation restores original Sprite anchor after flag
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x01ea7] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:205 
+PASS Formal Main -> S2 whitebox
+PASS new session can wave
+PASS ground wave is real FSM leaf
+PASS preparation owns zero gravity
+PASS strong wind has full unstarted weak lifetime
+PASS field shape 14x6
+PASS right facing produces right wind
+PASS one generation and one sound per wave
+PASS repeated weakening does not restart timer
+PASS expired wind restores eligibility
+PASS overlap strong left plus weak right = -3
+PASS destroying duplicate right preserves other right
+PASS in-place strength change recomputes opposite weak winds
+PASS remaining weak right contributes 5
+PASS disable removes contact synchronously
+PASS runtime matrix strong=0 weak=0 value=0
+PASS runtime matrix strong=0 weak=1 value=-5
+PASS runtime matrix strong=0 weak=2 value=5
+PASS runtime matrix strong=0 weak=3 value=0
+PASS runtime matrix strong=1 weak=0 value=-8
+PASS runtime matrix strong=1 weak=1 value=-8
+PASS runtime matrix strong=1 weak=2 value=-3
+PASS runtime matrix strong=1 weak=3 value=-8
+PASS runtime matrix strong=2 weak=0 value=8
+PASS runtime matrix strong=2 weak=1 value=3
+PASS runtime matrix strong=2 weak=2 value=8
+PASS runtime matrix strong=2 weak=3 value=8
+PASS runtime matrix strong=3 weak=0 value=0
+PASS runtime matrix strong=3 weak=1 value=-5
+PASS runtime matrix strong=3 weak=2 value=5
+PASS runtime matrix strong=3 weak=3 value=0
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS air wave is real FSM leaf
+PASS air preparation holds real height
+PASS module available for pause
+PASS global pause freezes flag clock
+PASS tail releases horizontal while keeping FlagWave leaf
+PASS air wave sound once
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS flag jump exits action and launches upward
+PASS flag jump preserves strong wind
+PASS flag jump sound once
+PASS new self wind invalidates previous instance
+PASS T03 accepted launch exits project action first
+PASS accepted launch weakens existing self wind
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS left wave direction and facing
+PASS jump after narrow flag window is not flag jump
+PASS left wave sound once

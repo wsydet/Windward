@@ -1,0 +1,41 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:upper-min-; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN upper-min-legacy
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS minimal one diagnostic Motor.Apply after entry; real upper trigger; not full route; continuous=False
+GEOMETRY upper forest/283921825/dandelion-5119023265160500952 center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+GEOMETRY upper WindProbe center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+OBS minimal upper accepted=1 pos=(258.76, 128.67, 0.00)
+OBS minimal landing=(258.74, 123.64, 0.00) waves=1 accepted=1
+PASS minimal original pedestal top landing
+PASS minimal one real upper launch and wave
+OBS minimal actualFPS=28.610 target=30 fixedDt=0.01999999
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS upper-min-legacy
+CASE BEGIN upper-min-continuous
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS minimal one diagnostic Motor.Apply after entry; real upper trigger; not full route; continuous=True
+GEOMETRY upper forest/283921825/dandelion-5119023265160500952 center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+GEOMETRY upper WindProbe center=(260.00, 128.25, 0.00) size=(1.50, 1.50, 0.00) trigger=True
+OBS minimal upper accepted=1 pos=(258.76, 128.67, 0.00)
+OBS minimal landing=(258.90, 123.64, 0.00) waves=1 accepted=1
+PASS minimal original pedestal top landing
+PASS minimal one real upper launch and wave
+OBS minimal actualFPS=30.027 target=30 fixedDt=0.01999999
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS upper-min-continuous
+RESULT selected passed=2 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

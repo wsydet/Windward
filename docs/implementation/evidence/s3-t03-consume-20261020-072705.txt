@@ -1,0 +1,33 @@
+COMPLETED selected T03 consumption cases; S2 listening/controller and full S3 acceptance remain pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=s3-consume:lifecycle-input-pause,lifecycle-owner; fixedStep=0.01999999
+CONSUMPTION Ember0.20.4/template0.9.0; frozen scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Independent request wiring only; not formal S3 mechanisms or stage signoff. Real InputSystem synthetic keyboard.
+CASE BEGIN lifecycle-input-pause
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-input-pause player module
+PASS lifecycle-input-pause accepted
+PASS lifecycle-input-pause active grounded launch rejects snapshot before physics
+PASS lifecycle-input-pause pause freezes launch and position
+PASS lifecycle-input-pause other action inputs suppressed
+PASS lifecycle-input-pause no buffered action replay
+PASS lifecycle-input-pause stable snapshot available
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS lifecycle-input-pause
+CASE BEGIN lifecycle-owner
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-owner player module
+PASS lifecycle-owner accepted
+PASS lifecycle-owner active grounded launch rejects snapshot before physics
+PASS lifecycle-owner same-frame replacement
+PASS lifecycle-owner old owner cannot clear replacement
+PASS lifecycle-owner stable snapshot available
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS lifecycle-owner
+OBS consumption selected passed=2 failed=0
+PASS selected consumption cases complete

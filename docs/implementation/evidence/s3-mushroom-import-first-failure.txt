@@ -1,0 +1,18 @@
+2026-10-20 first compile attempt.
+refresh_unity(mode=if_dirty, scope=scripts, compile=request) returned
+refresh_triggered=false and compile_requested=true.
+Console:
+Assets/Game/Module/WindwardPlayer/Editor/WindwardOrdinaryRegressionAcceptance.cs(61,25):
+error CS0103: The name 'VerifyS3Mushrooms' does not exist in the current context
+
+Both new .cs files still had no .meta after this attempt. New scripts had not been
+imported while the existing dispatcher had compiled. Proceed with formal AssetDatabase
+refresh/import before compiling again. Do not interpret this as a gameplay failure.
+
+After formal import the code validator reported:
+禁止使用 Debug.Log*，请用 EmberDebug (WindwardMushroom.cs:70)
+Replaced the presentation-callback exception logger with EmberDebug.LogError.
+
+Source review before Play also found valid up-mushrooms have dirX=0 and unused
+side speeds=0. Configure validation now validates the selected branch; real-trigger
+up cases preserve those source zeros. No legacy data normalization or feel change.

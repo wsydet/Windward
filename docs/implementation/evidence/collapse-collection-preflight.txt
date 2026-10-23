@@ -1,0 +1,19 @@
+2026-10-21 static preflight record (transcribed from tool output, not runtime test).
+
+First Build-WindwardCollapseCollection.py run failed at line 50:
+  assert cell['tileSource']=='Assets/Level/TempLevel/tempTile.asset'
+  AssertionError
+
+The original Broken Road active terrain map contains 292 tempTile cells and one
+Assets/Tile/temp/forest9_0.asset at cell [-7,0,0], world anchor (33.5,9.25).
+The original Tile uses Sprite collider type, not an assumed Grid collider.
+Source sprite GUID 2f13c1aaf2bf410469bd68becc49b3ba, local ID -1918189380.
+Existing Windward imported forest9.png/meta reuses that source GUID.
+
+Actual Unity Sprite.GetPhysicsShape result for forest9_0:
+bounds Center (0,0,0), Extents (.5,.5,.1)
+shape (-.5,.5),(-.5,-.5),(.5,-.5),(.5,.5)
+
+Only after this read-only imported-geometry check was that specific tile added
+to the static reconstruction allowlist. No source terrain cell was moved.
+This does not authorize arbitrary sprite tiles as 1x1 boxes.

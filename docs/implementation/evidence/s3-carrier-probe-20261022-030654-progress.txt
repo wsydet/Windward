@@ -1,0 +1,45 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-mantis-checkpoint-exit; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-mantis-checkpoint-exit
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+REAL WAVE original room Mantis diagnostic ledge (59.96, 61.93); no injected wind, no motor placement, no direct wave invocation
+CHECKPOINT source world origin (59.96,61.93); formal initial entry only; no S4 checkpoint restore claim
+CHECKPOINT descent support=original mantis p=(65.10, 54.84, 0.00)
+CHECKPOINT continuous arrival to carrier approach (61.32, 54.07, 0.00)
+PASS actual keyboard wave creates sole source field
+PASS actual self wind drives original carrier right
+PASS same-session real wave to carrier keyboard boarding
+PASS original carrier displacement after actual player wave
+PASS same-session wave boarding departure original adjacent terrain landing
+NEW COMBINATION right original stair ascent; no carrier launch/descent; original geometry retained
+STAIR original landing target=(85.30, 52.75) p=(85.06, 53.64, 0.00) collider=SourceDandelionRoomGrid
+STAIR original landing target=(87.80, 54.75) p=(87.66, 55.64, 0.00) collider=SourceDandelionRoomGrid
+STAIR original landing target=(90.00, 57.75) p=(89.68, 58.64, 0.00) collider=SourceDandelionRoomGrid
+PASS mantis right upper original terrain stable 0
+PASS mantis right upper original terrain stable 1
+PASS mantis right upper original terrain stable 2
+PASS mantis right upper original terrain stable 3
+PASS mantis right upper original terrain stable 4
+PASS mantis right upper original terrain stable 5
+PASS mantis right upper original terrain stable 6
+PASS mantis right upper original terrain stable 7
+PASS new stair route independent of P04-D01 launch descent
+Same player session wave ride departure three original stairs; not original checkpoint/full exit acceptance
+EXIT original physical seam X91; neighboring source floor57.75 and ceiling61.75 retained
+EXIT crossed original seam (91.00, 58.64, 0.00)
+PASS mantis adjacent source landing stable 0
+PASS mantis adjacent source landing stable 1
+PASS mantis adjacent source landing stable 2
+PASS mantis adjacent source landing stable 3
+PASS mantis adjacent source landing stable 4
+PASS mantis adjacent source landing stable 5
+PASS mantis adjacent source landing stable 6
+PASS mantis adjacent source landing stable 7
+PASS checkpoint real carrier stairs original exit continuous keyboard route without launch descent
+EXIT final (93.46, 58.64, 0.00) collider=SourceMantisExitAdjacentGrid-3 actor=568105589212567856; same player/session, no intermediate placement/restart
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-mantis-checkpoint-exit
+PERF product-mantis-checkpoint-exit target=120 actualFPS=75.931 fixedDelta=0.01999999 input=synthetic-keyboard

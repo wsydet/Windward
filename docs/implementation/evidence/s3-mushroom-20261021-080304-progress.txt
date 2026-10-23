@@ -1,0 +1,48 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-bounce; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-bounce-route
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS 74 original boxes and six flowers retained
+PASS source two-tile geometry
+PASS original left audio source
+PASS original right ledge start
+OBS walk from original ledge pos=(180.42, 89.64, 0.00) phase=Counting
+OBS stand on original collapse pos=(180.42, 89.64, 0.00) phase=Counting
+OBS collapse pos=(179.96, 89.63, 0.00) phase=Hidden
+OBS fall through original gap pos=(179.96, 86.92, 0.00) phase=Hidden
+OBS leave gap toward original lower floor pos=(183.53, 78.65, 0.00) phase=Hidden
+OBS land on original lower terrain pos=(184.24, 76.64, 0.00) phase=Hidden
+OBS platform recovers pos=(184.24, 76.64, 0.00) phase=Ready
+PASS one original audible collapse event
+PASS all original solid geometry unchanged
+OBS targetFPS=120 actualFPS=107.603 fixedDt=0.01999999; synthetic keyboard, no motor placement; local original right ledge route; P01/P04 and listening pending
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-bounce-route
+CASE BEGIN collapse-bounce-early
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS 74 original boxes and six flowers retained
+PASS source two-tile geometry
+PASS original left audio source
+PASS original right ledge start
+OBS walk from original ledge pos=(180.42, 89.64, 0.00) phase=Counting
+OBS stand on original collapse pos=(180.42, 89.64, 0.00) phase=Counting
+OBS keyboard early jump pos=(180.12, 90.20, 0.00) phase=Hidden
+OBS collapse pos=(180.12, 90.20, 0.00) phase=Hidden
+PASS early leave before full delay
+OBS fall through original gap pos=(179.78, 86.73, 0.00) phase=Hidden
+OBS leave gap toward original lower floor pos=(183.51, 78.70, 0.00) phase=Hidden
+OBS land on original lower terrain pos=(184.23, 76.64, 0.00) phase=Hidden
+OBS platform recovers pos=(184.23, 76.64, 0.00) phase=Ready
+PASS one original audible collapse event
+PASS all original solid geometry unchanged
+OBS targetFPS=120 actualFPS=102.516 fixedDt=0.01999999; synthetic keyboard, no motor placement; local original right ledge route; P01/P04 and listening pending
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-bounce-early

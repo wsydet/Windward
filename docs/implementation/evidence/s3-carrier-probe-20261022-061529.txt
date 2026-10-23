@@ -1,0 +1,107 @@
+FAILED System.InvalidOperationException: selected product carrier cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyProductCarriers (System.String filter) [0x016a4] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:86 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3CarrierProbes (System.String filter) [0x00072] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3CarrierProbes.cs:27 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0021b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:64 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:135 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-natural-cycles-; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-natural-cycles-Mantis
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+NATURAL Mantis three cycles in same player session; real keyboard boarding/departure or real wave; no RequestReturn/BeginPresentationReturn/Animator.Play/direct wind injection; cycle1 pause, cycle2 disable AFTER natural origin event
+PASS natural cycle starts with unique prior events
+PASS natural actual rider Mantis
+PASS natural first boarding counted once cycle 0
+PASS first leave alone does not return
+PASS natural actual rider Mantis
+PASS natural second boarding counted once cycle 0
+PASS natural return observed cycle 0
+PASS natural origin event exactly once cycle 0
+PASS natural reset state clean cycle 0
+PASS natural colliders restored cycle 0
+PASS natural original position restored cycle 0
+NATURAL PASS Mantis cycle=0 return=1 origin=1 pos=(65.00, 53.41, 0.00) generated=0
+PASS natural cycle starts with unique prior events
+PASS natural actual rider Mantis
+PASS natural first boarding counted once cycle 1
+PASS first leave alone does not return
+PASS natural actual rider Mantis
+PASS natural second boarding counted once cycle 1
+PASS natural return pause freezes events and motion Mantis
+NATURAL Mantis lifecycle cycle=1 origin=1 returns=1
+PASS natural return observed cycle 1
+PASS natural origin event exactly once cycle 1
+PASS natural reset state clean cycle 1
+PASS natural colliders restored cycle 1
+PASS natural original position restored cycle 1
+PASS natural lifecycle branch executed cycle 1
+NATURAL PASS Mantis cycle=1 return=2 origin=2 pos=(65.00, 53.45, 0.00) generated=0
+PASS natural cycle starts with unique prior events
+PASS natural actual rider Mantis
+PASS natural first boarding counted once cycle 2
+PASS first leave alone does not return
+PASS natural actual rider Mantis
+PASS natural second boarding counted once cycle 2
+PASS natural post-origin disable has no late event Mantis
+NATURAL Mantis lifecycle cycle=2 origin=3 returns=2
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-natural-cycles-Mantis
+System.TimeoutException: natural animation return completes p=(61.91, 53.64, 0.00) c=(65.00, 53.50, 0.00) sit=2 returns=2
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass16_0.<CarrierNaturalCycles>g__Until|3 (System.Func`1[TResult] condition, System.String label, System.Single seconds) [0x00097] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierNaturalCycles.cs:30 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CarrierNaturalCycles (Game.WindwardPlayer.WindwardCarrierKind kind) [0x009af] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierNaturalCycles.cs:55 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CarrierNaturalCycles (Game.WindwardPlayer.WindwardCarrierKind kind) [0x00ebc] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierNaturalCycles.cs:64 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass212_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-natural-cycles-Mantis target=120 actualFPS=89.405 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-natural-cycles-Cloud
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+NATURAL Cloud three cycles in same player session; real keyboard boarding/departure or real wave; no RequestReturn/BeginPresentationReturn/Animator.Play/direct wind injection; cycle1 pause, cycle2 disable AFTER natural origin event
+PASS natural cycle starts with unique prior events
+PASS natural cloud new field generated
+PASS natural return observed cycle 0
+PASS natural origin event exactly once cycle 0
+PASS natural reset state clean cycle 0
+PASS natural colliders restored cycle 0
+PASS natural original position restored cycle 0
+NATURAL PASS Cloud cycle=0 return=1 origin=1 pos=(151.50, 32.42, 0.00) generated=1
+PASS natural cycle starts with unique prior events
+PASS natural cloud new field generated
+PASS natural return pause freezes events and motion Cloud
+NATURAL Cloud lifecycle cycle=1 origin=1 returns=1
+PASS natural return observed cycle 1
+PASS natural origin event exactly once cycle 1
+PASS natural reset state clean cycle 1
+PASS natural colliders restored cycle 1
+PASS natural original position restored cycle 1
+PASS natural lifecycle branch executed cycle 1
+NATURAL PASS Cloud cycle=1 return=2 origin=2 pos=(151.50, 32.42, 0.00) generated=2
+PASS natural cycle starts with unique prior events
+PASS natural cloud new field generated
+PASS natural post-origin disable has no late event Cloud
+NATURAL Cloud lifecycle cycle=2 origin=3 returns=2
+PASS natural return observed cycle 2
+PASS natural origin event exactly once cycle 2
+PASS natural reset state clean cycle 2
+PASS natural colliders restored cycle 2
+PASS natural original position restored cycle 2
+PASS natural lifecycle branch executed cycle 2
+NATURAL PASS Cloud cycle=2 return=3 origin=3 pos=(151.50, 32.42, 0.00) generated=3
+PASS no late extra natural return Cloud
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-natural-cycles-Cloud
+PERF product-natural-cycles-Cloud target=120 actualFPS=108.321 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=1 failed=1
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

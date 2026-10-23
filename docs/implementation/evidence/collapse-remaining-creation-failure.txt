@@ -1,0 +1,12 @@
+2026-10-21 first batch creation: execute_code returned success=false, message=null
+after waiting roughly 30 seconds. Subsequent filesystem check found all seven scenes;
+Unity returned saved FrameworkScene, dirty=False. Do not infer creation failure or
+success only from the timed-out tool response; saved components audited separately.
+
+Console reported:
+Sprite Tiling might not appear correctly because the Sprite used is not generated
+with Full Rect. To fix this, change the Mesh Type in the Sprite's import setting to Full Rect
+
+Cause in these new candidates: inherited prototype SpriteRenderer used sliced mode
+for original mushroom sprite/animation. Fix new scene mushroom renderers to Simple,
+matching original plain sprite use, without modifying original textures/importers.

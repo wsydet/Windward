@@ -1,0 +1,80 @@
+FAILED System.InvalidOperationException: candidate-40 original-reference height envelope
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.OrdinaryFlight (System.String label, System.Int32 hold, System.Boolean changed) [0x00651] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryJumpAcceptance.cs:124 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.OrdinaryFlight (System.String label, System.Int32 hold, System.Boolean changed) [0x007f7] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryJumpAcceptance.cs:130 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`2[TStateMachine,T].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a7a0d1812ef3\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:342 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryCandidate () [0x004cd] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryJumpAcceptance.cs:57 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryCandidate () [0x006e2] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryJumpAcceptance.cs:67 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a7a0d1812ef3\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x00268] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:121 
+PASS formal diff contains ordinary-jump fields only
+PASS complete candidate has independent configuration closure
+OBS ordinary spec={"_enabled":true,"_launchSpeed":14.0,"_minimumHold":0.03333333507180214,"_maximumHold":0.23333333432674409,"_riseGravity":120.0,"_fallGravity":120.0,"_fallLimit":20.0,"_release":0,"_releaseValue":0.0,"_apexEnabled":true,"_apexRequiresHeld":true,"_apexSpeed":5.0,"_apexMultiplier":0.5}
+PASS Formal Main -> S2 whitebox
+PASS retained ground speed10 and stop
+OBS retained movement speed=10.00000 stop=0.46000 airBefore=-7.80000 airAfter40=-5.40000
+PASS retained airborne recoil brakes without instant stop
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS retained-flag flight source isolated
+OBS retained-flag origin=External
+OBS retained-flag holdMs=-1 height=3.19093 rise=0.41988 fall=0.50276 air=0.92264 inputToAir=0.03851 fixedDt=0.02000 fps=103.23 maxFrameMs=107.93
+PASS retained-flag single flag jump wind and sound
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS retained wall clears ordinary source
+OBS retained wall vx=5.44000 vy=10.63140 ascent200=1.47882
+PASS retained outward upward wall jump
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS retained-40 flight source isolated
+OBS retained-40 origin=OrdinaryJump
+OBS retained-40 holdMs=40 height=1.59743 rise=0.24625 fall=0.37028 air=0.61652 inputToAir=0.05887 fixedDt=0.02000 fps=115.67 maxFrameMs=18.65
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS retained-600 flight source isolated
+OBS retained-600 origin=OrdinaryJump
+OBS retained-600 holdMs=600 height=3.98003 rise=0.47720 fall=0.54274 air=1.01994 inputToAir=0.04386 fixedDt=0.02000 fps=114.78 maxFrameMs=23.65
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS candidate ground speed10 and stop
+OBS candidate movement speed=10.00000 stop=0.46000 airBefore=-7.80000 airAfter40=-5.40000
+PASS candidate airborne recoil brakes without instant stop
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS candidate-flag flight source isolated
+OBS candidate-flag origin=External
+OBS candidate-flag holdMs=-1 height=3.19093 rise=0.42013 fall=0.49902 air=0.91915 inputToAir=0.03466 fixedDt=0.02000 fps=103.55 maxFrameMs=108.21
+PASS candidate-flag single flag jump wind and sound
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS candidate wall clears ordinary source
+OBS candidate wall vx=5.44000 vy=10.63140 ascent200=1.47882
+PASS candidate outward upward wall jump
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS ground and airborne inertia preserved versus retained scheme
+PASS flag trajectory height/rise/fall preserved
+PASS wall launch and ascent preserved
+PASS Formal Main -> S2 whitebox
+PASS candidate-40 flight source isolated
+OBS candidate-40 origin=OrdinaryJump
+OBS candidate-40 holdMs=40 height=1.24000 rise=0.09480 fall=0.18210 air=0.27689 inputToAir=0.04399 fixedDt=0.02000 fps=111.05 maxFrameMs=22.80
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor

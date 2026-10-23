@@ -1,0 +1,83 @@
+PASSED new ordinary candidate S2 incremental regression; manual feel/audio and full S2 gate pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=flight-restore:wall-,baseline-wave,baseline-flag,candidate-wave,candidate-flag; fixedStep=0.01999999
+CASE BEGIN baseline-wave scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS baseline-wave ordinary flight before air wave
+PASS baseline-wave single wind/sound and expected flag count
+CURVE baseline-wave height=3.19093 rise=0.46000 fallToLanding=0.62000 minVy=-17.19580 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS baseline-wave
+CASE BEGIN baseline-flag scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT baseline-flag queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS baseline-flag single wind/sound and expected flag count
+CURVE baseline-flag height=3.19093 rise=0.46000 fallToLanding=0.48000 minVy=-13.07559 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS baseline-flag
+CASE BEGIN candidate-wave scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate-wave ordinary flight before air wave
+PASS candidate-wave single wind/sound and expected flag count
+CURVE candidate-wave height=3.19093 rise=0.46000 fallToLanding=0.38000 minVy=-20.00000 gravity=12.23242,3.43327,0.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-wave
+CASE BEGIN candidate-flag scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT candidate-flag queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS candidate-flag single wind/sound and expected flag count
+CURVE candidate-flag height=3.19093 rise=0.46000 fallToLanding=0.48000 minVy=-13.07559 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-flag
+CASE BEGIN wall-40 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS W01 slide speed5
+PASS W01 first toward jump consumes vertical qualification
+PASS W01 initial branch is vertical
+CURVE W01 hold=40 convert=False rise/time/vx/vy=(1.52000, 0.16000, 0.00000, 14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wall-40
+CASE BEGIN wall-600 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS W01 slide speed5
+PASS W01 first toward jump consumes vertical qualification
+PASS W01 initial branch is vertical
+CURVE W01 hold=600 convert=False rise/time/vx/vy=(3.77600, 0.36000, 0.00000, 14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wall-600
+CASE BEGIN wall-convert scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS W01 slide speed5
+PASS W01 first toward jump consumes vertical qualification
+PASS W01 conversion restores old qualification
+PASS W01 initial branch is vertical
+PASS W01 outward launch15 recorded
+CURVE W01 hold=600 convert=True rise/time/vx/vy=(3.77600, 0.36000, 0.00000, 14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wall-convert
+PASS V01 preserves complete flag-jump trajectory
+PASS V01 preserves automatic rebound ascent
+PASS V01 speeds only automatic rebound descent
+PASS W01 short/long wall jump separation
+OBS flight restore cases passed=7 failed=0; synthetic InputAction input, not manual acceptance
+PASS selected flight restore cases complete

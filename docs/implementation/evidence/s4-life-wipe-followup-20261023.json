@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-23",
+  "firstRun": {
+    "report": "s4-life-20261023-105906-68884a.json",
+    "result": "FAILED",
+    "checks": 3,
+    "errors": 0,
+    "failure": "real Animator plays original death frames",
+    "diagnosis": "Actual bound asset names Death/Rebirth, test expected WindwardDeath/WindwardRebirth",
+    "fix": "Compare real slot clip references and include clip/sprite diagnostic",
+    "retest": "not run"
+  },
+  "eui": {
+    "creation": "TryBuildPlan and Create succeeded",
+    "binding": "SetBindings and TryRegenerateCode succeeded",
+    "prefab": "Assets/GameResource/Resources/UI/Module/WindwardFlow/Prefabs/EUIWindwardRebirthPanel.prefab",
+    "fields": [
+      "Wipe: UnityEngine.RectTransform",
+      "WipeAnimator: UnityEngine.Animator"
+    ],
+    "clips": [
+      "Rebirth-idle",
+      "Rebirth-dying",
+      "Rebirth-Dead",
+      "Rebirth-living"
+    ],
+    "sourceCurves": "Copied read-only Mountain originals; own copies non-looping",
+    "business": "Project clock sampling, three strips, scene owner lifecycle; not runtime validated"
+  },
+  "impulse": {
+    "channel": 1,
+    "shape": "Explosion",
+    "type": "Uniform",
+    "duration": 0.1,
+    "velocity": [
+      0.5,
+      0.5,
+      0
+    ],
+    "source": "Mountain/Assets/Prefab/Player.prefab second impulse source and Script/Impulse/PlayerImpulse.cs",
+    "runtime": "not verified"
+  },
+  "compile": "requested, result not confirmed",
+  "reconnect": {
+    "queries": 3,
+    "elapsedSeconds": 68,
+    "result": "Only framework instance listed, no Windward; final query overran remaining budget; no further calls"
+  },
+  "protected": {
+    "checked": 82,
+    "allMatch": true
+  },
+  "next": "Confirm Windward instance and compiler result, then launch one targeted life retest after inspecting no active run. Never recreate candidate or EUI page."
+}

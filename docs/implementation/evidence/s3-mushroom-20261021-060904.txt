@@ -1,0 +1,27 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:secret-original-room; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN secret-original-room
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS fresh original wall has generated trigger and full opacity
+PASS all original 13 Tile references resolve
+OBS secret rise outside original entrance overhang pos=(210.00, 147.20, 0.00)
+OBS secret real player contacts original entrance wall pos=(209.52, 147.51, 0.00)
+OBS secret real player wall jump enters original hidden wall pos=(208.45, 150.87, 0.00)
+OBS real secret trigger player=(208.45, 150.87, 0.00) paths=1 points=6
+PASS original one-second permanent fade completes once
+PASS all original solid boxes remain enabled with unchanged geometry
+PASS fade never disables or solidifies secret trigger
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS secret-original-room
+RESULT selected passed=1 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

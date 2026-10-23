@@ -1,0 +1,38 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:dandelion-natural-room-wind,dandelion-refresh-own-wind; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN dandelion-natural-room-wind
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS natural field position=(260.22, 156.11, 0.00) size=(14.00, 6.00); no reposition/resize/public Field factory
+PASS natural field keeps approved 14x6 size
+PASS natural strong field, one wave sound, no mushroom launch
+PASS weak lifetime advances while original flowers stay disabled
+PASS no extra generation or launch during gate cycle
+OBS natural room wave targetFPS=120 actualFPS=114.318 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-natural-room-wind
+CASE BEGIN dandelion-refresh-own-wind
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS refresh starts with actual strong own wind
+PASS rejected dandelion leaves own wind unchanged
+PASS dandelion public entry accepted outside wind probe
+PASS successful dandelion weakens same own field
+PASS second diagnostic dandelion entry accepted
+PASS weak lifetime never restarted by second launch
+PASS new natural wave replaces old field once
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-refresh-own-wind
+RESULT selected passed=2 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

@@ -1,0 +1,136 @@
+{
+  "report": "s2-ordinary-regression-20261019-175117.txt",
+  "casesPassed": [
+    "baseline-movement",
+    "baseline-wall-40",
+    "baseline-wall-600",
+    "baseline-air-wave",
+    "baseline-flag",
+    "candidate-movement",
+    "candidate-wall-40",
+    "candidate-wall-600",
+    "candidate-air-wave",
+    "candidate-flag",
+    "shared-fall-air-wave",
+    "shared-fall-flag",
+    "route-120",
+    "route-30"
+  ],
+  "casesFailed": [],
+  "gaps": [
+    "shared fall config changes preserved flag-jump descent by 0.22000s; diagnostic REJECTED",
+    "wall parameters cannot select old first straight-wall jump / later outward jump or held-rise policy; candidate remains partial"
+  ],
+  "curves": [
+    "baseline wall holdRequested=40 slide=-0.50000 downHeldSlide=-8.00000 launch=(5.44000,11.22000) observedPeakRise=1.09919 timeToPeak=0.12000; collision/support recorded in observer trace",
+    "baseline wall holdRequested=600 slide=-0.50000 downHeldSlide=-8.00000 launch=(5.44000,11.22000) observedPeakRise=1.09919 timeToPeak=0.12000; collision/support recorded in observer trace",
+    "baseline-air-wave height=3.19093 rise=0.46000 fallToLanding=0.62000 minVy=-17.19580 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height",
+    "baseline-flag height=3.19093 rise=0.46000 fallToLanding=0.48000 minVy=-13.07559 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height",
+    "candidate wall holdRequested=40 slide=-5.00000 downHeldSlide=-5.00000 launch=(15.00000,14.00000) observedPeakRise=3.19093 timeToPeak=0.46000; collision/support recorded in observer trace",
+    "candidate wall holdRequested=600 slide=-5.00000 downHeldSlide=-5.00000 launch=(15.00000,14.00000) observedPeakRise=3.19093 timeToPeak=0.46000; collision/support recorded in observer trace",
+    "candidate-air-wave height=3.19093 rise=0.46000 fallToLanding=0.62000 minVy=-17.19580 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height",
+    "candidate-flag height=3.19093 rise=0.46000 fallToLanding=0.48000 minVy=-13.07559 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height",
+    "shared-fall-air-wave height=3.19093 rise=0.46000 fallToLanding=0.38000 minVy=-20.00000 gravity=12.23242,3.43327,0.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height",
+    "shared-fall-flag height=3.19093 rise=0.46000 fallToLanding=0.26000 minVy=-20.00000 gravity=12.23242,3.43327,0.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height"
+  ],
+  "inputObserver": [
+    {
+      "path": "s2-ordinary-regression-20261019-175117-wall-restore-baseline-air-wave.tsv",
+      "rows": 11,
+      "nonzeroInputRows": 4,
+      "spanAverageFPS": 108.16,
+      "note": "frame difference / sparse event endpoint elapsed; not min FPS or fixed rate proof"
+    },
+    {
+      "path": "s2-ordinary-regression-20261019-175117-wall-restore-baseline-flag.tsv",
+      "rows": 7,
+      "nonzeroInputRows": 4,
+      "spanAverageFPS": 112.6,
+      "note": "frame difference / sparse event endpoint elapsed; not min FPS or fixed rate proof"
+    },
+    {
+      "path": "s2-ordinary-regression-20261019-175117-wall-restore-baseline-movement.tsv",
+      "rows": 14,
+      "nonzeroInputRows": 8,
+      "spanAverageFPS": 112.93,
+      "note": "frame difference / sparse event endpoint elapsed; not min FPS or fixed rate proof"
+    },
+    {
+      "path": "s2-ordinary-regression-20261019-175117-wall-restore-baseline-wall-40.tsv",
+      "rows": 12,
+      "nonzeroInputRows": 9,
+      "spanAverageFPS": 69.99,
+      "note": "frame difference / sparse event endpoint elapsed; not min FPS or fixed rate proof"
+    },
+    {
+      "path": "s2-ordinary-regression-20261019-175117-wall-restore-baseline-wall-600.tsv",
+      "rows": 12,
+      "nonzeroInputRows": 9,
+      "spanAverageFPS": 109.27,
+      "note": "frame difference / sparse event endpoint elapsed; not min FPS or fixed rate proof"
+    },
+    {
+      "path": "s2-ordinary-regression-20261019-175117-wall-restore-candidate-air-wave.tsv",
+      "rows": 11,
+      "nonzeroInputRows": 4,
+      "spanAverageFPS": 108.58,
+      "note": "frame difference / sparse event endpoint elapsed; not min FPS or fixed rate proof"
+    },
+    {
+      "path": "s2-ordinary-regression-20261019-175117-wall-restore-candidate-flag.tsv",
+      "rows": 7,
+      "nonzeroInputRows": 4,
+      "spanAverageFPS": 114.87,
+      "note": "frame difference / sparse event endpoint elapsed; not min FPS or fixed rate proof"
+    },
+    {
+      "path": "s2-ordinary-regression-20261019-175117-wall-restore-candidate-movement.tsv",
+      "rows": 14,
+      "nonzeroInputRows": 8,
+      "spanAverageFPS": 108.47,
+      "note": "frame difference / sparse event endpoint elapsed; not min FPS or fixed rate proof"
+    },
+    {
+      "path": "s2-ordinary-regression-20261019-175117-wall-restore-candidate-wall-40.tsv",
+      "rows": 12,
+      "nonzeroInputRows": 9,
+      "spanAverageFPS": 114.84,
+      "note": "frame difference / sparse event endpoint elapsed; not min FPS or fixed rate proof"
+    },
+    {
+      "path": "s2-ordinary-regression-20261019-175117-wall-restore-candidate-wall-600.tsv",
+      "rows": 12,
+      "nonzeroInputRows": 9,
+      "spanAverageFPS": 114.42,
+      "note": "frame difference / sparse event endpoint elapsed; not min FPS or fixed rate proof"
+    },
+    {
+      "path": "s2-ordinary-regression-20261019-175117-wall-restore-route-120.tsv",
+      "rows": 43,
+      "nonzeroInputRows": 27,
+      "spanAverageFPS": 112.52,
+      "note": "frame difference / sparse event endpoint elapsed; not min FPS or fixed rate proof"
+    },
+    {
+      "path": "s2-ordinary-regression-20261019-175117-wall-restore-route-30.tsv",
+      "rows": 43,
+      "nonzeroInputRows": 27,
+      "spanAverageFPS": 29.6,
+      "note": "frame difference / sparse event endpoint elapsed; not min FPS or fixed rate proof"
+    },
+    {
+      "path": "s2-ordinary-regression-20261019-175117-wall-restore-shared-fall-air-wave.tsv",
+      "rows": 11,
+      "nonzeroInputRows": 4,
+      "spanAverageFPS": 106.5,
+      "note": "frame difference / sparse event endpoint elapsed; not min FPS or fixed rate proof"
+    },
+    {
+      "path": "s2-ordinary-regression-20261019-175117-wall-restore-shared-fall-flag.tsv",
+      "rows": 7,
+      "nonzeroInputRows": 4,
+      "spanAverageFPS": 115.86,
+      "note": "frame difference / sparse event endpoint elapsed; not min FPS or fixed rate proof"
+    }
+  ]
+}

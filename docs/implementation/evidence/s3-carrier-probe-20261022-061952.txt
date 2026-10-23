@@ -1,0 +1,61 @@
+DIAGNOSTIC COMPLETE; inspect carrier gaps; no S3 signoff
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-natural-cycles-Mantis; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-natural-cycles-Mantis
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+NATURAL Mantis three cycles in same player session; real keyboard boarding/departure or real wave; no RequestReturn/BeginPresentationReturn/Animator.Play/direct wind injection; cycle1 pause, cycle2 disable AFTER natural origin event
+PASS natural cycle starts with unique prior events
+PASS natural actual rider Mantis
+PASS natural first boarding counted once cycle 0
+PASS first leave alone does not return
+PASS natural actual rider Mantis
+PASS natural second boarding counted once cycle 0
+PASS natural return observed cycle 0
+PASS natural origin event exactly once cycle 0
+PASS natural reset state clean cycle 0
+PASS natural colliders restored cycle 0
+PASS natural original position restored cycle 0
+NATURAL PASS Mantis cycle=0 return=1 origin=1 pos=(65.00, 53.45, 0.00) generated=0
+PASS natural cycle starts with unique prior events
+PASS natural actual rider Mantis
+PASS natural first boarding counted once cycle 1
+PASS first leave alone does not return
+PASS natural actual rider Mantis
+PASS natural second boarding counted once cycle 1
+PASS natural return pause freezes events and motion Mantis
+NATURAL Mantis lifecycle cycle=1 origin=1 returns=1
+PASS natural return observed cycle 1
+PASS natural origin event exactly once cycle 1
+PASS natural reset state clean cycle 1
+PASS natural colliders restored cycle 1
+PASS natural original position restored cycle 1
+PASS natural lifecycle branch executed cycle 1
+NATURAL PASS Mantis cycle=1 return=2 origin=2 pos=(65.00, 53.45, 0.00) generated=0
+PASS natural cycle starts with unique prior events
+PASS natural actual rider Mantis
+PASS natural first boarding counted once cycle 2
+PASS first leave alone does not return
+PASS natural actual rider Mantis
+PASS natural second boarding counted once cycle 2
+PASS natural post-origin disable has no late event Mantis
+NATURAL Mantis lifecycle cycle=2 origin=3 returns=2
+PASS natural return observed cycle 2
+PASS natural origin event exactly once cycle 2
+PASS natural reset state clean cycle 2
+PASS natural colliders restored cycle 2
+PASS natural original position restored cycle 2
+PASS natural lifecycle branch executed cycle 2
+NATURAL PASS Mantis cycle=2 return=3 origin=3 pos=(65.00, 53.45, 0.00) generated=0
+PASS no late extra natural return Mantis
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-natural-cycles-Mantis
+PERF product-natural-cycles-Mantis target=120 actualFPS=75.210 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=1 failed=0
+PASS selected product carrier cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

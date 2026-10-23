@@ -1,0 +1,47 @@
+{
+  "framework": "0.21.2",
+  "template": "0.11.1",
+  "tests": [
+    {
+      "kind": "Cloud",
+      "report": "s3-carrier-probe-20261022-061529.txt",
+      "cycles": 3,
+      "actualFPS": 108.321,
+      "result": "passed",
+      "trigger": "three real keyboard flag waves then natural lifespan expiry"
+    },
+    {
+      "kind": "Mantis",
+      "report": "s3-carrier-probe-20261022-061952.txt",
+      "cycles": 3,
+      "actualFPS": 75.21,
+      "result": "passed",
+      "trigger": "two real keyboard boarding/departure sequences per cycle, no wind"
+    }
+  ],
+  "firstFailure": "s3-carrier-probe-20261022-061529.txt Mantis natural post-origin disable stalls regeneration",
+  "productFix": "WindwardCarrierPresentation enables Animator.keepAnimatorStateOnDisable for Mantis as already used for Cloud",
+  "attempts": 3,
+  "passed": 2,
+  "failed": 1,
+  "explicitReturnCalled": false,
+  "targetFPS": 120,
+  "fixedDelta": 0.01999999,
+  "input": "synthetic-keyboard",
+  "lifecycle": [
+    "normal",
+    "pause during natural return",
+    "disable after natural origin animation event; resume"
+  ],
+  "protectedCount": 82,
+  "protectedMatch": true,
+  "limits": [
+    "Mantis cycles have no wind-driven displacement; not multi-cycle original full routes",
+    "No death/checkpoint/save/scene-transition acceptance",
+    "No player damage or launch-owner cross lifecycle coverage",
+    "No controller or manual visual/audio signoff"
+  ],
+  "P01Signed": false,
+  "P04Signed": false,
+  "S3Signed": false
+}

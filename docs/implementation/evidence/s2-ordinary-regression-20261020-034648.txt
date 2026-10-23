@@ -1,0 +1,32 @@
+PASSED new ordinary candidate S2 incremental regression; manual feel/audio and full S2 gate pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=flight-restore:new-presentation; fixedStep=0.01999999
+CASE BEGIN new-presentation scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS clip frames/nonloop/no gameplay events air facing=-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS air facing=-1 elapsed=0.0000 sprite=flag-sky_00
+OBS air facing=-1 elapsed=0.1400 sprite=flag-sky_01
+PASS owned nonzero-volume 2D one-shot source air facing=-1
+OBS air facing=-1 elapsed=0.2800 sprite=flag-sky_02
+OBS air facing=-1 elapsed=0.4600 sprite=jump6_00
+OBS air facing=-1 maximumRenderFrameMs=17.404
+PASS normal completion and actual audio playback air facing=-1
+PASS all rendered animation frames air facing=-1 observed=flag-sky_00,flag-sky_01,flag-sky_02,jump6_00
+PASS natural audio source released air facing=-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS pause module available
+PASS pause freezes owned audio sample
+PASS pause freezes sprite and action time
+PASS audio resumes after pause
+PASS death interrupts animation action and owned sound
+PASS death does not stop unrelated audio source
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS new-presentation
+OBS flight restore cases passed=1 failed=0; synthetic InputAction input, not manual acceptance
+PASS selected flight restore cases complete

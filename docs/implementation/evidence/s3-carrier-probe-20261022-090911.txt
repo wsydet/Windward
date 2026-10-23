@@ -1,0 +1,43 @@
+FAILED System.InvalidOperationException: selected product carrier cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyProductCarriers (System.String filter) [0x02694] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:113 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3CarrierProbes (System.String filter) [0x00072] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3CarrierProbes.cs:27 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0021b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:64 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:135 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-falling-highwave; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending
+CASE BEGIN product-falling-highwave
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+FALLING original checkpoint Transform193,167; no S4 restore; independent approach only
+PASS actual carrier stable support 0
+PASS actual carrier stable support 1
+PASS actual carrier stable support 2
+PASS actual carrier stable support 3
+PASS actual carrier stable support 4
+PASS actual carrier stable support 5
+PASS actual carrier stable support 6
+PASS actual carrier stable support 7
+PASS Falling actual wave and actual boarding
+FALLING approach PASS (181.21, 159.29, 0.00); not whole-room exit
+FALLING onward flower=forest/916617620/dandelion-5119023265160500952 p=(185.92, 159.22, 0.00)
+FLOWER scan press height=157 p=(183.46, 156.97, 0.00) v=(9.00, -20.00)
+LEDGE high wave p=(198.36, 165.51, 0.00) feet=164.6329 v=(11.40, 14.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-falling-highwave
+System.TimeoutException: falling onward checkpoint ledge p=(196.84, 165.55, 0.00) flowers=1
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FallingMantisApproach (System.Single brake, System.Single clearance, System.Boolean onward, System.Single flowerWaveHeight, System.Boolean steerLedge, System.Single ledgeTurnX, System.Boolean ledgeWave) [0x016f0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFallingMantis.cs:93 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FallingMantisApproach (System.Single brake, System.Single clearance, System.Boolean onward, System.Single flowerWaveHeight, System.Boolean steerLedge, System.Single ledgeTurnX, System.Boolean ledgeWave) [0x01a8d] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFallingMantis.cs:99 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass223_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-falling-highwave target=120 actualFPS=84.276 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=0 failed=1
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

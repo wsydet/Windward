@@ -1,0 +1,22 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-broken-road; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-broken-road
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS all three original collapse instances present
+OBS keyboard landing target=35 pos=(34.66, 3.64, 0.00)
+PASS real original platform standing 35
+OBS keyboard landing target=41.5 pos=(40.76, 5.64, 0.00)
+PASS real original platform standing 41.5
+OBS keyboard landing target=48.5 pos=(48.51, 2.64, 0.00)
+PASS real original platform standing 48.5
+OBS keyboard landing target=55.2 pos=(55.13, 1.64, 0.00)
+PASS one original audible event per platform
+PASS all source solids remain enabled
+OBS targetFPS=120 actualFPS=97.253 fixedDt=0.01999999; continuous synthetic keyboard, original left ledge to right ledge; no motor placement; P01/P04 not accepted
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-broken-road

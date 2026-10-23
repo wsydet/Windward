@@ -1,0 +1,346 @@
+{
+  "kind": "existing Unity observation plus source-derived estimate; NOT old Unity runtime validation",
+  "manualSource": "s2-keyboard-manual-20261020-115001",
+  "observations": [
+    {
+      "direction": 1,
+      "start": {
+        "owner": "568105589213558480",
+        "time": "192.859924",
+        "x": "1.94900",
+        "y": "9.85800",
+        "vx": "0.00000",
+        "vy": "0.00000",
+        "gravityScale": "0.00000",
+        "buffer": "0.00000",
+        "coyote": "0.00000",
+        "state": "windward-flag-air"
+      },
+      "inferredFieldNearX": 2.549,
+      "inferredFieldBottomY": 8.983,
+      "maxRetreat": 4.128,
+      "firstHorizontalOverlap": {
+        "owner": "568105589213558480",
+        "time": "193.939923",
+        "x": "2.18899",
+        "y": "7.74112",
+        "vx": "10.00000",
+        "vy": "-20.00000",
+        "gravityScale": "0.00000",
+        "buffer": "0.00000",
+        "coyote": "0.00000",
+        "state": "fall"
+      },
+      "elapsedAtOverlap": 1.0799989999999866,
+      "playerTopAtOverlap": 8.616119999999999,
+      "verticalGapAtOverlap": 0.36688000000000187,
+      "interpolatedGapAtHorizontalEntry": 0.08689999999999998,
+      "weakWindSpeedObserved": false,
+      "caveat": "Field bounds reconstructed from generation code and frozen offset; no contact count was logged. Left wave includes a wall-top landing."
+    },
+    {
+      "direction": -1,
+      "start": {
+        "owner": "568105589213558480",
+        "time": "196.939922",
+        "x": "3.35100",
+        "y": "6.38600",
+        "vx": "0.00000",
+        "vy": "0.00000",
+        "gravityScale": "0.00000",
+        "buffer": "0.00000",
+        "coyote": "0.00000",
+        "state": "windward-flag-air"
+      },
+      "inferredFieldNearX": 2.751,
+      "inferredFieldBottomY": 5.511,
+      "maxRetreat": 4.128,
+      "firstHorizontalOverlap": {
+        "owner": "568105589213558480",
+        "time": "198.019922",
+        "x": "3.11100",
+        "y": "6.27227",
+        "vx": "-15.00000",
+        "vy": "-2.35440",
+        "gravityScale": "3.00000",
+        "buffer": "0.00000",
+        "coyote": "0.00000",
+        "state": "fall"
+      },
+      "elapsedAtOverlap": 1.0800000000000125,
+      "playerTopAtOverlap": 7.14727,
+      "verticalGapAtOverlap": -1.6362699999999997,
+      "interpolatedGapAtHorizontalEntry": -1.6692329999999993,
+      "weakWindSpeedObserved": true,
+      "caveat": "Field bounds reconstructed from generation code and frozen offset; no contact count was logged. Left wave includes a wall-top landing."
+    }
+  ],
+  "legacyPrefabParameters": {
+    "backSpeedX": 15.0,
+    "backJumpSpeedY": 14.0,
+    "posLimitSpeedX": 10.0,
+    "negaLimetSpeedX": -10.0,
+    "posAirAccX": 1.0,
+    "negaAirAccX": 1.0,
+    "overAirNegaAccX": 1.0,
+    "airAccY": 2.0,
+    "airSlowAccY": 1.0,
+    "airSlowSpeedY": 5.0,
+    "airDownMaxSpeedY": -20.0,
+    "airOverAccY": 1.0
+  },
+  "legacyEventFramesAt60Hz": {
+    "ChangeDir": 2,
+    "FlagStart": 9,
+    "AudioWind": 10,
+    "FlagMid": 13,
+    "ImpulseWind": 13,
+    "TempFree": 17,
+    "FlagEnd": 27
+  },
+  "legacyEstimates": [
+    {
+      "midShift": -1,
+      "releaseShift": -1,
+      "jumpHeld": false,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8,
+        "rootX": 0.2249999999999996,
+        "rootY": -7.183333333333331,
+        "generousTop": -5.499465333333331,
+        "overlapsVertically": false,
+        "maxRetreat": 3.5
+      }
+    },
+    {
+      "midShift": -1,
+      "releaseShift": -1,
+      "jumpHeld": true,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8,
+        "rootX": 0.2249999999999996,
+        "rootY": -6.649999999999999,
+        "generousTop": -4.966131999999998,
+        "overlapsVertically": false,
+        "maxRetreat": 3.5
+      }
+    },
+    {
+      "midShift": -1,
+      "releaseShift": 0,
+      "jumpHeld": false,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8333333333333334,
+        "rootX": 0.14999999999999936,
+        "rootY": -7.416666666666663,
+        "generousTop": -5.732798666666664,
+        "overlapsVertically": false,
+        "maxRetreat": 3.75
+      }
+    },
+    {
+      "midShift": -1,
+      "releaseShift": 0,
+      "jumpHeld": true,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8333333333333334,
+        "rootX": 0.14999999999999936,
+        "rootY": -6.749999999999998,
+        "generousTop": -5.066131999999998,
+        "overlapsVertically": false,
+        "maxRetreat": 3.75
+      }
+    },
+    {
+      "midShift": -1,
+      "releaseShift": 1,
+      "jumpHeld": false,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8666666666666667,
+        "rootX": 0.06666666666666551,
+        "rootY": -7.6999999999999975,
+        "generousTop": -6.016131999999997,
+        "overlapsVertically": false,
+        "maxRetreat": 4.0
+      }
+    },
+    {
+      "midShift": -1,
+      "releaseShift": 1,
+      "jumpHeld": true,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8666666666666667,
+        "rootX": 0.06666666666666551,
+        "rootY": -6.849999999999998,
+        "generousTop": -5.1661319999999975,
+        "overlapsVertically": false,
+        "maxRetreat": 4.0
+      }
+    },
+    {
+      "midShift": 0,
+      "releaseShift": -1,
+      "jumpHeld": false,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8,
+        "rootX": 0.2249999999999996,
+        "rootY": -7.416666666666664,
+        "generousTop": -5.732798666666664,
+        "overlapsVertically": false,
+        "maxRetreat": 3.5
+      }
+    },
+    {
+      "midShift": 0,
+      "releaseShift": -1,
+      "jumpHeld": true,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8,
+        "rootX": 0.2249999999999996,
+        "rootY": -6.883333333333331,
+        "generousTop": -5.199465333333331,
+        "overlapsVertically": false,
+        "maxRetreat": 3.5
+      }
+    },
+    {
+      "midShift": 0,
+      "releaseShift": 0,
+      "jumpHeld": false,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8333333333333334,
+        "rootX": 0.14999999999999936,
+        "rootY": -7.649999999999997,
+        "generousTop": -5.966131999999996,
+        "overlapsVertically": false,
+        "maxRetreat": 3.75
+      }
+    },
+    {
+      "midShift": 0,
+      "releaseShift": 0,
+      "jumpHeld": true,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8333333333333334,
+        "rootX": 0.14999999999999936,
+        "rootY": -6.983333333333332,
+        "generousTop": -5.299465333333332,
+        "overlapsVertically": false,
+        "maxRetreat": 3.75
+      }
+    },
+    {
+      "midShift": 0,
+      "releaseShift": 1,
+      "jumpHeld": false,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8666666666666667,
+        "rootX": 0.06666666666666551,
+        "rootY": -7.93333333333333,
+        "generousTop": -6.24946533333333,
+        "overlapsVertically": false,
+        "maxRetreat": 4.0
+      }
+    },
+    {
+      "midShift": 0,
+      "releaseShift": 1,
+      "jumpHeld": true,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8666666666666667,
+        "rootX": 0.06666666666666551,
+        "rootY": -7.083333333333331,
+        "generousTop": -5.399465333333332,
+        "overlapsVertically": false,
+        "maxRetreat": 4.0
+      }
+    },
+    {
+      "midShift": 1,
+      "releaseShift": -1,
+      "jumpHeld": false,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8,
+        "rootX": 0.2249999999999996,
+        "rootY": -7.649999999999998,
+        "generousTop": -5.966131999999998,
+        "overlapsVertically": false,
+        "maxRetreat": 3.5
+      }
+    },
+    {
+      "midShift": 1,
+      "releaseShift": -1,
+      "jumpHeld": true,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8,
+        "rootX": 0.2249999999999996,
+        "rootY": -7.1166666666666645,
+        "generousTop": -5.432798666666665,
+        "overlapsVertically": false,
+        "maxRetreat": 3.5
+      }
+    },
+    {
+      "midShift": 1,
+      "releaseShift": 0,
+      "jumpHeld": false,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8333333333333334,
+        "rootX": 0.14999999999999936,
+        "rootY": -7.88333333333333,
+        "generousTop": -6.199465333333331,
+        "overlapsVertically": false,
+        "maxRetreat": 3.75
+      }
+    },
+    {
+      "midShift": 1,
+      "releaseShift": 0,
+      "jumpHeld": true,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8333333333333334,
+        "rootX": 0.14999999999999936,
+        "rootY": -7.216666666666664,
+        "generousTop": -5.532798666666665,
+        "overlapsVertically": false,
+        "maxRetreat": 3.75
+      }
+    },
+    {
+      "midShift": 1,
+      "releaseShift": 1,
+      "jumpHeld": false,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8666666666666667,
+        "rootX": 0.06666666666666551,
+        "rootY": -8.166666666666664,
+        "generousTop": -6.482798666666664,
+        "overlapsVertically": false,
+        "maxRetreat": 4.0
+      }
+    },
+    {
+      "midShift": 1,
+      "releaseShift": 1,
+      "jumpHeld": true,
+      "firstHorizontalOverlap": {
+        "secondsAfterGeneration": 0.8666666666666667,
+        "rootX": 0.06666666666666551,
+        "rootY": -7.316666666666665,
+        "generousTop": -5.632798666666664,
+        "overlapsVertically": false,
+        "maxRetreat": 4.0
+      }
+    }
+  ],
+  "legacySourceHashes": {
+    "Assets/Script/PlayerControl.cs": "30f30133cfe0e4fba01a4634ec5211b045b66a4512e022b871bc479e47b8fbc1",
+    "Assets/Script/WindArea.cs": "26f3090aaaddbf6b89712f2fb29099653bd739c23450a71908f6971cea5df128",
+    "Assets/Prefab/Player.prefab": "1682983fe92544d85fb16ecd74179604921f98ad262c0355cc1bbb2118938172",
+    "Assets/Prefab/Wind.prefab": "f49ddd17de296f4a32ccdb3d8a71ea224d9ef30b4e64071fa4989bff419f3254",
+    "Assets/Anim/temp-anim/temp-air flag.anim": "a641bd33bd634ec6e5093498a411e278487b1cc363ad8da65565a657b512d00c",
+    "Assets/Anim/temp-anim/temp-player.controller": "7b8193acd348312bd1ec1b2d2784361df3ee9b20e7b3cc1cd14554ff32445758",
+    "ProjectSettings/TimeManager.asset": "8fa4333ac4e99d3c522b512e4f9ec78d73401504ac0efaece4aeaafa0e45dfff"
+  }
+}

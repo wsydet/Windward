@@ -1,0 +1,154 @@
+DIAGNOSTIC COMPLETE; inspect carrier gaps; no S3 signoff
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-wind-natural-Mantis,product-travel-active-lifecycle-; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-wind-natural-Mantis
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+NATURAL windCycles=True Mantis three cycles same session; real keyboard, no forced return or wind injection; windCycles=true perturbs active wind BEFORE reboarding; false perturbs return
+PASS natural cycle starts with unique prior events
+PASS wind cycle actual moving rider
+PASS natural first boarding counted once cycle 0
+PASS first leave alone does not return
+PASS one real field per cycle
+WIND CYCLE 0 generated=1 displacement=0.447998 bits=2/0
+PASS wind cycle actual moving rider
+PASS natural second boarding counted once cycle 0
+PASS natural return observed cycle 0
+PASS natural origin event exactly once cycle 0
+PASS natural reset state clean cycle 0
+PASS natural colliders restored cycle 0
+PASS natural original position restored cycle 0
+NATURAL PASS Mantis cycle=0 return=1 origin=1 pos=(65.00, 53.41, 0.00) generated=1
+PASS natural cycle starts with unique prior events
+PASS wind cycle actual moving rider
+PASS natural first boarding counted once cycle 1
+PASS first leave alone does not return
+PASS one real field per cycle
+PASS active wind pause freezes carrier
+WIND CYCLE 1 generated=2 displacement=0.447998 bits=2/0
+PASS wind cycle actual moving rider
+PASS natural second boarding counted once cycle 1
+PASS natural return observed cycle 1
+PASS natural origin event exactly once cycle 1
+PASS natural reset state clean cycle 1
+PASS natural colliders restored cycle 1
+PASS natural original position restored cycle 1
+PASS natural lifecycle branch executed cycle 1
+NATURAL PASS Mantis cycle=1 return=2 origin=2 pos=(65.00, 53.41, 0.00) generated=2
+PASS natural cycle starts with unique prior events
+PASS wind cycle actual moving rider
+PASS natural first boarding counted once cycle 2
+PASS first leave alone does not return
+PASS one real field per cycle
+PASS disabled wind carrier has no launch
+WIND CYCLE 2 generated=3 displacement=0.447998 bits=2/0
+PASS wind cycle actual moving rider
+PASS natural second boarding counted once cycle 2
+PASS natural return observed cycle 2
+PASS natural origin event exactly once cycle 2
+PASS natural reset state clean cycle 2
+PASS natural colliders restored cycle 2
+PASS natural original position restored cycle 2
+PASS natural lifecycle branch executed cycle 2
+NATURAL PASS Mantis cycle=2 return=3 origin=3 pos=(65.00, 53.41, 0.00) generated=3
+PASS no late extra natural return Mantis
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-wind-natural-Mantis
+PERF product-wind-natural-Mantis target=120 actualFPS=70.771 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-active-lifecycle-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS lifecycle enters during actual original mushroom launch
+PASS active rider launch pause freezes both
+PASS original room launch rider step 0
+PASS original room launch submitted Y 0
+PASS original room launch rider step 1
+PASS original room launch submitted Y 1
+PASS original room launch rider step 2
+PASS original room launch submitted Y 2
+PASS original room launch rider step 3
+PASS original room launch submitted Y 3
+PASS original room launch rider step 4
+PASS original room launch submitted Y 4
+PASS original room launch rider step 5
+PASS original room launch submitted Y 5
+PASS original room launch rider step 6
+PASS original room launch submitted Y 6
+PASS original room launch rider step 7
+PASS original room launch submitted Y 7
+PASS original room launch rider step 8
+PASS original room launch submitted Y 8
+PASS original room launch rider step 9
+PASS original room launch submitted Y 9
+PASS original room launch rider step 10
+PASS original room launch submitted Y 10
+PASS original room launch rider step 11
+PASS original room launch submitted Y 11
+PASS original room launch rider step 12
+PASS original room launch submitted Y 12
+PASS original room launch rider step 13
+PASS original room launch submitted Y 13
+PASS original room launch rider step 14
+PASS original room launch submitted Y 14
+PASS original room launch rider step 15
+PASS original room launch submitted Y 15
+PASS original room launch rider step 16
+PASS original room launch submitted Y 16
+PASS original room launch rider step 17
+PASS original room launch submitted Y 17
+PASS original room launch rider step 18
+PASS original room launch submitted Y 18
+PASS original room launch rider step 19
+PASS original room launch submitted Y 19
+PASS original room launch rider step 20
+PASS original room launch submitted Y 20
+PASS original room launch rider step 21
+PASS original room launch submitted Y 21
+PASS original room launch rider step 22
+PASS original room launch submitted Y 22
+PASS original room launch rider step 23
+PASS original room launch submitted Y 23
+PASS original room launch physical rise expiry descent
+TRAVEL departure-request tick=96 fixed=28.399990 p=(183.22, 140.99, 0.00) v=(-4.00, -1.50) carrier=(182.51, 139.58, 0.00) generated=1 canWave=True
+PASS original static landing stable 0
+PASS original static landing stable 1
+PASS original static landing stable 2
+PASS original static landing stable 3
+PASS original static landing stable 4
+PASS original static landing stable 5
+PASS original static landing stable 6
+PASS original static landing stable 7
+PASS original room unique launch
+TRAVEL final original terrain (181.79, 132.64, 0.00) source=SourceMantisSecretGrid
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-travel-active-lifecycle-1
+PERF product-travel-active-lifecycle-1 target=120 actualFPS=90.704 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-active-lifecycle-2
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS lifecycle enters during actual original mushroom launch
+PASS original launch owner disable clears request
+PASS owner disable preserves actual rider
+PASS reenabled old owner cannot resume expired launch
+LIFECYCLE owner disabled during actual room launch; rider retained; no stale reactivation; interrupted trajectory intentionally not an exit route
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-travel-active-lifecycle-2
+PERF product-travel-active-lifecycle-2 target=120 actualFPS=83.534 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=3 failed=0
+PASS selected product carrier cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

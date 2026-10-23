@@ -1,0 +1,333 @@
+{
+  "scope": "Existing evidence audit, no new runtime execution. Mixed historical reports retain failures; only listed passing cases count.",
+  "rows": [
+    {
+      "id": "A05-ride",
+      "scope": "承载走跳、个人风合成一次与离台恢复",
+      "files": [
+        {
+          "path": "docs/implementation/evidence/s3-carrier-probe-20261021-174421.txt",
+          "sha256": "5c3a150c8255ce7563ea594e8b7bdcf28b228a8fb30253dd4f292960f0347815",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS product-rider-Mantis",
+            "CASE PASS product-rider-Cloud"
+          ],
+          "caseFail": []
+        }
+      ],
+      "markers": {
+        "CASE PASS product-rider-Mantis": true,
+        "CASE PASS product-rider-Cloud": true
+      },
+      "markersVerified": true
+    },
+    {
+      "id": "A05-expiry",
+      "scope": "第11步到期与顶棚净空",
+      "files": [
+        {
+          "path": "docs/implementation/evidence/s3-carrier-probe-20261021-162931.txt",
+          "sha256": "597af19470fed3e36d230f1c8674c5be304993df48afd74ffada68d9ac2976d4",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS accept-edge-expiry-roof--1-StopVertical",
+            "CASE PASS accept-edge-expiry-roof--1-ContinueVelocity",
+            "CASE PASS accept-edge-expiry-roof-1-StopVertical",
+            "CASE PASS accept-edge-expiry-roof-1-ContinueVelocity"
+          ],
+          "caseFail": []
+        }
+      ],
+      "markers": {
+        "PASS P04 expiry and headroom first stop occur same step11": true
+      },
+      "markersVerified": true
+    },
+    {
+      "id": "A05-sync",
+      "scope": "三向乘员弹射与真实物理位移同步",
+      "files": [
+        {
+          "path": "docs/implementation/evidence/s3-carrier-probe-20261022-035438.txt",
+          "sha256": "9a2dfc91aed3ece82ccf358988f41f27910f34f4b3ab67ade4894ec9a84e9518",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS product-sync-0",
+            "CASE PASS product-sync--1",
+            "CASE PASS product-sync-1",
+            "CASE PASS product-descent-trough"
+          ],
+          "caseFail": []
+        }
+      ],
+      "markers": {
+        "CASE PASS product-descent-trough": true,
+        "CASE PASS product-sync-0": true,
+        "CASE PASS product-sync--1": true,
+        "CASE PASS product-sync-1": true
+      },
+      "markersVerified": true
+    },
+    {
+      "id": "A05-return",
+      "scope": "云与螳螂各三轮自然回位",
+      "files": [
+        {
+          "path": "docs/implementation/evidence/s3-carrier-probe-20261022-061529.txt",
+          "sha256": "c9b7adba5879aae33efd979b48e7196e7f430d16c5061685c26764b4c4642079",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS product-natural-cycles-Cloud"
+          ],
+          "caseFail": [
+            "CASE FAIL product-natural-cycles-Mantis"
+          ]
+        },
+        {
+          "path": "docs/implementation/evidence/s3-carrier-probe-20261022-061952.txt",
+          "sha256": "bb2467fc8781ef2375a5c35451a581e759d1372865b9e0b16f62875508f6c329",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS product-natural-cycles-Mantis"
+          ],
+          "caseFail": []
+        }
+      ],
+      "markers": {
+        "CASE PASS product-natural-cycles-Cloud": true,
+        "CASE PASS product-natural-cycles-Mantis": true
+      },
+      "markersVerified": true
+    },
+    {
+      "id": "A06-carrier",
+      "scope": "机器三向蘑菇、蒲公英非对称倍率与多形状去重",
+      "files": [
+        {
+          "path": "docs/implementation/evidence/s3-carrier-probe-20261021-174053.txt",
+          "sha256": "803f39007471e0be717300ebf42a79251f2645a477b39605fa87e3ea67743950",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS product-mantis-wind-matrix",
+            "CASE PASS product-cloud-wind--1",
+            "CASE PASS product-cloud-wind-1",
+            "CASE PASS product-mushroom--1",
+            "CASE PASS product-mushroom-0",
+            "CASE PASS product-mushroom-1",
+            "CASE PASS product-dandelion--1",
+            "CASE PASS product-dandelion-1"
+          ],
+          "caseFail": [
+            "CASE FAIL product-rider-Mantis",
+            "CASE FAIL product-rider-Cloud"
+          ]
+        }
+      ],
+      "markers": {
+        "CASE PASS product-mushroom-0": true,
+        "CASE PASS product-mushroom--1": true,
+        "CASE PASS product-mushroom-1": true,
+        "CASE PASS product-dandelion--1": true,
+        "CASE PASS product-dandelion-1": true
+      },
+      "markersVerified": true
+    },
+    {
+      "id": "A06-wind",
+      "scope": "弹射尾段、风合成与真实撞顶",
+      "files": [
+        {
+          "path": "docs/implementation/evidence/s3-mushroom-20261020-130615.txt",
+          "sha256": "663e0ebdf44da4f3e0f6e253b549e1c7df16da9878ded99e0609db90f128738f",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS tail-combo--1-1",
+            "CASE PASS tail-combo--1-2",
+            "CASE PASS tail-combo-1-1",
+            "CASE PASS tail-combo-1-2"
+          ],
+          "caseFail": [
+            "CASE FAIL tail-combo--1-3",
+            "CASE FAIL tail-combo--1-4",
+            "CASE FAIL tail-combo-1-3",
+            "CASE FAIL tail-combo-1-4"
+          ]
+        },
+        {
+          "path": "docs/implementation/evidence/s3-mushroom-20261020-130903.txt",
+          "sha256": "6b7b2ef1885387ee72513abca8076849e512359267a99a6178f4a72c095a69c2",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS tail-combo--1-3",
+            "CASE PASS tail-combo--1-4",
+            "CASE PASS tail-combo--1-5",
+            "CASE PASS tail-combo-1-3",
+            "CASE PASS tail-combo-1-4",
+            "CASE PASS tail-combo-1-5"
+          ],
+          "caseFail": []
+        }
+      ],
+      "markers": {
+        "CASE PASS": true
+      },
+      "markersVerified": true
+    },
+    {
+      "id": "A06-player",
+      "scope": "玩家原尺寸触发、自有风刷新、表现修复",
+      "files": [
+        {
+          "path": "docs/implementation/evidence/s3-mushroom-20261020-094824.txt",
+          "sha256": "ecc3f6b733fdb7e6c3cc9df9de227bf4be5119349800972afbc7779a7bace229",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS detail-up-right",
+            "CASE PASS detail-up-left",
+            "CASE PASS detail-side-right",
+            "CASE PASS detail-side-left",
+            "CASE PASS detail-wind-refresh",
+            "CASE PASS detail-original-route"
+          ],
+          "caseFail": [
+            "CASE FAIL detail-presentation-life"
+          ]
+        },
+        {
+          "path": "docs/implementation/evidence/s3-mushroom-20261020-095531.txt",
+          "sha256": "56c46708214e813e39f933c60e3eb88a0739a58e3e97fbd856e4f09228e36884",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS detail-up-right",
+            "CASE PASS detail-up-left",
+            "CASE PASS detail-side-right",
+            "CASE PASS detail-side-left",
+            "CASE PASS detail-presentation-life"
+          ],
+          "caseFail": []
+        }
+      ],
+      "markers": {
+        "CASE PASS": true
+      },
+      "markersVerified": true
+    },
+    {
+      "id": "A07-countdown",
+      "scope": "真实倒计时与提前离开",
+      "files": [
+        {
+          "path": "docs/implementation/evidence/s3-mushroom-20261021-042550.txt",
+          "sha256": "27aa9ba5e7ad539a387698e4d2a7df9a8158200e6a8e3cea0143d8e0cf992f2d",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS collapse-real-countdown",
+            "CASE PASS collapse-real-early-leave"
+          ],
+          "caseFail": []
+        }
+      ],
+      "markers": {
+        "CASE PASS collapse-real-countdown": true,
+        "CASE PASS collapse-real-early-leave": true
+      },
+      "markersVerified": true
+    },
+    {
+      "id": "A07-clearance",
+      "scope": "多碰撞体占位等待/禁用/重启/净空恢复",
+      "files": [
+        {
+          "path": "docs/implementation/evidence/s3-mushroom-20261021-043705.txt",
+          "sha256": "bf1397a81315f0e7ddcfc94f61c81baf8e57917f6bb8cf67bcad6c909975b950",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS collapse-occupancy-lifecycle"
+          ],
+          "caseFail": []
+        }
+      ],
+      "markers": {
+        "CASE PASS collapse-occupancy-lifecycle": true
+      },
+      "markersVerified": true
+    },
+    {
+      "id": "A07-layer",
+      "scope": "正式占位层与地形兼容",
+      "files": [
+        {
+          "path": "docs/implementation/evidence/s3-mushroom-20261021-051227.txt",
+          "sha256": "853f3b3154e26cee234991598c9dc3927f155bd5eb04d2c9ef269b8a96d49db5",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS collapse-original-room-layers"
+          ],
+          "caseFail": []
+        }
+      ],
+      "markers": {
+        "CASE PASS": true
+      },
+      "markersVerified": true
+    },
+    {
+      "id": "A07-presentation",
+      "scope": "原表现同步、边缘站立与提前离开",
+      "files": [
+        {
+          "path": "docs/implementation/evidence/s3-mushroom-20261021-075604.txt",
+          "sha256": "d261cac1425829eb82b3c8c6f26bb5cea8aafe87e36483ea1036a46faf897dc3",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS collapse-flying-edge-left",
+            "CASE PASS collapse-flying-edge-right",
+            "CASE PASS collapse-flying-leave-left",
+            "CASE PASS collapse-flying-leave-right",
+            "CASE PASS collapse-flying-route"
+          ],
+          "caseFail": []
+        }
+      ],
+      "markers": {
+        "CASE PASS": true
+      },
+      "markersVerified": true
+    },
+    {
+      "id": "COMBO",
+      "scope": "载具实际风驱→跳离→花→挥旗→原出口",
+      "files": [
+        {
+          "path": "docs/implementation/evidence/s3-carrier-probe-20261022-093919.txt",
+          "sha256": "5ebab17012e67c7688ee21c5c6a9c4ad1822ef14fd469c00e52a209352018ca3",
+          "cleanup": true,
+          "casePass": [
+            "CASE PASS product-falling-exit"
+          ],
+          "caseFail": []
+        }
+      ],
+      "markers": {
+        "PASS Falling actual wave and actual boarding": true,
+        "FALLING onward flower=": true,
+        "FLOWER scan press height=157": true,
+        "PASS Falling actual flower after rider": true,
+        "CASE PASS product-falling-exit": true
+      },
+      "markersVerified": true
+    }
+  ],
+  "allMarkersVerified": true,
+  "closeoutNewRuntime": {
+    "path": "docs/implementation/evidence/s3-carrier-probe-20261022-125531.txt",
+    "sha256": "bedec19f9fb7fce3080d6977b3b4c97c7c3a54440be6eb48ea336d8c55edd388",
+    "markers": {
+      "CASE PASS product-closeout-cloud30": true,
+      "CASE PASS product-dandelion-0": true,
+      "CLEANUP COMPLETE=True": true
+    },
+    "scope": "Only two new cases; actual FPS 18.106 and 29.192, not stable target FPS proof"
+  }
+}

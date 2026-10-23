@@ -1,0 +1,3 @@
+2026-10-20 manual-course preparation failures (retained)
+1. Script-only refresh compiled existing edited files before importing new WindwardManualCourse.cs: CS0103 missing constants/method. Explicit AssetDatabase.ImportAsset + Refresh imported new source; compilation subsequently succeeded.
+2. First PrepareManualCourse call: MissingComponentException, WhiteboxSurface0 has no SpriteRenderer. No source scene or candidate modified. Generated destination remained byte-identical to source. Builder now validates and reuses the existing WindWhite sprite. Retry only permits this byte-identical unfinished copy with no config; all other existing content is protected.

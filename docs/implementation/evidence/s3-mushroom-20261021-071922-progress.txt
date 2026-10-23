@@ -1,0 +1,26 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:secret-mushroom-route; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN secret-mushroom-route
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS all original Mushroom room static boxes captured
+PASS original inactive duplicate stays inactive with authored tint alpha
+PASS effective root replacement starts opaque
+OBS mushroom-secret jump toward original mushroom pos=(35.74, 30.37, 0.00)
+OBS mushroom-secret original mushroom accepts descent pos=(36.48, 29.05, 0.00)
+OBS mushroom-secret original mushroom apex before left traverse pos=(33.41, 34.96, 0.00)
+OBS mushroom-secret right-facing air wave locks left automatic rebound pos=(32.95, 34.96, 0.00)
+OBS mushroom-secret left approach reaches original tall wall pos=(27.52, 35.04, 0.00)
+PASS Mushroom room original fade completes once
+PASS Mushroom room static terrain unchanged after reveal
+PASS overlapping inactive wall never reveals or activates
+OBS mushroom-secret leave original wall toward starting ledge pos=(32.18, 26.64, 0.00)
+OBS mushroom-secret land on original terrain after secret pos=(32.18, 26.64, 0.00)
+PASS single original mushroom launch and sound
+OBS targetFPS=120 actualFPS=107.403 fixedDt=0.01999999; synthetic keyboard; local original-terrain start; no motor placement
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS secret-mushroom-route

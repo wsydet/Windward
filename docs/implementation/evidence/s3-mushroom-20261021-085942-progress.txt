@@ -1,0 +1,28 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-between-combo; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-between-combo
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original platform ready from original ledge start
+OBS keyboard original platform landing pos=(248.05, 126.64, 0.00)
+OBS clear original mushroom wall underside pos=(252.22, 120.64, 0.00)
+OBS between original side mushroom accepted pos=(251.89, 123.16, 0.00)
+OBS between flower=forest/555435747/dandelion-5119023265160500952 pos=(258.83, 125.50, 0.00)
+OBS between original flower relay pos=(258.83, 125.50, 0.00)
+OBS between side flower apex pos=(256.37, 126.85, 0.00)
+OBS between flower=forest/283921825/dandelion-5119023265160500952 pos=(258.82, 128.52, 0.00)
+OBS between upper flower relay pos=(258.82, 128.52, 0.00)
+OBS between upper flower side apex pos=(256.36, 129.86, 0.00)
+OBS between original flower pedestal landing pos=(259.30, 123.64, 0.00)
+PASS between follow-up own wind and audio twice
+PASS between original mushroom accepted once
+PASS between real flowers accepted without duplicate source
+PASS one original audible collapse event
+PASS original platform solid restored
+OBS targetFPS=120 actualFPS=103.633 fixedDt=0.01999999; synthetic keyboard, no motor placement; local original ledge return only; key=forest_1399359012; index=0; P01/P04 not signed
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-between-combo

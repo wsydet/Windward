@@ -1,0 +1,32 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-second-original-platform,collapse-original-room-layers; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-original-room-layers
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS player terrain collision pair remains enabled
+PASS source platform recovers at unchanged position and size
+OBS original Crossroad collapse platform=forest/84070461/collapsing-platform-2576857570966069325; player layer8 terrain0; matrix unchanged; diagnostic motor placements and diagnostic terrain; no full route or carrier signoff
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-original-room-layers
+CASE BEGIN collapse-second-original-platform
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS player terrain collision pair remains enabled
+PASS source platform recovers at unchanged position and size
+PASS original two-tile platform one audible collapse event
+OBS original Crossroad collapse platform=forest/755032477/collapsing-platform-3726028958213126783; player layer8 terrain0; matrix unchanged; diagnostic motor placements and diagnostic terrain; no full route or carrier signoff
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-second-original-platform
+RESULT selected passed=2 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

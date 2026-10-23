@@ -1,0 +1,27 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:secret-destroy-reload; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN secret-destroy-reload
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS non-player collider cannot reveal wall
+PASS destroy during active fade
+PASS destroying visual owner leaves all original solid terrain alive
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS fresh scene restores authored opacity without persisted reveal
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS secret-destroy-reload
+RESULT selected passed=1 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

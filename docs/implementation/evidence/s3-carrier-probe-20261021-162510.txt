@@ -1,0 +1,221 @@
+DIAGNOSTIC COMPLETE; inspect carrier gaps; no S3 signoff
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=s3-carrier:accept-extra-; fixedStep=0.01999999
+BEHAVIOR ACCEPTANCE Ember0.21.1 / platformer-2d0.11.0; sole PlayerModule; synthetic keyboard; no manual physics; no S3 signoff
+CASE BEGIN accept-extra-oneway-carrier--1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS source one-way permits upward carrier
+PASS source one-way blocks downward carrier at original top
+PASS source separate one-way cell seams preserve horizontal travel
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS accept-extra-oneway-carrier--1
+CASE BEGIN accept-extra-oneway-rider--1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS P04 accepted original timing and Y20
+PASS P04 support source retained step 1
+PASS P04 same-step allowed/support/command Y step 1
+PASS P04 horizontal composed once step 1
+PASS P04 support source retained step 2
+PASS P04 same-step allowed/support/command Y step 2
+PASS P04 horizontal composed once step 2
+PASS P04 support source retained step 3
+PASS P04 same-step allowed/support/command Y step 3
+PASS P04 horizontal composed once step 3
+PASS P04 support source retained step 4
+PASS P04 same-step allowed/support/command Y step 4
+PASS P04 horizontal composed once step 4
+PASS P04 support source retained step 5
+PASS P04 same-step allowed/support/command Y step 5
+PASS P04 horizontal composed once step 5
+PASS P04 support source retained step 6
+PASS P04 same-step allowed/support/command Y step 6
+PASS P04 horizontal composed once step 6
+PASS P04 support source retained step 7
+PASS P04 same-step allowed/support/command Y step 7
+PASS P04 horizontal composed once step 7
+PASS P04 support source retained step 8
+PASS P04 same-step allowed/support/command Y step 8
+PASS P04 horizontal composed once step 8
+PASS P04 support source retained step 9
+PASS P04 same-step allowed/support/command Y step 9
+PASS P04 horizontal composed once step 9
+PASS P04 support source retained step 10
+PASS P04 same-step allowed/support/command Y step 10
+PASS P04 horizontal composed once step 10
+PASS P04 support source retained step 11
+PASS P04 same-step allowed/support/command Y step 11
+PASS P04 horizontal composed once step 11
+PASS P04 exact step11 expiry expected 20
+P04 STEP11 accept-extra-oneway-rider--1 allowed=20 support=20 command=20
+PASS P04 support source retained step 12
+PASS P04 same-step allowed/support/command Y step 12
+PASS P04 horizontal composed once step 12
+PASS P04 support source retained step 13
+PASS P04 same-step allowed/support/command Y step 13
+PASS P04 horizontal composed once step 13
+PASS P04 support source retained step 14
+PASS P04 same-step allowed/support/command Y step 14
+PASS P04 horizontal composed once step 14
+PASS P04 support source retained step 15
+PASS P04 same-step allowed/support/command Y step 15
+PASS P04 horizontal composed once step 15
+PASS P04 support source retained step 16
+PASS P04 same-step allowed/support/command Y step 16
+PASS P04 horizontal composed once step 16
+PASS P04 support source retained step 17
+PASS P04 same-step allowed/support/command Y step 17
+PASS P04 horizontal composed once step 17
+PASS P04 support source retained step 18
+PASS P04 same-step allowed/support/command Y step 18
+PASS P04 horizontal composed once step 18
+PASS P04 support source retained step 19
+PASS P04 same-step allowed/support/command Y step 19
+PASS P04 horizontal composed once step 19
+PASS P04 support source retained step 20
+PASS P04 same-step allowed/support/command Y step 20
+PASS P04 horizontal composed once step 20
+PASS P04 support source retained step 21
+PASS P04 same-step allowed/support/command Y step 21
+PASS P04 horizontal composed once step 21
+PASS P04 support source retained step 22
+PASS P04 same-step allowed/support/command Y step 22
+PASS P04 horizontal composed once step 22
+PASS P04 captured all22 steps including expiry step11
+P04 accept-extra-oneway-rider--1 samples=22 actualFPS=82.386 targetFPS=120 fixedDt=0.01999999 uniqueDriver=PlayerModule
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS accept-extra-oneway-rider--1
+CASE BEGIN accept-extra-oneway-carrier-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS source one-way permits upward carrier
+PASS source one-way blocks downward carrier at original top
+PASS source separate one-way cell seams preserve horizontal travel
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS accept-extra-oneway-carrier-1
+CASE BEGIN accept-extra-oneway-rider-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS P04 accepted original timing and Y20
+PASS P04 support source retained step 1
+PASS P04 same-step allowed/support/command Y step 1
+PASS P04 horizontal composed once step 1
+PASS P04 support source retained step 2
+PASS P04 same-step allowed/support/command Y step 2
+PASS P04 horizontal composed once step 2
+PASS P04 support source retained step 3
+PASS P04 same-step allowed/support/command Y step 3
+PASS P04 horizontal composed once step 3
+PASS P04 support source retained step 4
+PASS P04 same-step allowed/support/command Y step 4
+PASS P04 horizontal composed once step 4
+PASS P04 support source retained step 5
+PASS P04 same-step allowed/support/command Y step 5
+PASS P04 horizontal composed once step 5
+PASS P04 support source retained step 6
+PASS P04 same-step allowed/support/command Y step 6
+PASS P04 horizontal composed once step 6
+PASS P04 support source retained step 7
+PASS P04 same-step allowed/support/command Y step 7
+PASS P04 horizontal composed once step 7
+PASS P04 support source retained step 8
+PASS P04 same-step allowed/support/command Y step 8
+PASS P04 horizontal composed once step 8
+PASS P04 support source retained step 9
+PASS P04 same-step allowed/support/command Y step 9
+PASS P04 horizontal composed once step 9
+PASS P04 support source retained step 10
+PASS P04 same-step allowed/support/command Y step 10
+PASS P04 horizontal composed once step 10
+PASS P04 support source retained step 11
+PASS P04 same-step allowed/support/command Y step 11
+PASS P04 horizontal composed once step 11
+PASS P04 exact step11 expiry expected 20
+P04 STEP11 accept-extra-oneway-rider-1 allowed=20 support=20 command=20
+PASS P04 support source retained step 12
+PASS P04 same-step allowed/support/command Y step 12
+PASS P04 horizontal composed once step 12
+PASS P04 support source retained step 13
+PASS P04 same-step allowed/support/command Y step 13
+PASS P04 horizontal composed once step 13
+PASS P04 support source retained step 14
+PASS P04 same-step allowed/support/command Y step 14
+PASS P04 horizontal composed once step 14
+PASS P04 support source retained step 15
+PASS P04 same-step allowed/support/command Y step 15
+PASS P04 horizontal composed once step 15
+PASS P04 support source retained step 16
+PASS P04 same-step allowed/support/command Y step 16
+PASS P04 horizontal composed once step 16
+PASS P04 support source retained step 17
+PASS P04 same-step allowed/support/command Y step 17
+PASS P04 horizontal composed once step 17
+PASS P04 support source retained step 18
+PASS P04 same-step allowed/support/command Y step 18
+PASS P04 horizontal composed once step 18
+PASS P04 support source retained step 19
+PASS P04 same-step allowed/support/command Y step 19
+PASS P04 horizontal composed once step 19
+PASS P04 support source retained step 20
+PASS P04 same-step allowed/support/command Y step 20
+PASS P04 horizontal composed once step 20
+PASS P04 support source retained step 21
+PASS P04 same-step allowed/support/command Y step 21
+PASS P04 horizontal composed once step 21
+PASS P04 support source retained step 22
+PASS P04 same-step allowed/support/command Y step 22
+PASS P04 horizontal composed once step 22
+PASS P04 captured all22 steps including expiry step11
+P04 accept-extra-oneway-rider-1 samples=22 actualFPS=98.330 targetFPS=120 fixedDt=0.01999999 uniqueDriver=PlayerModule
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS accept-extra-oneway-rider-1
+CASE BEGIN accept-extra-life-StopVertical
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS life initial accepted
+PASS life same-step replacement accepted
+PASS old owner cannot clear new request
+PASS invalid current owner obeys requested end policy
+PASS life restart for pause
+PASS paused body does not advance duration
+PASS resume preserves unexpired launch
+PASS Teleport cancels launch clears velocity and changes revision
+PASS life restart before support disable
+PASS support disable clears ownership and motion
+PASS reenable cannot resurrect old request
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS accept-extra-life-StopVertical
+CASE BEGIN accept-extra-life-ContinueVelocity
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS life initial accepted
+PASS life same-step replacement accepted
+PASS old owner cannot clear new request
+PASS invalid current owner obeys requested end policy
+PASS life restart for pause
+PASS paused body does not advance duration
+PASS resume preserves unexpired launch
+PASS Teleport cancels launch clears velocity and changes revision
+PASS life restart before support disable
+PASS support disable clears ownership and motion
+PASS reenable cannot resurrect old request
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS accept-extra-life-ContinueVelocity
+RESULT behavior passed=6 failed=0; framework repair not product-route signoff
+PASS selected P01/P04 behavior acceptance complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

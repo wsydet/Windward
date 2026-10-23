@@ -1,0 +1,28 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:secret-rest-route; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN secret-rest-route
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS Rest includes 58 original solid boxes and six generated supports
+PASS all original generated support positions and boxes match
+PASS Rest original one-way effector policy retained
+PASS Rest starts with opaque original visual
+OBS Rest jump from original left ground into secret position=(226.55, 105.10, 0.00)
+PASS Rest original one-second fade completes once
+PASS all original Rest solid and one-way geometry unchanged by fade
+OBS Rest land on original Rest terrain after reveal position=(227.13, 104.64, 0.00)
+PASS Rest local route uses ordinary jump without substitute wind
+OBS targetFPS=120 actualFPS=106.458 fixedDt=0.01999999; synthetic keyboard; local original-ground start; not checkpoint restore
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS secret-rest-route
+RESULT selected passed=1 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

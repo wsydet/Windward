@@ -1,0 +1,95 @@
+FAILED System.InvalidOperationException: selected product carrier cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyProductCarriers (System.String filter) [0x015b4] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:85 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3CarrierProbes (System.String filter) [0x00072] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3CarrierProbes.cs:27 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0021b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:64 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:135 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-travel-connected-crossroad; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-travel-connected-crossroad
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL checkpoint Transform origin201,135.25; continuous keyboard approach, no mid-route teleport; S4 restore not tested
+TRAVEL checkpoint prefix reached (195.32, 135.64, 0.00)
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS original room launch rider step 0
+PASS original room launch submitted Y 0
+PASS original room launch rider step 1
+PASS original room launch submitted Y 1
+PASS original room launch rider step 2
+PASS original room launch submitted Y 2
+PASS original room launch rider step 3
+PASS original room launch submitted Y 3
+PASS original room launch rider step 4
+PASS original room launch submitted Y 4
+PASS original room launch rider step 5
+PASS original room launch submitted Y 5
+PASS original room launch rider step 6
+PASS original room launch submitted Y 6
+PASS original room launch rider step 7
+PASS original room launch submitted Y 7
+PASS original room launch rider step 8
+PASS original room launch submitted Y 8
+PASS original room launch rider step 9
+PASS original room launch submitted Y 9
+PASS original room launch rider step 10
+PASS original room launch submitted Y 10
+PASS original room launch rider step 11
+PASS original room launch submitted Y 11
+PASS original room launch rider step 12
+PASS original room launch submitted Y 12
+PASS original room launch rider step 13
+PASS original room launch submitted Y 13
+PASS original room launch rider step 14
+PASS original room launch submitted Y 14
+PASS original room launch rider step 15
+PASS original room launch submitted Y 15
+PASS original room launch rider step 16
+PASS original room launch submitted Y 16
+PASS original room launch rider step 17
+PASS original room launch submitted Y 17
+PASS original room launch rider step 18
+PASS original room launch submitted Y 18
+PASS original room launch rider step 19
+PASS original room launch submitted Y 19
+PASS original room launch physical rise expiry descent
+TRAVEL departure-request tick=141 fixed=7.079998 p=(183.54, 141.11, 0.00) v=(-4.00, -1.50) carrier=(182.83, 139.70, 0.00) generated=1 canWave=True
+SCAN departed tick=143 p=(183.48, 141.64, 0.00) v=(-1.40, 14.00) d=20 w=24 lead=2
+SCAN wave-request tick=167 p=(187.82, 143.54, 0.00) faceRight=False canWave=True
+SCAN action-start tick=168 p=(187.94, 143.22, 0.00) faceRight=False
+SCAN outcome d=20 w=24 lead=2 departureTick=143 actionTick=168 maxY=145.072100 contactY=143.820100 generatedDelta=1 highContact=True
+PASS scan original high wall contact (diagnostic, not exit)
+ROUTE corrected geometry: original pillar joins ceiling; lower opening to Crossroad first, then upper approach; no pillar-top acceptance
+PASS Crossroad adjacent landing stable 0
+PASS Crossroad adjacent landing stable 1
+PASS Crossroad adjacent landing stable 2
+PASS Crossroad adjacent landing stable 3
+PASS Crossroad adjacent landing stable 4
+PASS Crossroad adjacent landing stable 5
+PASS Crossroad adjacent landing stable 6
+PASS Crossroad adjacent landing stable 7
+ROUTE lower original exit adjacent landing (209.81, 136.64, 0.00) source=SourceTravelExitCrossroadGrid
+ROUTE opposite original platform landing (213.92, 144.64, 0.00)
+PASS opposite platform edge still actual ground
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-travel-connected-crossroad
+System.TimeoutException: upper left wall after real landing p=(199.52, 134.64, 0.00) c=(179.54, 135.41, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass28_0.<TravelMantisRiderLaunch>g__Until|4 (System.Func`1[TResult] condition, System.String label, System.Single seconds) [0x00094] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead, System.Boolean completeRoute) [0x021c1] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:138 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead, System.Boolean completeRoute) [0x02fca] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:168 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass211_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-travel-connected-crossroad target=120 actualFPS=93.875 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=0 failed=1
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

@@ -1,0 +1,378 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=flight-restore:matrix-,lifecycle-; fixedStep=0.01999999
+CASE BEGIN matrix--1--1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix--1--1-branch-120 direction branch
+PASS matrix--1--1-branch-120 qualification state
+PASS matrix--1--1-branch-120 airborne snapshot forbidden
+PASS matrix--1--1-branch-120 landing resets qualification and flight
+PASS matrix--1--1-branch-120 ground snapshot allowed
+OBS matrix--1--1-branch-120 actualFPS=108.34 fixedDt=0.02000 launch=(0.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS matrix--1--1
+CASE BEGIN matrix--1-0 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL matrix--1-0
+System.InvalidOperationException: matrix--1-0-branch-120 direction branch
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FlightWallMatrix (System.Int32 side, System.Int32 direction, System.String mode) [0x00500] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightLifecycleAcceptance.cs:42 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FlightWallMatrix (System.Int32 side, System.Int32 direction, System.String mode) [0x00caa] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightLifecycleAcceptance.cs:75 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass44_0.<VerifyFlightRestoreCandidate>g__Case|0 (System.String name, System.String scheme, System.Func`1[TResult] run) [0x000b2] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightRestoreAcceptance.cs:92 
+CASE BEGIN matrix--1-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL matrix--1-1
+System.InvalidOperationException: matrix--1-1-branch-120 direction branch
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FlightWallMatrix (System.Int32 side, System.Int32 direction, System.String mode) [0x00500] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightLifecycleAcceptance.cs:42 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FlightWallMatrix (System.Int32 side, System.Int32 direction, System.String mode) [0x00caa] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightLifecycleAcceptance.cs:75 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass44_0.<VerifyFlightRestoreCandidate>g__Case|0 (System.String name, System.String scheme, System.Func`1[TResult] run) [0x000b2] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightRestoreAcceptance.cs:92 
+CASE BEGIN matrix--1-repeat scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix--1--1-repeat-120 direction branch
+PASS matrix--1--1-repeat-120 qualification state
+PASS matrix--1--1-repeat-120 airborne snapshot forbidden
+PASS matrix--1--1-repeat-120 no airborne qualification refill
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL matrix--1-repeat
+System.InvalidOperationException: matrix--1--1-repeat-120 exhausted branch outward15
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FlightWallMatrix (System.Int32 side, System.Int32 direction, System.String mode) [0x008f7] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightLifecycleAcceptance.cs:56 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FlightWallMatrix (System.Int32 side, System.Int32 direction, System.String mode) [0x00caa] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightLifecycleAcceptance.cs:75 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass44_0.<VerifyFlightRestoreCandidate>g__Case|0 (System.String name, System.String scheme, System.Func`1[TResult] run) [0x000b2] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightRestoreAcceptance.cs:92 
+CASE BEGIN matrix--1-ceiling scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix--1--1-ceiling-120 direction branch
+PASS matrix--1--1-ceiling-120 qualification state
+PASS matrix--1--1-ceiling-120 airborne snapshot forbidden
+PASS matrix--1--1-ceiling-120 no ceiling penetration
+PASS matrix--1--1-ceiling-120 held jump stopped by ceiling
+PASS matrix--1--1-ceiling-120 landing resets qualification and flight
+PASS matrix--1--1-ceiling-120 ground snapshot allowed
+OBS matrix--1--1-ceiling-120 actualFPS=86.09 fixedDt=0.02000 launch=(0.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS matrix--1-ceiling
+CASE BEGIN matrix--1-lost scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix--1--1-lost-120 direction branch
+PASS matrix--1--1-lost-120 qualification state
+PASS matrix--1--1-lost-120 airborne snapshot forbidden
+PASS matrix--1--1-lost-120 landing resets qualification and flight
+PASS matrix--1--1-lost-120 ground snapshot allowed
+OBS matrix--1--1-lost-120 actualFPS=104.76 fixedDt=0.02000 launch=(0.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS matrix--1-lost
+CASE BEGIN matrix-1--1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix-1--1-branch-120 direction branch
+PASS matrix-1--1-branch-120 qualification state
+PASS matrix-1--1-branch-120 airborne snapshot forbidden
+PASS matrix-1--1-branch-120 landing resets qualification and flight
+PASS matrix-1--1-branch-120 ground snapshot allowed
+OBS matrix-1--1-branch-120 actualFPS=83.55 fixedDt=0.02000 launch=(-15.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS matrix-1--1
+CASE BEGIN matrix-1-0 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix-1-0-branch-120 direction branch
+PASS matrix-1-0-branch-120 qualification state
+PASS matrix-1-0-branch-120 airborne snapshot forbidden
+PASS matrix-1-0-branch-120 landing resets qualification and flight
+PASS matrix-1-0-branch-120 ground snapshot allowed
+OBS matrix-1-0-branch-120 actualFPS=112.31 fixedDt=0.02000 launch=(-15.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS matrix-1-0
+CASE BEGIN matrix-1-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix-1-1-branch-120 direction branch
+PASS matrix-1-1-branch-120 qualification state
+PASS matrix-1-1-branch-120 airborne snapshot forbidden
+PASS matrix-1-1-branch-120 landing resets qualification and flight
+PASS matrix-1-1-branch-120 ground snapshot allowed
+OBS matrix-1-1-branch-120 actualFPS=104.08 fixedDt=0.02000 launch=(0.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS matrix-1-1
+CASE BEGIN matrix-1-repeat scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix-1-1-repeat-120 direction branch
+PASS matrix-1-1-repeat-120 qualification state
+PASS matrix-1-1-repeat-120 airborne snapshot forbidden
+PASS matrix-1-1-repeat-120 no airborne qualification refill
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL matrix-1-repeat
+System.InvalidOperationException: matrix-1-1-repeat-120 exhausted branch outward15
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FlightWallMatrix (System.Int32 side, System.Int32 direction, System.String mode) [0x008f7] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightLifecycleAcceptance.cs:56 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FlightWallMatrix (System.Int32 side, System.Int32 direction, System.String mode) [0x00caa] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightLifecycleAcceptance.cs:75 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass44_0.<VerifyFlightRestoreCandidate>g__Case|0 (System.String name, System.String scheme, System.Func`1[TResult] run) [0x000b2] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightRestoreAcceptance.cs:92 
+CASE BEGIN matrix-1-ceiling scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix-1-1-ceiling-120 direction branch
+PASS matrix-1-1-ceiling-120 qualification state
+PASS matrix-1-1-ceiling-120 airborne snapshot forbidden
+PASS matrix-1-1-ceiling-120 no ceiling penetration
+PASS matrix-1-1-ceiling-120 held jump stopped by ceiling
+PASS matrix-1-1-ceiling-120 landing resets qualification and flight
+PASS matrix-1-1-ceiling-120 ground snapshot allowed
+OBS matrix-1-1-ceiling-120 actualFPS=106.37 fixedDt=0.02000 launch=(0.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS matrix-1-ceiling
+CASE BEGIN matrix-1-lost scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS matrix-1-1-lost-120 direction branch
+PASS matrix-1-1-lost-120 qualification state
+PASS matrix-1-1-lost-120 airborne snapshot forbidden
+PASS matrix-1-1-lost-120 landing resets qualification and flight
+PASS matrix-1-1-lost-120 ground snapshot allowed
+OBS matrix-1-1-lost-120 actualFPS=78.60 fixedDt=0.02000 launch=(0.00000,14.00000)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS matrix-1-lost
+CASE BEGIN lifecycle-ground scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-ground-120 explicit source and owner
+PASS lifecycle-ground-120 flight survives action end
+PASS lifecycle-ground-120 flight snapshot rejected after action
+PASS lifecycle-ground-120 module
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 held-slow policy isolation
+OBS lifecycle-ground-120 slow60=False fast120=True actualFPS=104.50 fixedDt=0.02000
+PASS lifecycle-ground-120 landing clears policy
+PASS lifecycle-ground-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS lifecycle-ground
+CASE BEGIN lifecycle-held scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-held-120 explicit source and owner
+PASS lifecycle-held-120 flight survives action end
+PASS lifecycle-held-120 flight snapshot rejected after action
+PASS lifecycle-held-120 module
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 held-slow policy isolation
+OBS lifecycle-held-120 slow60=True fast120=True actualFPS=99.21 fixedDt=0.02000
+PASS lifecycle-held-120 landing clears policy
+PASS lifecycle-held-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS lifecycle-held
+CASE BEGIN lifecycle-pause scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-pause-120 explicit source and owner
+PASS lifecycle-pause-120 flight survives action end
+PASS lifecycle-pause-120 flight snapshot rejected after action
+PASS lifecycle-pause-120 module
+PASS lifecycle-pause-120 pause freezes flight without replacing it
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 terminal speed bounded
+PASS lifecycle-pause-120 held-slow policy isolation
+OBS lifecycle-pause-120 slow60=False fast120=True actualFPS=105.03 fixedDt=0.02000
+PASS lifecycle-pause-120 landing clears policy
+PASS lifecycle-pause-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS lifecycle-pause
+CASE BEGIN lifecycle-replace scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-replace-120 explicit source and owner
+PASS lifecycle-replace-120 flight survives action end
+PASS lifecycle-replace-120 flight snapshot rejected after action
+PASS lifecycle-replace-120 module
+PASS lifecycle-replace-120 stale lease cannot clear replacement
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL lifecycle-replace
+System.InvalidOperationException: lifecycle-replace-120 landing clears policy
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FlightLifecycle (System.String mode) [0x0122a] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightLifecycleAcceptance.cs:168 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FlightLifecycle (System.String mode) [0x01424] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightLifecycleAcceptance.cs:175 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass44_0.<VerifyFlightRestoreCandidate>g__Case|0 (System.String name, System.String scheme, System.Func`1[TResult] run) [0x000b2] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightRestoreAcceptance.cs:92 
+CASE BEGIN lifecycle-owner scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-owner-120 explicit source and owner
+PASS lifecycle-owner-120 flight survives action end
+PASS lifecycle-owner-120 flight snapshot rejected after action
+PASS lifecycle-owner-120 module
+PASS lifecycle-owner-120 old owner inactive
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS lifecycle-owner
+CASE BEGIN lifecycle-death scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-death-120 explicit source and owner
+PASS lifecycle-death-120 flight survives action end
+PASS lifecycle-death-120 flight snapshot rejected after action
+PASS lifecycle-death-120 module
+PASS lifecycle-death-120 death clears flight
+PASS lifecycle-death-120 in-place recovery only
+PASS lifecycle-death-120 old lease isolated from recovered owner
+PASS lifecycle-death-120 landing clears policy
+PASS lifecycle-death-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS lifecycle-death
+CASE BEGIN lifecycle-exit scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-exit-120 explicit source and owner
+PASS lifecycle-exit-120 flight survives action end
+PASS lifecycle-exit-120 flight snapshot rejected after action
+PASS lifecycle-exit-120 module
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS lifecycle-exit-120 transition releases flight
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-exit-120 previous session lease cannot release new session flight
+PASS lifecycle-exit-120 landing clears policy
+PASS lifecycle-exit-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS lifecycle-exit
+CASE BEGIN lifecycle-launch scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-launch-120 explicit source and owner
+PASS lifecycle-launch-120 flight survives action end
+PASS lifecycle-launch-120 flight snapshot rejected after action
+PASS lifecycle-launch-120 module
+PASS lifecycle-launch-120 public launch accepted
+PASS lifecycle-launch-120 unconfigured launch does not inherit descent
+PASS lifecycle-launch-120 landing clears policy
+PASS lifecycle-launch-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS lifecycle-launch

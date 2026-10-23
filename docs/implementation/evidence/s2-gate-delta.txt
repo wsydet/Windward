@@ -1,0 +1,70 @@
+PASSED 69 incremental S2 gate assertions; manual confirmation pending
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+PASS G01 held J never repeats across landing and expiry
+PASS G01 release and new J edge still accepted
+PASS incremental pause module available
+PASS G02 press entirely inside pause is not replayed on resume
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+PASS G03 live wind hierarchy has no optional audio source
+PASS G03 whole-game pause freezes weak wind lifetime
+PASS G03 resumed world advances weak wind lifetime
+PASS G03 weaken and expire create no extra AudioHost source
+PASS G05 two colliders on one receiver do not double wind
+PASS G05 removing one collider preserves other contact
+PASS G05 final physical exit clears wind
+PASS G05 destroyed last collider leaves no stale source
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+PASS G04 early launch test precedes wind and audio
+PASS G04 launch accepted launch-before
+PASS G04 interrupted owned sound is stopped and released launch-before
+PASS G04 interrupted action does not retain lease launch-before
+PASS G04 no delayed generation or sound after interruption launch-before
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+PASS G04 launch accepted launch-during
+PASS G04 interrupted owned sound is stopped and released launch-during
+PASS G04 interrupted action does not retain lease launch-during
+PASS G04 no delayed generation or sound after interruption launch-during
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+PASS G04 interrupted owned sound is stopped and released disable-during
+PASS G04 interrupted action does not retain lease disable-during
+PASS G04 no delayed generation or sound after interruption disable-during
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS G04 interrupted owned sound is stopped and released exit-during
+PASS G04 interrupted action does not retain lease exit-during
+PASS G04 no delayed generation or sound after interruption exit-during

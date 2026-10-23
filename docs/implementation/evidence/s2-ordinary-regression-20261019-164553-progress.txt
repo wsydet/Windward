@@ -1,0 +1,422 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=; fixedStep=0.01999999
+CASE BEGIN corner-30--1-0
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS corner-30--1-0 correct action leaf
+PASS corner-30--1-0 action cancels ordinary policy
+OBS corner-30--1-0 measuredFPS=29.93 maxFrameMs=41.03 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle
+PASS corner-30--1-0 no ceiling or recoil-wall penetration
+PASS corner-30--1-0 one wind/sound and qualified flag jump
+PASS corner-30--1-0 no action or ordinary policy residue
+PASS corner-30--1-0 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-30--1-0
+CASE BEGIN corner-30--1-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS corner-30--1-1 correct action leaf
+PASS corner-30--1-1 action cancels ordinary policy
+OBS corner-30--1-1 measuredFPS=30.01 maxFrameMs=46.25 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle
+PASS corner-30--1-1 no ceiling or recoil-wall penetration
+CASE FAIL corner-30--1-1
+System.InvalidOperationException: corner-30--1-1 one wind/sound and qualified flag jump
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CandidateCorner (System.String label, System.Int32 facing, System.Int32 action) [0x0080c] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:128 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a7a0d1812ef3\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass50_0.<VerifyOrdinaryRegression>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b7] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:43 
+PASS failed-case formal cleanup corner-30--1-1
+CASE BEGIN corner-30--1-2
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS corner-30--1-2 ordinary policy active before air action
+PASS corner-30--1-2 correct action leaf
+PASS corner-30--1-2 action cancels ordinary policy
+OBS corner-30--1-2 measuredFPS=30.05 maxFrameMs=40.34 topMargin=0.01498 penetration=0.00000 origin=Natural state=idle
+PASS corner-30--1-2 no ceiling or recoil-wall penetration
+PASS corner-30--1-2 one wind/sound and qualified flag jump
+PASS corner-30--1-2 no action or ordinary policy residue
+PASS corner-30--1-2 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-30--1-2
+CASE BEGIN corner-30-1-0
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS corner-30-1-0 correct action leaf
+PASS corner-30-1-0 action cancels ordinary policy
+OBS corner-30-1-0 measuredFPS=28.13 maxFrameMs=121.10 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle
+PASS corner-30-1-0 no ceiling or recoil-wall penetration
+PASS corner-30-1-0 one wind/sound and qualified flag jump
+PASS corner-30-1-0 no action or ordinary policy residue
+PASS corner-30-1-0 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-30-1-0
+CASE BEGIN corner-30-1-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS corner-30-1-1 correct action leaf
+PASS corner-30-1-1 action cancels ordinary policy
+OBS corner-30-1-1 measuredFPS=30.06 maxFrameMs=40.18 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle
+PASS corner-30-1-1 no ceiling or recoil-wall penetration
+PASS corner-30-1-1 one wind/sound and qualified flag jump
+PASS corner-30-1-1 no action or ordinary policy residue
+PASS corner-30-1-1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-30-1-1
+CASE BEGIN corner-30-1-2
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS corner-30-1-2 ordinary policy active before air action
+PASS corner-30-1-2 correct action leaf
+PASS corner-30-1-2 action cancels ordinary policy
+OBS corner-30-1-2 measuredFPS=30.02 maxFrameMs=45.92 topMargin=0.01498 penetration=0.00000 origin=Natural state=idle
+PASS corner-30-1-2 no ceiling or recoil-wall penetration
+PASS corner-30-1-2 one wind/sound and qualified flag jump
+PASS corner-30-1-2 no action or ordinary policy residue
+PASS corner-30-1-2 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-30-1-2
+CASE BEGIN corner-120--1-0
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS corner-120--1-0 correct action leaf
+PASS corner-120--1-0 action cancels ordinary policy
+OBS corner-120--1-0 measuredFPS=113.66 maxFrameMs=19.73 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle
+PASS corner-120--1-0 no ceiling or recoil-wall penetration
+PASS corner-120--1-0 one wind/sound and qualified flag jump
+PASS corner-120--1-0 no action or ordinary policy residue
+PASS corner-120--1-0 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-120--1-0
+CASE BEGIN corner-120--1-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS corner-120--1-1 correct action leaf
+PASS corner-120--1-1 action cancels ordinary policy
+OBS corner-120--1-1 measuredFPS=105.35 maxFrameMs=99.96 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle
+PASS corner-120--1-1 no ceiling or recoil-wall penetration
+PASS corner-120--1-1 one wind/sound and qualified flag jump
+PASS corner-120--1-1 no action or ordinary policy residue
+PASS corner-120--1-1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-120--1-1
+CASE BEGIN corner-120--1-2
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS corner-120--1-2 ordinary policy active before air action
+PASS corner-120--1-2 correct action leaf
+PASS corner-120--1-2 action cancels ordinary policy
+OBS corner-120--1-2 measuredFPS=115.78 maxFrameMs=19.76 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle
+PASS corner-120--1-2 no ceiling or recoil-wall penetration
+PASS corner-120--1-2 one wind/sound and qualified flag jump
+PASS corner-120--1-2 no action or ordinary policy residue
+PASS corner-120--1-2 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-120--1-2
+CASE BEGIN corner-120-1-0
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS corner-120-1-0 correct action leaf
+PASS corner-120-1-0 action cancels ordinary policy
+OBS corner-120-1-0 measuredFPS=110.63 maxFrameMs=23.47 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle
+PASS corner-120-1-0 no ceiling or recoil-wall penetration
+PASS corner-120-1-0 one wind/sound and qualified flag jump
+PASS corner-120-1-0 no action or ordinary policy residue
+PASS corner-120-1-0 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-120-1-0
+CASE BEGIN corner-120-1-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS corner-120-1-1 correct action leaf
+PASS corner-120-1-1 action cancels ordinary policy
+OBS corner-120-1-1 measuredFPS=101.37 maxFrameMs=94.91 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle
+PASS corner-120-1-1 no ceiling or recoil-wall penetration
+PASS corner-120-1-1 one wind/sound and qualified flag jump
+PASS corner-120-1-1 no action or ordinary policy residue
+PASS corner-120-1-1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-120-1-1
+CASE BEGIN corner-120-1-2
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS corner-120-1-2 ordinary policy active before air action
+PASS corner-120-1-2 correct action leaf
+PASS corner-120-1-2 action cancels ordinary policy
+OBS corner-120-1-2 measuredFPS=115.29 maxFrameMs=19.73 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle
+PASS corner-120-1-2 no ceiling or recoil-wall penetration
+PASS corner-120-1-2 one wind/sound and qualified flag jump
+PASS corner-120-1-2 no action or ordinary policy residue
+PASS corner-120-1-2 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-120-1-2
+CASE BEGIN wall-120-True
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wall test is airborne wall-120-40-toward
+OBS wall-120-40-toward requestedMs=40 actualMs=50.82 measuredFPS=113.32 maxFrameMs=19.41 entries=1 peakY=5.9272 last=wall-slide position=(-8.97, 5.60, 0.00)
+PASS one real wall jump for one short press wall-120-40-toward
+PASS short press commits outward upward velocity wall-120-40-toward
+PASS short wall jump never penetrates wall wall-120-40-toward
+PASS wall test has no stale flag owner wall-120-40-toward
+PASS input recovers after short wall jump wall-120-40-toward
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wall-120-True
+CASE BEGIN wall-120-False
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wall test is airborne wall-120-40-neutral
+OBS wall-120-40-neutral requestedMs=40 actualMs=51.05 measuredFPS=100.90 maxFrameMs=105.61 entries=1 peakY=6.8549 last=fall position=(-8.14, 5.27, 0.00)
+PASS one real wall jump for one short press wall-120-40-neutral
+PASS short press commits outward upward velocity wall-120-40-neutral
+PASS short wall jump never penetrates wall wall-120-40-neutral
+PASS wall test has no stale flag owner wall-120-40-neutral
+PASS input recovers after short wall jump wall-120-40-neutral
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wall-120-False
+CASE BEGIN edge-120-0
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-120-0
+OBS edge-120-0 startX=-0.66401 pressX=-0.66401 elapsed=0.1400 grounded=True frameMs=6.774
+PASS edge jump obeys live ground qualification edge-120-0
+PASS edge emits one wind and one sound edge-120-0
+PASS edge wave faces left and recoils toward right edge edge-120-0
+PASS edge action releases owner edge-120-0
+PASS edge restores movement edge-120-0
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS edge-120-0
+CASE BEGIN edge-120-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-120-1
+OBS edge-120-1 startX=-0.59601 pressX=0.00399 elapsed=0.1800 grounded=True frameMs=8.780
+PASS edge jump obeys live ground qualification edge-120-1
+PASS edge emits one wind and one sound edge-120-1
+PASS edge wave faces left and recoils toward right edge edge-120-1
+PASS edge action releases owner edge-120-1
+PASS edge restores movement edge-120-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS edge-120-1
+CASE BEGIN edge-120-2
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-120-2
+OBS edge-120-2 startX=0.27999 pressX=0.87999 elapsed=0.1800 grounded=False frameMs=5.671
+PASS offground negative occurs inside flag jump window edge-120-2
+PASS edge jump obeys live ground qualification edge-120-2
+PASS edge emits one wind and one sound edge-120-2
+PASS edge wave faces left and recoils toward right edge edge-120-2
+PASS edge action releases owner edge-120-2
+CASE FAIL edge-120-2
+System.InvalidOperationException: edge restores movement edge-120-2
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.EdgeFlagCase (System.Int32 target, System.Int32 mode) [0x008f6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardShortEdgeAcceptance.cs:141 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a7a0d1812ef3\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass50_0.<VerifyOrdinaryRegression>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b7] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:43 
+PASS failed-case formal cleanup edge-120-2
+CASE BEGIN wall-240-True
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wall test is airborne wall-240-40-toward
+OBS wall-240-40-toward requestedMs=40 actualMs=46.47 measuredFPS=186.02 maxFrameMs=14.89 entries=1 peakY=5.9372 last=wall-slide position=(-8.97, 5.61, 0.00)
+PASS one real wall jump for one short press wall-240-40-toward
+PASS short press commits outward upward velocity wall-240-40-toward
+PASS short wall jump never penetrates wall wall-240-40-toward
+PASS wall test has no stale flag owner wall-240-40-toward
+PASS input recovers after short wall jump wall-240-40-toward
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wall-240-True
+CASE BEGIN wall-240-False
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wall test is airborne wall-240-40-neutral
+OBS wall-240-40-neutral requestedMs=40 actualMs=52.06 measuredFPS=168.67 maxFrameMs=18.24 entries=1 peakY=6.8549 last=fall position=(-8.14, 5.27, 0.00)
+PASS one real wall jump for one short press wall-240-40-neutral
+PASS short press commits outward upward velocity wall-240-40-neutral
+PASS short wall jump never penetrates wall wall-240-40-neutral
+PASS wall test has no stale flag owner wall-240-40-neutral
+PASS input recovers after short wall jump wall-240-40-neutral
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wall-240-False
+CASE BEGIN edge-240-0
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-240-0
+OBS edge-240-0 startX=-0.66401 pressX=-0.66401 elapsed=0.1400 grounded=True frameMs=4.661
+PASS edge jump obeys live ground qualification edge-240-0
+PASS edge emits one wind and one sound edge-240-0
+PASS edge wave faces left and recoils toward right edge edge-240-0
+PASS edge action releases owner edge-240-0
+PASS edge restores movement edge-240-0
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS edge-240-0
+CASE BEGIN edge-240-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-240-1
+OBS edge-240-1 startX=-0.59601 pressX=0.00399 elapsed=0.1800 grounded=True frameMs=5.026
+PASS edge jump obeys live ground qualification edge-240-1
+PASS edge emits one wind and one sound edge-240-1
+PASS edge wave faces left and recoils toward right edge edge-240-1
+PASS edge action releases owner edge-240-1
+PASS edge restores movement edge-240-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS edge-240-1
+CASE BEGIN edge-240-2
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-240-2
+OBS edge-240-2 startX=0.27999 pressX=0.87999 elapsed=0.1800 grounded=False frameMs=6.884
+PASS offground negative occurs inside flag jump window edge-240-2
+PASS edge jump obeys live ground qualification edge-240-2
+PASS edge emits one wind and one sound edge-240-2
+PASS edge wave faces left and recoils toward right edge edge-240-2
+PASS edge action releases owner edge-240-2
+CASE FAIL edge-240-2
+System.InvalidOperationException: edge restores movement edge-240-2
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.EdgeFlagCase (System.Int32 target, System.Int32 mode) [0x008f6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardShortEdgeAcceptance.cs:141 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a7a0d1812ef3\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass50_0.<VerifyOrdinaryRegression>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b7] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:43 
+PASS failed-case formal cleanup edge-240-2
+CASE BEGIN route-30
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate original stair 1
+PASS candidate original stair 2
+PASS candidate gap flag supported
+CASE FAIL route-30
+System.TimeoutException: gap flag jump
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a7a0d1812ef3\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyRestoreRoute (System.String label, System.String traceLabel) [0x008cc] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFeelAcceptance.cs:168 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a7a0d1812ef3\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass50_0.<VerifyOrdinaryRegression>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b7] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:43 
+PASS failed-case formal cleanup route-30
+CASE BEGIN route-240
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate original stair 1
+PASS candidate original stair 2
+PASS candidate gap flag supported
+PASS candidate original flag gap
+PASS candidate original wall top
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS route-240
+CASE BEGIN presentation
+PASS clip frames/nonloop/no gameplay events ground facing=1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS ground facing=1 elapsed=0.0000 sprite=flag_00
+OBS ground facing=1 elapsed=0.0200 sprite=flag_01
+OBS ground facing=1 elapsed=0.0800 sprite=flag_02
+OBS ground facing=1 elapsed=0.1400 sprite=flag_03
+PASS owned nonzero-volume 2D one-shot source ground facing=1
+OBS ground facing=1 elapsed=0.2000 sprite=flag_04
+OBS ground facing=1 elapsed=0.2600 sprite=flag_05
+OBS ground facing=1 elapsed=0.3800 sprite=flag_06
+OBS ground facing=1 elapsed=0.4600 sprite=jump6_00
+PASS normal completion and actual audio playback ground facing=1
+PASS all rendered animation frames ground facing=1 observed=flag_00,flag_01,flag_02,flag_03,flag_04,flag_05,flag_06,jump6_00
+PASS natural audio source released ground facing=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events ground facing=-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS ground facing=-1 elapsed=0.0000 sprite=flag_00
+OBS ground facing=-1 elapsed=0.0200 sprite=flag_01
+OBS ground facing=-1 elapsed=0.1000 sprite=flag_02
+OBS ground facing=-1 elapsed=0.1400 sprite=flag_03
+PASS owned nonzero-volume 2D one-shot source ground facing=-1
+OBS ground facing=-1 elapsed=0.2200 sprite=flag_04
+OBS ground facing=-1 elapsed=0.2800 sprite=flag_05
+OBS ground facing=-1 elapsed=0.3600 sprite=flag_06
+OBS ground facing=-1 elapsed=0.4600 sprite=jump6_04
+PASS normal completion and actual audio playback ground facing=-1
+PASS all rendered animation frames ground facing=-1 observed=flag_00,flag_01,flag_02,flag_03,flag_04,flag_05,flag_06,jump6_04
+PASS natural audio source released ground facing=-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events air facing=1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS air facing=1 elapsed=0.0000 sprite=flag-sky_00
+OBS air facing=1 elapsed=0.1400 sprite=flag-sky_01
+PASS owned nonzero-volume 2D one-shot source air facing=1
+OBS air facing=1 elapsed=0.2800 sprite=flag-sky_02
+OBS air facing=1 elapsed=0.4600 sprite=jump6_00
+PASS normal completion and actual audio playback air facing=1
+PASS all rendered animation frames air facing=1 observed=flag-sky_00,flag-sky_01,flag-sky_02,jump6_00
+PASS natural audio source released air facing=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events air facing=-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS air facing=-1 elapsed=0.0000 sprite=flag-sky_00
+OBS air facing=-1 elapsed=0.1400 sprite=flag-sky_01
+PASS owned nonzero-volume 2D one-shot source air facing=-1
+OBS air facing=-1 elapsed=0.2800 sprite=flag-sky_02
+OBS air facing=-1 elapsed=0.4600 sprite=jump6_00
+PASS normal completion and actual audio playback air facing=-1
+PASS all rendered animation frames air facing=-1 observed=flag-sky_00,flag-sky_01,flag-sky_02,jump6_00
+PASS natural audio source released air facing=-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS pause module available
+PASS pause freezes owned audio sample
+PASS pause freezes sprite and action time
+PASS audio resumes after pause
+PASS death interrupts animation action and owned sound
+PASS death does not stop unrelated audio source
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS presentation

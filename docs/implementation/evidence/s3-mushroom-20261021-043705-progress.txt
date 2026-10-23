@@ -1,0 +1,20 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-occupancy-lifecycle; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-occupancy-lifecycle
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS public pause freezes countdown
+PASS occupied clearance never restores solid
+PASS second collider preserves occupancy after first disabled
+PASS destroy final collider restores without Exit dependency
+PASS explicit reset cannot restore into occupied space
+PASS owner disable closes solid
+PASS reenable still waits for occupied clearance
+PASS clear recovery restores real collider
+OBS collapse occupancy uses two diagnostic non-trigger colliders, not player/vehicle acceptance; public Pause/RequestReset; fixedDt=0.01999999
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-occupancy-lifecycle

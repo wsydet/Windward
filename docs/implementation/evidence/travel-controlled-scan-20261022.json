@@ -1,0 +1,79 @@
+{
+  "cases": [
+    {
+      "case": "product-travel-scan-d12-w-1",
+      "passed": false,
+      "outcome": "departure did not satisfy upward separation; wave stage not executed",
+      "actualFPS": 81.018
+    },
+    {
+      "case": "product-travel-scan-d12-w8",
+      "passed": false,
+      "outcome": "departure did not satisfy upward separation; wave stage not executed",
+      "actualFPS": 109.33
+    },
+    {
+      "case": "product-travel-scan-d12-w16",
+      "passed": false,
+      "outcome": "departure did not satisfy upward separation; wave stage not executed",
+      "actualFPS": 109.135
+    },
+    {
+      "case": "product-travel-scan-d12-w24",
+      "passed": false,
+      "outcome": "departure did not satisfy upward separation; wave stage not executed",
+      "actualFPS": 108.965
+    },
+    {
+      "case": "product-travel-scan-d20-w-1",
+      "passed": false,
+      "outcome": "d=20 w=-1 lead=2 departureTick=93 actionTick=-1 maxY=145.072100 contactY=133.436300 generatedDelta=0 highContact=False",
+      "actualFPS": 110.067
+    },
+    {
+      "case": "product-travel-scan-d20-w8",
+      "passed": false,
+      "outcome": "d=20 w=8 lead=2 departureTick=94 actionTick=103 maxY=145.880100 contactY=-999.000000 generatedDelta=1 highContact=False",
+      "actualFPS": 108.744
+    },
+    {
+      "case": "product-travel-scan-d20-w16",
+      "passed": false,
+      "outcome": "d=20 w=16 lead=2 departureTick=94 actionTick=111 maxY=146.864100 contactY=-999.000000 generatedDelta=1 highContact=False",
+      "actualFPS": 105.905
+    },
+    {
+      "case": "product-travel-scan-d20-w24",
+      "passed": true,
+      "outcome": "d=20 w=24 lead=2 departureTick=94 actionTick=120 maxY=145.072100 contactY=143.076100 generatedDelta=1 highContact=True",
+      "actualFPS": 103.318
+    },
+    {
+      "case": "product-travel-scan-d28-w-1",
+      "passed": false,
+      "outcome": "d=28 w=-1 lead=2 departureTick=101 actionTick=-1 maxY=144.832100 contactY=133.596300 generatedDelta=0 highContact=False",
+      "actualFPS": 93.235
+    },
+    {
+      "case": "product-travel-scan-d28-w8",
+      "passed": false,
+      "outcome": "d=28 w=8 lead=2 departureTick=101 actionTick=110 maxY=145.640100 contactY=-999.000000 generatedDelta=1 highContact=False",
+      "actualFPS": 103.487
+    },
+    {
+      "case": "product-travel-scan-d28-w16",
+      "passed": false,
+      "outcome": "d=28 w=16 lead=2 departureTick=101 actionTick=118 maxY=146.640100 contactY=-999.000000 generatedDelta=1 highContact=False",
+      "actualFPS": 108.115
+    },
+    {
+      "case": "product-travel-scan-d28-w24",
+      "passed": true,
+      "outcome": "d=28 w=24 lead=2 departureTick=101 actionTick=126 maxY=144.832100 contactY=142.836100 generatedDelta=1 highContact=True",
+      "actualFPS": 110.359
+    }
+  ],
+  "scope": "Diagnostic high contact only; no complete route acceptance",
+  "comparisonLimit": "Natural keyboard approach retained; initial horizontal offsets vary, so these are window feasibility samples, not identical-state causal pairs.",
+  "sourceReport": "s3-carrier-probe-20261022-045216.txt"
+}

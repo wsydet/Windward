@@ -1,0 +1,20 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-flying-local; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-flying-local
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS 66 original solid boxes retained
+PASS source 7x1 override retained
+SCOPE explicit diagnostic placement after formal entry; not a continuous keyboard route
+OBS standing=(140.50, 90.64, 0.00) remaining=0.6466667
+PASS collapse removes platform solid only
+PASS platform recovery and static terrain retained
+PASS seven original visual anchors present
+OBS targetFPS=120 actualFPS=112.733 fixedDt=0.01999999; explicit diagnostic placement; physics-only diagnostic; audio muted; carrier route pending P01/P04
+OBS final pos=(140.50, 83.64, 0.00) phase=Ready solid=True layer=8
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-flying-local

@@ -1,0 +1,45 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-cloud-room-exit; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-cloud-room-exit
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+CLOUD WINDOW board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit frozen feel/source geometry; sole PlayerModule; actual keyboard wave; no injected wind/motor placement; wall jumps only in explicitly named wall-chain
+CHAIN source checkpoint approach (148.15, 31.64, 0.00)
+BOARD FIRST contact feet=32.765 cloudTop=32.75
+INPUT cloud original flag jump board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+FLAG JUMP accepted=1 position=(149.78, 35.63, 0.00)
+WIND MOVED board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit generated=6.159998 c=(152.06, 32.25, 0.00)
+CHAIN wall jump (152.49, 36.38, 0.00)
+WINDOW RESULT board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit windMoved=True boarded=True requested=98 effective=98 p=(158.47, 33.64, 0.00) c=(158.78, 32.25, 0.00) expired=False
+PASS scan real wave drive board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit
+PASS scan same-session cloud boarding board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit 0
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit 1
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit 2
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit 3
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit 4
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit 5
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit 6
+PASS scan sustained cloud support board-flagjump-h8-wall-chain-checkpoint-collapse-upper-room-exit 7
+CHAIN original collapse landing (168.29, 36.64, 0.00)
+PASS continuous cloud to original collapse landing
+CHAIN final original wall jump (172.49, 39.88, 0.00)
+CHAIN original upper terrain landing (175.35, 40.64, 0.00)
+PASS original checkpoint cloud collapse upper-terrain continuous keyboard chain
+EXIT original approach landing (177.67, 41.64, 0.00)
+EXIT crossed original seam X180 (180.11, 45.49, 0.00)
+PASS adjacent original landing stable 0
+PASS adjacent original landing stable 1
+PASS adjacent original landing stable 2
+PASS adjacent original landing stable 3
+PASS adjacent original landing stable 4
+PASS adjacent original landing stable 5
+PASS adjacent original landing stable 6
+PASS adjacent original landing stable 7
+EXIT adjacent landing (182.25, 41.64, 0.00) collider=SourceCloudExitAdjacentGrid-5 actor=568105589212590086; same session from checkpoint; no placement/respawn; physical passage only, not S4 transition
+PASS checkpoint cloud collapse upper exit adjacent continuous keyboard route
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-cloud-room-exit
+PERF product-cloud-room-exit target=120 actualFPS=69.061 fixedDelta=0.01999999 input=synthetic-keyboard

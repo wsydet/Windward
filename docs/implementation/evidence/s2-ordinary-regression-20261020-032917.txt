@@ -1,0 +1,116 @@
+FAILED System.InvalidOperationException: selected flight restore cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyFlightRestoreCandidate (System.String selection) [0x00a27] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightRestoreAcceptance.cs:124 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0010b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x0026f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:130 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=flight-restore:baseline-move,candidate-move,candidate-ordinary,route,corner-,edge; fixedStep=0.01999999
+CASE BEGIN baseline-move scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS baseline ground speed10 and stop
+OBS baseline movement speed=10.00000 stop=0.46000 airBefore=-7.80000 airAfterRequested40=-5.40000 actualPhysicsSeconds=0.04000 measuredBraking=60.00002
+PASS baseline airborne recoil brakes without instant stop
+PASS baseline actual fixed-step airborne braking is 60
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS baseline-move
+CASE BEGIN candidate-move scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate ground speed10 and stop
+OBS candidate movement speed=10.00000 stop=0.46000 airBefore=-7.80000 airAfterRequested40=-5.40000 actualPhysicsSeconds=0.04000 measuredBraking=60.00002
+PASS candidate airborne recoil brakes without instant stop
+PASS candidate actual fixed-step airborne braking is 60
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-move
+CASE BEGIN candidate-ordinary-40 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate-ordinary-40 flight source isolated
+OBS candidate-ordinary-40 origin=OrdinaryJump
+OBS candidate-ordinary-40 holdMs=40 height=1.60800 rise=0.13813 fall=0.17966 air=0.31778 inputToAir=0.03771 fixedDt=0.02000 fps=107.69 maxFrameMs=24.89
+PASS candidate-ordinary-40 full fixed-step flight captured
+PHYS candidate-ordinary-40 height=1.60800 rise=0.18000 fall=0.16000 air=0.34000 start=3.48000 apex=3.66000 land=3.82000
+PASS candidate-ordinary-40 original-reference height envelope
+PASS candidate-ordinary-40 original-reference ascent envelope
+PASS candidate-ordinary-40 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-ordinary-40
+CASE BEGIN candidate-ordinary-600 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate-ordinary-600 flight source isolated
+OBS candidate-ordinary-600 origin=OrdinaryJump
+OBS candidate-ordinary-600 holdMs=600 height=3.99200 rise=0.33797 fall=0.33501 air=0.67299 inputToAir=0.05973 fixedDt=0.02000 fps=103.80 maxFrameMs=24.32
+PASS candidate-ordinary-600 full fixed-step flight captured
+PHYS candidate-ordinary-600 height=3.99200 rise=0.38000 fall=0.32000 air=0.70000 start=3.62000 apex=4.00000 land=4.32000
+PASS candidate-ordinary-600 original-reference height envelope
+PASS candidate-ordinary-600 original-reference ascent envelope
+PASS candidate-ordinary-600 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-ordinary-600
+CASE BEGIN route scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+CASE FAIL route
+System.InvalidOperationException: candidate original stair 1
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyRestoreRoute (System.String label, System.String traceLabel) [0x00332] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFeelAcceptance.cs:158 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass38_0.<VerifyFlightRestoreCandidate>g__Case|0 (System.String name, System.String scheme, System.Func`1[TResult] run) [0x000b2] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightRestoreAcceptance.cs:82 
+CASE BEGIN corner--1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS flight--1 correct action leaf
+PASS flight--1 action cancels ordinary policy
+OBS flight--1 measuredFPS=91.32 maxFrameMs=51.40 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=0
+PASS flight--1 no ceiling or recoil-wall penetration
+PASS flight--1 one wind/sound and qualified flag jump
+PASS flight--1 no action or ordinary policy residue
+PASS flight--1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner--1
+CASE BEGIN corner-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS flight-1 correct action leaf
+PASS flight-1 action cancels ordinary policy
+OBS flight-1 measuredFPS=101.11 maxFrameMs=24.72 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=0
+PASS flight-1 no ceiling or recoil-wall penetration
+PASS flight-1 one wind/sound and qualified flag jump
+PASS flight-1 no action or ordinary policy residue
+PASS flight-1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-1
+CASE BEGIN edge scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-120-2
+OBS edge-120-2 startX=0.27999 pressX=0.87999 elapsed=0.1800 grounded=False frameMs=10.361
+PASS offground negative occurs inside flag jump window edge-120-2
+PASS edge jump obeys live ground qualification edge-120-2
+PASS edge emits one wind and one sound edge-120-2
+PASS edge wave faces left and recoils toward right edge edge-120-2
+PASS edge action releases owner edge-120-2
+OBS edge-120-2 recovery position=(3.99, 3.78, 0.00) rightWall=True direction=-1
+PASS edge restores movement away from obstruction edge-120-2
+PASS edge flag does not acquire ordinary jump policy edge-120-2
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS edge
+PASS W01/V01 preserves movement
+OBS flight restore cases passed=7 failed=1; synthetic InputAction input, not manual acceptance

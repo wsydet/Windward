@@ -1,0 +1,236 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=wave-trajectory:remaining-; fixedStep=0.01999999
+CASE BEGIN remaining-edge-120-0 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-120-0
+OBS edge-120-0 startX=-0.56401 pressX=-0.56401 elapsed=0.1400 grounded=True frameMs=7.898
+PASS edge jump obeys live ground qualification edge-120-0
+PASS edge emits one wind and one sound edge-120-0
+PASS edge wave faces left and recoils toward right edge edge-120-0
+PASS edge action releases owner edge-120-0
+OBS edge-120-0 recovery position=(1.46, 4.04, 0.00) rightWall=False direction=1
+PASS edge restores movement away from obstruction edge-120-0
+PASS edge flag does not acquire ordinary jump policy edge-120-0
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-edge-120-0
+CASE BEGIN remaining-edge-120-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-120-1
+OBS edge-120-1 startX=-0.58801 pressX=0.01199 elapsed=0.1800 grounded=True frameMs=7.459
+PASS edge jump obeys live ground qualification edge-120-1
+PASS edge emits one wind and one sound edge-120-1
+PASS edge wave faces left and recoils toward right edge edge-120-1
+PASS edge action releases owner edge-120-1
+OBS edge-120-1 recovery position=(2.04, 4.00, 0.00) rightWall=False direction=1
+PASS edge restores movement away from obstruction edge-120-1
+PASS edge flag does not acquire ordinary jump policy edge-120-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-edge-120-1
+CASE BEGIN remaining-edge-120-2 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-120-2
+OBS edge-120-2 startX=0.71999 pressX=0.71999 elapsed=0.0600 grounded=False frameMs=10.633
+PASS offground negative occurs inside flag jump window edge-120-2
+PASS edge jump obeys live ground qualification edge-120-2
+PASS edge emits one wind and one sound edge-120-2
+PASS edge wave faces left and recoils toward right edge edge-120-2
+PASS edge action releases owner edge-120-2
+OBS edge-120-2 recovery position=(3.99, 0.97, 0.00) rightWall=True direction=-1
+PASS edge restores movement away from obstruction edge-120-2
+PASS edge flag does not acquire ordinary jump policy edge-120-2
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-edge-120-2
+CASE BEGIN remaining-edge-240-0 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-240-0
+OBS edge-240-0 startX=-0.56401 pressX=-0.56401 elapsed=0.1400 grounded=True frameMs=5.069
+PASS edge jump obeys live ground qualification edge-240-0
+PASS edge emits one wind and one sound edge-240-0
+PASS edge wave faces left and recoils toward right edge edge-240-0
+PASS edge action releases owner edge-240-0
+OBS edge-240-0 recovery position=(1.46, 4.04, 0.00) rightWall=False direction=1
+PASS edge restores movement away from obstruction edge-240-0
+PASS edge flag does not acquire ordinary jump policy edge-240-0
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-edge-240-0
+CASE BEGIN remaining-edge-240-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-240-1
+OBS edge-240-1 startX=-0.56401 pressX=0.03599 elapsed=0.1800 grounded=True frameMs=6.102
+PASS edge jump obeys live ground qualification edge-240-1
+PASS edge emits one wind and one sound edge-240-1
+PASS edge wave faces left and recoils toward right edge edge-240-1
+PASS edge action releases owner edge-240-1
+OBS edge-240-1 recovery position=(2.06, 4.04, 0.00) rightWall=False direction=1
+PASS edge restores movement away from obstruction edge-240-1
+PASS edge flag does not acquire ordinary jump policy edge-240-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-edge-240-1
+CASE BEGIN remaining-edge-240-2 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-240-2
+OBS edge-240-2 startX=0.71999 pressX=0.71999 elapsed=0.0600 grounded=False frameMs=7.849
+PASS offground negative occurs inside flag jump window edge-240-2
+PASS edge jump obeys live ground qualification edge-240-2
+PASS edge emits one wind and one sound edge-240-2
+PASS edge wave faces left and recoils toward right edge edge-240-2
+PASS edge action releases owner edge-240-2
+OBS edge-240-2 recovery position=(3.99, 0.97, 0.00) rightWall=True direction=-1
+PASS edge restores movement away from obstruction edge-240-2
+PASS edge flag does not acquire ordinary jump policy edge-240-2
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-edge-240-2
+CASE BEGIN remaining-corner--1-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wave-final--1-1 correct action leaf
+PASS wave-final--1-1 action cancels ordinary policy
+INPUT wave-final--1-1 queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+OBS wave-final--1-1 measuredFPS=114.94 maxFrameMs=20.30 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=1
+PASS wave-final--1-1 no ceiling or recoil-wall penetration
+PASS wave-final--1-1 one wind/sound and qualified flag jump
+PASS wave-final--1-1 no action or ordinary policy residue
+PASS wave-final--1-1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-corner--1-1
+CASE BEGIN remaining-corner--1-2 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wave-final--1-2 ordinary policy active before air action
+PASS wave-final--1-2 correct action leaf
+PASS wave-final--1-2 action cancels ordinary policy
+OBS wave-final--1-2 measuredFPS=114.70 maxFrameMs=19.30 topMargin=0.00800 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=0
+PASS wave-final--1-2 no ceiling or recoil-wall penetration
+PASS wave-final--1-2 one wind/sound and qualified flag jump
+PASS wave-final--1-2 no action or ordinary policy residue
+PASS wave-final--1-2 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-corner--1-2
+CASE BEGIN remaining-handoff--1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS trace contains active wave before handoff
+PASS trace contains adjacent action and tail steps
+OBS handoff direction=-1 before=-14.60000 after=-13.40000 delta=1.20000 environment=-8.00000 self=0.00000
+PASS strong environmental wind remains one composed source
+PASS action to tail does not fold eight-unit wind into self velocity
+PASS tail composes wind exactly once
+PASS ambient removal leaves no tail wind contribution
+PASS ambient removal does not become retained self impulse
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-handoff--1
+CASE BEGIN remaining-owner-impulse--1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS current trajectory impulse follows facing -1
+OBS wave impulse facing=-1 request=(-0.50, 0.00, 0.00) correction=(0.16, 0.00, 0.00)
+PASS current tail rejects instantaneous capture
+PASS stable landing restores snapshot capture
+PASS old action lease cannot affect new current trajectory action
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL remaining-owner-impulse--1
+System.InvalidOperationException: new wave has one additional sound
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.WaveOwnerImpulse (System.Int32 direction) [0x00805] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:284 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.WaveOwnerImpulse (System.Int32 direction) [0x008bb] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:286 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass88_0.<VerifyWaveTrajectory>g__Case|0 (System.String name, System.String scheme, System.Func`1[TResult] run) [0x000b2] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:79 
+CASE BEGIN remaining-corner-1-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wave-final-1-1 correct action leaf
+PASS wave-final-1-1 action cancels ordinary policy
+INPUT wave-final-1-1 queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+OBS wave-final-1-1 measuredFPS=104.40 maxFrameMs=114.45 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=1
+PASS wave-final-1-1 no ceiling or recoil-wall penetration
+PASS wave-final-1-1 one wind/sound and qualified flag jump
+PASS wave-final-1-1 no action or ordinary policy residue
+PASS wave-final-1-1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-corner-1-1
+CASE BEGIN remaining-corner-1-2 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wave-final-1-2 ordinary policy active before air action
+PASS wave-final-1-2 correct action leaf
+PASS wave-final-1-2 action cancels ordinary policy
+OBS wave-final-1-2 measuredFPS=115.32 maxFrameMs=18.54 topMargin=0.00800 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=0
+PASS wave-final-1-2 no ceiling or recoil-wall penetration
+PASS wave-final-1-2 one wind/sound and qualified flag jump
+PASS wave-final-1-2 no action or ordinary policy residue
+PASS wave-final-1-2 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-corner-1-2
+CASE BEGIN remaining-handoff-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS trace contains active wave before handoff
+PASS trace contains adjacent action and tail steps
+OBS handoff direction=1 before=1.40000 after=2.60000 delta=1.20000 environment=8.00000 self=-0.60000
+PASS strong environmental wind remains one composed source
+PASS action to tail does not fold eight-unit wind into self velocity
+PASS tail composes wind exactly once
+PASS ambient removal leaves no tail wind contribution
+PASS ambient removal does not become retained self impulse
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-handoff-1
+CASE BEGIN remaining-owner-impulse-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS current trajectory impulse follows facing 1
+OBS wave impulse facing=1 request=(0.50, 0.00, 0.00) correction=(-0.16, 0.00, 0.00)
+PASS current tail rejects instantaneous capture
+PASS stable landing restores snapshot capture
+PASS old action lease cannot affect new current trajectory action
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL remaining-owner-impulse-1
+System.InvalidOperationException: new wave has one additional sound
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.WaveOwnerImpulse (System.Int32 direction) [0x00805] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:284 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.WaveOwnerImpulse (System.Int32 direction) [0x008bb] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:286 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass88_0.<VerifyWaveTrajectory>g__Case|0 (System.String name, System.String scheme, System.Func`1[TResult] run) [0x000b2] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:79 
+CASE BEGIN remaining-input scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS G01 held J never repeats across landing and expiry
+PASS G01 release and new J edge still accepted
+PASS incremental pause module available
+PASS G02 press entirely inside pause is not replayed on resume
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-input

@@ -1,0 +1,41 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:between-right-exit; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN between-right-exit
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS right flower=forest/2032080436/dandelion-5119023265160500952 pos=(274.84, 121.13, 0.00) request=(-15.00, 10.00)
+OBS right upper original flower entry pos=(274.84, 121.13, 0.00)
+OBS right upper side bounce apex pos=(272.38, 122.48, 0.00)
+OBS right flower=forest/516585867/dandelion-5119023265160500952 pos=(274.84, 117.36, 0.00) request=(-15.00, 10.00)
+OBS right lower original flower entry pos=(274.84, 117.36, 0.00)
+OBS right lower side bounce apex pos=(272.38, 118.70, 0.00)
+OBS right flower=forest/2032080436/dandelion-5119023265160500952 pos=(274.82, 120.37, 0.00) request=(-15.00, 10.00)
+OBS right upper flower deliberate return relay pos=(274.82, 120.37, 0.00)
+OBS right return relay apex pos=(272.36, 121.72, 0.00)
+OBS return original middle wall approach pos=(269.52, 123.43, 0.00)
+PASS right flower relay refreshes vertical wall qualification
+OBS return original middle ledge pos=(267.98, 125.64, 0.00)
+OBS left pedestal wind approach pos=(262.14, 126.75, 0.00)
+OBS return original left pedestal side pos=(261.52, 116.64, 0.00)
+OBS jump from original pedestal foot to wall pos=(261.52, 120.51, 0.00)
+OBS wall jump onto original left pedestal pos=(260.08, 123.64, 0.00)
+OBS return original lower floor pos=(252.40, 120.64, 0.00)
+OBS approach original left opening pos=(246.16, 120.64, 0.00)
+OBS cross original room opening pos=(242.42, 121.64, 0.00)
+OBS original adjacent Crossroad support landing pos=(241.92, 121.64, 0.00)
+PASS right relay accepts lower once and upper twice
+PASS left flowers not spuriously accepted
+OBS targetFPS=120 actualFPS=104.075 fixedDt=0.01999999; synthetic keyboard, original middle ledge start, no motor placement; geometric room opening only, no scene transition or P01/P04 acceptance
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS between-right-exit
+RESULT selected passed=1 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

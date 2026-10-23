@@ -1,0 +1,122 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-flying-edge,collapse-flying-leave,collapse-flying-route; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-flying-edge-left
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS seven visual anchors, exactly three original audio sources
+PASS original audible tile position and pitch
+OBS platform initially ready pos=(140.50, 83.64, 0.00) phase=Ready
+SCOPE edge diagnostic placement side=-1 early=False
+OBS edge real standing pos=(139.52, 90.64, 0.00) phase=Counting
+OBS collapse after standing or early leave pos=(139.52, 90.63, 0.00) phase=Hidden
+PASS collapse solid disabled
+OBS player clears original platform volume pos=(139.52, 87.66, 0.00) phase=Hidden
+OBS recover after original delay pos=(139.52, 83.64, 0.00) phase=Ready
+PASS original platform restored
+PASS one audible original animation event per collapse
+PASS original terrain still solid
+OBS land on original lower support pos=(139.52, 83.64, 0.00) phase=Ready
+OBS targetFPS=120 actualFPS=115.638 fixedDt=0.01999999 collapseElapsed=0.6600; input=synthetic keyboard; route=False; audio event only, listening pending
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-flying-edge-left
+CASE BEGIN collapse-flying-edge-right
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS seven visual anchors, exactly three original audio sources
+PASS original audible tile position and pitch
+OBS platform initially ready pos=(140.50, 83.64, 0.00) phase=Ready
+SCOPE edge diagnostic placement side=1 early=False
+OBS edge real standing pos=(145.49, 90.64, 0.00) phase=Counting
+OBS collapse after standing or early leave pos=(145.49, 90.63, 0.00) phase=Hidden
+PASS collapse solid disabled
+OBS player clears original platform volume pos=(145.49, 87.66, 0.00) phase=Hidden
+OBS recover after original delay pos=(145.49, 83.64, 0.00) phase=Ready
+PASS original platform restored
+PASS one audible original animation event per collapse
+PASS original terrain still solid
+OBS land on original lower support pos=(145.49, 83.64, 0.00) phase=Ready
+OBS targetFPS=120 actualFPS=107.739 fixedDt=0.01999999 collapseElapsed=0.6600; input=synthetic keyboard; route=False; audio event only, listening pending
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-flying-edge-right
+CASE BEGIN collapse-flying-leave-left
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS seven visual anchors, exactly three original audio sources
+PASS original audible tile position and pitch
+OBS platform initially ready pos=(140.50, 83.64, 0.00) phase=Ready
+SCOPE edge diagnostic placement side=-1 early=True
+OBS edge real standing pos=(139.52, 90.64, 0.00) phase=Counting
+OBS jump leaves before countdown pos=(139.52, 91.20, 0.00) phase=Hidden
+OBS collapse after standing or early leave pos=(139.52, 91.20, 0.00) phase=Hidden
+PASS early leave collapses before full 40/60 countdown
+PASS collapse solid disabled
+OBS player clears original platform volume pos=(139.52, 87.78, 0.00) phase=Hidden
+OBS recover after original delay pos=(139.52, 83.64, 0.00) phase=Ready
+PASS original platform restored
+PASS one audible original animation event per collapse
+PASS original terrain still solid
+OBS land on original lower support pos=(139.52, 83.64, 0.00) phase=Ready
+OBS targetFPS=120 actualFPS=111.222 fixedDt=0.01999999 collapseElapsed=0.0400; input=synthetic keyboard; route=False; audio event only, listening pending
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-flying-leave-left
+CASE BEGIN collapse-flying-leave-right
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS seven visual anchors, exactly three original audio sources
+PASS original audible tile position and pitch
+OBS platform initially ready pos=(140.50, 83.64, 0.00) phase=Ready
+SCOPE edge diagnostic placement side=1 early=True
+OBS edge real standing pos=(145.49, 90.64, 0.00) phase=Counting
+OBS jump leaves before countdown pos=(145.49, 91.20, 0.00) phase=Hidden
+OBS collapse after standing or early leave pos=(145.49, 91.20, 0.00) phase=Hidden
+PASS early leave collapses before full 40/60 countdown
+PASS collapse solid disabled
+OBS player clears original platform volume pos=(145.49, 87.78, 0.00) phase=Hidden
+OBS recover after original delay pos=(145.49, 83.64, 0.00) phase=Ready
+PASS original platform restored
+PASS one audible original animation event per collapse
+PASS original terrain still solid
+OBS land on original lower support pos=(145.49, 83.64, 0.00) phase=Ready
+OBS targetFPS=120 actualFPS=114.892 fixedDt=0.01999999 collapseElapsed=0.0400; input=synthetic keyboard; route=False; audio event only, listening pending
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-flying-leave-right
+CASE BEGIN collapse-flying-route
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS seven visual anchors, exactly three original audio sources
+PASS original audible tile position and pitch
+OBS platform initially ready pos=(137.50, 91.64, 0.00) phase=Ready
+PASS original left ledge start
+SCOPE continuous synthetic keyboard from original left ledge; no motor placement; not full carrier route
+OBS walk off original ledge toward collapse pos=(139.78, 91.63, 0.00) phase=Ready
+OBS edge real standing pos=(140.52, 90.64, 0.00) phase=Counting
+OBS collapse after standing or early leave pos=(140.52, 90.63, 0.00) phase=Hidden
+PASS collapse solid disabled
+OBS player clears original platform volume pos=(140.52, 87.66, 0.00) phase=Hidden
+OBS recover after original delay pos=(140.52, 83.64, 0.00) phase=Ready
+PASS original platform restored
+PASS one audible original animation event per collapse
+PASS original terrain still solid
+OBS land on original lower support pos=(140.52, 83.64, 0.00) phase=Ready
+OBS targetFPS=120 actualFPS=111.933 fixedDt=0.01999999 collapseElapsed=0.6600; input=synthetic keyboard; route=True; audio event only, listening pending
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-flying-route
+RESULT selected passed=5 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

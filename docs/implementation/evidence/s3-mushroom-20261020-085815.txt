@@ -1,0 +1,161 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=s3-mushroom:; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN trigger-up-right
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS trigger-up-1 product policies
+PASS trigger-up-1 held source Y
+PASS trigger-up-1 preserved held horizontal control
+PASS trigger-up-1 held source Y
+PASS trigger-up-1 preserved held horizontal control
+PASS trigger-up-1 held source Y
+PASS trigger-up-1 preserved held horizontal control
+PASS trigger-up-1 held source Y
+PASS trigger-up-1 preserved held horizontal control
+PASS trigger-up-1 held source Y
+PASS trigger-up-1 preserved held horizontal control
+PASS trigger-up-1 held source Y
+PASS trigger-up-1 preserved held horizontal control
+PASS trigger-up-1 held source Y
+PASS trigger-up-1 preserved held horizontal control
+PASS trigger-up-1 held source Y
+PASS trigger-up-1 preserved held horizontal control
+PASS trigger-up-1 held source Y
+PASS trigger-up-1 preserved held horizontal control
+PASS trigger-up-1 one entry, sustained launch, then expiry
+PASS trigger-up-1 no unsolicited flag action/audio
+OBS trigger-up-1 callbackFrame=599 holdSteps=9 nominalDuration=0.216667 actualFPS=115.38 fixedDt=0.020000; trigger geometry is isolated probe, not original room route
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS trigger-up-right
+CASE BEGIN trigger-up-left
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS trigger-up--1 product policies
+PASS trigger-up--1 held source Y
+PASS trigger-up--1 preserved held horizontal control
+PASS trigger-up--1 held source Y
+PASS trigger-up--1 preserved held horizontal control
+PASS trigger-up--1 held source Y
+PASS trigger-up--1 preserved held horizontal control
+PASS trigger-up--1 held source Y
+PASS trigger-up--1 preserved held horizontal control
+PASS trigger-up--1 held source Y
+PASS trigger-up--1 preserved held horizontal control
+PASS trigger-up--1 held source Y
+PASS trigger-up--1 preserved held horizontal control
+PASS trigger-up--1 held source Y
+PASS trigger-up--1 preserved held horizontal control
+PASS trigger-up--1 held source Y
+PASS trigger-up--1 preserved held horizontal control
+PASS trigger-up--1 held source Y
+PASS trigger-up--1 preserved held horizontal control
+PASS trigger-up--1 one entry, sustained launch, then expiry
+PASS trigger-up--1 no unsolicited flag action/audio
+OBS trigger-up--1 callbackFrame=1429 holdSteps=9 nominalDuration=0.216667 actualFPS=116.32 fixedDt=0.020000; trigger geometry is isolated probe, not original room route
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS trigger-up-left
+CASE BEGIN trigger-side-right
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS trigger-side-1 product policies
+PASS trigger-side-1 held source Y
+PASS trigger-side-1 configured side velocity
+PASS trigger-side-1 held source Y
+PASS trigger-side-1 configured side velocity
+PASS trigger-side-1 held source Y
+PASS trigger-side-1 configured side velocity
+PASS trigger-side-1 held source Y
+PASS trigger-side-1 configured side velocity
+PASS trigger-side-1 held source Y
+PASS trigger-side-1 configured side velocity
+PASS trigger-side-1 held source Y
+PASS trigger-side-1 configured side velocity
+PASS trigger-side-1 held source Y
+PASS trigger-side-1 configured side velocity
+PASS trigger-side-1 held source Y
+PASS trigger-side-1 configured side velocity
+PASS trigger-side-1 held source Y
+PASS trigger-side-1 configured side velocity
+PASS trigger-side-1 one entry, sustained launch, then expiry
+PASS trigger-side-1 no unsolicited flag action/audio
+OBS trigger-side-1 callbackFrame=2253 holdSteps=9 nominalDuration=0.216667 actualFPS=116.82 fixedDt=0.020000; trigger geometry is isolated probe, not original room route
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS trigger-side-right
+CASE BEGIN trigger-side-left
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS trigger-side--1 product policies
+PASS trigger-side--1 held source Y
+PASS trigger-side--1 configured side velocity
+PASS trigger-side--1 held source Y
+PASS trigger-side--1 configured side velocity
+PASS trigger-side--1 held source Y
+PASS trigger-side--1 configured side velocity
+PASS trigger-side--1 held source Y
+PASS trigger-side--1 configured side velocity
+PASS trigger-side--1 held source Y
+PASS trigger-side--1 configured side velocity
+PASS trigger-side--1 held source Y
+PASS trigger-side--1 configured side velocity
+PASS trigger-side--1 held source Y
+PASS trigger-side--1 configured side velocity
+PASS trigger-side--1 held source Y
+PASS trigger-side--1 configured side velocity
+PASS trigger-side--1 held source Y
+PASS trigger-side--1 configured side velocity
+PASS trigger-side--1 one entry, sustained launch, then expiry
+PASS trigger-side--1 no unsolicited flag action/audio
+OBS trigger-side--1 callbackFrame=3098 holdSteps=9 nominalDuration=0.216667 actualFPS=117.02 fixedDt=0.020000; trigger geometry is isolated probe, not original room route
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS trigger-side-left
+CASE BEGIN boundary-occupancy
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS occupancy first accepted
+PASS occupancy multiple colliders/repeated enter one accepted
+PASS occupancy one exit retains other contact
+PASS occupancy disabled last collider pruned; next entry accepted
+PASS occupancy disabled source rejects
+PASS occupancy enable starts new contact lifetime
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS boundary-occupancy
+CASE BEGIN boundary-owner-freeze
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS owner A accepted
+PASS accepted request frozen despite source reconfiguration
+PASS owner B replacement accepted
+PASS old source disable cannot clear replacement
+PASS source cleanup releases horizontal input
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS boundary-owner-freeze
+CASE BEGIN boundary-inactive
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS inactive target has no success presentation
+PASS rejected occupancy does not fabricate another Enter
+PASS full exit/reentry after activation succeeds
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS boundary-inactive
+RESULT selected passed=7 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

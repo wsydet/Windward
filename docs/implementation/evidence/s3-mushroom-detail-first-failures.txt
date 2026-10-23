@@ -1,0 +1,10 @@
+2026-10-20
+1. Prepare was invoked before domain reload completed. CodeDom linked newly built file assembly while old domain still active:
+   MissingMethodException: PrepareMushroomPresentationAndRoute.
+   No asset was mutated. Waited for post-reload editor state idle before retry.
+2. First post-reload Prepare failed:
+   MissingComponentException: no SpriteRenderer attached to WindwardMushroomUp
+   WindwardMushroomPreparation.cs:49, SpriteRenderer.set_sprite.
+   Cause: null-coalescing operator does not recognize Unity's fake-null component result.
+   Fix: use explicit Unity == null checks for Renderer, Animator and Presentation before AddComponent.
+   Prefab content unloaded in finally; no scene or prefab saved by failing call.

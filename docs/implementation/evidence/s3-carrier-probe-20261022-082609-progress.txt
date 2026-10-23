@@ -1,0 +1,44 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-falling-scan-; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending
+CASE BEGIN product-falling-scan-0.08
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+FALLING original checkpoint Transform193,167; no S4 restore; independent approach only
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-falling-scan-0.08
+System.TimeoutException: falling boarding p=(180.59, 154.64, 0.00) carrier=(180.46, 156.16, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FallingMantisApproach (System.Single brake) [0x007bb] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFallingMantis.cs:63 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FallingMantisApproach (System.Single brake) [0x00b14] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFallingMantis.cs:67 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass223_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-falling-scan-0.08 target=120 actualFPS=78.669 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-falling-scan-0.2
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+FALLING original checkpoint Transform193,167; no S4 restore; independent approach only
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-falling-scan-0.2
+System.TimeoutException: falling boarding p=(180.55, 154.64, 0.00) carrier=(180.46, 156.16, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FallingMantisApproach (System.Single brake) [0x007bb] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFallingMantis.cs:63 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FallingMantisApproach (System.Single brake) [0x00b14] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFallingMantis.cs:67 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass223_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-falling-scan-0.2 target=120 actualFPS=103.386 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-falling-scan-0.35
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+FALLING original checkpoint Transform193,167; no S4 restore; independent approach only
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-falling-scan-0.35
+System.TimeoutException: falling boarding p=(180.60, 154.64, 0.00) carrier=(180.46, 156.16, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FallingMantisApproach (System.Single brake) [0x007bb] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFallingMantis.cs:63 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FallingMantisApproach (System.Single brake) [0x00b14] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFallingMantis.cs:67 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass223_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-falling-scan-0.35 target=120 actualFPS=101.762 fixedDelta=0.01999999 input=synthetic-keyboard

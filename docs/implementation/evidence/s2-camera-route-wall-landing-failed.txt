@@ -1,0 +1,57 @@
+FAILED System.TimeoutException: original wall route landing after flag
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@3ad29ca2ba8f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOriginalFlagRoute () [0x00e0d] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagGeometryAcceptance.cs:148 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@3ad29ca2ba8f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyGeometryAndRates () [0x000c8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagGeometryAcceptance.cs:41 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@3ad29ca2ba8f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x0031a] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:121 
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+PASS S2 scheme preserves original first two-unit stair
+PASS S2 scheme preserves original second stair
+OBS route target=30 flag-takeoff-x=-1.749967
+PASS original gap starts with ground support
+OBS jump queued elapsed=0.14 x=-1.749967 grounded=True frameDelta=0.0311199
+PASS flag jump crosses original prologue gap
+OBS original-gap x=3.35003 feet=-3.235016
+OBS wall jump queued state=wall-slide grounded=False position=(5.49, 0.16, 0.00)
+PASS wall jump remains available after flag jump route
+PASS flag gap to original three-unit wall top route completes
+OBS original-wall x=8.032198 feet=-0.2350001
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+PASS S2 scheme preserves original first two-unit stair
+PASS S2 scheme preserves original second stair
+OBS route target=60 flag-takeoff-x=-1.749967
+PASS original gap starts with ground support
+OBS jump queued elapsed=0.14 x=-1.749967 grounded=True frameDelta=0.0153941
+PASS flag jump crosses original prologue gap
+OBS original-gap x=3.25003 feet=-3.23501
+OBS wall jump queued state=wall-slide grounded=False position=(5.49, 0.01, 0.00)
+PASS wall jump remains available after flag jump route
+PASS flag gap to original three-unit wall top route completes
+OBS original-wall x=7.832198 feet=-0.2350001
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+PASS S2 scheme preserves original first two-unit stair
+PASS S2 scheme preserves original second stair
+OBS route target=120 flag-takeoff-x=-1.849967
+PASS original gap starts with ground support
+OBS jump queued elapsed=0.14 x=-1.849967 grounded=True frameDelta=0.0116831
+PASS flag jump crosses original prologue gap
+OBS original-gap x=3.25003 feet=-3.235003
+OBS wall jump queued state=wall-slide grounded=False position=(5.49, -0.92, 0.00)
+PASS wall jump remains available after flag jump route

@@ -1,0 +1,16 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-flying-route; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending
+CASE BEGIN product-flying-route
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+FLYING original checkpoint Transform133,88.75; no S4 restore or post-entry placement
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-flying-route
+System.TimeoutException: Flying boarding p=(141.49, 74.64, 0.00) carrier=(148.57, 76.41, 0.00) waves=0
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FlyingMantisRoute () [0x0064e] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlyingMantis.cs:56 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FlyingMantisRoute () [0x00827] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlyingMantis.cs:59 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass227_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-flying-route target=120 actualFPS=83.770 fixedDelta=0.01999999 input=synthetic-keyboard

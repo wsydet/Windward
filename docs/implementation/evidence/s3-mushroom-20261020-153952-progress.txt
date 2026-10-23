@@ -1,0 +1,19 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:dandelion-original-room; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN dandelion-original-room
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original room flower positions unchanged
+PASS source sensor cannot become solid ground/wall
+OBS source dandelion accepted index=0 player=(258.28, 155.15, 0.00) request=(0.00, 15.00)
+OBS source dandelion accepted index=1 player=(264.86, 155.02, 0.00) request=(0.00, 15.00)
+PASS dandelion leaves first vertical wall jump available
+PASS original right ledge support
+PASS two entries only and tail cleared
+OBS original dandelion local route targetFPS=120 actualFPS=96.087 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-original-room

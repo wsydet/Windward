@@ -1,0 +1,29 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-bounce-flower-wave-secret; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-bounce-flower-wave-secret
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original Bounce wall starts opaque
+PASS all 74 original static room boxes included; moving player excluded
+OBS accepted forest/1225952782/dandelion-5119023265160500952 pos=(178.92, 78.55, 0.00) request=(0.00, 15.00)
+OBS original keyboard entry (181.50, 82.86, 0.00)
+PASS original Bounce wall completes one permanent fade
+PASS all room solid geometry unchanged by reveal
+PASS one real airborne wave after original central dandelion launch
+PASS coexisting original upper collapse stays ready on lower flower route
+PASS no spurious collapse sound from lower flower and wind route
+OBS final supported position=(184.13, 76.64, 0.00)
+OBS actualFPS=106.860 targetFPS=120 fixedDt=0.01999999; synthetic keyboard; no direct motor placement
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-bounce-flower-wave-secret
+RESULT selected passed=1 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

@@ -1,0 +1,91 @@
+FAILED System.InvalidOperationException: selected mushroom player-trigger cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3Mushrooms (System.String filter) [0x01620] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:147 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0016f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:134 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:tail-hit-,tail-reentry-; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN tail-hit-damage-only
+CASE FAIL tail-hit-damage-only
+System.ArgumentException: 关卡ID、场景路径、配置场景和检查点必须一致。
+  at Game.Player.PlayerEntryRequest.ForLevel (System.String levelId, System.String scenePath, Game.Player.PlayerConfig config, Game.Player.PlatformerSnapshot checkpoint) [0x00080] in C:\Users\wuyu\My\Windward\Assets\Game\Module\Player\PlayerSessionContracts.cs:39 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Enter (System.String scene, System.String config) [0x0006d] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:66 
+  at Cysharp.Threading.Tasks.UniTask+ExceptionResultSource`1[T].GetResult (System.Int16 token) [0x00015] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\UniTask.Factory.cs:370 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.MushroomTailHit (System.String mode) [0x0008b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardMushroomTailHitReentry.cs:77 
+  at Cysharp.Threading.Tasks.UniTask+ExceptionResultSource.GetResult (System.Int16 token) [0x00015] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\UniTask.Factory.cs:326 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass117_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN tail-hit-hold
+CASE FAIL tail-hit-hold
+System.ArgumentException: 关卡ID、场景路径、配置场景和检查点必须一致。
+  at Game.Player.PlayerEntryRequest.ForLevel (System.String levelId, System.String scenePath, Game.Player.PlayerConfig config, Game.Player.PlatformerSnapshot checkpoint) [0x00080] in C:\Users\wuyu\My\Windward\Assets\Game\Module\Player\PlayerSessionContracts.cs:39 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Enter (System.String scene, System.String config) [0x0006d] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:66 
+  at Cysharp.Threading.Tasks.UniTask+ExceptionResultSource`1[T].GetResult (System.Int16 token) [0x00015] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\UniTask.Factory.cs:370 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.MushroomTailHit (System.String mode) [0x0008b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardMushroomTailHitReentry.cs:77 
+  at Cysharp.Threading.Tasks.UniTask+ExceptionResultSource.GetResult (System.Int16 token) [0x00015] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\UniTask.Factory.cs:326 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass117_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN tail-hit-tail
+CASE FAIL tail-hit-tail
+System.ArgumentException: 关卡ID、场景路径、配置场景和检查点必须一致。
+  at Game.Player.PlayerEntryRequest.ForLevel (System.String levelId, System.String scenePath, Game.Player.PlayerConfig config, Game.Player.PlatformerSnapshot checkpoint) [0x00080] in C:\Users\wuyu\My\Windward\Assets\Game\Module\Player\PlayerSessionContracts.cs:39 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Enter (System.String scene, System.String config) [0x0006d] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:66 
+  at Cysharp.Threading.Tasks.UniTask+ExceptionResultSource`1[T].GetResult (System.Int16 token) [0x00015] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\UniTask.Factory.cs:370 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.MushroomTailHit (System.String mode) [0x0008b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardMushroomTailHitReentry.cs:77 
+  at Cysharp.Threading.Tasks.UniTask+ExceptionResultSource.GetResult (System.Int16 token) [0x00015] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\UniTask.Factory.cs:326 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass117_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN tail-reentry-False
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS reentry accepted
+PASS first descent below band
+PASS ceiling preserves same unlatched tail
+PASS physical contact reenters low-speed band
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+OBS reentry held=False expectedAcceleration=120; same lease; public AddVelocity+physical ceiling diagnostic, not Mountain wind/route
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-reentry-False
+CASE BEGIN tail-reentry-True
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS reentry accepted
+PASS first descent below band
+PASS ceiling preserves same unlatched tail
+PASS physical contact reenters low-speed band
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+OBS reentry held=True expectedAcceleration=60; same lease; public AddVelocity+physical ceiling diagnostic, not Mountain wind/route
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-reentry-True
+RESULT selected passed=2 failed=3
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

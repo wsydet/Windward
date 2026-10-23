@@ -1,0 +1,37 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-above-mantis-route; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending
+CASE BEGIN product-above-mantis-route
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+ABOVE original checkpoint initial249.5,178.5; no checkpoint restore; real keyboard route, no injected wind/direct launch/teleport
+ABOVE boarded (254.34, 181.82, 0.00)
+PASS second onboard wave naturally departs carrier
+ABOVE original wind ride reached (256.66, 176.67, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.35, 184.06, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.81, 184.62, 0.00)
+ABOVE flower=forest/1286459600/dandelion-5119023265160500952 p=(269.27, 181.04, 0.00)
+ABOVE flower=forest/1286459600/dandelion-5119023265160500952 p=(269.33, 180.19, 0.00)
+ABOVE flower=forest/1286459600/dandelion-5119023265160500952 p=(269.35, 179.34, 0.00)
+ABOVE flower=forest/1286459600/dandelion-5119023265160500952 p=(269.75, 178.92, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.31, 183.37, 0.00)
+ABOVE flower=forest/1286459600/dandelion-5119023265160500952 p=(269.25, 181.60, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.25, 181.60, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.39, 182.98, 0.00)
+ABOVE flower=forest/1286459600/dandelion-5119023265160500952 p=(269.33, 181.88, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.33, 181.88, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.27, 182.71, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.41, 182.44, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.35, 182.16, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.29, 182.44, 0.00)
+ABOVE flower=forest/1286459600/dandelion-5119023265160500952 p=(269.23, 181.32, 0.00)
+ABOVE flower=forest/1342380493/dandelion-5119023265160500952 p=(269.39, 183.20, 0.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-above-mantis-route
+System.TimeoutException: original right checkpoint terrain (267.73, 179.64, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.AboveMantisRoute () [0x011e8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardAboveMantis.cs:78 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.AboveMantisRoute () [0x01482] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardAboveMantis.cs:81 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass219_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-above-mantis-route target=120 actualFPS=85.173 fixedDelta=0.01999999 input=synthetic-keyboard

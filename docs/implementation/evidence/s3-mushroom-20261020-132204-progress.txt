@@ -1,0 +1,95 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:tail-hit-,tail-reentry-; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN tail-hit-damage-only
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS hit frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS damage-only mushroom accepted
+PASS damage-only one damage
+PASS approved disabled reaction preserves active tail
+PASS damage-only snapshot restored
+OBS damage-only actual contact damage=1; reaction-enabled=False; no default scheme change; targetFPS=120 actualFPS=95.773 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-hit-damage-only
+CASE BEGIN tail-hit-hold
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS hit frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardP06HitCandidate.asset
+PASS hold mushroom accepted
+PASS hold one damage
+PASS hold reaction cancels hold/tail
+PASS hold old expiry cannot resurrect tail
+PASS hold snapshot restored
+OBS hold actual contact damage=1; reaction-enabled=True; no default scheme change; targetFPS=120 actualFPS=106.678 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-hit-hold
+CASE BEGIN tail-hit-tail
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS hit frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardP06HitCandidate.asset
+PASS tail mushroom accepted
+PASS tail one damage
+PASS tail reaction cancels hold/tail
+PASS tail old expiry cannot resurrect tail
+PASS tail snapshot restored
+OBS tail actual contact damage=1; reaction-enabled=True; no default scheme change; targetFPS=120 actualFPS=106.509 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-hit-tail
+CASE BEGIN tail-reentry-False
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS reentry frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS reentry accepted
+PASS first descent below band
+PASS ceiling preserves same unlatched tail
+PASS physical contact reenters low-speed band
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+OBS reentry held=False expectedAcceleration=120; same lease; public AddVelocity+physical ceiling diagnostic, not Mountain wind/route; targetFPS=120 actualFPS=114.097 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-reentry-False
+CASE BEGIN tail-reentry-True
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS reentry frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS reentry accepted
+PASS first descent below band
+PASS ceiling preserves same unlatched tail
+PASS physical contact reenters low-speed band
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+PASS reentry never relatches
+PASS fresh held/released input reaches tail
+PASS reentry acceleration follows current JumpHeld
+OBS reentry held=True expectedAcceleration=60; same lease; public AddVelocity+physical ceiling diagnostic, not Mountain wind/route; targetFPS=120 actualFPS=101.748 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-reentry-True

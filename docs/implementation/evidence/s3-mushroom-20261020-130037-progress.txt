@@ -1,0 +1,186 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:tail-motion-False,tail-fixed60; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN tail-motion-False--1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=10.0000 actual=7.6000 expected=7.6000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=7.6000 actual=5.2000 expected=5.2000
+PASS p06-False--1-120-0.020000 tail snapshot blocked
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=5.2000 actual=2.8000 expected=2.8000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=2.8000 actual=1.6000 expected=1.6000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=1.6000 actual=0.4000 expected=0.4000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=0.4000 actual=-0.8000 expected=-0.8000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=-0.8000 actual=-2.0000 expected=-2.0000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=-2.0000 actual=-3.2000 expected=-3.2000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=-3.2000 actual=-4.4000 expected=-4.4000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=-4.4000 actual=-5.6000 expected=-5.6000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=-5.6000 actual=-8.0000 expected=-8.0000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=-8.0000 actual=-10.4000 expected=-10.4000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=-10.4000 actual=-12.8000 expected=-12.8000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=-12.8000 actual=-15.2000 expected=-15.2000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=-15.2000 actual=-17.6000 expected=-17.6000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=-17.6000 actual=-20.0000 expected=-20.0000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 tail step prior=-20.0000 actual=-20.0000 expected=-20.0000
+PASS p06-False--1-120-0.020000 tail does not extend hold
+PASS p06-False--1-120-0.020000 physical landing stops descent; next update clears lease
+PASS p06-False--1-120-0.020000 full rise/slow band/unlatch/terminal captured
+PASS p06-False--1-120-0.020000 landing clears tail
+OBS p06-False--1-120-0.020000 targetFPS=120 actualFPS=114.727 fixedDt=0.0200000 tailSteps=19 slow=7 fast=10; SYNTHETIC keyboard
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-motion-False--1
+CASE BEGIN tail-motion-False-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=10.0000 actual=7.6000 expected=7.6000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=7.6000 actual=5.2000 expected=5.2000
+PASS p06-False-1-120-0.020000 tail snapshot blocked
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=5.2000 actual=2.8000 expected=2.8000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=2.8000 actual=1.6000 expected=1.6000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=1.6000 actual=0.4000 expected=0.4000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=0.4000 actual=-0.8000 expected=-0.8000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=-0.8000 actual=-2.0000 expected=-2.0000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=-2.0000 actual=-3.2000 expected=-3.2000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=-3.2000 actual=-4.4000 expected=-4.4000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=-4.4000 actual=-5.6000 expected=-5.6000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=-5.6000 actual=-8.0000 expected=-8.0000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=-8.0000 actual=-10.4000 expected=-10.4000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=-10.4000 actual=-12.8000 expected=-12.8000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=-12.8000 actual=-15.2000 expected=-15.2000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=-15.2000 actual=-17.6000 expected=-17.6000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=-17.6000 actual=-20.0000 expected=-20.0000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 tail step prior=-20.0000 actual=-20.0000 expected=-20.0000
+PASS p06-False-1-120-0.020000 tail does not extend hold
+PASS p06-False-1-120-0.020000 physical landing stops descent; next update clears lease
+PASS p06-False-1-120-0.020000 full rise/slow band/unlatch/terminal captured
+PASS p06-False-1-120-0.020000 landing clears tail
+OBS p06-False-1-120-0.020000 targetFPS=120 actualFPS=38.430 fixedDt=0.0200000 tailSteps=19 slow=7 fast=10; SYNTHETIC keyboard
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-motion-False-1
+CASE BEGIN tail-fixed60
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=20.0000 actual=18.0000 expected=18.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=18.0000 actual=16.0000 expected=16.0000
+PASS p06-True-1-120-0.016667 tail snapshot blocked
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=16.0000 actual=14.0000 expected=14.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=14.0000 actual=12.0000 expected=12.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=12.0000 actual=10.0000 expected=10.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=10.0000 actual=8.0000 expected=8.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=8.0000 actual=6.0000 expected=6.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=6.0000 actual=4.0000 expected=4.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=4.0000 actual=3.0000 expected=3.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=3.0000 actual=2.0000 expected=2.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=2.0000 actual=1.0000 expected=1.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=1.0000 actual=0.0000 expected=0.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=0.0000 actual=-1.0000 expected=-1.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-1.0000 actual=-2.0000 expected=-2.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-2.0000 actual=-3.0000 expected=-3.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-3.0000 actual=-4.0000 expected=-4.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-4.0000 actual=-5.0000 expected=-5.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-5.0000 actual=-6.0000 expected=-6.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-6.0000 actual=-8.0000 expected=-8.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-8.0000 actual=-10.0000 expected=-10.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-10.0000 actual=-12.0000 expected=-12.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-12.0000 actual=-14.0000 expected=-14.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-14.0000 actual=-16.0000 expected=-16.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-16.0000 actual=-18.0000 expected=-18.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-18.0000 actual=-20.0000 expected=-20.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-20.0000 actual=-20.0000 expected=-20.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-20.0000 actual=-20.0000 expected=-20.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-20.0000 actual=-20.0000 expected=-20.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-20.0000 actual=-20.0000 expected=-20.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-20.0000 actual=-20.0000 expected=-20.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-20.0000 actual=-20.0000 expected=-20.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-20.0000 actual=-20.0000 expected=-20.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-20.0000 actual=-20.0000 expected=-20.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-20.0000 actual=-20.0000 expected=-20.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-20.0000 actual=-20.0000 expected=-20.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 tail step prior=-20.0000 actual=-20.0000 expected=-20.0000
+PASS p06-True-1-120-0.016667 tail does not extend hold
+PASS p06-True-1-120-0.016667 physical landing stops descent; next update clears lease
+PASS p06-True-1-120-0.016667 full rise/slow band/unlatch/terminal captured
+PASS p06-True-1-120-0.016667 landing clears tail
+OBS p06-True-1-120-0.016667 targetFPS=120 actualFPS=111.492 fixedDt=0.0166667 tailSteps=38 slow=10 fast=26; SYNTHETIC keyboard
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-fixed60

@@ -1,0 +1,10 @@
+{
+  "observed": "2026-10-23",
+  "message": "Unity immutable package asset unexpectedly altered after global AssetDatabase.SaveAssets",
+  "asset": "Library/PackageCache/com.ember@73d5f82f56a0/SharedAssets/Fonts/钉钉进步体/DingTalk-JinBuTi SDF.asset",
+  "lastWriteTime": "2026-10-23T12:19:49.4978483+08:00",
+  "sha256": "bfe5ab1884ed7d48c49193dd9088ba4912dbd7ede22023c62cbe0d982be55355",
+  "directPackageEditPerformed": false,
+  "rootCause": "Not confirmed; global save may have persisted an already-dirty dynamic TMP asset",
+  "mitigation": "New safe-platform setup now saves only its own config/level assets; no PackageCache restoration attempted"
+}

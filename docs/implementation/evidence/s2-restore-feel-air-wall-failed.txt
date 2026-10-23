@@ -1,0 +1,41 @@
+FAILED System.InvalidOperationException: candidate air braking mode
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyFeelComparison () [0x00e06] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFeelAcceptance.cs:107 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@3ad29ca2ba8f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x00260] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:121 
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+PASS candidate frozen speed
+OBS candidate ground speed=10.000 stoppingDistance=0.4600 start=3.460
+PASS candidate reaches speed and stops
+PASS candidate reverse and stop
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+OBS candidate holdRequestMs=40 height=1.5974 airtime=0.7691
+PASS candidate normal jump 40
+PASS candidate old-reference height envelope 40
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+OBS candidate holdRequestMs=600 height=3.9800 airtime=1.0637
+PASS candidate normal jump 600
+PASS candidate old-reference height envelope 600
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+OBS candidate airBeforeRelease=10.000 after40ms=0.000

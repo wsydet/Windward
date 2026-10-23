@@ -1,0 +1,31 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-mantis-right-stairs; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-mantis-right-stairs
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+REAL WAVE original room Mantis diagnostic ledge (62.00, 53.65); no injected wind, no motor placement, no direct wave invocation
+PASS actual keyboard wave creates sole source field
+PASS actual self wind drives original carrier right
+PASS same-session real wave to carrier keyboard boarding
+PASS original carrier displacement after actual player wave
+PASS same-session wave boarding departure original adjacent terrain landing
+NEW COMBINATION right original stair ascent; no carrier launch/descent; original geometry retained
+STAIR original landing target=(85.30, 52.75) p=(85.06, 53.64, 0.00) collider=SourceDandelionRoomGrid
+STAIR original landing target=(87.80, 54.75) p=(87.73, 55.64, 0.00) collider=SourceDandelionRoomGrid
+STAIR original landing target=(90.00, 57.75) p=(89.68, 58.64, 0.00) collider=SourceDandelionRoomGrid
+PASS mantis right upper original terrain stable 0
+PASS mantis right upper original terrain stable 1
+PASS mantis right upper original terrain stable 2
+PASS mantis right upper original terrain stable 3
+PASS mantis right upper original terrain stable 4
+PASS mantis right upper original terrain stable 5
+PASS mantis right upper original terrain stable 6
+PASS mantis right upper original terrain stable 7
+PASS new stair route independent of P04-D01 launch descent
+Same player session wave ride departure three original stairs; not original checkpoint/full exit acceptance
+Local continuous wave-to-board segment only; full original exit still pending
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-mantis-right-stairs
+PERF product-mantis-right-stairs target=120 actualFPS=56.508 fixedDelta=0.01999999 input=synthetic-keyboard

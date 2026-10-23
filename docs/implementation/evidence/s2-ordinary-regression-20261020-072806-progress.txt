@@ -1,0 +1,390 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=wave-trajectory:candidate-,wind-30,wind-120,route,presentation,ceiling,tail-death,tail-launch,remaining-edge-240,remaining-input; fixedStep=0.01999999
+CASE BEGIN candidate-move scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate ground speed10 and stop
+INPUT candidate inertia flag setup queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+OBS candidate movement speed=10.00000 stop=0.46000 airBefore=-7.80000 airAfterRequested40=-5.40000 actualPhysicsSeconds=0.04000 measuredBraking=60.00002
+PASS candidate airborne recoil brakes without instant stop
+PASS candidate actual fixed-step airborne braking is 60
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-move
+CASE BEGIN candidate-ordinary-40 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate-ordinary-40 flight source isolated
+OBS candidate-ordinary-40 origin=OrdinaryJump
+OBS candidate-ordinary-40 holdMs=40 height=1.60800 rise=0.14302 fall=0.18190 air=0.32492 inputToAir=0.04049 fixedDt=0.02000 fps=54.06 maxFrameMs=131.04
+PASS candidate-ordinary-40 full fixed-step flight captured
+PHYS candidate-ordinary-40 height=1.60800 rise=0.18000 fall=0.16000 air=0.34000 start=3.52000 apex=3.70000 land=3.86000
+PASS candidate-ordinary-40 original-reference height envelope
+PASS candidate-ordinary-40 original-reference ascent envelope
+PASS candidate-ordinary-40 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-ordinary-40
+CASE BEGIN candidate-ordinary-600 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate-ordinary-600 flight source isolated
+OBS candidate-ordinary-600 origin=OrdinaryJump
+OBS candidate-ordinary-600 holdMs=600 height=3.99200 rise=0.34074 fall=0.33492 air=0.67566 inputToAir=0.04062 fixedDt=0.02000 fps=111.27 maxFrameMs=24.88
+PASS candidate-ordinary-600 full fixed-step flight captured
+PHYS candidate-ordinary-600 height=3.99200 rise=0.38000 fall=0.32000 air=0.70000 start=3.52000 apex=3.90000 land=4.22000
+PASS candidate-ordinary-600 original-reference height envelope
+PASS candidate-ordinary-600 original-reference ascent envelope
+PASS candidate-ordinary-600 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-ordinary-600
+CASE BEGIN candidate-flag scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT candidate queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS candidate single wind/sound and expected flag count
+CURVE candidate height=3.19093 rise=0.46000 fallToLanding=0.48000 minVy=-13.07559 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-flag
+CASE BEGIN wind-30--1-False scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS unassisted return misses own field consistently with old-source estimate
+CURVE wind-30--1-False rise=1.88000 time=0.22000 contact=False wind=0.000 fixedDt=0.02000 actualFPS=28.41
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-30--1-False
+CASE BEGIN wind-30--1-True scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS support landing then enters own weak wind
+CURVE wind-30--1-True rise=1.88000 time=0.22000 contact=True wind=-5.000 fixedDt=0.02000 actualFPS=30.02
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-30--1-True
+CASE BEGIN wind-30-1-False scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS unassisted return misses own field consistently with old-source estimate
+CURVE wind-30-1-False rise=1.88000 time=0.22000 contact=False wind=0.000 fixedDt=0.02000 actualFPS=29.38
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-30-1-False
+CASE BEGIN wind-30-1-True scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS support landing then enters own weak wind
+CURVE wind-30-1-True rise=1.88000 time=0.22000 contact=True wind=5.000 fixedDt=0.02000 actualFPS=29.97
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-30-1-True
+CASE BEGIN wind-120--1-False scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS unassisted return misses own field consistently with old-source estimate
+CURVE wind-120--1-False rise=1.88000 time=0.22000 contact=False wind=0.000 fixedDt=0.02000 actualFPS=111.95
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-120--1-False
+CASE BEGIN wind-120--1-True scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS support landing then enters own weak wind
+CURVE wind-120--1-True rise=1.88000 time=0.22000 contact=True wind=-5.000 fixedDt=0.02000 actualFPS=108.49
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-120--1-True
+CASE BEGIN wind-120-1-False scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS unassisted return misses own field consistently with old-source estimate
+CURVE wind-120-1-False rise=1.88000 time=0.22000 contact=False wind=0.000 fixedDt=0.02000 actualFPS=105.34
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-120-1-False
+CASE BEGIN wind-120-1-True scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS support landing then enters own weak wind
+CURVE wind-120-1-True rise=1.88000 time=0.22000 contact=True wind=5.000 fixedDt=0.02000 actualFPS=105.11
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-120-1-True
+CASE BEGIN route scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT first stair cross releaseAtX=-8.37000 boundary=-8.50000 physicsTime=4.54000
+PASS candidate original stair 1
+INPUT second stair cross releaseAtX=-4.39401 boundary=-4.50000 physicsTime=5.24000
+PASS candidate original stair 2
+PASS candidate gap flag supported
+INPUT route flag queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS candidate original flag gap
+PASS candidate original wall top
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS route
+CASE BEGIN presentation scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS clip frames/nonloop/no gameplay events ground facing=1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS ground facing=1 elapsed=0.0000 sprite=flag_00
+OBS ground facing=1 elapsed=0.0200 sprite=flag_01
+OBS ground facing=1 elapsed=0.1000 sprite=flag_02
+OBS ground facing=1 elapsed=0.1400 sprite=flag_03
+PASS owned nonzero-volume 2D one-shot source ground facing=1
+OBS ground facing=1 elapsed=0.2200 sprite=flag_04
+OBS ground facing=1 elapsed=0.2800 sprite=flag_05
+OBS ground facing=1 elapsed=0.3800 sprite=flag_06
+OBS ground facing=1 elapsed=0.4600 sprite=jump6_04
+OBS ground facing=1 maximumRenderFrameMs=18.913
+PASS normal completion and actual audio playback ground facing=1
+PASS all rendered animation frames ground facing=1 observed=flag_00,flag_01,flag_02,flag_03,flag_04,flag_05,flag_06,jump6_04
+PASS natural audio source released ground facing=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events ground facing=-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS ground facing=-1 elapsed=0.0000 sprite=flag_00
+OBS ground facing=-1 elapsed=0.0200 sprite=flag_01
+OBS ground facing=-1 elapsed=0.0800 sprite=flag_02
+OBS ground facing=-1 elapsed=0.1400 sprite=flag_03
+PASS owned nonzero-volume 2D one-shot source ground facing=-1
+OBS ground facing=-1 elapsed=0.2000 sprite=flag_04
+OBS ground facing=-1 elapsed=0.2800 sprite=flag_05
+OBS ground facing=-1 elapsed=0.3800 sprite=flag_06
+OBS ground facing=-1 elapsed=0.4600 sprite=jump6_04
+OBS ground facing=-1 maximumRenderFrameMs=22.681
+PASS normal completion and actual audio playback ground facing=-1
+PASS all rendered animation frames ground facing=-1 observed=flag_00,flag_01,flag_02,flag_03,flag_04,flag_05,flag_06,jump6_04
+PASS natural audio source released ground facing=-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events air facing=1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS air facing=1 elapsed=0.0000 sprite=flag-sky_00
+OBS air facing=1 elapsed=0.1400 sprite=flag-sky_01
+PASS owned nonzero-volume 2D one-shot source air facing=1
+OBS air facing=1 elapsed=0.2800 sprite=flag-sky_02
+OBS air facing=1 elapsed=0.4600 sprite=jump6_04
+OBS air facing=1 maximumRenderFrameMs=19.156
+PASS normal completion and actual audio playback air facing=1
+PASS all rendered animation frames air facing=1 observed=flag-sky_00,flag-sky_01,flag-sky_02,jump6_04
+PASS natural audio source released air facing=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events air facing=-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS air facing=-1 elapsed=0.0000 sprite=flag-sky_00
+OBS air facing=-1 elapsed=0.1400 sprite=flag-sky_01
+PASS owned nonzero-volume 2D one-shot source air facing=-1
+OBS air facing=-1 elapsed=0.2800 sprite=flag-sky_02
+OBS air facing=-1 elapsed=0.4600 sprite=jump6_04
+OBS air facing=-1 maximumRenderFrameMs=34.852
+PASS normal completion and actual audio playback air facing=-1
+PASS all rendered animation frames air facing=-1 observed=flag-sky_00,flag-sky_01,flag-sky_02,jump6_04
+PASS natural audio source released air facing=-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS pause module available
+PASS pause freezes owned audio sample
+PASS pause freezes sprite and action time
+PASS audio resumes after pause
+PASS death interrupts animation action and owned sound
+PASS death does not stop unrelated audio source
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS presentation
+CASE BEGIN remaining-edge-240-0 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-240-0
+OBS edge-240-0 startX=-0.58801 pressX=-0.58801 elapsed=0.1400 grounded=True frameMs=5.260
+PASS edge jump obeys live ground qualification edge-240-0
+PASS edge emits one wind and one sound edge-240-0
+PASS edge wave faces left and recoils toward right edge edge-240-0
+PASS edge action releases owner edge-240-0
+OBS edge-240-0 recovery position=(1.44, 4.00, 0.00) rightWall=False direction=1
+PASS edge restores movement away from obstruction edge-240-0
+PASS edge flag does not acquire ordinary jump policy edge-240-0
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-edge-240-0
+CASE BEGIN remaining-edge-240-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-240-1
+OBS edge-240-1 startX=-0.56401 pressX=0.03599 elapsed=0.1800 grounded=True frameMs=6.110
+PASS edge jump obeys live ground qualification edge-240-1
+PASS edge emits one wind and one sound edge-240-1
+PASS edge wave faces left and recoils toward right edge edge-240-1
+PASS edge action releases owner edge-240-1
+OBS edge-240-1 recovery position=(2.06, 4.00, 0.00) rightWall=False direction=1
+PASS edge restores movement away from obstruction edge-240-1
+PASS edge flag does not acquire ordinary jump policy edge-240-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-edge-240-1
+CASE BEGIN remaining-edge-240-2 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-240-2
+OBS edge-240-2 startX=0.71999 pressX=1.03999 elapsed=0.1600 grounded=False frameMs=6.364
+PASS offground negative occurs inside flag jump window edge-240-2
+PASS offground rejection tests live input before rebound edge-240-2
+OBS edge-240-2 processedElapsed=0.16 buffer=0.12 grounded=False
+PASS edge jump obeys live ground qualification edge-240-2
+PASS edge emits one wind and one sound edge-240-2
+PASS edge wave faces left and recoils toward right edge edge-240-2
+PASS edge action releases owner edge-240-2
+OBS edge-240-2 recovery position=(3.99, 0.89, 0.00) rightWall=True direction=-1
+PASS edge restores movement away from obstruction edge-240-2
+PASS edge flag does not acquire ordinary jump policy edge-240-2
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-edge-240-2
+CASE BEGIN remaining-input scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS G01 held J never repeats across landing and expiry
+PASS G01 release and new J edge still accepted
+PASS incremental pause module available
+PASS G02 press entirely inside pause is not replayed on resume
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS remaining-input
+CASE BEGIN ceiling--1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wave--1 correct action leaf
+PASS wave--1 action cancels ordinary policy
+OBS wave--1 measuredFPS=103.94 maxFrameMs=107.62 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=0
+PASS wave--1 no ceiling or recoil-wall penetration
+PASS wave--1 one wind/sound and qualified flag jump
+PASS wave--1 no action or ordinary policy residue
+PASS wave--1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS ceiling--1
+CASE BEGIN ceiling-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wave-1 correct action leaf
+PASS wave-1 action cancels ordinary policy
+OBS wave-1 measuredFPS=112.60 maxFrameMs=20.70 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=0
+PASS wave-1 no ceiling or recoil-wall penetration
+PASS wave-1 one wind/sound and qualified flag jump
+PASS wave-1 no action or ordinary policy residue
+PASS wave-1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS ceiling-1
+CASE BEGIN tail-death scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-death-120 explicit source and owner
+PASS lifecycle-death-120 flight survives action end
+PASS lifecycle-death-120 flight snapshot rejected after action
+PASS lifecycle-death-120 module
+PASS lifecycle-death-120 death clears flight
+PASS lifecycle-death-120 in-place recovery only
+PASS lifecycle-death-120 old lease isolated from recovered owner
+PASS lifecycle-death-120 landing clears policy
+PASS lifecycle-death-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-death
+CASE BEGIN tail-launch scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-launch-120 explicit source and owner
+PASS lifecycle-launch-120 flight survives action end
+PASS lifecycle-launch-120 flight snapshot rejected after action
+PASS lifecycle-launch-120 module
+PASS lifecycle-launch-120 public launch accepted
+PASS lifecycle-launch-120 unconfigured launch does not inherit descent
+PASS lifecycle-launch-120 landing clears policy
+PASS lifecycle-launch-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-launch

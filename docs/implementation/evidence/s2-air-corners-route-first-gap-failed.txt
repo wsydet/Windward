@@ -1,0 +1,77 @@
+FAILED System.TimeoutException: original gap flag landing
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@3ad29ca2ba8f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOriginalFlagRoute () [0x007cd] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagGeometryAcceptance.cs:119 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@3ad29ca2ba8f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyGeometryAndRates () [0x000f6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagGeometryAcceptance.cs:40 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@3ad29ca2ba8f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x00253] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:106 
+PASS Formal Main -> S2 whitebox
+PASS real aerial leaf air target=30 facing=1
+PASS air wave cannot cross corner colliders air target=30 facing=1
+PASS air corner emits once without ground flag jump air target=30 facing=1
+PASS air corner releases action air target=30 facing=1
+PASS air corner returns to stable ground air target=30 facing=1
+OBS air target=30 facing=1 measuredFPS=29.99 topMargin=0.0267 wallPenetration=0.0000
+PASS air corner input restored air target=30 facing=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS real aerial leaf air target=30 facing=-1
+PASS air wave cannot cross corner colliders air target=30 facing=-1
+PASS air corner emits once without ground flag jump air target=30 facing=-1
+PASS air corner releases action air target=30 facing=-1
+PASS air corner returns to stable ground air target=30 facing=-1
+OBS air target=30 facing=-1 measuredFPS=29.90 topMargin=0.0267 wallPenetration=0.0000
+PASS air corner input restored air target=30 facing=-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS real aerial leaf air target=60 facing=1
+PASS air wave cannot cross corner colliders air target=60 facing=1
+PASS air corner emits once without ground flag jump air target=60 facing=1
+PASS air corner releases action air target=60 facing=1
+PASS air corner returns to stable ground air target=60 facing=1
+OBS air target=60 facing=1 measuredFPS=54.46 topMargin=0.0150 wallPenetration=0.0000
+PASS air corner input restored air target=60 facing=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS real aerial leaf air target=60 facing=-1
+PASS air wave cannot cross corner colliders air target=60 facing=-1
+PASS air corner emits once without ground flag jump air target=60 facing=-1
+PASS air corner releases action air target=60 facing=-1
+PASS air corner returns to stable ground air target=60 facing=-1
+OBS air target=60 facing=-1 measuredFPS=56.20 topMargin=0.0150 wallPenetration=0.0000
+PASS air corner input restored air target=60 facing=-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS real aerial leaf air target=120 facing=1
+PASS air wave cannot cross corner colliders air target=120 facing=1
+PASS air corner emits once without ground flag jump air target=120 facing=1
+PASS air corner releases action air target=120 facing=1
+PASS air corner returns to stable ground air target=120 facing=1
+OBS air target=120 facing=1 measuredFPS=108.34 topMargin=0.0150 wallPenetration=0.0000
+PASS air corner input restored air target=120 facing=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS real aerial leaf air target=120 facing=-1
+PASS air wave cannot cross corner colliders air target=120 facing=-1
+PASS air corner emits once without ground flag jump air target=120 facing=-1
+PASS air corner releases action air target=120 facing=-1
+PASS air corner returns to stable ground air target=120 facing=-1
+OBS air target=120 facing=-1 measuredFPS=111.75 topMargin=0.0150 wallPenetration=0.0000
+PASS air corner input restored air target=120 facing=-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS S2 scheme preserves original first two-unit stair
+PASS S2 scheme preserves original second stair

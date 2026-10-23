@@ -1,0 +1,35 @@
+DIAGNOSTIC COMPLETE; inspect carrier gaps; no S3 signoff
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-above-lower-route; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending
+CASE BEGIN product-above-lower-route
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+ABOVE original checkpoint initial249.5,178.5; no checkpoint restore; real keyboard route, no injected wind/direct launch/teleport
+ABOVE boarded (254.30, 181.82, 0.00)
+PASS second onboard wave naturally departs carrier
+ABOVE original wind ride reached (256.59, 176.67, 0.00)
+ABOVE flower=forest/1286459600/dandelion-5119023265160500952 p=(269.55, 178.92, 0.00)
+SCAN ready height=181 t=11.38 p=(268.22, 179.92, 0.00) v=(-15.00, 10.00)
+SCAN press t=11.5 p=(266.92, 180.26, 0.00) v=(-7.80, -0.80)
+PASS above final stable terrain 0
+PASS above final stable terrain 1
+PASS above final stable terrain 2
+PASS above final stable terrain 3
+PASS above final stable terrain 4
+PASS above final stable terrain 5
+PASS above final stable terrain 6
+PASS above final stable terrain 7
+PASS both probes covered in full route
+PASS actual carrier wind plus flower continuous combination
+ABOVE PASS original right landing (280.33, 177.64, 0.00) flowers=1; physical room segment only, adjacent room/S4 exit excluded
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-above-lower-route
+PERF product-above-lower-route target=120 actualFPS=65.983 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=1 failed=0
+PASS selected product carrier cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

@@ -1,0 +1,385 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=wave-trajectory:baseline,candidate,wind-30,route,ceiling,tail,interrupt; fixedStep=0.01999999
+CASE BEGIN baseline-move scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS baseline ground speed10 and stop
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL baseline-move
+System.TimeoutException: baseline inertia special airborne
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.OrdinaryMovement (System.String label) [0x003d3] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryJumpAcceptance.cs:112 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.OrdinaryMovement (System.String label) [0x00773] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryJumpAcceptance.cs:125 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`2[TStateMachine,T].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:342 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass83_1.<VerifyWaveTrajectory>b__2 () [0x0004d] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:88 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass83_0.<VerifyWaveTrajectory>g__Case|0 (System.String name, System.String scheme, System.Func`1[TResult] run) [0x000b2] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:75 
+CASE BEGIN baseline-ordinary-40 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS baseline-ordinary-40 flight source isolated
+OBS baseline-ordinary-40 origin=OrdinaryJump
+OBS baseline-ordinary-40 holdMs=40 height=1.60800 rise=0.13671 fall=0.18505 air=0.32177 inputToAir=0.03439 fixedDt=0.02000 fps=111.81 maxFrameMs=24.36
+PASS baseline-ordinary-40 full fixed-step flight captured
+PHYS baseline-ordinary-40 height=1.60800 rise=0.18000 fall=0.16000 air=0.34000 start=3.50000 apex=3.68000 land=3.84000
+PASS baseline-ordinary-40 original-reference height envelope
+PASS baseline-ordinary-40 original-reference ascent envelope
+PASS baseline-ordinary-40 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS baseline-ordinary-40
+CASE BEGIN baseline-ordinary-600 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS baseline-ordinary-600 flight source isolated
+OBS baseline-ordinary-600 origin=OrdinaryJump
+OBS baseline-ordinary-600 holdMs=600 height=3.99200 rise=0.33931 fall=0.34702 air=0.68633 inputToAir=0.03861 fixedDt=0.02000 fps=115.57 maxFrameMs=18.46
+PASS baseline-ordinary-600 full fixed-step flight captured
+PHYS baseline-ordinary-600 height=3.99200 rise=0.38000 fall=0.32000 air=0.70000 start=3.50000 apex=3.88000 land=4.20000
+PASS baseline-ordinary-600 original-reference height envelope
+PASS baseline-ordinary-600 original-reference ascent envelope
+PASS baseline-ordinary-600 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS baseline-ordinary-600
+CASE BEGIN baseline-flag scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT baseline queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS baseline single wind/sound and expected flag count
+CURVE baseline height=3.19093 rise=0.46000 fallToLanding=0.48000 minVy=-13.07559 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS baseline-flag
+CASE BEGIN candidate-move scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate ground speed10 and stop
+OBS candidate movement speed=10.00000 stop=0.46000 airBefore=-7.80000 airAfterRequested40=-5.40000 actualPhysicsSeconds=0.04000 measuredBraking=60.00002
+PASS candidate airborne recoil brakes without instant stop
+PASS candidate actual fixed-step airborne braking is 60
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-move
+CASE BEGIN candidate-ordinary-40 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate-ordinary-40 flight source isolated
+OBS candidate-ordinary-40 origin=OrdinaryJump
+OBS candidate-ordinary-40 holdMs=40 height=1.60800 rise=0.14049 fall=0.17153 air=0.31203 inputToAir=0.05385 fixedDt=0.02000 fps=102.91 maxFrameMs=25.24
+PASS candidate-ordinary-40 full fixed-step flight captured
+PHYS candidate-ordinary-40 height=1.60800 rise=0.18000 fall=0.16000 air=0.34000 start=3.36000 apex=3.54000 land=3.70000
+PASS candidate-ordinary-40 original-reference height envelope
+PASS candidate-ordinary-40 original-reference ascent envelope
+PASS candidate-ordinary-40 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-ordinary-40
+CASE BEGIN candidate-ordinary-600 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate-ordinary-600 flight source isolated
+OBS candidate-ordinary-600 origin=OrdinaryJump
+OBS candidate-ordinary-600 holdMs=600 height=3.99200 rise=0.33907 fall=0.33812 air=0.67719 inputToAir=0.04261 fixedDt=0.02000 fps=110.63 maxFrameMs=24.75
+PASS candidate-ordinary-600 full fixed-step flight captured
+PHYS candidate-ordinary-600 height=3.99200 rise=0.38000 fall=0.32000 air=0.70000 start=3.52000 apex=3.90000 land=4.22000
+PASS candidate-ordinary-600 original-reference height envelope
+PASS candidate-ordinary-600 original-reference ascent envelope
+PASS candidate-ordinary-600 original-reference descent envelope
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-ordinary-600
+CASE BEGIN candidate-flag scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT candidate queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS candidate single wind/sound and expected flag count
+CURVE candidate height=3.19093 rise=0.46000 fallToLanding=0.48000 minVy=-13.07559 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-flag
+CASE BEGIN wind-30--1-False scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS unassisted return misses own field consistently with old-source estimate
+CURVE wind-30--1-False rise=1.88000 time=0.22000 contact=False wind=0.000 fixedDt=0.02000 actualFPS=29.98
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-30--1-False
+CASE BEGIN wind-30--1-True scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS support landing then enters own weak wind
+CURVE wind-30--1-True rise=1.88000 time=0.22000 contact=True wind=-5.000 fixedDt=0.02000 actualFPS=16.35
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-30--1-True
+CASE BEGIN wind-30-1-False scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS unassisted return misses own field consistently with old-source estimate
+CURVE wind-30-1-False rise=1.88000 time=0.22000 contact=False wind=0.000 fixedDt=0.02000 actualFPS=29.97
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-30-1-False
+CASE BEGIN wind-30-1-True scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS preparation brakes inherited horizontal velocity without instant zero
+PASS single automatic wave and sound
+PASS automatic rebound holds before TempFree
+PASS automatic rebound restored ascent acceleration120
+PASS wave low-speed acceleration60 without jump held
+PASS whole automatic rebound old-source rise envelope
+PASS support landing then enters own weak wind
+CURVE wind-30-1-True rise=1.88000 time=0.22000 contact=True wind=5.000 fixedDt=0.02000 actualFPS=29.97
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind-30-1-True
+CASE BEGIN route scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT first stair cross releaseAtX=-8.37000 boundary=-8.50000 physicsTime=4.86000
+PASS candidate original stair 1
+INPUT second stair cross releaseAtX=-4.39401 boundary=-4.50000 physicsTime=5.58000
+PASS candidate original stair 2
+PASS candidate gap flag supported
+INPUT route flag queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS candidate original flag gap
+PASS candidate original wall top
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS route
+CASE BEGIN ceiling--1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wave--1 correct action leaf
+PASS wave--1 action cancels ordinary policy
+OBS wave--1 measuredFPS=115.26 maxFrameMs=19.86 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=0
+PASS wave--1 no ceiling or recoil-wall penetration
+PASS wave--1 one wind/sound and qualified flag jump
+PASS wave--1 no action or ordinary policy residue
+PASS wave--1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS ceiling--1
+CASE BEGIN ceiling-1 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wave-1 correct action leaf
+PASS wave-1 action cancels ordinary policy
+OBS wave-1 measuredFPS=113.75 maxFrameMs=22.04 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=0
+PASS wave-1 no ceiling or recoil-wall penetration
+PASS wave-1 one wind/sound and qualified flag jump
+PASS wave-1 no action or ordinary policy residue
+PASS wave-1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS ceiling-1
+CASE BEGIN tail-ground scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-ground-120 explicit source and owner
+PASS lifecycle-ground-120 flight survives action end
+PASS lifecycle-ground-120 flight snapshot rejected after action
+PASS lifecycle-ground-120 module
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 terminal speed bounded
+PASS lifecycle-ground-120 held-slow policy isolation
+OBS lifecycle-ground-120 slow60=False fast120=True actualFPS=117.82 fixedDt=0.02000
+PASS lifecycle-ground-120 landing clears policy
+PASS lifecycle-ground-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-ground
+CASE BEGIN tail-held scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-held-120 explicit source and owner
+PASS lifecycle-held-120 flight survives action end
+PASS lifecycle-held-120 flight snapshot rejected after action
+PASS lifecycle-held-120 module
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS lifecycle-held-120 terminal speed bounded
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL tail-held
+System.InvalidOperationException: lifecycle-held-120 held-slow policy isolation
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FlightLifecycle (System.String mode) [0x011d4] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightLifecycleAcceptance.cs:164 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.FlightLifecycle (System.String mode) [0x0166e] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlightLifecycleAcceptance.cs:181 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass83_0.<VerifyWaveTrajectory>g__Case|0 (System.String name, System.String scheme, System.Func`1[TResult] run) [0x000b2] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:75 
+CASE BEGIN tail-replace scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-replace-120 explicit source and owner
+PASS lifecycle-replace-120 flight survives action end
+PASS lifecycle-replace-120 flight snapshot rejected after action
+PASS lifecycle-replace-120 module
+PASS lifecycle-replace-120 stale lease cannot clear replacement
+PASS lifecycle-replace-120 landing clears policy
+PASS lifecycle-replace-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-replace
+CASE BEGIN tail-owner scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-owner-120 explicit source and owner
+PASS lifecycle-owner-120 flight survives action end
+PASS lifecycle-owner-120 flight snapshot rejected after action
+PASS lifecycle-owner-120 module
+PASS lifecycle-owner-120 old owner inactive
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-owner
+CASE BEGIN tail-death scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-death-120 explicit source and owner
+PASS lifecycle-death-120 flight survives action end
+PASS lifecycle-death-120 flight snapshot rejected after action
+PASS lifecycle-death-120 module
+PASS lifecycle-death-120 death clears flight
+PASS lifecycle-death-120 in-place recovery only
+PASS lifecycle-death-120 old lease isolated from recovered owner
+PASS lifecycle-death-120 landing clears policy
+PASS lifecycle-death-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-death
+CASE BEGIN tail-exit scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-exit-120 explicit source and owner
+PASS lifecycle-exit-120 flight survives action end
+PASS lifecycle-exit-120 flight snapshot rejected after action
+PASS lifecycle-exit-120 module
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS lifecycle-exit-120 transition releases flight
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-exit-120 previous session lease cannot release new session flight
+PASS lifecycle-exit-120 landing clears policy
+PASS lifecycle-exit-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-exit
+CASE BEGIN tail-launch scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-launch-120 explicit source and owner
+PASS lifecycle-launch-120 flight survives action end
+PASS lifecycle-launch-120 flight snapshot rejected after action
+PASS lifecycle-launch-120 module
+PASS lifecycle-launch-120 public launch accepted
+PASS lifecycle-launch-120 unconfigured launch does not inherit descent
+PASS lifecycle-launch-120 landing clears policy
+PASS lifecycle-launch-120 stable snapshot restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS tail-launch
+CASE BEGIN interrupt-False scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL interrupt-False
+System.InvalidOperationException: owned wave snapshot rejected
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.RejectCapture (Game.Player.PlayerController player, System.String expected, System.String label) [0x00018] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagBoundaryAcceptance.cs:21 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.WavePreparationInterrupt (System.Boolean death) [0x00209] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:184 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.WavePreparationInterrupt (System.Boolean death) [0x00435] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:191 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass83_0.<VerifyWaveTrajectory>g__Case|0 (System.String name, System.String scheme, System.Func`1[TResult] run) [0x000b2] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:75 
+CASE BEGIN interrupt-True scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL interrupt-True
+System.InvalidOperationException: owned wave snapshot rejected
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.RejectCapture (Game.Player.PlayerController player, System.String expected, System.String label) [0x00018] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagBoundaryAcceptance.cs:21 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.WavePreparationInterrupt (System.Boolean death) [0x00209] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:184 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.WavePreparationInterrupt (System.Boolean death) [0x00435] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:191 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass83_0.<VerifyWaveTrajectory>g__Case|0 (System.String name, System.String scheme, System.Func`1[TResult] run) [0x000b2] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardWaveTrajectoryAcceptance.cs:75 

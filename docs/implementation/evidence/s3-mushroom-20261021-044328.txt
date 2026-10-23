@@ -1,0 +1,37 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-real-; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-real-countdown
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS collapse disables actual solid
+PASS source delay or immediate early leave
+PASS recovery keeps source minimum two seconds
+PASS original three tiles emit one audible break event
+PASS original solid position and dimensions retained
+OBS collapse earlyLeave=False collapseSeconds=0.6799998 recoverySeconds=2.05999927012472 fixedDt=0.01999999; public motor diagnostic placement, real player probes, no private Advance calls
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-real-countdown
+CASE BEGIN collapse-real-early-leave
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS collapse disables actual solid
+PASS source delay or immediate early leave
+PASS recovery keeps source minimum two seconds
+PASS original three tiles emit one audible break event
+PASS original solid position and dimensions retained
+OBS collapse earlyLeave=True collapseSeconds=0.03999998 recoverySeconds=2.03999927721089 fixedDt=0.01999999; public motor diagnostic placement, real player probes, no private Advance calls
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-real-early-leave
+RESULT selected passed=2 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

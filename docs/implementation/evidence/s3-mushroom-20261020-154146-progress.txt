@@ -1,0 +1,23 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:dandelion-room-wind-pass; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN dandelion-room-wind-pass
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original wind probe creates neither support nor wall
+PASS original wind probe creates neither support nor wall
+PASS original wind probe creates neither support nor wall
+PASS original wind probe creates neither support nor wall
+PASS original wind probe creates neither support nor wall
+PASS original wind probe creates neither support nor wall
+PASS original wind probe creates neither support nor wall
+PASS original wind probe creates neither support nor wall
+PASS original wind probe creates neither support nor wall
+PASS original wind probe creates neither support nor wall
+PASS crossed old probe volume without launch or obstacle
+OBS original probe passage targetFPS=120 actualFPS=101.206 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-room-wind-pass

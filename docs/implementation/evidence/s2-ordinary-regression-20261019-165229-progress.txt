@@ -1,0 +1,211 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=corner-30--1-1,edge-120-2,edge-240-2,route-30,base-visual,timing; fixedStep=0.01999999
+CASE BEGIN corner-30--1-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS corner-30--1-1 correct action leaf
+PASS corner-30--1-1 action cancels ordinary policy
+INPUT corner-30--1-1 queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+OBS corner-30--1-1 measuredFPS=29.96 maxFrameMs=41.28 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=1
+PASS corner-30--1-1 no ceiling or recoil-wall penetration
+PASS corner-30--1-1 one wind/sound and qualified flag jump
+PASS corner-30--1-1 no action or ordinary policy residue
+PASS corner-30--1-1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS corner-30--1-1
+CASE BEGIN edge-120-2
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-120-2
+OBS edge-120-2 startX=0.27999 pressX=0.87999 elapsed=0.1800 grounded=False frameMs=9.085
+PASS offground negative occurs inside flag jump window edge-120-2
+PASS edge jump obeys live ground qualification edge-120-2
+PASS edge emits one wind and one sound edge-120-2
+PASS edge wave faces left and recoils toward right edge edge-120-2
+PASS edge action releases owner edge-120-2
+OBS edge-120-2 recovery position=(3.99, 4.04, 0.00) rightWall=True direction=-1
+PASS edge restores movement away from obstruction edge-120-2
+PASS edge flag does not acquire ordinary jump policy edge-120-2
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS edge-120-2
+CASE BEGIN edge-240-2
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS edge starts as ground wave edge-240-2
+OBS edge-240-2 startX=0.27999 pressX=0.87999 elapsed=0.1800 grounded=False frameMs=7.408
+PASS offground negative occurs inside flag jump window edge-240-2
+PASS edge jump obeys live ground qualification edge-240-2
+PASS edge emits one wind and one sound edge-240-2
+PASS edge wave faces left and recoils toward right edge edge-240-2
+PASS edge action releases owner edge-240-2
+OBS edge-240-2 recovery position=(3.99, 4.04, 0.00) rightWall=True direction=-1
+PASS edge restores movement away from obstruction edge-240-2
+PASS edge flag does not acquire ordinary jump policy edge-240-2
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS edge-240-2
+CASE BEGIN route-30
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate original stair 1
+PASS candidate original stair 2
+PASS candidate gap flag supported
+INPUT route flag queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS candidate original flag gap
+PASS candidate original wall top
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS route-30
+CASE BEGIN base-visual--1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+VISUAL direction=-1 idle/idle-wind 1_07 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 idle/idle-wind 1_08 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 accelerate/run-5_00 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 move/run-5_00 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 decelerate/run-5_00 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 decelerate/run-5_01 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 idle/idle-wind 1_00 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 idle/idle-wind 1_01 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 jump/jump6_00 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 jump/jump6_01 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 jump/jump6_02 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 jump/jump6_03 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 fall/jump6_04 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 fall/jump6_05 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 fall/jump6_06 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 fall/jump6_07 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 idle/idle-wind 1_00 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 idle/idle-wind 1_01 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 idle/idle-wind 1_02 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=-1 idle/idle-wind 1_03 anchor=(-0.40, 0.43, 0.00)
+PASS new ordinary jump rise/fall/idle rendered direction=-1
+PASS base sprite mapping/facing/root/anchor valid samples=174 direction=-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS base-visual--1
+CASE BEGIN base-visual-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+VISUAL direction=1 idle/idle-wind 1_07 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 idle/idle-wind 1_08 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 accelerate/run-5_00 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 move/run-5_00 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 move/run-5_01 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 decelerate/run-5_00 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 decelerate/run-5_01 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 idle/idle-wind 1_00 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 idle/idle-wind 1_01 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 jump/jump6_00 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 jump/jump6_01 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 fall/jump6_04 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 fall/jump6_05 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 fall/jump6_06 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 idle/idle-wind 1_00 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 idle/idle-wind 1_01 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 idle/idle-wind 1_02 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 idle/idle-wind 1_03 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 idle/idle-wind 1_04 anchor=(-0.40, 0.43, 0.00)
+VISUAL direction=1 idle/idle-wind 1_05 anchor=(-0.40, 0.43, 0.00)
+PASS new ordinary jump rise/fall/idle rendered direction=1
+PASS base sprite mapping/facing/root/anchor valid samples=178 direction=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS base-visual-1
+CASE BEGIN timing-30--1-0
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS timing-30--1-0 correct action leaf
+PASS timing-30--1-0 action cancels ordinary policy
+INPUT timing-30--1-0 queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+OBS timing-30--1-0 measuredFPS=29.98 maxFrameMs=43.59 topMargin=0.02673 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=1
+PASS timing-30--1-0 no ceiling or recoil-wall penetration
+PASS timing-30--1-0 one wind/sound and qualified flag jump
+PASS timing-30--1-0 no action or ordinary policy residue
+PASS timing-30--1-0 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS timing-30--1-0
+CASE BEGIN timing-30--1-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS timing-30--1-1 correct action leaf
+PASS timing-30--1-1 action cancels ordinary policy
+INPUT timing-30--1-1 queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+OBS timing-30--1-1 measuredFPS=29.85 maxFrameMs=38.43 topMargin=0.02673 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=1
+PASS timing-30--1-1 no ceiling or recoil-wall penetration
+PASS timing-30--1-1 one wind/sound and qualified flag jump
+PASS timing-30--1-1 no action or ordinary policy residue
+PASS timing-30--1-1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS timing-30--1-1
+CASE BEGIN timing-30--1-2
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS timing-30--1-2 correct action leaf
+PASS timing-30--1-2 action cancels ordinary policy
+INPUT timing-30--1-2 queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+OBS timing-30--1-2 measuredFPS=28.36 maxFrameMs=115.22 topMargin=0.02673 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=1
+PASS timing-30--1-2 no ceiling or recoil-wall penetration
+PASS timing-30--1-2 one wind/sound and qualified flag jump
+PASS timing-30--1-2 no action or ordinary policy residue
+PASS timing-30--1-2 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS timing-30--1-2
+CASE BEGIN timing-30-1-0
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS timing-30-1-0 correct action leaf
+PASS timing-30-1-0 action cancels ordinary policy
+INPUT timing-30-1-0 queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+OBS timing-30-1-0 measuredFPS=29.78 maxFrameMs=46.02 topMargin=0.02673 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=1
+PASS timing-30-1-0 no ceiling or recoil-wall penetration
+PASS timing-30-1-0 one wind/sound and qualified flag jump
+PASS timing-30-1-0 no action or ordinary policy residue
+PASS timing-30-1-0 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS timing-30-1-0
+CASE BEGIN timing-30-1-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS timing-30-1-1 correct action leaf
+PASS timing-30-1-1 action cancels ordinary policy
+INPUT timing-30-1-1 queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+OBS timing-30-1-1 measuredFPS=30.00 maxFrameMs=42.47 topMargin=0.01496 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=1
+PASS timing-30-1-1 no ceiling or recoil-wall penetration
+PASS timing-30-1-1 one wind/sound and qualified flag jump
+PASS timing-30-1-1 no action or ordinary policy residue
+PASS timing-30-1-1 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS timing-30-1-1
+CASE BEGIN timing-30-1-2
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS timing-30-1-2 correct action leaf
+PASS timing-30-1-2 action cancels ordinary policy
+INPUT timing-30-1-2 queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+OBS timing-30-1-2 measuredFPS=30.03 maxFrameMs=42.08 topMargin=0.02673 penetration=0.00000 origin=Natural state=idle winds=1 sounds=1 flagJumps=1
+PASS timing-30-1-2 no ceiling or recoil-wall penetration
+PASS timing-30-1-2 one wind/sound and qualified flag jump
+PASS timing-30-1-2 no action or ordinary policy residue
+PASS timing-30-1-2 movement restored
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS timing-30-1-2

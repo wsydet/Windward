@@ -1,0 +1,45 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=s3-contract:P02--1-baseline,P03; fixedStep=0.01999999
+DIAGNOSTIC approved scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; fixedDt=0.01999999
+No production integration. REPRODUCED means a missing contract, not acceptance.
+PROBE BEGIN P02--1-baseline
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS P02--1-baseline initialX=-10.000 orientedMinX=-2.000 yRange=[-10.000,11.600] activeSteps=0 reverseRawSteps=10 zeroAdapterSteps=0
+PASS P02--1-baseline reverse input observed
+PASS P02--1-baseline horizontal reversal works but Y is not sustained
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PROBE EXECUTED P02--1-baseline
+PROBE BEGIN P03--1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS P03--1 remains consumed in free air
+PASS P03--1 inactive does not refresh or notify
+PASS P03--1 airborne launch accepted
+PASS P03--1 accepted notification but qualification still consumed
+PASS P03--1 busy does not refresh or notify
+PASS P03--1 no landing between first jump and launch
+PASS P03--1 post-launch branch is outward15
+REPRODUCED P03 side=-1: accepted=1, interveningGround=False, nextWallJump=(15.000,14.000), expected first-toward vertical X0.
+PASS P03--1 landing restores qualification control
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PROBE EXECUTED P03--1
+PROBE BEGIN P03-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS P03-1 remains consumed in free air
+PASS P03-1 inactive does not refresh or notify
+PASS P03-1 airborne launch accepted
+PASS P03-1 accepted notification but qualification still consumed
+PASS P03-1 busy does not refresh or notify
+PASS P03-1 no landing between first jump and launch
+PASS P03-1 post-launch branch is outward15
+REPRODUCED P03 side=1: accepted=1, interveningGround=False, nextWallJump=(-15.000,14.000), expected first-toward vertical X0.
+PASS P03-1 landing restores qualification control
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PROBE EXECUTED P03-1

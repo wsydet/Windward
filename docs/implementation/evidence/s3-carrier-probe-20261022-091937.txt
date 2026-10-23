@@ -1,0 +1,41 @@
+DIAGNOSTIC COMPLETE; inspect carrier gaps; no S3 signoff
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-falling-highwave; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending
+CASE BEGIN product-falling-highwave
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+FALLING original checkpoint Transform193,167; no S4 restore; independent approach only
+PASS actual carrier stable support 0
+PASS actual carrier stable support 1
+PASS actual carrier stable support 2
+PASS actual carrier stable support 3
+PASS actual carrier stable support 4
+PASS actual carrier stable support 5
+PASS actual carrier stable support 6
+PASS actual carrier stable support 7
+PASS Falling actual wave and actual boarding
+FALLING approach PASS (180.89, 159.05, 0.00); not whole-room exit
+FALLING onward flower=forest/916617620/dandelion-5119023265160500952 p=(185.77, 159.38, 0.00)
+FLOWER scan press height=157 p=(183.51, 156.73, 0.00) v=(10.00, -20.00)
+LEDGE high wave p=(198.98, 166.27, 0.00) feet=165.3928 v=(10.00, 14.00)
+PASS Falling checkpoint terrain stable 0
+PASS Falling checkpoint terrain stable 1
+PASS Falling checkpoint terrain stable 2
+PASS Falling checkpoint terrain stable 3
+PASS Falling checkpoint terrain stable 4
+PASS Falling checkpoint terrain stable 5
+PASS Falling checkpoint terrain stable 6
+PASS Falling checkpoint terrain stable 7
+PASS Falling actual flower after rider
+FALLING onward original checkpoint terrain reached (192.44, 166.64, 0.00); physical exit remains separate
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-falling-highwave
+PERF product-falling-highwave target=120 actualFPS=65.005 fixedDelta=0.01999999 input=synthetic-keyboard
+RESULT product passed=1 failed=0
+PASS selected product carrier cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

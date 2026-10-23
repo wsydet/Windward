@@ -1,0 +1,11 @@
+2026-10-20 — Static extraction tool first run, not a Unity failure.
+Command: python -X utf8 Tools/Build-WindwardPlatformAnimationEvidence.py
+Exit: 1, no catalog output written by that run.
+Traceback:
+  File "Tools/Build-WindwardPlatformAnimationEvidence.py", line 165, in <module>
+    for curve in curves
+TypeError: 'int' object is not iterable
+
+Cause: suffix-only curve field selection also selected the integer flag
+m_HasMotionFloatCurves. Fix: only list-valued *Curves fields are enumerated;
+preserve the flag separately. No source assets or Unity state were changed.

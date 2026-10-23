@@ -1,0 +1,63 @@
+FAILED System.InvalidOperationException: all selected candidate regression cases pass
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x00ae4] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:106 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x0026f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:130 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=manual-observer; fixedStep=0.01999999
+CASE BEGIN manual-observer
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS short recorder captures press and release in gameplay input buffer
+PASS short recorder excludes editor input buffer
+PASS short full descent and landing recorded
+DIAGNOSTIC short rows=5 samples=23 fallingGravityScales=12.23242 minVy=-16.39999; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS long recorder captures press and release in gameplay input buffer
+PASS long recorder excludes editor input buffer
+PASS long full descent and landing recorded
+DIAGNOSTIC long rows=5 samples=41 fallingGravityScales=6.11621,12.23242,10.19377,0.00000 minVy=-20.00000; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS air-wave recorder captures press and release in gameplay input buffer
+PASS air-wave recorder excludes editor input buffer
+PASS air-wave recorder captures J
+PASS air-wave one accepted wind/sound with correct flag jump count
+PASS air-wave full descent and landing recorded
+DIAGNOSTIC air-wave rows=11 samples=83 fallingGravityScales=3.00000 minVy=-17.78440; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT observer flag jump queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS flag-jump recorder captures press and release in gameplay input buffer
+PASS flag-jump recorder excludes editor input buffer
+PASS flag-jump recorder captures J
+PASS flag-jump one accepted wind/sound with correct flag jump count
+PASS flag-jump full descent and landing recorded
+DIAGNOSTIC flag-jump rows=7 samples=60 fallingGravityScales=3.00000 minVy=-13.07559; restoration feel NOT signed off
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL manual-observer
+System.TimeoutException: audit wall launch
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyManualObserverAudit () [0x003f8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardManualObserverAudit.cs:36 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyManualObserverAudit () [0x00f59] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardManualObserverAudit.cs:84 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@53bd7552e43f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass51_0.<VerifyOrdinaryRegression>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b7] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:45 
+PASS regression keeps fixed timestep
+OBS caseSummary passed=0 failed=1

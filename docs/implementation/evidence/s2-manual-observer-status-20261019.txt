@@ -1,0 +1,22 @@
+2026-10-19 S2 人工观察器状态核对（只读，无重启/输入注入/截图）
+目标：Windward@14c64878d656e2e5
+Application.dataPath=C:/Users/wuyu/My/Windward/Assets
+EditorApplication.isPlaying=False; Time.frameCount=77; Time.timeScale=1
+XboxStatus=FAILED System.TimeoutException: Xbox Main readiness
+堆栈：WindwardFlagAcceptance.Wait:50 -> WindwardFlagAcceptance.StartXbox:54
+说明：XboxStatus/StartXbox 为键盘与手柄共用命名，本次不表示执行手柄测试。
+Console error 查询返回 0 条；异常被人工入口捕获保存在状态属性，故 Console 0 不代表入口成功。
+最新键盘 TSV 仍为 s2-keyboard-manual-20261019-002207.tsv，只有 idle 初始行；未找到本次人工运行的新记录。
+用户报告已在白盒 Play 且 A/D 可移动，与此次连接状态不一致；原因未确定，不推断用户操作错误。
+观察器未确认就绪，不计人工通过。S2 未签收，手柄暂缓。
+
+本轮继续排查（2026-10-19，保留现场）：
+- 系统进程核对：唯一 Windward 主进程 PID 303596；窗口标题含 风径、C:/Users/wuyu/My/Windward。MCP 执行端 PID 与之相同。
+- 新 nonce 和 UTC 查询正常返回；无证据表明 execute_code 重放旧结果。
+- 直接读取：isPlaying=False，Application.isPlaying=False，无切换，无暂停，frame=81；只加载 FrameworkScene，没有 PlayerController；开发环境报告播放已停止、配置和存储服务已释放。
+- 在 EditorApplication.update 上进行了 12 秒只读探测并自动解除回调：12 次采样均为同一 PID、False、frame=81、players=0。见 s2-observer-live-diagnostic.tsv。
+- 人工观察器历史失败只说明未成功绑定。Wait 同时在超时和已退出 Play 时抛 TimeoutException，现有错误标签不能区分二者；不能据此断言实际等待超过30秒。
+- 日志尾部包含状态机 Stopped 及 WebSocket 异常调用栈，缺少可对应用户操作的时间线，不能推断它们造成当前不一致。
+- 直接 ReadAllLines 读日志发生共享冲突，改为只读 FileShare.ReadWrite 后成功；不是游戏逻辑故障。
+- 未切换 Play、未加载场景、未编译/Refresh、未注入输入、未调用截图；没有修改运行代码、模板或 Mountain。
+结论：MCP 进程与系统 Windward 进程一致，实时编辑器回调也报告无运行玩家；与用户观察的 Play/可移动仍冲突，根因未确定。不能附着一个不存在于当前连接的玩家或将观察器标为就绪。保留现场，下一步需要窗口可见状态证据，避免再次要求退出重进。S2 未签收。

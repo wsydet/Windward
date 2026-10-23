@@ -1,0 +1,86 @@
+PASSED 61 presentation assertions; listening and Xbox pending
+PASS clip frames/nonloop/no gameplay events ground facing=1
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+OBS ground facing=1 elapsed=0.0000 sprite=flag_00
+OBS ground facing=1 elapsed=0.0200 sprite=flag_01
+OBS ground facing=1 elapsed=0.0800 sprite=flag_02
+OBS ground facing=1 elapsed=0.1400 sprite=flag_03
+PASS owned nonzero-volume 2D one-shot source ground facing=1
+OBS ground facing=1 elapsed=0.2000 sprite=flag_04
+OBS ground facing=1 elapsed=0.2800 sprite=flag_05
+OBS ground facing=1 elapsed=0.3600 sprite=flag_06
+OBS ground facing=1 elapsed=0.4600 sprite=jump6_00
+PASS normal completion and actual audio playback ground facing=1
+PASS all rendered animation frames ground facing=1 observed=flag_00,flag_01,flag_02,flag_03,flag_04,flag_05,flag_06,jump6_00
+PASS natural audio source released ground facing=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events ground facing=-1
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+OBS ground facing=-1 elapsed=0.0000 sprite=flag_00
+OBS ground facing=-1 elapsed=0.0200 sprite=flag_01
+OBS ground facing=-1 elapsed=0.1000 sprite=flag_02
+OBS ground facing=-1 elapsed=0.1400 sprite=flag_03
+PASS owned nonzero-volume 2D one-shot source ground facing=-1
+OBS ground facing=-1 elapsed=0.2000 sprite=flag_04
+OBS ground facing=-1 elapsed=0.2800 sprite=flag_05
+OBS ground facing=-1 elapsed=0.3800 sprite=flag_06
+OBS ground facing=-1 elapsed=0.4600 sprite=jump6_04
+PASS normal completion and actual audio playback ground facing=-1
+PASS all rendered animation frames ground facing=-1 observed=flag_00,flag_01,flag_02,flag_03,flag_04,flag_05,flag_06,jump6_04
+PASS natural audio source released ground facing=-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events air facing=1
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+OBS air facing=1 elapsed=0.0000 sprite=flag-sky_00
+OBS air facing=1 elapsed=0.1400 sprite=flag-sky_01
+PASS owned nonzero-volume 2D one-shot source air facing=1
+OBS air facing=1 elapsed=0.2800 sprite=flag-sky_02
+OBS air facing=1 elapsed=0.4600 sprite=jump6_00
+PASS normal completion and actual audio playback air facing=1
+PASS all rendered animation frames air facing=1 observed=flag-sky_00,flag-sky_01,flag-sky_02,jump6_00
+PASS natural audio source released air facing=1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS clip frames/nonloop/no gameplay events air facing=-1
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+OBS air facing=-1 elapsed=0.0000 sprite=flag-sky_00
+OBS air facing=-1 elapsed=0.1400 sprite=flag-sky_01
+PASS owned nonzero-volume 2D one-shot source air facing=-1
+OBS air facing=-1 elapsed=0.2800 sprite=flag-sky_02
+OBS air facing=-1 elapsed=0.4600 sprite=jump6_00
+PASS normal completion and actual audio playback air facing=-1
+PASS all rendered animation frames air facing=-1 observed=flag-sky_00,flag-sky_01,flag-sky_02,jump6_00
+PASS natural audio source released air facing=-1
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS camera original-reference size 11.25
+PASS camera centered follow offset
+PASS camera follows current player owner
+PASS pause module available
+PASS pause freezes owned audio sample
+PASS pause freezes sprite and action time
+PASS audio resumes after pause
+PASS death interrupts animation action and owned sound
+PASS death does not stop unrelated audio source
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor

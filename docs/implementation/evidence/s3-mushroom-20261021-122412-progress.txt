@@ -1,0 +1,24 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:bounce-relay-exit; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN bounce-relay-exit
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+RELAY clear original step and land before central flower pos=(189.98, 75.64, 0.00)
+RELAY walk under central flower and brake pos=(192.00, 75.64, 0.00)
+RELAY flower=forest/1202079908/dandelion-5119023265160500952 pos=(192.00, 75.92, 0.00) request=(0.00, 15.00)
+RELAY central original flower pos=(192.00, 76.22, 0.00)
+RELAY central vertical apex toward original column pos=(193.66, 79.74, 0.00)
+RELAY targetFPS=120 actualFPS=102.307 fixedDt=0.01999999; synthetic keyboard; no motor placement; geometric exit only
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL bounce-relay-exit
+System.TimeoutException: middle original column pos=(196.49, 75.64, 0.00) state=accelerate
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass8_0.<BounceRelayExit>g__Move|5 (System.Single x, System.Boolean jump, System.Func`1[TResult] finish, System.String label) [0x001da] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardBounceExit.cs:63 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.BounceRelayExit () [0x0058e] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardBounceExit.cs:74 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.BounceRelayExit () [0x00d41] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardBounceExit.cs:88 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass206_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 

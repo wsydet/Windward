@@ -1,0 +1,35 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-serial-exit; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-serial-exit
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS diagnostic entry on original upper static ledge
+OBS continuous route walk into upper platform shaft pos=(237.52, 161.64, 0.00)
+OBS continuous route stand on second source platform pos=(236.88, 159.64, 0.00)
+OBS continuous route upper platform collapses under player pos=(236.88, 159.63, 0.00)
+OBS continuous route descend toward first source platform pos=(232.25, 150.47, 0.00)
+OBS continuous route real standing on source collapse platform pos=(231.52, 145.64, 0.00)
+OBS continuous route jump leaves countdown platform pos=(231.64, 146.20, 0.00)
+OBS continuous route return jump contacts original ledge wall pos=(237.49, 146.25, 0.00)
+OBS continuous route wall jump climbs original ledge pos=(237.49, 146.13, 0.00)
+OBS continuous route right jump reaches original ledge pos=(238.51, 148.66, 0.00)
+OBS continuous route return landing on original terrain pos=(238.51, 147.64, 0.00)
+PASS returned to original ledge height
+OBS continuous route platform recovers after route pos=(238.51, 147.64, 0.00)
+OBS continuous route cross original lower right opening into adjacent room pos=(245.19, 147.64, 0.00)
+OBS continuous route grounded beyond Crossroad boundary on adjacent original terrain pos=(245.19, 147.64, 0.00)
+PASS original exit geometry crossed without falling out of isolated map
+OBS keyboard-only continuous segment; diagnostic entry only; no motor placement; targetFPS=120 actualFPS=108.166 fixedDt=0.0200000; not full room exit
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-serial-exit
+RESULT selected passed=1 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

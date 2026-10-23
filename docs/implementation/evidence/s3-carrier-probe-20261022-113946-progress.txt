@@ -1,0 +1,31 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-move-cloud-route; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending
+CASE BEGIN product-move-cloud-route
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+MOVE CLOUD original checkpoint -15,-5; no post-entry placement; original geometry, frozen scheme
+PASS Move cloud initial stable 0
+PASS Move cloud initial stable 1
+PASS Move cloud initial stable 2
+PASS Move cloud initial stable 3
+PASS Move cloud initial stable 4
+PASS Move cloud initial stable 5
+PASS Move cloud initial stable 6
+PASS Move cloud initial stable 7
+INPUT Move with Cloud actual flag jump queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+MOVE CLOUD actual driven rider (4.90, -5.33, 0.00) cloud=(5.57, -6.72, 0.00)
+PASS Move cloud stable right 0
+PASS Move cloud stable right 1
+PASS Move cloud stable right 2
+PASS Move cloud stable right 3
+PASS Move cloud stable right 4
+PASS Move cloud stable right 5
+PASS Move cloud stable right 6
+PASS Move cloud stable right 7
+PASS Move cloud actual own wind motion
+MOVE CLOUD right original terrain PASS (13.21, 0.64, 0.00); exit remains separate
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-move-cloud-route
+PERF product-move-cloud-route target=120 actualFPS=70.993 fixedDelta=0.01999999 input=synthetic-keyboard

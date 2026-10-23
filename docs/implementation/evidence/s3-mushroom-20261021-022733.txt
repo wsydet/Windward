@@ -1,0 +1,25 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:dandelion-visual-real-reentry; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN dandelion-visual-real-reentry
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wind suppresses dandelion
+PASS other wind remains after first expiry
+PASS last wind gone but occupied delays restore
+PASS occupied original visual stays hidden after wind expiry
+PASS single reentry launch
+PASS real collider reentry presents exactly once
+OBS dandelion gate sourceSize=True; original launch/probe 1.5x1.5 offsets0; wind probe query-only trigger, not source collision layer reproduction
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-visual-real-reentry
+RESULT selected passed=1 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

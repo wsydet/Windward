@@ -1,0 +1,510 @@
+FAILED System.InvalidOperationException: selected consumption cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3Consumption (System.String filter) [0x00782] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3ConsumptionAcceptance.cs:61 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@6f7118b6060f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x00126] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:61 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@6f7118b6060f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x0026f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:130 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=s3-consume:axis--1--1-15,axis-1--1-15,wind--1-1,wind--1-3,stop,lifecycle; fixedStep=0.01999999
+CONSUMPTION Ember0.20.4/template0.9.0; frozen scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Independent request wiring only; not formal S3 mechanisms or stage signoff. Real InputSystem synthetic keyboard.
+CASE BEGIN axis--1--1-15
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS axis--1--1-15-wind0-stopFalse product request mapping
+PASS axis--1--1-15-wind0-stopFalse accepted
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.02
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse self Y held
+PASS axis--1--1-15-wind0-stopFalse jump suppressed
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.04
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse self Y held
+PASS axis--1--1-15-wind0-stopFalse jump suppressed
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.06
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse self Y held
+PASS axis--1--1-15-wind0-stopFalse jump suppressed
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.08
+PASS axis--1--1-15-wind0-stopFalse requested input reaches fixed driver
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse self Y held
+PASS axis--1--1-15-wind0-stopFalse jump suppressed
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.10
+PASS axis--1--1-15-wind0-stopFalse requested input reaches fixed driver
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse self Y held
+PASS axis--1--1-15-wind0-stopFalse jump suppressed
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.12
+PASS axis--1--1-15-wind0-stopFalse requested input reaches fixed driver
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse self Y held
+PASS axis--1--1-15-wind0-stopFalse jump suppressed
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.14
+PASS axis--1--1-15-wind0-stopFalse requested input reaches fixed driver
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse self Y held
+PASS axis--1--1-15-wind0-stopFalse jump suppressed
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.16
+PASS axis--1--1-15-wind0-stopFalse requested input reaches fixed driver
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse self Y held
+PASS axis--1--1-15-wind0-stopFalse jump suppressed
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.18
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse self Y held
+PASS axis--1--1-15-wind0-stopFalse jump suppressed
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.20
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.22
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.24
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.26
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.28
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.30
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.32
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse frozen horizontal command curve 0.34
+PASS axis--1--1-15-wind0-stopFalse wind composed once
+PASS axis--1--1-15-wind0-stopFalse sustained then expired
+PASS axis--1--1-15-wind0-stopFalse actually reversed
+PASS axis--1--1-15-wind0-stopFalse no unsolicited project action
+CURVE axis--1--1-15-wind0-stopFalse checkedSteps=9 duration=0.183333 fixedDt=0.020000 actualFPS=106.40 wind=0.00
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS axis--1--1-15
+CASE BEGIN wind--1-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS axis--1--1-20-wind1-stopFalse product request mapping
+PASS axis--1--1-20-wind1-stopFalse accepted
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.02
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse self Y held
+PASS axis--1--1-20-wind1-stopFalse jump suppressed
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.04
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse self Y held
+PASS axis--1--1-20-wind1-stopFalse jump suppressed
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.06
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse self Y held
+PASS axis--1--1-20-wind1-stopFalse jump suppressed
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.08
+PASS axis--1--1-20-wind1-stopFalse requested input reaches fixed driver
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse self Y held
+PASS axis--1--1-20-wind1-stopFalse jump suppressed
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.10
+PASS axis--1--1-20-wind1-stopFalse requested input reaches fixed driver
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse self Y held
+PASS axis--1--1-20-wind1-stopFalse jump suppressed
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.12
+PASS axis--1--1-20-wind1-stopFalse requested input reaches fixed driver
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse self Y held
+PASS axis--1--1-20-wind1-stopFalse jump suppressed
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.14
+PASS axis--1--1-20-wind1-stopFalse requested input reaches fixed driver
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse self Y held
+PASS axis--1--1-20-wind1-stopFalse jump suppressed
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.16
+PASS axis--1--1-20-wind1-stopFalse requested input reaches fixed driver
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse self Y held
+PASS axis--1--1-20-wind1-stopFalse jump suppressed
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.18
+PASS axis--1--1-20-wind1-stopFalse requested input reaches fixed driver
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse self Y held
+PASS axis--1--1-20-wind1-stopFalse jump suppressed
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.20
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse self Y held
+PASS axis--1--1-20-wind1-stopFalse jump suppressed
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.22
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.24
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.26
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.28
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.30
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.32
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse frozen horizontal command curve 0.34
+PASS axis--1--1-20-wind1-stopFalse wind composed once
+PASS axis--1--1-20-wind1-stopFalse sustained then expired
+PASS axis--1--1-20-wind1-stopFalse actually reversed
+PASS axis--1--1-20-wind1-stopFalse no unsolicited project action
+CURVE axis--1--1-20-wind1-stopFalse checkedSteps=10 duration=0.216667 fixedDt=0.020000 actualFPS=98.43 wind=-8.00
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind--1-1
+CASE BEGIN wind--1-3
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS axis--1--1-20-wind3-stopFalse product request mapping
+PASS axis--1--1-20-wind3-stopFalse accepted
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.02
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse self Y held
+PASS axis--1--1-20-wind3-stopFalse jump suppressed
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.04
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse self Y held
+PASS axis--1--1-20-wind3-stopFalse jump suppressed
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.06
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse self Y held
+PASS axis--1--1-20-wind3-stopFalse jump suppressed
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.08
+PASS axis--1--1-20-wind3-stopFalse requested input reaches fixed driver
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse self Y held
+PASS axis--1--1-20-wind3-stopFalse jump suppressed
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.10
+PASS axis--1--1-20-wind3-stopFalse requested input reaches fixed driver
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse self Y held
+PASS axis--1--1-20-wind3-stopFalse jump suppressed
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.12
+PASS axis--1--1-20-wind3-stopFalse requested input reaches fixed driver
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse self Y held
+PASS axis--1--1-20-wind3-stopFalse jump suppressed
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.14
+PASS axis--1--1-20-wind3-stopFalse requested input reaches fixed driver
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse self Y held
+PASS axis--1--1-20-wind3-stopFalse jump suppressed
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.16
+PASS axis--1--1-20-wind3-stopFalse requested input reaches fixed driver
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse self Y held
+PASS axis--1--1-20-wind3-stopFalse jump suppressed
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.18
+PASS axis--1--1-20-wind3-stopFalse requested input reaches fixed driver
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse self Y held
+PASS axis--1--1-20-wind3-stopFalse jump suppressed
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.20
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse self Y held
+PASS axis--1--1-20-wind3-stopFalse jump suppressed
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.22
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.24
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.26
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.28
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.30
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.32
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse frozen horizontal command curve 0.34
+PASS axis--1--1-20-wind3-stopFalse wind composed once
+PASS axis--1--1-20-wind3-stopFalse sustained then expired
+PASS axis--1--1-20-wind3-stopFalse actually reversed
+PASS axis--1--1-20-wind3-stopFalse no unsolicited project action
+CURVE axis--1--1-20-wind3-stopFalse checkedSteps=10 duration=0.216667 fixedDt=0.020000 actualFPS=110.24 wind=-8.00
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS wind--1-3
+CASE BEGIN stop--1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS axis--1--1-20-wind0-stopTrue product request mapping
+PASS axis--1--1-20-wind0-stopTrue accepted
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.02
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue self Y held
+PASS axis--1--1-20-wind0-stopTrue jump suppressed
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.04
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue self Y held
+PASS axis--1--1-20-wind0-stopTrue jump suppressed
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.06
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue self Y held
+PASS axis--1--1-20-wind0-stopTrue jump suppressed
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.08
+PASS axis--1--1-20-wind0-stopTrue requested input reaches fixed driver
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue self Y held
+PASS axis--1--1-20-wind0-stopTrue jump suppressed
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.10
+PASS axis--1--1-20-wind0-stopTrue requested input reaches fixed driver
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue self Y held
+PASS axis--1--1-20-wind0-stopTrue jump suppressed
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.12
+PASS axis--1--1-20-wind0-stopTrue requested input reaches fixed driver
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue self Y held
+PASS axis--1--1-20-wind0-stopTrue jump suppressed
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.14
+PASS axis--1--1-20-wind0-stopTrue requested input reaches fixed driver
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue self Y held
+PASS axis--1--1-20-wind0-stopTrue jump suppressed
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.16
+PASS axis--1--1-20-wind0-stopTrue requested input reaches fixed driver
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue self Y held
+PASS axis--1--1-20-wind0-stopTrue jump suppressed
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.18
+PASS axis--1--1-20-wind0-stopTrue requested input reaches fixed driver
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue self Y held
+PASS axis--1--1-20-wind0-stopTrue jump suppressed
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.20
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue self Y held
+PASS axis--1--1-20-wind0-stopTrue jump suppressed
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.22
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.24
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.26
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.28
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.30
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.32
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue frozen horizontal command curve 0.34
+PASS axis--1--1-20-wind0-stopTrue wind composed once
+PASS axis--1--1-20-wind0-stopTrue sustained then expired
+PASS axis--1--1-20-wind0-stopTrue actually reversed
+PASS axis--1--1-20-wind0-stopTrue StopVertical committed
+PASS axis--1--1-20-wind0-stopTrue no unsolicited project action
+CURVE axis--1--1-20-wind0-stopTrue checkedSteps=10 duration=0.216667 fixedDt=0.020000 actualFPS=115.24 wind=0.00
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS stop--1
+CASE BEGIN axis-1--1-15
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS axis-1--1-15-wind0-stopFalse product request mapping
+PASS axis-1--1-15-wind0-stopFalse accepted
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.02
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse self Y held
+PASS axis-1--1-15-wind0-stopFalse jump suppressed
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.04
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse self Y held
+PASS axis-1--1-15-wind0-stopFalse jump suppressed
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.06
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse self Y held
+PASS axis-1--1-15-wind0-stopFalse jump suppressed
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.08
+PASS axis-1--1-15-wind0-stopFalse requested input reaches fixed driver
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse self Y held
+PASS axis-1--1-15-wind0-stopFalse jump suppressed
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.10
+PASS axis-1--1-15-wind0-stopFalse requested input reaches fixed driver
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse self Y held
+PASS axis-1--1-15-wind0-stopFalse jump suppressed
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.12
+PASS axis-1--1-15-wind0-stopFalse requested input reaches fixed driver
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse self Y held
+PASS axis-1--1-15-wind0-stopFalse jump suppressed
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.14
+PASS axis-1--1-15-wind0-stopFalse requested input reaches fixed driver
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse self Y held
+PASS axis-1--1-15-wind0-stopFalse jump suppressed
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.16
+PASS axis-1--1-15-wind0-stopFalse requested input reaches fixed driver
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse self Y held
+PASS axis-1--1-15-wind0-stopFalse jump suppressed
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.18
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse self Y held
+PASS axis-1--1-15-wind0-stopFalse jump suppressed
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.20
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.22
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.24
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.26
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.28
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.30
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.32
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse frozen horizontal command curve 0.34
+PASS axis-1--1-15-wind0-stopFalse wind composed once
+PASS axis-1--1-15-wind0-stopFalse sustained then expired
+PASS axis-1--1-15-wind0-stopFalse actually reversed
+PASS axis-1--1-15-wind0-stopFalse no unsolicited project action
+CURVE axis-1--1-15-wind0-stopFalse checkedSteps=9 duration=0.183333 fixedDt=0.020000 actualFPS=97.48 wind=0.00
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS axis-1--1-15
+CASE BEGIN stop-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS axis-1--1-20-wind0-stopTrue product request mapping
+PASS axis-1--1-20-wind0-stopTrue accepted
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.02
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue self Y held
+PASS axis-1--1-20-wind0-stopTrue jump suppressed
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.04
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue self Y held
+PASS axis-1--1-20-wind0-stopTrue jump suppressed
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.06
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue self Y held
+PASS axis-1--1-20-wind0-stopTrue jump suppressed
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.08
+PASS axis-1--1-20-wind0-stopTrue requested input reaches fixed driver
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue self Y held
+PASS axis-1--1-20-wind0-stopTrue jump suppressed
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.10
+PASS axis-1--1-20-wind0-stopTrue requested input reaches fixed driver
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue self Y held
+PASS axis-1--1-20-wind0-stopTrue jump suppressed
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.12
+PASS axis-1--1-20-wind0-stopTrue requested input reaches fixed driver
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue self Y held
+PASS axis-1--1-20-wind0-stopTrue jump suppressed
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.14
+PASS axis-1--1-20-wind0-stopTrue requested input reaches fixed driver
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue self Y held
+PASS axis-1--1-20-wind0-stopTrue jump suppressed
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.16
+PASS axis-1--1-20-wind0-stopTrue requested input reaches fixed driver
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue self Y held
+PASS axis-1--1-20-wind0-stopTrue jump suppressed
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.18
+PASS axis-1--1-20-wind0-stopTrue requested input reaches fixed driver
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue self Y held
+PASS axis-1--1-20-wind0-stopTrue jump suppressed
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.20
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue self Y held
+PASS axis-1--1-20-wind0-stopTrue jump suppressed
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.22
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.24
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.26
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.28
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.30
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.32
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue frozen horizontal command curve 0.34
+PASS axis-1--1-20-wind0-stopTrue wind composed once
+PASS axis-1--1-20-wind0-stopTrue sustained then expired
+PASS axis-1--1-20-wind0-stopTrue actually reversed
+PASS axis-1--1-20-wind0-stopTrue StopVertical committed
+PASS axis-1--1-20-wind0-stopTrue no unsolicited project action
+CURVE axis-1--1-20-wind0-stopTrue checkedSteps=10 duration=0.216667 fixedDt=0.020000 actualFPS=113.41 wind=0.00
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS stop-1
+CASE BEGIN lifecycle-input-pause
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-input-pause player module
+PASS lifecycle-input-pause accepted
+PASS lifecycle-input-pause active grounded launch rejects snapshot before physics
+PASS lifecycle-input-pause pause freezes launch and position
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL lifecycle-input-pause
+System.TimeoutException: lifecycle-input-pause horizontal open
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Wait (System.Func`1[TResult] condition, System.String label, System.Single timeout) [0x00033] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:50 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@6f7118b6060f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ConsumeLaunchLifecycle (System.String mode) [0x004c8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3ConsumptionAcceptance.cs:180 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ConsumeLaunchLifecycle (System.String mode) [0x01086] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3ConsumptionAcceptance.cs:230 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@6f7118b6060f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass72_0.<VerifyS3Consumption>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x00093] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3ConsumptionAcceptance.cs:35 
+CASE BEGIN lifecycle-owner
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-owner player module
+PASS lifecycle-owner accepted
+PASS lifecycle-owner active grounded launch rejects snapshot before physics
+PASS lifecycle-owner same-frame replacement
+PASS lifecycle-owner old owner cannot clear replacement
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL lifecycle-owner
+System.InvalidOperationException: 独立飞行策略或墙跳资格在空中期间不能采集瞬时快照；请使用合法检查点基线组合保存。
+  at Game.Player.PlatformerSnapshot.CaptureCore (System.String scene, Game.Player.PlayerContext context, System.Boolean interaction) [0x0024c] in C:\Users\wuyu\My\Windward\Assets\Game\Module\Player\PlatformerSnapshot.cs:96 
+  at Game.Player.PlatformerSnapshot.Capture (System.String scene, Game.Player.PlayerContext context) [0x00000] in C:\Users\wuyu\My\Windward\Assets\Game\Module\Player\PlatformerSnapshot.cs:68 
+  at Game.Player.PlayerController.Capture (System.String scene) [0x00013] in C:\Users\wuyu\My\Windward\Assets\Game\Module\Player\PlayerController.cs:352 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ConsumeLaunchLifecycle (System.String mode) [0x00f9f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3ConsumptionAcceptance.cs:224 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ConsumeLaunchLifecycle (System.String mode) [0x01086] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3ConsumptionAcceptance.cs:230 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@6f7118b6060f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass72_0.<VerifyS3Consumption>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x00093] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3ConsumptionAcceptance.cs:35 
+CASE BEGIN lifecycle-death
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-death player module
+PASS lifecycle-death accepted
+PASS lifecycle-death active grounded launch rejects snapshot before physics
+PASS lifecycle-death death releases external motion
+PASS lifecycle-death in-place recovery only; not S4
+PASS lifecycle-death no old launch restored
+PASS lifecycle-death stable snapshot available
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS lifecycle-death
+CASE BEGIN lifecycle-ceiling
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS lifecycle-ceiling player module
+PASS lifecycle-ceiling accepted
+PASS lifecycle-ceiling active grounded launch rejects snapshot before physics
+PASS lifecycle-ceiling no roof penetration
+PASS lifecycle-ceiling upward velocity stopped
+PASS lifecycle-ceiling stable snapshot available
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS lifecycle-ceiling
+OBS consumption selected passed=8 failed=2

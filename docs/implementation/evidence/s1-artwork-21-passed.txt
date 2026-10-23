@@ -1,0 +1,28 @@
+PASSED 21
+PASS Formal Main -> WindwardWhitebox entry
+PASS Player module available
+PASS Runtime sprite mapping: idle-wind 1
+ART idle -> idle-wind 1_02; color=RGBA(1.000, 1.000, 1.000, 1.000); local=(-0.40, 0.43, 0.00)
+MEASURE right start=-8; end=-6.000002; keyboardEnabled=True
+PASS Keyboard right moves through formal input
+PASS Keyboard left moves through formal input
+PASS Runtime sprite mapping: jump6
+ART jump -> jump6_01; color=RGBA(1.000, 1.000, 1.000, 1.000); local=(-0.40, 0.43, 0.00)
+PASS Runtime sprite mapping: jump6
+ART fall -> jump6_06; color=RGBA(1.000, 1.000, 1.000, 1.000); local=(-0.40, 0.43, 0.00)
+PASS Space produces a normal jump
+PASS Short jump lower than held jump
+MEASURE fixedDeltaTime=0.01999999; longRise=3.190927; shortRise=0.7574719; groundY=0.8899999
+PASS Arrow movement binding
+PASS K jump binding
+PASS Synthetic gamepad left-stick movement
+PASS Synthetic gamepad South jump
+PASS Holding into wall enters wall slide
+PASS Runtime sprite mapping: grab-face2wall
+ART wall-slide -> grab-face2wall_02; color=RGBA(1.000, 1.000, 1.000, 1.000); local=(-0.40, 0.43, 0.00)
+PASS Left wall jump launches up and away
+PASS Coyote jump after leaving ground
+PASS Jump pressed before landing is buffered
+PASS Formal pause freezes player
+PASS Formal pause releases
+PASS Formal whitebox -> menu and session cleanup

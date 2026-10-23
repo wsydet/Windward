@@ -1,0 +1,119 @@
+PASSED 118 S2 keyboard/runtime assertions; full S2 gate still pending
+PASS Formal Main -> S2 whitebox
+PASS new session can wave
+PASS ground wave is real FSM leaf
+PASS preparation owns zero gravity
+PASS strong wind has full unstarted weak lifetime
+PASS field shape 14x6
+PASS right facing produces right wind
+PASS one generation and one sound per wave
+PASS repeated weakening does not restart timer
+PASS expired wind restores eligibility
+PASS overlap strong left plus weak right = -3
+PASS destroying duplicate right preserves other right
+PASS in-place strength change recomputes opposite weak winds
+PASS remaining weak right contributes 5
+PASS disable removes contact synchronously
+PASS runtime matrix strong=0 weak=0 value=0
+PASS runtime matrix strong=0 weak=1 value=-5
+PASS runtime matrix strong=0 weak=2 value=5
+PASS runtime matrix strong=0 weak=3 value=0
+PASS runtime matrix strong=1 weak=0 value=-8
+PASS runtime matrix strong=1 weak=1 value=-8
+PASS runtime matrix strong=1 weak=2 value=-3
+PASS runtime matrix strong=1 weak=3 value=-8
+PASS runtime matrix strong=2 weak=0 value=8
+PASS runtime matrix strong=2 weak=1 value=3
+PASS runtime matrix strong=2 weak=2 value=8
+PASS runtime matrix strong=2 weak=3 value=8
+PASS runtime matrix strong=3 weak=0 value=0
+PASS runtime matrix strong=3 weak=1 value=-5
+PASS runtime matrix strong=3 weak=2 value=5
+PASS runtime matrix strong=3 weak=3 value=0
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS air wave is real FSM leaf
+PASS air preparation holds real height
+PASS module available for pause
+PASS global pause freezes flag clock
+PASS tail releases horizontal while keeping FlagWave leaf
+PASS air wave sound once
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS flag jump exits action and launches upward
+PASS flag jump preserves strong wind
+PASS flag jump sound once
+PASS new self wind invalidates previous instance
+PASS T03 accepted launch exits project action first
+PASS accepted launch weakens existing self wind
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS left wave direction and facing
+PASS jump after narrow flag window is not flag jump
+PASS left wave sound once
+PASS base animation restores original Sprite anchor after flag
+PASS disabled host synchronously invalidates self wind
+PASS disabled host clears session and contacts
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS S2 explicit life configuration installed
+PASS stable snapshot accepted before wave
+PASS active wave rejects instantaneous snapshot
+PASS CM3 request follows facing 1
+PASS CM3 listener uses world direction and matching channel
+PASS CM3 horizontal impulse has no vertical component
+OBS facing=1 CM3 signal=(-0.02, 0.00, 0.00) camera correction=(-0.02, 0.00, 0.00)
+PASS controllable tail still rejects instantaneous snapshot
+PASS stale lease cannot write or release
+PASS new action survives stale lease disposal
+PASS module available for death recovery
+PASS death interrupts FlagWave with Death reason
+PASS death removes self wind
+PASS death clears contacts
+PASS dead player rejects instantaneous snapshot
+PASS repeated zero health does not recommit death
+PASS formal in-place death recovery completes
+PASS recovery installs fresh project session and health
+PASS recovery does not restore transient action or wind
+PASS snapshot accepted again after recovery
+PASS old session and lease cannot release recovered owner
+PASS active environmental wind rejects instantaneous snapshot
+PASS removing final wind restores snapshot eligibility
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS Formal Main -> S2 whitebox
+PASS S2 explicit life configuration installed
+PASS stable snapshot accepted before wave
+PASS active wave rejects instantaneous snapshot
+PASS CM3 request follows facing -1
+PASS CM3 listener uses world direction and matching channel
+PASS CM3 horizontal impulse has no vertical component
+OBS facing=-1 CM3 signal=(0.04, 0.00, 0.00) camera correction=(0.04, 0.00, 0.00)
+PASS controllable tail still rejects instantaneous snapshot
+PASS stale lease cannot write or release
+PASS new action survives stale lease disposal
+PASS module available for death recovery
+PASS death interrupts FlagWave with Death reason
+PASS death removes self wind
+PASS death clears contacts
+PASS dead player rejects instantaneous snapshot
+PASS repeated zero health does not recommit death
+PASS formal in-place death recovery completes
+PASS recovery installs fresh project session and health
+PASS recovery does not restore transient action or wind
+PASS snapshot accepted again after recovery
+PASS old session and lease cannot release recovered owner
+PASS active environmental wind rejects instantaneous snapshot
+PASS removing final wind restores snapshot eligibility
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor

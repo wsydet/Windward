@@ -1,0 +1,9 @@
+2026-10-19: static parser development, not Unity/runtime failure.
+
+Initial ad-hoc RebirthControl source read failed strict UTF-8 decoding because the old file contains non-UTF8 comments. Final evidence hashes raw bytes, preserves ASCII code and line numbers, and explicitly labels replacement-decoded comments. No old file encoding was rewritten.
+
+First CheckpointSupport scan asserted exactly four selected checkpoints, but selection by source room included additional legitimate checkpoints in those rooms. The assertion stopped before output. Fixed selection to the four requested source-instance ID prefixes, retaining other checkpoint records unchanged.
+
+Important scope correction: the 242 serialized forest BoxCollider2D objects did not include RuleTile-generated platform_5 instances. Source Tile object arrays and the matching RuleTile.StartUp contract now supply this additional evidence. Previous visual-only component role remains a direct-component classification, never proof of absence of generated collision.
+
+Final extraction and independent verification passed. No checkpoint, source project, gameplay configuration, framework package, or Unity session was modified.

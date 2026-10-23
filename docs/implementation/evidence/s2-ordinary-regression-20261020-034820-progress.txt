@@ -1,0 +1,41 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=flight-restore:conversion-right,long-rate-; fixedStep=0.01999999
+CASE BEGIN conversion-right scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS W01 slide speed5
+PASS W01 first toward jump consumes vertical qualification
+PASS W01 conversion restores old qualification
+PASS W01 initial branch is vertical
+PASS W01 outward launch15 recorded
+CURVE W01 hold=600 convert=True rise/time/vx/vy=(3.77600, 0.36000, 0.00000, 14.00000)
+OBS wall side=1 targetFPS=120 actualFPS=114.63 fixedDt=0.02000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS conversion-right
+CASE BEGIN long-rate-30 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS W01 slide speed5
+PASS W01 first toward jump consumes vertical qualification
+PASS W01 initial branch is vertical
+CURVE W01 hold=600 convert=False rise/time/vx/vy=(3.77600, 0.36000, 0.00000, 14.00000)
+OBS wall side=-1 targetFPS=30 actualFPS=29.94 fixedDt=0.02000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS held wall trajectory stable at target 30
+CASE PASS long-rate-30
+CASE BEGIN long-rate-240 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardFlightRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS W01 slide speed5
+PASS W01 first toward jump consumes vertical qualification
+PASS W01 initial branch is vertical
+CURVE W01 hold=600 convert=False rise/time/vx/vy=(3.77600, 0.36000, 0.00000, 14.00000)
+OBS wall side=-1 targetFPS=240 actualFPS=168.49 fixedDt=0.02000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+PASS held wall trajectory stable at target 240
+CASE PASS long-rate-240

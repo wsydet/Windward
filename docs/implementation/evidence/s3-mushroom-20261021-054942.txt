@@ -1,0 +1,88 @@
+FAILED System.InvalidOperationException: selected mushroom player-trigger cases complete
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyS3Mushrooms (System.String filter) [0x02939] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:183 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.VerifyOrdinaryRegression () [0x0016f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardOrdinaryRegressionAcceptance.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Run () [0x002e6] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:135 
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-ascent,collapse-checkpoint; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-ascent
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS ascent lower ledge edge pos=(238.12, 147.64, 0.00)
+OBS ascent approach lower collapse pos=(232.12, 149.55, 0.00)
+OBS ascent stand lower collapse pos=(231.38, 145.64, 0.00)
+OBS ascent jump onto restored one-way ledge pos=(236.42, 148.31, 0.00)
+OBS ascent first one-way landing pos=(236.87, 147.64, 0.00)
+OBS ascent cross lower opening toward adjacent step pos=(247.23, 147.64, 0.00)
+OBS ascent jump onto adjacent lower step pos=(249.75, 150.12, 0.00)
+OBS ascent adjacent lower step landing pos=(250.43, 148.64, 0.00)
+OBS ascent clear adjacent upper overhang pos=(251.65, 148.64, 0.00)
+OBS ascent rise outside adjacent wall pos=(252.25, 149.48, 0.00)
+OBS ascent adjacent upper wall contact pos=(251.52, 152.29, 0.00)
+OBS ascent adjacent upper wall jump pos=(251.52, 152.17, 0.00)
+OBS ascent over adjacent upper ledge pos=(250.21, 155.64, 0.00)
+OBS ascent adjacent upper ledge landing pos=(250.21, 155.64, 0.00)
+OBS ascent jump onto adjacent high step pos=(246.61, 159.63, 0.00)
+OBS ascent adjacent high step landing pos=(246.52, 158.64, 0.00)
+OBS ascent return through Crossroad upper side opening pos=(240.65, 160.64, 0.00)
+OBS ascent upper opening landing pos=(240.65, 160.64, 0.00)
+OBS ascent hop onto upper shaft lip pos=(239.05, 162.12, 0.00)
+OBS ascent upper ledge landing pos=(238.61, 161.64, 0.00)
+OBS ascent enter upper shaft pos=(237.64, 161.64, 0.00)
+OBS ascent reverse ascent reaches second collapse pos=(237.00, 159.64, 0.00)
+OBS ascent targetFPS=120 actualFPS=109.682 fixedDt=0.0200000; keyboard only no midroute placement
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-ascent
+CASE BEGIN collapse-checkpoint
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original checkpoint settles on generated one-way support
+OBS ascent checkpoint jump contacts right original wall pos=(229.44, 124.51, 0.00)
+OBS ascent checkpoint first wall jump pos=(229.44, 124.49, 0.00)
+OBS ascent checkpoint wall jump apex pos=(229.49, 127.98, 0.00)
+OBS ascent checkpoint air wave direction locked left pos=(229.49, 127.98, 0.00)
+OBS ascent wave finishes against original wall pos=(229.49, 129.69, 0.00)
+OBS ascent second real wall jump uses diagonal branch pos=(229.19, 129.57, 0.00)
+OBS ascent reach first upper original ledge pos=(225.95, 130.97, 0.00)
+OBS ascent checkpoint diagonal jump lands on left original ledge pos=(219.13, 127.64, 0.00)
+PASS left original ledge support verified
+OBS ascent clear left ledge overhang pos=(220.62, 127.63, 0.00)
+OBS ascent jump clear of overhang before reversing pos=(221.22, 129.31, 0.00)
+OBS ascent contact left tall ledge pos=(220.52, 131.50, 0.00)
+OBS ascent left ledge vertical wall jump pos=(220.52, 131.38, 0.00)
+OBS ascent above left ledge top pos=(220.44, 134.83, 0.00)
+OBS ascent over left ledge pos=(218.85, 134.64, 0.00)
+OBS ascent left ledge landing pos=(218.85, 134.64, 0.00)
+OBS ascent jump toward narrow step pos=(215.65, 138.56, 0.00)
+OBS ascent narrow step landing pos=(214.92, 137.64, 0.00)
+OBS ascent narrow step right edge pos=(216.40, 137.64, 0.00)
+OBS ascent clear upper hanging ledge side pos=(219.80, 140.50, 0.00)
+OBS ascent hanging ledge approach wave left pos=(220.26, 140.40, 0.00)
+OBS ascent upper hanging ledge wall contact pos=(219.54, 142.83, 0.00)
+OBS ascent upper hanging ledge wall jump pos=(219.52, 143.01, 0.00)
+OBS ascent above hanging ledge pos=(219.52, 145.80, 0.00)
+OBS ascent over hanging ledge pos=(218.34, 146.51, 0.00)
+OBS ascent hanging ledge landing pos=(217.34, 145.64, 0.00)
+OBS ascent cross flower corridor toward first collapse pos=(230.75, 121.16, 0.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL collapse-checkpoint
+System.TimeoutException: stand lower collapse pos=(231.33, 120.64, 0.00) state=idle
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass9_0.<CollapseAscent>g__Until|3 (System.Func`1[TResult] condition, System.String label, System.Single seconds) [0x00039] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCollapseAscent.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CollapseAscent (System.Boolean checkpoint) [0x0162a] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCollapseAscent.cs:106 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CollapseAscent (System.Boolean checkpoint) [0x022f4] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCollapseAscent.cs:130 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass164_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+RESULT selected passed=1 failed=1
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

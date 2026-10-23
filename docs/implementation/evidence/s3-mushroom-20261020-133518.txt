@@ -1,0 +1,79 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:dandelion-; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN dandelion-motion--1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS dandelion exact partition -0.6001
+PASS dandelion exact partition -0.6
+PASS dandelion exact partition -0.5999
+PASS dandelion exact partition 0
+PASS dandelion exact partition 0.5999
+PASS dandelion exact partition 0.6
+PASS dandelion exact partition 0.6001
+PASS dandelion public launch accepted
+PASS dandelion duplicate contact rejected
+PASS dandelion real fixed-step Y
+PASS dandelion real fixed-step side X
+OBS dandelion side=-1 targetFPS=120 actualFPS=106.821 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-motion--1
+CASE BEGIN dandelion-motion-0
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS dandelion exact partition -0.6001
+PASS dandelion exact partition -0.6
+PASS dandelion exact partition -0.5999
+PASS dandelion exact partition 0
+PASS dandelion exact partition 0.5999
+PASS dandelion exact partition 0.6
+PASS dandelion exact partition 0.6001
+PASS dandelion public launch accepted
+PASS dandelion duplicate contact rejected
+PASS dandelion real fixed-step Y
+PASS central horizontal reversal remains open
+OBS dandelion side=0 targetFPS=120 actualFPS=115.855 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-motion-0
+CASE BEGIN dandelion-motion-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS dandelion exact partition -0.6001
+PASS dandelion exact partition -0.6
+PASS dandelion exact partition -0.5999
+PASS dandelion exact partition 0
+PASS dandelion exact partition 0.5999
+PASS dandelion exact partition 0.6
+PASS dandelion exact partition 0.6001
+PASS dandelion public launch accepted
+PASS dandelion duplicate contact rejected
+PASS dandelion real fixed-step Y
+PASS dandelion real fixed-step side X
+OBS dandelion side=1 targetFPS=120 actualFPS=114.524 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-motion-1
+CASE BEGIN dandelion-gate
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wind suppresses dandelion
+PASS other wind remains after first expiry
+PASS last wind gone but occupied delays restore
+PASS single reentry launch
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-gate
+RESULT selected passed=4 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

@@ -1,0 +1,88 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:between-full-exit; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN between-full-exit
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS full original collapse landing pos=(248.05, 126.64, 0.00)
+OBS full clear mushroom underside pos=(252.22, 120.64, 0.00)
+OBS full original mushroom trigger pos=(251.89, 123.16, 0.00)
+OBS right flower=forest/555435747/dandelion-5119023265160500952 pos=(258.83, 125.50, 0.00) request=(-15.00, 10.00)
+OBS full left lower flower pos=(258.83, 125.50, 0.00)
+OBS full left lower side apex pos=(256.37, 126.85, 0.00)
+OBS right flower=forest/283921825/dandelion-5119023265160500952 pos=(258.82, 128.52, 0.00) request=(-15.00, 10.00)
+OBS full left upper flower pos=(258.82, 128.52, 0.00)
+OBS full left upper side apex pos=(256.36, 129.86, 0.00)
+OBS full left pedestal landing or original foot pos=(258.74, 123.64, 0.00)
+INPUT full bridge ground flag jump queueActionTime=0.18000 processedActionTime=0.18000 generate=0.15000 rebound=0.21667 freshness=0.03333
+OBS full left to middle bridge pos=(266.49, 121.88, 0.00)
+OBS full bridge wall jump or original foot pos=(266.49, 119.64, 0.00)
+OBS full bridge foot ordinary jump pos=(266.49, 123.51, 0.00)
+OBS full bridge foot wall jump recovery pos=(268.06, 125.64, 0.00)
+OBS full bridge keyboard brake on original middle ledge pos=(267.99, 125.64, 0.00)
+OBS bridge residual field=none windVX=0
+OBS full bridge natural self wind expiry on original ledge pos=(267.99, 125.64, 0.00)
+PASS same player and flag session across left-right bridge
+OBS right flower=forest/2032080436/dandelion-5119023265160500952 pos=(274.82, 120.36, 0.00) request=(-15.00, 10.00)
+OBS right upper original flower entry pos=(274.82, 120.36, 0.00)
+OBS right upper side bounce apex pos=(272.36, 121.70, 0.00)
+OBS right flower=forest/516585867/dandelion-5119023265160500952 pos=(274.80, 116.98, 0.00) request=(-15.00, 10.00)
+OBS right lower original flower entry pos=(274.80, 116.98, 0.00)
+OBS right lower side bounce apex pos=(272.34, 118.33, 0.00)
+OBS right flower=forest/2032080436/dandelion-5119023265160500952 pos=(274.78, 120.00, 0.00) request=(-15.00, 10.00)
+OBS right upper flower deliberate return relay pos=(274.78, 120.00, 0.00)
+OBS right return relay apex pos=(272.32, 121.34, 0.00)
+OBS return original middle wall approach pos=(269.52, 123.06, 0.00)
+PASS right flower relay refreshes vertical wall qualification
+OBS return original middle ledge pos=(267.98, 125.64, 0.00)
+OBS left pedestal wind approach pos=(262.14, 126.75, 0.00)
+OBS return original left pedestal side pos=(261.52, 116.64, 0.00)
+OBS jump from original pedestal foot to wall pos=(261.52, 120.51, 0.00)
+OBS wall jump onto original left pedestal pos=(259.92, 123.64, 0.00)
+OBS return original lower floor pos=(252.40, 120.64, 0.00)
+OBS approach original left opening pos=(246.16, 120.64, 0.00)
+OBS cross original room opening pos=(242.42, 121.64, 0.00)
+OBS original adjacent Crossroad support landing pos=(241.92, 121.64, 0.00)
+PASS right relay accepts lower once and upper twice
+PASS left flower counts preserved on return
+PASS full original mushroom accepts once
+PASS full collapse recovered at exit
+PASS full collapse audio once
+PASS full seven waves and sound events with one ground flag jump
+PASS same original player and flag session at exit
+OBS targetFPS=120 actualFPS=107.702 fixedDt=0.01999999; synthetic keyboard, full=True, no motor placement; geometric room opening only, no scene transition or P01/P04 acceptance
+OBS route-final targetFPS=120 actualFPS=107.702 fixedDt=0.01999999
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS between-full-exit
+CASE BEGIN between-full-exit-30
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS full original collapse landing pos=(248.08, 126.64, 0.00)
+OBS full clear mushroom underside pos=(252.37, 120.64, 0.00)
+OBS full original mushroom trigger pos=(252.00, 123.16, 0.00)
+OBS right flower=forest/555435747/dandelion-5119023265160500952 pos=(258.73, 125.59, 0.00) request=(-15.00, 10.00)
+OBS full left lower flower pos=(258.73, 125.59, 0.00)
+OBS full left lower side apex pos=(256.27, 126.94, 0.00)
+OBS right flower=forest/283921825/dandelion-5119023265160500952 pos=(258.95, 128.70, 0.00) request=(-15.00, 10.00)
+OBS full left upper flower pos=(258.95, 128.70, 0.00)
+OBS full left upper side apex pos=(256.49, 130.04, 0.00)
+OBS full left pedestal landing or original foot pos=(258.49, 116.64, 0.00)
+OBS full left foot wall approach pos=(258.49, 120.51, 0.00)
+OBS right flower=forest/555435747/dandelion-5119023265160500952 pos=(258.85, 123.98, 0.00) request=(-15.00, 10.00)
+OBS route-final targetFPS=30 actualFPS=29.493 fixedDt=0.01999999
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL between-full-exit-30
+System.TimeoutException: full left foot real wall jump recovery pos=(258.49, 116.64, 0.00) state=accelerate
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass1_0.<BetweenRightExit>g__Move|14 (System.Single x, System.Boolean jump, System.Func`1[TResult] finish, System.String label) [0x00297] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardBetweenExit.cs:60 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.BetweenRightExit (System.Boolean full) [0x00cd0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardBetweenExit.cs:82 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.BetweenRightExit (System.Boolean full) [0x0220f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardBetweenExit.cs:127 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.BetweenFullExitAt30 () [0x0002f] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardBetweenExit.cs:16 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass198_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 

@@ -1,0 +1,70 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-ascent,collapse-checkpoint; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-ascent
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS ascent lower ledge edge pos=(238.12, 147.64, 0.00)
+OBS ascent approach lower collapse pos=(232.12, 149.55, 0.00)
+OBS ascent stand lower collapse pos=(231.38, 145.64, 0.00)
+OBS ascent jump onto restored one-way ledge pos=(236.42, 148.31, 0.00)
+OBS ascent first one-way landing pos=(236.87, 147.64, 0.00)
+OBS ascent cross lower opening toward adjacent step pos=(247.23, 147.64, 0.00)
+OBS ascent jump onto adjacent lower step pos=(249.75, 150.12, 0.00)
+OBS ascent adjacent lower step landing pos=(250.43, 148.64, 0.00)
+OBS ascent clear adjacent upper overhang pos=(251.65, 148.64, 0.00)
+OBS ascent rise outside adjacent wall pos=(252.25, 149.48, 0.00)
+OBS ascent adjacent upper wall contact pos=(251.52, 152.29, 0.00)
+OBS ascent adjacent upper wall jump pos=(251.52, 152.27, 0.00)
+OBS ascent over adjacent upper ledge pos=(250.22, 155.64, 0.00)
+OBS ascent adjacent upper ledge landing pos=(250.22, 155.64, 0.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL collapse-ascent
+System.TimeoutException: jump onto adjacent high step pos=(246.52, 158.64, 0.00) state=accelerate
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass9_0.<CollapseAscent>g__Until|3 (System.Func`1[TResult] condition, System.String label, System.Single seconds) [0x00039] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCollapseAscent.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CollapseAscent (System.Boolean checkpoint) [0x01d85] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCollapseAscent.cs:118 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CollapseAscent (System.Boolean checkpoint) [0x022f4] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCollapseAscent.cs:130 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass164_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN collapse-checkpoint
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original checkpoint settles on generated one-way support
+OBS ascent checkpoint jump contacts right original wall pos=(229.44, 124.51, 0.00)
+OBS ascent checkpoint first wall jump pos=(229.44, 124.49, 0.00)
+OBS ascent checkpoint wall jump apex pos=(229.49, 127.98, 0.00)
+OBS ascent checkpoint air wave direction locked left pos=(229.49, 127.98, 0.00)
+OBS ascent wave finishes against original wall pos=(229.49, 129.69, 0.00)
+OBS ascent second real wall jump uses diagonal branch pos=(229.19, 129.67, 0.00)
+OBS ascent reach first upper original ledge pos=(226.43, 131.07, 0.00)
+OBS ascent checkpoint diagonal jump lands on left original ledge pos=(219.13, 127.64, 0.00)
+PASS left original ledge support verified
+OBS ascent clear left ledge overhang pos=(220.62, 127.63, 0.00)
+OBS ascent jump clear of overhang before reversing pos=(221.22, 129.31, 0.00)
+OBS ascent contact left tall ledge pos=(220.52, 131.50, 0.00)
+OBS ascent left ledge vertical wall jump pos=(220.52, 131.38, 0.00)
+OBS ascent above left ledge top pos=(220.44, 134.83, 0.00)
+OBS ascent over left ledge pos=(218.85, 134.64, 0.00)
+OBS ascent left ledge landing pos=(218.85, 134.64, 0.00)
+OBS ascent jump toward narrow step pos=(215.65, 138.56, 0.00)
+OBS ascent narrow step landing pos=(214.92, 137.64, 0.00)
+OBS ascent narrow step right edge pos=(216.40, 137.64, 0.00)
+OBS ascent clear upper hanging ledge side pos=(219.80, 140.50, 0.00)
+OBS ascent hanging ledge approach wave right pos=(220.26, 140.40, 0.00)
+OBS ascent upper hanging ledge wall contact pos=(216.52, 136.28, 0.00)
+OBS ascent upper hanging ledge wall jump pos=(216.52, 136.56, 0.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL collapse-checkpoint
+System.TimeoutException: above hanging ledge pos=(210.52, 134.64, 0.00) state=accelerate
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass9_0.<CollapseAscent>g__Until|3 (System.Func`1[TResult] condition, System.String label, System.Single seconds) [0x00039] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCollapseAscent.cs:62 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CollapseAscent (System.Boolean checkpoint) [0x012bd] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCollapseAscent.cs:96 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.CollapseAscent (System.Boolean checkpoint) [0x022f4] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCollapseAscent.cs:130 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass164_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 

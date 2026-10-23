@@ -1,0 +1,43 @@
+{
+  "reports": [
+    {
+      "report": "s3-carrier-probe-20261022-092516.txt",
+      "results": [
+        "CASE FAIL product-falling-exit",
+        "PERF product-falling-exit target=120 actualFPS=80.699 fixedDelta=0.01999999 input=synthetic-keyboard",
+        "CLEANUP COMPLETE=True"
+      ]
+    },
+    {
+      "report": "s3-carrier-probe-20261022-093418.txt",
+      "results": [
+        "CASE FAIL product-falling-exit",
+        "PERF product-falling-exit target=120 actualFPS=89.893 fixedDelta=0.01999999 input=synthetic-keyboard",
+        "CLEANUP COMPLETE=True"
+      ]
+    },
+    {
+      "report": "s3-carrier-probe-20261022-093919.txt",
+      "results": [
+        "LEDGE high wave p=(198.78, 166.19, 0.00) feet=165.3128 v=(10.20, 14.00)",
+        "FALLING onward original checkpoint terrain reached (192.39, 166.64, 0.00); physical exit remains separate",
+        "FALLING EXIT PASS (203.75, 168.64, 0.00) original opening and adjacent original terrain; S4 transition excluded",
+        "CASE PASS product-falling-exit",
+        "PERF product-falling-exit target=120 actualFPS=80.014 fixedDelta=0.01999999 input=synthetic-keyboard",
+        "CLEANUP COMPLETE=True"
+      ]
+    },
+    {
+      "report": "s3-carrier-probe-20261022-094417.txt",
+      "results": [
+        "LEDGE high wave p=(198.98, 166.37, 0.00) feet=165.4928 v=(10.00, 14.00)",
+        "FALLING onward original checkpoint terrain reached (192.45, 166.64, 0.00); physical exit remains separate",
+        "FALLING EXIT PASS (203.77, 168.64, 0.00) original opening and adjacent original terrain; S4 transition excluded",
+        "CASE PASS product-falling-exit",
+        "PERF product-falling-exit target=30 actualFPS=53.024 fixedDelta=0.01999999 input=synthetic-keyboard",
+        "CLEANUP COMPLETE=True"
+      ]
+    }
+  ],
+  "frameRateCaveat": "Last passing run changed target from120 to30 at game time12.10097; whole case average53.024 is mixed cadence, not stable30FPS."
+}

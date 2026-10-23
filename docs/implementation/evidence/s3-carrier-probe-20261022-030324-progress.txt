@@ -1,0 +1,17 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-mantis-checkpoint-exit; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-mantis-checkpoint-exit
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+REAL WAVE original room Mantis diagnostic ledge (59.96, 61.93); no injected wind, no motor placement, no direct wave invocation
+CHECKPOINT source world origin (59.96,61.93); formal initial entry only; no S4 checkpoint restore claim
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-mantis-checkpoint-exit
+System.TimeoutException: checkpoint original shaft descent (65.10, 54.84, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductWaveRoute (Game.WindwardPlayer.WindwardCarrierKind kind, System.Boolean onward, System.Boolean upperRoute, System.Boolean fullExit) [0x0051c] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierWaveRoutes.cs:34 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductWaveRoute (Game.WindwardPlayer.WindwardCarrierKind kind, System.Boolean onward, System.Boolean upperRoute, System.Boolean fullExit) [0x01ca3] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierWaveRoutes.cs:99 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass197_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-mantis-checkpoint-exit target=120 actualFPS=59.030 fixedDelta=0.01999999 input=synthetic-keyboard

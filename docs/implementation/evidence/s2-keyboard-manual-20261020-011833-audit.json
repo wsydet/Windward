@@ -1,0 +1,165 @@
+{
+  "source": "docs\\implementation\\evidence\\s2-keyboard-manual-20261020-011833.tsv",
+  "sha256": "095ce452c4a91fb81d74034f97c6415229425ae5dfc62da684ca39608070a6d9",
+  "rowCount": 151,
+  "nonzeroInputRows": 0,
+  "stateEntries": {
+    "idle": 16,
+    "accelerate": 20,
+    "move": 20,
+    "decelerate": 16,
+    "jump": 16,
+    "wall-slide": 13,
+    "fall": 23,
+    "wall-jump": 9,
+    "windward-flag-air": 6
+  },
+  "counterResetIndices": [
+    93
+  ],
+  "segments": [
+    {
+      "start": "17.535",
+      "end": "64.391",
+      "lastCounters": {
+        "winds": 3,
+        "sounds": 3,
+        "flagJumps": 0
+      }
+    },
+    {
+      "start": "69.563",
+      "end": "86.082",
+      "lastCounters": {
+        "winds": 3,
+        "sounds": 3,
+        "flagJumps": 0
+      }
+    }
+  ],
+  "wallJumpTransitions": [
+    {
+      "entry": {
+        "seconds": 47.654,
+        "state": "wall-jump",
+        "position": "(-13.88, 4.97, 0.00)"
+      },
+      "next": {
+        "seconds": 47.797,
+        "state": "fall",
+        "position": "(-13.65, 5.84, 0.00)"
+      },
+      "secondsToNext": 0.143
+    },
+    {
+      "entry": {
+        "seconds": 49.13,
+        "state": "wall-jump",
+        "position": "(-6.62, 4.95, 0.00)"
+      },
+      "next": {
+        "seconds": 49.272,
+        "state": "fall",
+        "position": "(-6.85, 5.81, 0.00)"
+      },
+      "secondsToNext": 0.142
+    },
+    {
+      "entry": {
+        "seconds": 49.792,
+        "state": "wall-jump",
+        "position": "(-6.64, 5.74, 0.00)"
+      },
+      "next": {
+        "seconds": 49.933,
+        "state": "fall",
+        "position": "(-6.86, 6.61, 0.00)"
+      },
+      "secondsToNext": 0.141
+    },
+    {
+      "entry": {
+        "seconds": 56.812,
+        "state": "wall-jump",
+        "position": "(-6.52, 3.95, 0.00)"
+      },
+      "next": {
+        "seconds": 56.953,
+        "state": "wall-slide",
+        "position": "(-6.51, 4.82, 0.00)"
+      },
+      "secondsToNext": 0.141
+    },
+    {
+      "entry": {
+        "seconds": 57.412,
+        "state": "wall-jump",
+        "position": "(-6.62, 4.81, 0.00)"
+      },
+      "next": {
+        "seconds": 57.552,
+        "state": "fall",
+        "position": "(-6.85, 5.67, 0.00)"
+      },
+      "secondsToNext": 0.14
+    },
+    {
+      "entry": {
+        "seconds": 58.17,
+        "state": "wall-jump",
+        "position": "(-6.64, 5.55, 0.00)"
+      },
+      "next": {
+        "seconds": 58.311,
+        "state": "fall",
+        "position": "(-6.86, 6.42, 0.00)"
+      },
+      "secondsToNext": 0.141
+    },
+    {
+      "entry": {
+        "seconds": 80.715,
+        "state": "wall-jump",
+        "position": "(-6.51, 3.61, 0.00)"
+      },
+      "next": {
+        "seconds": 80.863,
+        "state": "wall-slide",
+        "position": "(-6.51, 4.48, 0.00)"
+      },
+      "secondsToNext": 0.148
+    },
+    {
+      "entry": {
+        "seconds": 81.491,
+        "state": "wall-jump",
+        "position": "(-6.51, 4.38, 0.00)"
+      },
+      "next": {
+        "seconds": 81.633,
+        "state": "wall-slide",
+        "position": "(-6.51, 5.25, 0.00)"
+      },
+      "secondsToNext": 0.142
+    },
+    {
+      "entry": {
+        "seconds": 82.13,
+        "state": "wall-jump",
+        "position": "(-6.51, 5.22, 0.00)"
+      },
+      "next": {
+        "seconds": 82.273,
+        "state": "fall",
+        "position": "(-5.82, 6.08, 0.00)"
+      },
+      "secondsToNext": 0.143
+    }
+  ],
+  "limitations": [
+    "Raw input columns are all zero despite gameplay state changes; cannot classify short/long press or reconstruct input timing.",
+    "State-change-only rows do not contain fixed-step velocity, gravity, owner or full flight.",
+    "Counter reset is a session/lifecycle discontinuity; do not infer cause or count as lost wind.",
+    "flagJumps remains zero: no observed qualified ground flag jump, not proof of rejected eligible input."
+  ]
+}

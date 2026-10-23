@@ -1,0 +1,141 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=s3-carrier:; fixedStep=0.01999999
+Carrier contract diagnostics; Ember0.20.4/template0.9.0; real Unity Play physics; no production wiring
+S2 listening pending; controller deferred; frozen Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+CASE BEGIN collision-floor-False
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS collision-floor-False solid unignored barrier
+OBS collision-floor-False dx=0.00000 dy=-3.28000 normalTravel=3.28000 limit=1.25 fullKinematicContacts=true fixedDt=0.02000 actualFPS=114.95
+PASS collision-floor-False native kinematic velocity crosses barrier
+REPRODUCED GAP P01 collision-floor-False: SetVelocity alone does not stop empty carrier
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collision-floor-False
+CASE BEGIN collision-floor-True
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS collision-floor-True solid unignored barrier
+OBS collision-floor-True dx=0.00000 dy=-1.22500 normalTravel=1.22500 limit=1.25 fullKinematicContacts=true fixedDt=0.02000 actualFPS=99.87
+PASS collision-floor-True public sweep stops normal penetration
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collision-floor-True
+CASE BEGIN collision-side-False
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS collision-side-False solid unignored barrier
+OBS collision-side-False dx=3.28000 dy=0.00000 normalTravel=3.28000 limit=1.25 fullKinematicContacts=true fixedDt=0.02000 actualFPS=115.18
+PASS collision-side-False native kinematic velocity crosses barrier
+REPRODUCED GAP P01 collision-side-False: SetVelocity alone does not stop empty carrier
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collision-side-False
+CASE BEGIN collision-side-True
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS collision-side-True solid unignored barrier
+OBS collision-side-True dx=1.22500 dy=0.00000 normalTravel=1.22500 limit=1.25 fullKinematicContacts=true fixedDt=0.02000 actualFPS=110.46
+PASS collision-side-True public sweep stops normal penetration
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collision-side-True
+CASE BEGIN collision-roof-False
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS collision-roof-False solid unignored barrier
+OBS collision-roof-False dx=0.00000 dy=3.28000 normalTravel=3.28000 limit=1.25 fullKinematicContacts=true fixedDt=0.02000 actualFPS=97.34
+PASS collision-roof-False native kinematic velocity crosses barrier
+REPRODUCED GAP P01 collision-roof-False: SetVelocity alone does not stop empty carrier
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collision-roof-False
+CASE BEGIN collision-roof-True
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS collision-roof-True solid unignored barrier
+OBS collision-roof-True dx=0.00000 dy=1.22500 normalTravel=1.22500 limit=1.25 fullKinematicContacts=true fixedDt=0.02000 actualFPS=111.12
+PASS collision-roof-True public sweep stops normal penetration
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collision-roof-True
+CASE BEGIN collision-diagonal-False
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS collision-diagonal-False solid unignored barrier
+OBS collision-diagonal-False dx=3.28000 dy=-3.28000 normalTravel=3.28000 limit=1.25 fullKinematicContacts=true fixedDt=0.02000 actualFPS=111.73
+PASS collision-diagonal-False native kinematic velocity crosses barrier
+REPRODUCED GAP P01 collision-diagonal-False: SetVelocity alone does not stop empty carrier
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collision-diagonal-False
+CASE BEGIN collision-diagonal-True
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS collision-diagonal-True solid unignored barrier
+OBS collision-diagonal-True dx=1.23086 dy=-1.23086 normalTravel=1.23086 limit=1.25 fullKinematicContacts=true fixedDt=0.02000 actualFPS=104.75
+PASS collision-diagonal-True public sweep stops normal penetration
+PASS collision-diagonal-True sweep also stops required tangential motion
+REPRODUCED GAP P01 diagonal: whole-vector sweep cannot preserve grounded horizontal wind drive
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collision-diagonal-True
+CASE BEGIN launch--1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS launch--1 accepted
+PASS launch--1 request X ignored
+PASS launch--1 host X reversal preserves Y20
+PASS launch--1 replace same carrier
+PASS launch--1 old owner does not clear replacement
+PASS launch--1 current owner cleanup StopVertical
+PASS launch--1 inactive horizontal write rejected
+PASS launch--1 restart
+PASS launch--1 expiry no stale Y reissue
+PASS launch--1 headroom surrogate start
+PASS launch--1 horizontal API cannot resurrect constrained Y
+PASS launch--1 zero Y ends launch
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS launch--1
+CASE BEGIN launch-1
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS launch-1 accepted
+PASS launch-1 request X ignored
+PASS launch-1 host X reversal preserves Y20
+PASS launch-1 replace same carrier
+PASS launch-1 old owner does not clear replacement
+PASS launch-1 current owner cleanup StopVertical
+PASS launch-1 inactive horizontal write rejected
+PASS launch-1 restart
+PASS launch-1 expiry no stale Y reissue
+PASS launch-1 headroom surrogate start
+PASS launch-1 horizontal API cannot resurrect constrained Y
+PASS launch-1 zero Y ends launch
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS launch-1
+CASE BEGIN support-order
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+OBS executionOrder host=0 GameLauncher=0
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL support-order
+System.InvalidOperationException: host executes before sole Player fixed driver
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProbeCarrierOrder () [0x002f5] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3CarrierProbes.cs:206 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProbeCarrierOrder () [0x00820] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3CarrierProbes.cs:235 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@6f7118b6060f\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass72_0.<VerifyS3CarrierProbes>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x00094] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3CarrierProbes.cs:36 

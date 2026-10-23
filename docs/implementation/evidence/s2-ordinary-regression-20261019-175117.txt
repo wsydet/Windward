@@ -1,0 +1,155 @@
+COMPLETED independent wall candidate diagnostics; inspect GAP entries; S2 not signed off
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset; filter=wall-restore; fixedStep=0.01999999
+CASE BEGIN baseline-movement scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wall-baseline ground speed10 and stop
+OBS wall-baseline movement speed=10.00000 stop=0.46000 airBefore=-7.80000 airAfter40=-5.40000
+PASS wall-baseline airborne recoil brakes without instant stop
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS baseline-movement
+CASE BEGIN baseline-wall-40 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+CURVE baseline wall holdRequested=40 slide=-0.50000 downHeldSlide=-8.00000 launch=(5.44000,11.22000) observedPeakRise=1.09919 timeToPeak=0.12000; collision/support recorded in observer trace
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS baseline-wall-40
+CASE BEGIN baseline-wall-600 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+CURVE baseline wall holdRequested=600 slide=-0.50000 downHeldSlide=-8.00000 launch=(5.44000,11.22000) observedPeakRise=1.09919 timeToPeak=0.12000; collision/support recorded in observer trace
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS baseline-wall-600
+CASE BEGIN baseline-air-wave scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS baseline-air-wave ordinary flight before air wave
+PASS baseline-air-wave single wind/sound and expected flag count
+CURVE baseline-air-wave height=3.19093 rise=0.46000 fallToLanding=0.62000 minVy=-17.19580 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS baseline-air-wave
+CASE BEGIN baseline-flag scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardOrdinaryJumpCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT baseline-flag queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS baseline-flag single wind/sound and expected flag count
+CURVE baseline-flag height=3.19093 rise=0.46000 fallToLanding=0.48000 minVy=-13.07559 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS baseline-flag
+CASE BEGIN candidate-movement scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wall-candidate ground speed10 and stop
+OBS wall-candidate movement speed=10.00000 stop=0.46000 airBefore=-7.80000 airAfter40=-5.40000
+PASS wall-candidate airborne recoil brakes without instant stop
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-movement
+CASE BEGIN candidate-wall-40 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate wall slide 5 with no added fast-slide branch
+PASS candidate commits configured wall launch
+PASS candidate no longer zeroes upward speed at old return window
+CURVE candidate wall holdRequested=40 slide=-5.00000 downHeldSlide=-5.00000 launch=(15.00000,14.00000) observedPeakRise=3.19093 timeToPeak=0.46000; collision/support recorded in observer trace
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-wall-40
+CASE BEGIN candidate-wall-600 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate wall slide 5 with no added fast-slide branch
+PASS candidate commits configured wall launch
+PASS candidate no longer zeroes upward speed at old return window
+CURVE candidate wall holdRequested=600 slide=-5.00000 downHeldSlide=-5.00000 launch=(15.00000,14.00000) observedPeakRise=3.19093 timeToPeak=0.46000; collision/support recorded in observer trace
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-wall-600
+CASE BEGIN candidate-air-wave scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate-air-wave ordinary flight before air wave
+PASS candidate-air-wave single wind/sound and expected flag count
+CURVE candidate-air-wave height=3.19093 rise=0.46000 fallToLanding=0.62000 minVy=-17.19580 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-air-wave
+CASE BEGIN candidate-flag scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT candidate-flag queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS candidate-flag single wind/sound and expected flag count
+CURVE candidate-flag height=3.19093 rise=0.46000 fallToLanding=0.48000 minVy=-13.07559 gravity=3.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS candidate-flag
+CASE BEGIN shared-fall-air-wave scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardSharedFallDiagnostic.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS shared-fall-air-wave ordinary flight before air wave
+PASS shared-fall-air-wave single wind/sound and expected flag count
+CURVE shared-fall-air-wave height=3.19093 rise=0.46000 fallToLanding=0.38000 minVy=-20.00000 gravity=12.23242,3.43327,0.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS shared-fall-air-wave
+CASE BEGIN shared-fall-flag scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardSharedFallDiagnostic.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+INPUT shared-fall-flag queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS shared-fall-flag single wind/sound and expected flag count
+CURVE shared-fall-flag height=3.19093 rise=0.46000 fallToLanding=0.26000 minVy=-20.00000 gravity=12.23242,3.43327,0.00000; air-wave starts above ground, fallToLanding is not return-to-launch-height
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS shared-fall-flag
+CASE BEGIN route-120 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate original stair 1
+PASS candidate original stair 2
+PASS candidate gap flag supported
+INPUT route flag queueActionTime=0.14000 processedActionTime=0.14000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS candidate original flag gap
+PASS candidate original wall top
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS route-120
+CASE BEGIN route-30 scheme=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWallRestoreCandidate.asset
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS candidate original stair 1
+PASS candidate original stair 2
+PASS candidate gap flag supported
+INPUT route flag queueActionTime=0.16000 processedActionTime=0.16000 generate=0.15000 rebound=0.21667 freshness=0.03333
+PASS candidate original flag gap
+PASS candidate original wall top
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS route-30
+PASS wall candidate preserves ground and air movement
+PASS wall candidate preserves accepted complete special trajectory -flag
+PASS wall candidate preserves accepted complete special trajectory -air-wave
+PASS shared fall diagnostic reproduces unwanted flag-jump descent change
+GAP shared fall config changes preserved flag-jump descent by 0.22000s; diagnostic REJECTED
+PASS reproduced wall jump ignoring tap versus hold
+GAP wall parameters cannot select old first straight-wall jump / later outward jump or held-rise policy; candidate remains partial
+OBS wallCandidateCases passed=14 failed=0; GAP is not acceptance PASS
+PASS selected wall candidate diagnostic execution complete

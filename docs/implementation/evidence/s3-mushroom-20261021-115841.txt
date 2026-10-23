@@ -1,0 +1,41 @@
+COMPLETED selected mushroom player-trigger cases; full S3 and controller acceptance pending
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-bounce-continuous-combination; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-bounce-continuous-combination
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS 74 original boxes and six flowers retained
+PASS source two-tile geometry
+PASS original left audio source
+PASS original right ledge start
+OBS walk from original ledge pos=(180.42, 89.64, 0.00) phase=Counting
+OBS stand on original collapse pos=(180.42, 89.64, 0.00) phase=Counting
+OBS collapse pos=(179.96, 89.63, 0.00) phase=Hidden
+OBS fall through original gap pos=(179.96, 86.92, 0.00) phase=Hidden
+OBS leave gap toward original lower floor pos=(183.53, 78.65, 0.00) phase=Hidden
+OBS land on original lower terrain pos=(184.24, 76.64, 0.00) phase=Hidden
+OBS platform recovers pos=(184.24, 76.64, 0.00) phase=Ready
+PASS one original audible collapse event
+PASS collapse descent did not pre-trigger lower flower
+CHAIN after descent wallRevealed=True alpha=0 reveals=1; preserve natural reveal order, no reset
+CHAIN flower=forest/1225952782/dandelion-5119023265160500952 pos=(179.04, 78.55, 0.00)
+CHAIN lower wall entered=(180.06, 82.34, 0.00)
+PASS combined lower wall fades exactly once
+CHAIN final original support=(183.89, 76.64, 0.00)
+PASS one real flower launch and wave in combined route
+PASS recovered upper collapse remains solid with no extra audio during lower combination
+PASS same player and flag session from upper collapse through lower reveal
+PASS all original solid geometry unchanged
+OBS targetFPS=120 actualFPS=108.256 fixedDt=0.01999999; synthetic keyboard, no motor placement; local original right ledge route; P01/P04 and listening pending
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-bounce-continuous-combination
+RESULT selected passed=1 failed=0
+PASS selected mushroom player-trigger cases complete
+CLEANUP PASS restore device filter
+CLEANUP PASS remove synthetic keyboard
+CLEANUP PASS restore background and editor input
+CLEANUP COMPLETE=True

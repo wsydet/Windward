@@ -1,0 +1,33 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-wave-Cloud,product-descent-trough; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-wave-Cloud
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+REAL WAVE original room Cloud diagnostic ledge (148.60, 31.65); no injected wind, no motor placement, no direct wave invocation
+PASS actual keyboard wave creates sole source field
+PASS actual self wind drives original carrier right
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-wave-Cloud
+System.TimeoutException: real wave carrier boarding Cloud p=(167.70, -1051.66, 0.00) c=(167.42, 32.42, 0.00)
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductWaveRoute (Game.WindwardPlayer.WindwardCarrierKind kind) [0x00784] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierWaveRoutes.cs:39 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductWaveRoute (Game.WindwardPlayer.WindwardCarrierKind kind) [0x009dc] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierWaveRoutes.cs:46 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass190_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-wave-Cloud target=120 actualFPS=98.448 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-descent-trough
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+ISOLATION observed mismatch=True; generic official support and prescribed source descent; no Mantis/wind/mushroom/action implementation
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL product-descent-trough
+System.InvalidOperationException: isolated source descent rider same-step Y
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductDescentIsolation () [0x005f8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierDescentIsolation.cs:20 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.ProductDescentIsolation () [0x006d4] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierDescentIsolation.cs:22 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@39b02a85892e\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass190_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-descent-trough target=120 actualFPS=113.363 fixedDelta=0.01999999 input=synthetic-keyboard

@@ -1,0 +1,37 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:dandelion-room-occupied-expiry,dandelion-visual-real-reentry; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN dandelion-room-occupied-expiry
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original room wind expiry retains occupied gate
+PASS original room occupied visual stays hidden without launch
+PASS original wind probe creates neither support nor wall
+PASS original wind probe creates neither support nor wall
+PASS original wind probe creates neither support nor wall
+PASS original wind probe creates neither support nor wall
+PASS original wind probe creates neither support nor wall
+PASS original wind probe creates neither support nor wall
+PASS crossed old probe volume without launch or obstacle
+OBS original probe passage targetFPS=120 actualFPS=111.411 fixedDt=0.0200000
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS dandelion-room-occupied-expiry
+CASE BEGIN dandelion-visual-real-reentry
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS wind suppresses dandelion
+PASS other wind remains after first expiry
+PASS last wind gone but occupied delays restore
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL dandelion-visual-real-reentry
+System.InvalidOperationException: occupied original visual stays hidden after wind expiry
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionGateSized (System.Boolean sourceSize, System.Boolean originalVisual) [0x003ce] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionAcceptance.cs:99 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.DandelionGateSized (System.Boolean sourceSize, System.Boolean originalVisual) [0x006c5] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardDandelionAcceptance.cs:116 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass137_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 

@@ -1,0 +1,88 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-carrier:product-travel-session-; fixedStep=0.01999999
+PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; no S3/P01/P04 signoff
+CASE BEGIN product-travel-session-7
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS lifecycle enters during actual original mushroom launch
+PASS damage landed before carrier request expiry
+PASS approved damage-only scheme preserved
+PASS damage keeps actual rider 0
+PASS damage keeps actual rider 1
+PASS damage keeps actual rider 2
+PASS damage keeps actual rider 3
+PASS damage keeps actual rider 4
+PASS damage keeps actual rider 5
+PASS damage keeps actual rider 6
+PASS damage keeps actual rider 7
+PASS damage keeps actual rider 8
+PASS damage keeps actual rider 9
+PASS damage keeps actual rider 10
+PASS damage keeps actual rider 11
+PASS damage keeps actual rider 12
+PASS damage keeps actual rider 13
+PASS damage keeps actual rider 14
+PASS damage keeps actual rider 15
+PASS damage keeps actual rider 16
+PASS damage keeps actual rider 17
+PASS damage keeps actual rider 18
+PASS damage keeps actual rider 19
+PASS damage keeps actual rider 20
+PASS damage keeps actual rider 21
+PASS damage keeps actual rider 22
+PASS damage keeps actual rider 23
+PASS damage rider physical displacement and velocity
+PASS damage does not restart or retain expired carrier launch
+LIFECYCLE damage-only real contact; approved reaction disabled; 24 physical samples; no death/reaction-enabled claim
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-travel-session-7
+PERF product-travel-session-7 target=120 actualFPS=51.673 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-session-8
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS lifecycle enters during actual original mushroom launch
+PASS formal no-save menu exit completed
+PASS exit releases player session
+PASS old player and carrier scene released
+PASS destroyed carrier managed request flag cleared by lifecycle
+PASS old scene self field cleared
+PASS transition restores time scale
+LIFECYCLE transition=8 oldScene= oldActor=568105589212379388 request cleared; no save/checkpoint completion claim
+CASE FAIL product-travel-session-8
+System.InvalidOperationException: Formal return Main
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Check (System.Boolean condition, System.String label) [0x00025] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:44 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.Leave (Game.Player.PlayerController player, Game.WindwardWind.WindwardWindField field) [0x00088] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardFlagAcceptance.cs:100 
+  at Cysharp.Threading.Tasks.UniTask+ExceptionResultSource.GetResult (System.Int16 token) [0x00015] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\UniTask.Factory.cs:326 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.TravelMantisRiderLaunch (System.Boolean checkpoint, System.Boolean upper, System.Int32 departureSteps, System.Int32 waveStep, System.Int32 facingLead, System.Boolean completeRoute, System.Int32 lifecycle) [0x04419] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardCarrierRoomLaunch.cs:259 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@9902ca094c6a\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass215_0.<VerifyProductCarriers>g__Case|0 (System.String n, System.Func`1[TResult] run) [0x000c0] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardProductCarriers.cs:55 
+PERF product-travel-session-8 target=120 actualFPS=84.378 fixedDelta=0.01999999 input=synthetic-keyboard
+CASE BEGIN product-travel-session-9
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+TRAVEL original local ledge start195.5,135.65; not checkpoint/full exit; original carrier193.25,135.5 and Up mushroom184,132.75; real keyboard wave, no injected wind or direct launch
+PASS long keyboard boarding clears original mantis
+PASS original mushroom accepted with actual rider
+PASS lifecycle enters during actual original mushroom launch
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS cross scene commits new player owner
+PASS old scene cannot launch new carrier
+PASS old self wind does not migrate
+PASS old player and carrier scene released
+PASS destroyed carrier managed request flag cleared by lifecycle
+PASS old scene self field cleared
+PASS transition restores time scale
+LIFECYCLE transition=9 oldScene= oldActor=568105589212379238 request cleared; no save/checkpoint completion claim
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS product-travel-session-9
+PERF product-travel-session-9 target=120 actualFPS=87.532 fixedDelta=0.01999999 input=synthetic-keyboard

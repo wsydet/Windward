@@ -1,0 +1,38 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:secret-; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN secret-original-room
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS fresh original wall has generated trigger and full opacity
+PASS all original 13 Tile references resolve
+OBS secret real player contacts original entrance wall pos=(208.52, 146.76, 0.00)
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE FAIL secret-original-room
+System.TimeoutException: real player wall jump enters original hidden wall pos=(208.52, 143.64, 0.00) state=accelerate
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass180_0.<SecretWallAcceptance>g__Until|5 (System.Func`1[TResult] condition, System.String label) [0x0003b] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardSecretAcceptance.cs:77 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.SecretWallAcceptance (System.Boolean lifecycle) [0x00417] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardSecretAcceptance.cs:90 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance.SecretWallAcceptance (System.Boolean lifecycle) [0x00d36] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardSecretAcceptance.cs:117 
+  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\Library\PackageCache\com.ember@a19ae2e859f0\UniTask\Runtime\CompilerServices\StateMachineRunner.cs:218 
+  at Game.WindwardPlayer.Editor.WindwardFlagAcceptance+<>c__DisplayClass164_0.<VerifyS3Mushrooms>g__Case|0 (System.String name, System.Func`1[TResult] run) [0x000b8] in C:\Users\wuyu\My\Windward\Assets\Game\Module\WindwardPlayer\Editor\WindwardS3MushroomAcceptance.cs:88 
+CASE BEGIN secret-multicollider-lifecycle
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS fresh original wall has generated trigger and full opacity
+PASS all original 13 Tile references resolve
+PASS multiple colliders do not accelerate or duplicate fade
+PASS exit disable and destroy do not reverse reveal
+PASS scaled-time pause freezes original fade
+PASS component disable freezes fade without restoring opacity
+PASS object disable preserves reveal state
+PASS resume and reentry finish one permanent reveal
+PASS all original solid boxes remain enabled with unchanged geometry
+PASS fade never disables or solidifies secret trigger
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS secret-multicollider-lifecycle

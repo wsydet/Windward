@@ -1,0 +1,21 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:collapse-remaining-sticker-high; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN collapse-remaining-sticker-high
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original platform ready from original ledge start
+OBS original lower mushroom trigger pos=(109.98, 84.75, 0.00)
+OBS original upper mushroom trigger pos=(115.57, 87.95, 0.00)
+OBS upper mushroom apex toward platform pos=(113.98, 93.86, 0.00)
+OBS keyboard original platform landing pos=(109.40, 93.64, 0.00)
+OBS keyboard return to original lower ledge pos=(104.37, 83.64, 0.00)
+PASS original upper mushroom accepted once
+PASS one original audible collapse event
+PASS original platform solid restored
+OBS targetFPS=120 actualFPS=98.971 fixedDt=0.01999999; synthetic keyboard, no motor placement; local original ledge return only; key=forest_754588450; index=1; P01/P04 not signed
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS collapse-remaining-sticker-high

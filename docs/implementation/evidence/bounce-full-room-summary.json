@@ -1,0 +1,119 @@
+{
+  "case": "bounce-full-room",
+  "stage": "S3 independent full original-room route; no S3 signoff",
+  "framework": "0.20.5",
+  "template": "0.10.0",
+  "report": "s3-mushroom-20261021-125918.txt",
+  "trace": "s3-mushroom-20261021-125918-bounce-full-room.tsv",
+  "passed": true,
+  "cleanupComplete": true,
+  "firstFullAttemptPassed": true,
+  "targetFPS": 120,
+  "actualAverageFPS": 103.661,
+  "fixedDeltaTime": 0.01999999,
+  "input": "synthetic keyboard, no motor placement",
+  "traceRows": 848,
+  "traceMaxGap": 0.020000000000003126,
+  "playerIds": [
+    "568105589212726714"
+  ],
+  "flowerCounts": {
+    "openingFlower": 1,
+    "central": 1,
+    "lower": 1,
+    "left": 1,
+    "upper": 1,
+    "right": 1
+  },
+  "platformPhases": [
+    "Counting",
+    "Hidden",
+    "Ready",
+    "WaitingForClearance"
+  ],
+  "final": {
+    "time": "21.67999",
+    "x": "209.93700",
+    "y": "97.63998",
+    "vx": "0.00000",
+    "vy": "0.00000",
+    "state": "idle",
+    "ground": "True",
+    "central": "1",
+    "lower": "1",
+    "left": "1",
+    "upper": "1",
+    "right": "1",
+    "waves": "4",
+    "playerId": "568105589212726714",
+    "openingFlower": "1",
+    "platform": "Ready",
+    "wallAlpha": "0.00000",
+    "wallReveals": "1",
+    "collapseSounds": "1",
+    "flagSounds": "4",
+    "fieldRemaining": "0.00000",
+    "keyA": "False",
+    "keyD": "False",
+    "keySpace": "False",
+    "keyJ": "False"
+  },
+  "continuityEvidence": [
+    "FULL upper collapse counting=(180.42, 89.64, 0.00)",
+    "FULL natural hidden wall revealed=True alpha=0 pos=(184.24, 76.64, 0.00)",
+    "CHAIN lower wave generated=(180.06, 82.34, 0.00)",
+    "CHAIN final original support=(183.89, 76.64, 0.00)",
+    "FULL continuity boundary=(183.89, 76.64, 0.00) field=0.8600006; no reset or extra entry"
+  ],
+  "protectedFromPreviousPass": [
+    {
+      "path": "Assets/Game/Development/Windward/WindwardBounceExit.unity",
+      "unchangedFrom125236": true
+    },
+    {
+      "path": "Assets/Game/Development/Windward/WindwardBounceExitConfig.asset",
+      "unchangedFrom125236": true
+    },
+    {
+      "path": "Migration/Mountain/s3-bounce-exit-extension.json",
+      "unchangedFrom125236": true
+    },
+    {
+      "path": "Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset",
+      "unchangedFrom125236": true
+    }
+  ],
+  "files": [
+    {
+      "path": "Assets/Game/Module/WindwardPlayer/Editor/WindwardBounceExit.cs",
+      "sha256": "5ad5ee0ac95c772275e98e497cb65e4591aa2c075a2969f928b1d7dc31e3e51b"
+    },
+    {
+      "path": "Assets/Game/Module/WindwardPlayer/Editor/WindwardS3MushroomAcceptance.cs",
+      "sha256": "7e0904e9c39e23903370caf499c1e3029d5d4f4910872e178fef77b31d177f5d"
+    },
+    {
+      "path": "Assets/Game/Development/Windward/WindwardBounceExit.unity",
+      "sha256": "8c45b2ff5292cd8a431d3dfae1fd351787257d782deae9b1e9ce7f1de197d0c4"
+    },
+    {
+      "path": "Assets/Game/Development/Windward/WindwardBounceExitConfig.asset",
+      "sha256": "9cb98a1d422f01d191a6dce13669b72d9c7dd9113cacc7f84513b216563e9c6a"
+    },
+    {
+      "path": "Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset",
+      "sha256": "8bf97d52a6e1ec3cba375b65e66546d213ec4804cfa9461540ad9f2f70170667"
+    },
+    {
+      "path": "Migration/Mountain/s3-bounce-exit-extension.json",
+      "sha256": "d51f899a9e0501af0188504b42d8ad803b96d238e18f26d1ca362c62ce141def"
+    }
+  ],
+  "limits": [
+    "No checkpoint restore or S4 scene transition",
+    "No real controller verification",
+    "Audio event count is not manual listening acceptance",
+    "Not stable120FPS evidence",
+    "P01/P04 retained, no carrier in this route"
+  ]
+}

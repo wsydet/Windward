@@ -1,0 +1,17 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:secret-rest-oneway; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN secret-rest-oneway
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS diagnostic formal entry rests on original solid below upper support
+OBS Rest one-way ordinary jump passes upward through original one-way support position=(228.52, 113.98, 0.00) feet=113.109
+OBS Rest one-way descending player lands on original upper support position=(228.52, 113.64, 0.00) feet=112.765
+PASS original one-way top supports real player at unchanged position
+PASS original support remains enabled after up/down traversal
+OBS targetFPS=120 actualFPS=111.020 fixedDt=0.01999999; synthetic keyboard; formal diagnostic spawn on original floor; no post-entry motor placement; one upper support tested
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS secret-rest-oneway

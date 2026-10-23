@@ -1,0 +1,38 @@
+OBS candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset; filter=s3-mushroom:secret-mantis-; fixedStep=0.01999999
+S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.
+OBS actual frozen candidate=Assets/GameResource/Resources/Config/WindwardPlayer/WindwardWaveTrajectoryCandidate.asset
+Motion cases use real trigger callbacks and synthetic keyboard. Boundary cases explicitly invoke project entry methods.
+CASE BEGIN secret-mantis-flying-local
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original static box count 237546509
+PASS original generated support count 237546509
+PASS local entry begins outside opaque original secret 237546509
+SCOPE diagnostic original ledge entry only; carriers and excluded mechanisms not instantiated; P01/P04 not bypassed or signed off
+OBS Mantis-local 237546509 walk through original secret entrance pos=(152.68, 90.64, 0.00)
+PASS original permanent fade completes once 237546509
+PASS all source solid and one-way geometry unchanged 237546509
+OBS Mantis-local 237546509 settle on original terrain after reveal pos=(153.14, 90.64, 0.00)
+PASS local entrance needs no substitute own wind 237546509
+OBS targetFPS=120 actualFPS=100.994 fixedDt=0.01999999; synthetic keyboard; no post-entry motor placement; local-only
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS secret-mantis-flying-local
+CASE BEGIN secret-mantis-travel-local
+PASS Formal Main -> S2 whitebox
+PASS new ordinary candidate frozen in current session
+PASS original static box count 1128353692
+PASS original generated support count 1128353692
+PASS local entry begins outside opaque original secret 1128353692
+SCOPE diagnostic original ledge entry only; carriers and excluded mechanisms not instantiated; P01/P04 not bypassed or signed off
+OBS Mantis-local 1128353692 walk through original secret entrance pos=(201.42, 145.64, 0.00)
+PASS original permanent fade completes once 1128353692
+PASS all source solid and one-way geometry unchanged 1128353692
+OBS Mantis-local 1128353692 settle on original terrain after reveal pos=(200.96, 145.64, 0.00)
+PASS local entrance needs no substitute own wind 1128353692
+OBS targetFPS=120 actualFPS=76.193 fixedDt=0.01999999; synthetic keyboard; no post-entry motor placement; local-only
+PASS Formal return Main
+PASS session exit removes self wind
+PASS session exit releases actor
+CASE PASS secret-mantis-travel-local
