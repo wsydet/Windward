@@ -1,0 +1,666 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9064419911324243574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ae8cef0ec1636c499c86946d6d18de3, type: 3}
+  m_Name: WindwardLocomotion
+  m_EditorClassIdentifier: Game.WindwardPlayer.Runtime::Game.WindwardPlayer.WindwardLocomotionDefinition
+  _baseDefinition: {fileID: -1505435318304892358}
+  _lifeDefinition: {fileID: -1136856686742314195}
+--- !u!114 &-8610585943610185045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4d09129ea58bcb4986a85471c73bed5, type: 3}
+  m_Name: WindwardDeath
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerDeathStateDefinition
+--- !u!114 &-8525341463776653994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3f0dd0bb6f1e4349928b7a61a1555f0, type: 3}
+  m_Name: PlayerAccelerate
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerAccelerateStateDefinition
+--- !u!114 &-7934706108237191415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31a2fd084cb65f249b8ae92458eaa45d, type: 3}
+  m_Name: FlagWave
+  m_EditorClassIdentifier: Game.WindwardPlayer.Runtime::Game.WindwardPlayer.WindwardFlagDefinition
+--- !u!114 &-5697134495016312737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e83760c68b6ac08449088b3579600641, type: 3}
+  m_Name: PlayerLand
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerLandStateDefinition
+--- !u!114 &-5611717611824241879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3d4072f58c5baf42b5beebb1be0d319, type: 3}
+  m_Name: PlayerLedgeClimb
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerLedgeClimbStateDefinition
+--- !u!114 &-4164323252680977954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5838a861c0f6db4a8769f21eab9ea9a, type: 3}
+  m_Name: PlayerGroundDash
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerGroundDashStateDefinition
+  _actionEffect: {fileID: 0}
+  _tailEffect: {fileID: 0}
+--- !u!114 &-3956705577084505198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6c44447452fb58418b16a7eb71bc4d3, type: 3}
+  m_Name: PlayerAirDash
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerAirDashStateDefinition
+  _actionEffect: {fileID: 0}
+  _tailEffect: {fileID: 0}
+--- !u!114 &-3180621249708292208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7aeaa5c295bf42e41bfc702184b02b5f, type: 3}
+  m_Name: PlayerWallJump
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerWallJumpStateDefinition
+--- !u!114 &-3090364868169907818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 055796912e3b5f44aa8ac7e9f2187e74, type: 3}
+  m_Name: PlayerAirJump
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerAirJumpStateDefinition
+--- !u!114 &-2511028794699051354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7dff2f5d3b7d4f64b944d1ad925d7f42, type: 3}
+  m_Name: WindwardFlagSettings
+  m_EditorClassIdentifier: Game.WindwardPlayer.Runtime::Game.WindwardPlayer.WindwardFlagSettings
+  _fieldPrefab: {fileID: 1523611993092961425, guid: 192a5ef583cc6ae43b3510ca7cd6f215, type: 3}
+  _sound: {fileID: 8300000, guid: 0e341fd89198f3e45af9c72699314ce0, type: 3}
+  _soundVolume: 0.5
+  _directionTime: 0.033333335
+  _generateTime: 0.15
+  _soundTime: 0.16666667
+  _reboundTime: 0.21666667
+  _releaseTime: 0.28333333
+  _endTime: 0.45
+  _jumpInputAge: 0.033333335
+  _recoilSpeed: 15
+  _reboundSpeed: 14
+  _weakLifetime: 1.5
+  _impulseStrength: 0.5
+  _impulseDuration: 0.2
+  _fieldOffsetFromFeet: {x: 7.6, y: 3}
+--- !u!114 &-2265251973996329921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4769aeade103694ea63b75f4c6276e3, type: 3}
+  m_Name: PlayerLedgeHang
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerLedgeHangStateDefinition
+--- !u!114 &-1505435318304892358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 505e0da67764b874599dc421a806fb43, type: 3}
+  m_Name: PlayerLocomotion
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerLocomotionStateDefinition
+--- !u!114 &-1136856686742314195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94007d9ee27ac384988a933d2793130d, type: 3}
+  m_Name: WindwardLifeTransitions
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerLifeLocomotionStateDefinition
+--- !u!114 &-868856119398479463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c69808f52b3cc47b31f2054abb30e7, type: 3}
+  m_Name: PlayerMove
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerMoveStateDefinition
+--- !u!114 &-651553406916158895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 052fae1ecb01f6743b5c63fd04679ef3, type: 3}
+  m_Name: PlayerJump
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerJumpStateDefinition
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed63b088269f4e0e970aec5acde29e91, type: 3}
+  m_Name: WindwardFlagGraph
+  m_EditorClassIdentifier: Ember.Core.Runtime::Ember.Core.Fsm.EmberFsmGraph
+  _entryId: windward-session
+  _nodes:
+  - _id: basic-drive
+    _displayName: Locomotion
+    _definition: {fileID: -9064419911324243574}
+    _parentId: windward-session
+    _defaultChildId: air
+    _bindings:
+    - _slot: land
+      _targetId: land
+    - _slot: hard-land
+      _targetId: hard-land
+    - _slot: rolling
+      _targetId: rolling
+    - _slot: windward-flag-ground
+      _targetId: windward-flag-ground
+    - _slot: windward-flag-air
+      _targetId: windward-flag-air
+    - _slot: life-hit
+      _targetId: life.hit
+    - _slot: life-death
+      _targetId: life.dead
+  - _id: ground
+    _displayName: Ground
+    _definition: {fileID: 5435534463130863696}
+    _parentId: basic-drive
+    _defaultChildId: idle
+    _bindings:
+    - _slot: fall
+      _targetId: fall
+    - _slot: jump
+      _targetId: jump
+    - _slot: ground-dash
+      _targetId: ground-dash
+    - _slot: air-dash
+      _targetId: air-dash
+    - _slot: drop-through
+      _targetId: drop-through
+  - _id: idle
+    _displayName: Idle
+    _definition: {fileID: 1807635823160272714}
+    _parentId: ground
+    _defaultChildId: 
+    _bindings:
+    - _slot: move
+      _targetId: move
+    - _slot: accelerate
+      _targetId: accelerate
+    - _slot: decelerate
+      _targetId: decelerate
+  - _id: move
+    _displayName: Move
+    _definition: {fileID: -868856119398479463}
+    _parentId: ground
+    _defaultChildId: 
+    _bindings:
+    - _slot: idle
+      _targetId: idle
+    - _slot: accelerate
+      _targetId: accelerate
+    - _slot: decelerate
+      _targetId: decelerate
+  - _id: air
+    _displayName: Air
+    _definition: {fileID: 8856507811648194533}
+    _parentId: basic-drive
+    _defaultChildId: fall
+    _bindings:
+    - _slot: head-jump
+      _targetId: head-jump
+    - _slot: ledge-hang
+      _targetId: ledge-hang
+    - _slot: ground
+      _targetId: ground
+    - _slot: jump
+      _targetId: jump
+    - _slot: air-jump
+      _targetId: air-jump
+    - _slot: wall-jump
+      _targetId: wall-jump
+    - _slot: wall-slide
+      _targetId: wall-slide
+    - _slot: ground-dash
+      _targetId: ground-dash
+    - _slot: air-dash
+      _targetId: air-dash
+    - _slot: drop-through
+      _targetId: drop-through
+  - _id: head-jump
+    _displayName: HeadJump
+    _definition: {fileID: 20443377331423317}
+    _parentId: air
+    _defaultChildId: 
+    _bindings:
+    - _slot: fall
+      _targetId: fall
+  - _id: wall-jump
+    _displayName: WallJump
+    _definition: {fileID: -3180621249708292208}
+    _parentId: air
+    _defaultChildId: 
+    _bindings:
+    - _slot: fall
+      _targetId: fall
+  - _id: wall-slide
+    _displayName: WallSlide
+    _definition: {fileID: 7341048148188639479}
+    _parentId: air
+    _defaultChildId: 
+    _bindings:
+    - _slot: fall
+      _targetId: fall
+  - _id: air-jump
+    _displayName: AirJump
+    _definition: {fileID: -3090364868169907818}
+    _parentId: air
+    _defaultChildId: 
+    _bindings:
+    - _slot: fall
+      _targetId: fall
+  - _id: jump
+    _displayName: Jump
+    _definition: {fileID: -651553406916158895}
+    _parentId: air
+    _defaultChildId: 
+    _bindings:
+    - _slot: fall
+      _targetId: fall
+  - _id: fall
+    _displayName: Fall
+    _definition: {fileID: 314413225642407693}
+    _parentId: air
+    _defaultChildId: 
+    _bindings:
+    - _slot: rising
+      _targetId: jump
+  - _id: drop-through
+    _displayName: DropThrough
+    _definition: {fileID: 6226588173357304818}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: ground
+      _targetId: ground
+    - _slot: fall
+      _targetId: fall
+  - _id: ledge-hang
+    _displayName: LedgeHang
+    _definition: {fileID: -2265251973996329921}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: ledge-climb
+      _targetId: ledge-climb
+    - _slot: fall
+      _targetId: fall
+  - _id: ledge-climb
+    _displayName: LedgeClimb
+    _definition: {fileID: -5611717611824241879}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: fall
+      _targetId: fall
+  - _id: rolling
+    _displayName: Rolling
+    _definition: {fileID: 8914449424348288541}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: ground
+      _targetId: ground
+    - _slot: fall
+      _targetId: fall
+    - _slot: jump
+      _targetId: jump
+    - _slot: ground-dash
+      _targetId: ground-dash
+    - _slot: drop-through
+      _targetId: drop-through
+  - _id: land
+    _displayName: Land
+    _definition: {fileID: -5697134495016312737}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: ground
+      _targetId: ground
+    - _slot: fall
+      _targetId: fall
+    - _slot: jump
+      _targetId: jump
+    - _slot: ground-dash
+      _targetId: ground-dash
+    - _slot: drop-through
+      _targetId: drop-through
+  - _id: hard-land
+    _displayName: HardLand
+    _definition: {fileID: 7876548409516516292}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: ground
+      _targetId: ground
+    - _slot: fall
+      _targetId: fall
+  - _id: ground-dash
+    _displayName: GroundDash
+    _definition: {fileID: -4164323252680977954}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: ground
+      _targetId: ground
+    - _slot: fall
+      _targetId: fall
+  - _id: air-dash
+    _displayName: AirDash
+    _definition: {fileID: -3956705577084505198}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: ground
+      _targetId: ground
+    - _slot: fall
+      _targetId: fall
+  - _id: accelerate
+    _displayName: Accelerate
+    _definition: {fileID: -8525341463776653994}
+    _parentId: ground
+    _defaultChildId: 
+    _bindings:
+    - _slot: idle
+      _targetId: idle
+    - _slot: move
+      _targetId: move
+    - _slot: decelerate
+      _targetId: decelerate
+  - _id: decelerate
+    _displayName: Decelerate
+    _definition: {fileID: 62471541071433463}
+    _parentId: ground
+    _defaultChildId: 
+    _bindings:
+    - _slot: idle
+      _targetId: idle
+    - _slot: move
+      _targetId: move
+    - _slot: accelerate
+      _targetId: accelerate
+  - _id: windward-session
+    _displayName: "\u98CE\u5F84\u4F1A\u8BDD"
+    _definition: {fileID: 3560028609733481384}
+    _parentId: 
+    _defaultChildId: basic-drive
+    _bindings:
+    - _slot: life-hit
+      _targetId: life.hit
+    - _slot: life-death
+      _targetId: life.dead
+  - _id: windward-flag-ground
+    _displayName: "\u5730\u9762\u6325\u65D7"
+    _definition: {fileID: -7934706108237191415}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: return
+      _targetId: air
+  - _id: windward-flag-air
+    _displayName: "\u7A7A\u4E2D\u6325\u65D7"
+    _definition: {fileID: -7934706108237191415}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: return
+      _targetId: air
+  - _id: life.hit
+    _displayName: "\u53D7\u51FB\uFF08\u672A\u542F\u7528\uFF09"
+    _definition: {fileID: 3135608961501274803}
+    _parentId: windward-session
+    _defaultChildId: 
+    _bindings:
+    - _slot: ground
+      _targetId: ground
+    - _slot: fall
+      _targetId: fall
+  - _id: life.dead
+    _displayName: "\u6B7B\u4EA1\u7B49\u5F85\u6062\u590D"
+    _definition: {fileID: -8610585943610185045}
+    _parentId: windward-session
+    _defaultChildId: 
+    _bindings: []
+--- !u!114 &20443377331423317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cde67a0d24eaa434495a1ab67fb9b584, type: 3}
+  m_Name: PlayerHeadJump
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerHeadJumpStateDefinition
+--- !u!114 &62471541071433463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5278b913b451375458f5f42ae6939e58, type: 3}
+  m_Name: PlayerDecelerate
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerDecelerateStateDefinition
+--- !u!114 &314413225642407693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de30ec309f8101a42b53eaebe890fec0, type: 3}
+  m_Name: PlayerFall
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerFallStateDefinition
+--- !u!114 &1807635823160272714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40a4b6845029cad42a4860c092ef1823, type: 3}
+  m_Name: PlayerIdle
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerIdleStateDefinition
+--- !u!114 &3135608961501274803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c4105d5c91d2d44aa4e4ea104e2d5b4, type: 3}
+  m_Name: WindwardHit
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerHitStateDefinition
+--- !u!114 &3560028609733481384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d9e68ecc6eb9a9488ba02007833eb6d, type: 3}
+  m_Name: WindwardSession
+  m_EditorClassIdentifier: Game.WindwardPlayer.Runtime::Game.WindwardPlayer.WindwardSessionDefinition
+  _settings: {fileID: -2511028794699051354}
+  _enableLife: 1
+--- !u!114 &5435534463130863696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 978aca2c9e2e6c243bef922f90e7dbe5, type: 3}
+  m_Name: PlayerGround
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerGroundStateDefinition
+--- !u!114 &6226588173357304818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51bf6985e9cb66443be28b236b63d0c3, type: 3}
+  m_Name: PlayerDropThrough
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerDropThroughStateDefinition
+--- !u!114 &7341048148188639479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c2e700515818604a8a68d19213ce327, type: 3}
+  m_Name: PlayerWallSlide
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerWallSlideStateDefinition
+--- !u!114 &7876548409516516292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0689785f0ecdfef42a4c601d6267cc42, type: 3}
+  m_Name: PlayerHardLand
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerHardLandStateDefinition
+--- !u!114 &8856507811648194533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a649612267762e46a5dbed60597a22b, type: 3}
+  m_Name: PlayerAir
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerAirStateDefinition
+--- !u!114 &8914449424348288541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f4a958469ca6c642bbbb1a5da8dd4db, type: 3}
+  m_Name: PlayerRolling
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerRollingStateDefinition

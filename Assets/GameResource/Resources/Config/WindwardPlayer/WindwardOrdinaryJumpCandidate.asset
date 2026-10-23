@@ -1,0 +1,695 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-7868411465596511596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d5612c58b87ffa4694aba67813eda1b, type: 3}
+  m_Name: BaseInput
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerInputFeel
+  _enableJumpBuffer: 1
+  _jumpBufferDuration: 0.12
+  _enableCoyote: 1
+  _coyoteDuration: 0.1
+  _attackBufferDuration: 0.2
+  _combatDashBufferDuration: 0.15
+  _combatJumpBufferDuration: 0.15
+--- !u!114 &-7396288778368806141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5d658a575188744bb1b7add76e63c07, type: 3}
+  m_Name: PlayerAnimation
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerAnimationProfile
+  _controller: {fileID: 9100000, guid: 7dfc1894b15d0524a9f324f4d9d753bc, type: 2}
+  _slots:
+  - _nodeId: basic-drive
+    _state: Base Layer.basic-drive
+    _key: {fileID: 7400000, guid: c0b20f00a8ea91b4288ef11486786825, type: 2}
+    _clip: {fileID: 7400000, guid: 69e57b99df3757d41b4107f7f6ee62c7, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: ground
+    _state: Base Layer.ground
+    _key: {fileID: 7400000, guid: f1dbd50562c4ba7468f110d1a3eb076c, type: 2}
+    _clip: {fileID: 7400000, guid: 69e57b99df3757d41b4107f7f6ee62c7, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: idle
+    _state: Base Layer.idle
+    _key: {fileID: 7400000, guid: eb1d2a62a934f3d4088c184c22412d87, type: 2}
+    _clip: {fileID: 7400000, guid: 69e57b99df3757d41b4107f7f6ee62c7, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: move
+    _state: Base Layer.move
+    _key: {fileID: 7400000, guid: ddedec63665db474ab735e78833123d1, type: 2}
+    _clip: {fileID: 7400000, guid: bd3c025aa618c13428e8e073a4769696, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: air
+    _state: Base Layer.air
+    _key: {fileID: 7400000, guid: 966b78734e2e1464a9d0f8616f7935f5, type: 2}
+    _clip: {fileID: 7400000, guid: 0a09636318435ba4ba38c543083a63f7, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: head-jump
+    _state: Base Layer.head-jump
+    _key: {fileID: 7400000, guid: b8b9060008612284eb574c96bf00349e, type: 2}
+    _clip: {fileID: 7400000, guid: b8b9060008612284eb574c96bf00349e, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: wall-jump
+    _state: Base Layer.wall-jump
+    _key: {fileID: 7400000, guid: 30b9ac45134683648bbae44a94793da2, type: 2}
+    _clip: {fileID: 7400000, guid: 76a33b14ad3b48e41beba2dfd2e1d1d3, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: wall-slide
+    _state: Base Layer.wall-slide
+    _key: {fileID: 7400000, guid: 0a053a8989f6d71409a7583192d30a95, type: 2}
+    _clip: {fileID: 7400000, guid: 84a12e001c7f1bb49a5ba13b8e2dc35a, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: air-jump
+    _state: Base Layer.air-jump
+    _key: {fileID: 7400000, guid: f167e3e1627e8b9498a9d96d3773eb16, type: 2}
+    _clip: {fileID: 7400000, guid: f167e3e1627e8b9498a9d96d3773eb16, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: jump
+    _state: Base Layer.jump
+    _key: {fileID: 7400000, guid: 0f3195fcf3c1e9246806cf3b0fef2cd7, type: 2}
+    _clip: {fileID: 7400000, guid: 76a33b14ad3b48e41beba2dfd2e1d1d3, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: fall
+    _state: Base Layer.fall
+    _key: {fileID: 7400000, guid: 4110a1a8a255c014fbb3cff5ac3b68f2, type: 2}
+    _clip: {fileID: 7400000, guid: 0a09636318435ba4ba38c543083a63f7, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: drop-through
+    _state: Base Layer.drop-through
+    _key: {fileID: 7400000, guid: 2bb54791d11421e44ac14eac26a94879, type: 2}
+    _clip: {fileID: 7400000, guid: 2bb54791d11421e44ac14eac26a94879, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: ledge-hang
+    _state: Base Layer.ledge-hang
+    _key: {fileID: 7400000, guid: b136bdf500298d64aa8c106657cbfeaf, type: 2}
+    _clip: {fileID: 7400000, guid: b136bdf500298d64aa8c106657cbfeaf, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: ledge-climb
+    _state: Base Layer.ledge-climb
+    _key: {fileID: 7400000, guid: 5dfb38390d83bab49816588afea7129a, type: 2}
+    _clip: {fileID: 7400000, guid: 5dfb38390d83bab49816588afea7129a, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: rolling
+    _state: Base Layer.rolling
+    _key: {fileID: 7400000, guid: a50812cdc04c3a24cb7d52f4f2231594, type: 2}
+    _clip: {fileID: 7400000, guid: a50812cdc04c3a24cb7d52f4f2231594, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: land
+    _state: Base Layer.land
+    _key: {fileID: 7400000, guid: 150067bc477264d42ab9bd8186d0514f, type: 2}
+    _clip: {fileID: 7400000, guid: 150067bc477264d42ab9bd8186d0514f, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: hard-land
+    _state: Base Layer.hard-land
+    _key: {fileID: 7400000, guid: 2b6143290f43232448c2ef56b0bf807f, type: 2}
+    _clip: {fileID: 7400000, guid: 2b6143290f43232448c2ef56b0bf807f, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: ground-dash
+    _state: Base Layer.ground-dash
+    _key: {fileID: 7400000, guid: 3cdfa56097b852545bcfce212cc0faa0, type: 2}
+    _clip: {fileID: 7400000, guid: 3cdfa56097b852545bcfce212cc0faa0, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: air-dash
+    _state: Base Layer.air-dash
+    _key: {fileID: 7400000, guid: b0cadfb9d9e13774db63942e7cb241c8, type: 2}
+    _clip: {fileID: 7400000, guid: b0cadfb9d9e13774db63942e7cb241c8, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: accelerate
+    _state: Base Layer.accelerate
+    _key: {fileID: 7400000, guid: 7b73bd9d0afdfff45bd0adbc2e1bd3fa, type: 2}
+    _clip: {fileID: 7400000, guid: bd3c025aa618c13428e8e073a4769696, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: decelerate
+    _state: Base Layer.decelerate
+    _key: {fileID: 7400000, guid: eb19b7a2786d42145ac99a525d66410c, type: 2}
+    _clip: {fileID: 7400000, guid: bd3c025aa618c13428e8e073a4769696, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: windward-session
+    _state: Base Layer.windward-session
+    _key: {fileID: 7400000, guid: a97802dcd7bfbf348b88ef8f0e2cf4ca, type: 2}
+    _clip: {fileID: 7400000, guid: 69e57b99df3757d41b4107f7f6ee62c7, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: windward-flag-ground
+    _state: Base Layer.windward-flag-ground
+    _key: {fileID: 7400000, guid: 35dcff42dbca77b4faf21acbe984cc75, type: 2}
+    _clip: {fileID: 7400000, guid: 3e0df644c9805794488820c80ae8b429, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: windward-flag-air
+    _state: Base Layer.windward-flag-air
+    _key: {fileID: 7400000, guid: 42ff0c509f85ed94eaf5bbe676f065e0, type: 2}
+    _clip: {fileID: 7400000, guid: 8e58b80050225004bad0446a90499c82, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: life.hit
+    _state: Base Layer.life-hit
+    _key: {fileID: 7400000, guid: 3a56c7742de92e441808033ecdd06a20, type: 2}
+    _clip: {fileID: 7400000, guid: 69e57b99df3757d41b4107f7f6ee62c7, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+  - _nodeId: life.dead
+    _state: Base Layer.life-dead
+    _key: {fileID: 7400000, guid: c2e2ab78cb5289d479b4eb75e50e58d7, type: 2}
+    _clip: {fileID: 7400000, guid: 69e57b99df3757d41b4107f7f6ee62c7, type: 2}
+    _movingRecoveryClip: {fileID: 0}
+    _speed: 1
+    _blendSeconds: 0
+--- !u!114 &-2306476009889355884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6fb84edf700b804bbf25d74f1d3dac2, type: 3}
+  m_Name: AirDashSkill
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerSkillDefinition
+  _id: air-dash
+  _defaultOpen: 1
+  _cooldownSeconds: 0.5
+  _limitedUses: 0
+  _maximumUses: 1
+  _refillOnGroundSupport: 0
+--- !u!114 &-2064821340575709592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3afb24c51bbd624183fecf2ee4058bb, type: 3}
+  m_Name: HeadJumpAbility
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerAbilityDefinition
+  _id: head-jump
+  _defaultOpen: 1
+  _limitedUses: 0
+  _maximumUses: 1
+  _refillOnGroundSupport: 0
+--- !u!114 &-1855318053299889260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a780c709461a205488a444cba0f6e3ce, type: 3}
+  m_Name: PlayerPowers
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerPowerConfig
+  _abilities:
+  - _definition: {fileID: -1782481319930925523}
+    _enabled: 0
+  - _definition: {fileID: 1630335478343165298}
+    _enabled: 1
+  - _definition: {fileID: 6533139051579692297}
+    _enabled: 1
+  - _definition: {fileID: -601111515359154186}
+    _enabled: 0
+  - _definition: {fileID: 199226255877721159}
+    _enabled: 0
+  - _definition: {fileID: 8044823487840458583}
+    _enabled: 0
+  - _definition: {fileID: -2064821340575709592}
+    _enabled: 0
+  _skills:
+  - _definition: {fileID: 2763975212545463312}
+    _enabled: 0
+  - _definition: {fileID: -2306476009889355884}
+    _enabled: 0
+--- !u!114 &-1782481319930925523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3afb24c51bbd624183fecf2ee4058bb, type: 3}
+  m_Name: AirJumpAbility
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerAbilityDefinition
+  _id: air-jump
+  _defaultOpen: 1
+  _limitedUses: 1
+  _maximumUses: 1
+  _refillOnGroundSupport: 0
+--- !u!114 &-1159952590892046561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34a7f5097b3a50d4abab13c69b75e496, type: 3}
+  m_Name: PlayerDefaultActionEffects
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerActionEffects
+  _version: 1
+  _slots:
+  - _nodeId: ground-dash
+    _actionEffect: {fileID: 0}
+    _tailEffect: {fileID: 0}
+  - _nodeId: air-dash
+    _actionEffect: {fileID: 0}
+    _tailEffect: {fileID: 0}
+--- !u!114 &-601111515359154186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3afb24c51bbd624183fecf2ee4058bb, type: 3}
+  m_Name: DropThroughAbility
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerAbilityDefinition
+  _id: drop-through
+  _defaultOpen: 1
+  _limitedUses: 0
+  _maximumUses: 1
+  _refillOnGroundSupport: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 308ee4fa52b40a849a19eb2b54f857e2, type: 3}
+  m_Name: WindwardOrdinaryJumpCandidate
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerScheme
+  _graph: {fileID: 11400000, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+  _feel: {fileID: 1566359710034070788}
+  _powers: {fileID: -1855318053299889260}
+  _animation: {fileID: -7396288778368806141}
+  _actionEffects: {fileID: -1159952590892046561}
+  _ruleMode: 0
+  _rules: {fileID: 0}
+  _enableEffects: 0
+  _inputChannel: gameplay
+  _moveAction: Direction
+  _jumpAction: Primary
+  _dashAction: Dash
+  _attackAction: Attack
+  _combo:
+    _groundEntry: 
+    _airEntry: 
+    _dashEntry: 
+    _connections: []
+  _combatGraph:
+    _nodes: []
+    _dashRouteNodeId: 
+    _dashRecoveryNodeId: 
+  _life:
+    _enabled: 1
+    _showHealth: 0
+    _maximum: 100
+    _initial: 100
+    _multiplier: 1
+    _reduction: 0
+    _fixedDamage: 1
+    _damageMode: 0
+    _death: 1
+    _customDeathHandler: 
+  _reactions:
+    _enabled: 0
+    _animation: 1
+    _invulnerability: 0
+    _protectReaction: 1
+    _flash: 1
+    _invulnerabilitySeconds: 0.5
+    _flashAlpha: 0.3
+    _flashHz: 8
+    _damageCategories:
+    - physical
+  _recovery:
+    _health: 0
+    _position: 0
+    _fixedHealth: 100
+    _healthRatio: 1
+    _customPositionProvider: 
+  _delayedAttackPrompt: {fileID: 0}
+--- !u!114 &199226255877721159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3afb24c51bbd624183fecf2ee4058bb, type: 3}
+  m_Name: LedgeHangAbility
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerAbilityDefinition
+  _id: ledge-hang
+  _defaultOpen: 1
+  _limitedUses: 0
+  _maximumUses: 1
+  _refillOnGroundSupport: 0
+--- !u!114 &1566359710034070788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51daac27741b0014db55a4c08f461fe1, type: 3}
+  m_Name: BaseProfile
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerFeelProfile
+  _movement: {fileID: 7414070711966688329}
+  _jump: {fileID: 2241103494848344521}
+  _input: {fileID: -7868411465596511596}
+  _attack:
+    _enabled: 0
+    _segments: []
+    _recoveries: []
+    _dash:
+      _mode: 1
+      _opensAt: 0
+      _duration: 0.2
+      _airVelocityRatio: 1
+      _airBraking: 30
+      _airTurning: 50
+--- !u!114 &1630335478343165298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3afb24c51bbd624183fecf2ee4058bb, type: 3}
+  m_Name: WallSlideAbility
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerAbilityDefinition
+  _id: wall-slide
+  _defaultOpen: 1
+  _limitedUses: 0
+  _maximumUses: 1
+  _refillOnGroundSupport: 0
+--- !u!114 &2241103494848344521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f98faced68e54f14f878eacac6c16d8a, type: 3}
+  m_Name: BaseJump
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerJumpFeel
+  _ordinaryJump:
+    _enabled: 1
+    _launchSpeed: 14
+    _minimumHold: 0.06666667
+    _maximumHold: 0.23333333
+    _riseGravity: 120
+    _fallGravity: 120
+    _fallLimit: 20
+    _release: 0
+    _releaseValue: 0
+    _apexEnabled: 1
+    _apexRequiresHeld: 1
+    _apexSpeed: 5
+    _apexMultiplier: 0.5
+  _wallJump:
+    _enabled: 0
+    _firstTowardVertical: 0
+    _restoreOnConversion: 0
+    _conversionWindow: 0
+    _outwardSpeed: 0
+    _horizontalLimit: 0
+    _overspeedDeceleration: 0
+    _vertical:
+      _enabled: 0
+      _launchSpeed: 0
+      _minimumHold: 0
+      _maximumHold: 0
+      _riseGravity: 0
+      _fallGravity: 0
+      _fallLimit: 0
+      _release: 0
+      _releaseValue: 0
+      _apexEnabled: 0
+      _apexRequiresHeld: 0
+      _apexSpeed: 0
+      _apexMultiplier: 0
+  _mode: 1
+  _height: 1.699
+  _apexTime: 0.34
+  _launchSpeed: 15.6
+  _gravityScale: 3
+  _enableShortJump: 1
+  _shortJumpMode: 0
+  _releaseSpeed: 8
+  _minimumHeight: 0.5
+  _releaseMultiplier: 0.6666667
+  _enableApexGravity: 0
+  _apexSpeed: 4
+  _apexMultiplier: 0.75
+  _enableFallGravity: 0
+  _fallMultiplier: 1.5
+  _enableFallLimit: 0
+  _fallLimit: 35
+  _enableEdgeHover: 0
+  _edgeHoverDuration: 0.0625
+  _headJumpSpeed: 12.528
+  _airJumpSpeed: 10
+  _airJumpHorizontalMode: 0
+  _airJumpHorizontalSpeed: 6.4
+  _wallSlideSpeed: 0.5
+  _enableWallFastSlide: 1
+  _wallFastSlideSpeed: 8
+  _wallJumpX: 5.44
+  _wallJumpY: 11.22
+  _wallProtection: 0.1
+  _wallReturnEnabled: 1
+  _wallReturnDuration: 0.1
+  _wallReturnMultiplier: 0.8
+--- !u!114 &2763975212545463312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6fb84edf700b804bbf25d74f1d3dac2, type: 3}
+  m_Name: GroundDashSkill
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerSkillDefinition
+  _id: ground-dash
+  _defaultOpen: 1
+  _cooldownSeconds: 0.5
+  _limitedUses: 0
+  _maximumUses: 1
+  _refillOnGroundSupport: 0
+--- !u!114 &6533139051579692297
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3afb24c51bbd624183fecf2ee4058bb, type: 3}
+  m_Name: WallJumpAbility
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerAbilityDefinition
+  _id: wall-jump
+  _defaultOpen: 1
+  _limitedUses: 0
+  _maximumUses: 1
+  _refillOnGroundSupport: 0
+--- !u!114 &7414070711966688329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e2a99767ac738c418c413ef4401dfaf, type: 3}
+  m_Name: BaseMovement
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerMoveFeel
+  _landing:
+    _normalEnabled: 0
+    _normalDuration: 0.08
+    _hardEnabled: 0
+    _hardSpeed: 18
+    _hardDuration: 0.35
+  _rolling:
+    _enabled: 0
+    _speed: 5
+    _duration: 0.3
+  _ledge:
+    _layers:
+      serializedVersion: 2
+      m_Bits: 1
+    _reach: 0.2
+    _verticalReach: 0.4
+    _gripInset: 0.2
+    _skin: 0.02
+    _riseDuration: 0.2
+    _inwardDuration: 0.2
+  _dropThroughSpeed: 4
+  _speed: 10
+  _accelerated: 1
+  _acceleration: 120
+  _braking: 90
+  _turning: 120
+  _independentAir: 1
+  _airSpeed: 10
+  _airAccelerated: 1
+  _airAcceleration: 60
+  _airBraking: 60
+  _airTurning: 60
+  _enableJumpResponse: 0
+  _jumpResponseDuration: 0.1
+  _groundDash:
+    _duration: 0.2
+    _speedMode: 0
+    _speed: 16
+    _startSpeed: 16
+    _endSpeed: 8
+  _airDash:
+    _duration: 0.2
+    _speedMode: 0
+    _speed: 16
+    _startSpeed: 16
+    _endSpeed: 8
+  _jumpCorrection:
+    _enabled: 0
+    _maximumDistance: 0.2
+    _increment: 0.025
+    _lookAhead: 0.06
+    _skin: 0.01
+    _direction: 0
+    _obstacleLayers:
+      serializedVersion: 2
+      m_Bits: 1
+    _supportDistance: 0.08
+  _groundDashCorrection:
+    _enabled: 0
+    _maximumDistance: 0.2
+    _increment: 0.025
+    _lookAhead: 0.06
+    _skin: 0.01
+    _direction: 0
+    _obstacleLayers:
+      serializedVersion: 2
+      m_Bits: 1
+    _supportDistance: 0.08
+  _airDashCorrection:
+    _enabled: 0
+    _maximumDistance: 0.2
+    _increment: 0.025
+    _lookAhead: 0.06
+    _skin: 0.01
+    _direction: 0
+    _obstacleLayers:
+      serializedVersion: 2
+      m_Bits: 1
+    _supportDistance: 0.08
+  _stepCorrection:
+    _enabled: 0
+    _maximumDistance: 0.2
+    _increment: 0.025
+    _lookAhead: 0.06
+    _skin: 0.01
+    _direction: 0
+    _obstacleLayers:
+      serializedVersion: 2
+      m_Bits: 1
+    _supportDistance: 0.08
+--- !u!114 &8044823487840458583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3afb24c51bbd624183fecf2ee4058bb, type: 3}
+  m_Name: LedgeClimbAbility
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerAbilityDefinition
+  _id: ledge-climb
+  _defaultOpen: 1
+  _limitedUses: 0
+  _maximumUses: 1
+  _refillOnGroundSupport: 0

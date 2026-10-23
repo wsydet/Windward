@@ -1,0 +1,306 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed63b088269f4e0e970aec5acde29e91, type: 3}
+  m_Name: WindwardFlightRestoreCandidateGraph
+  m_EditorClassIdentifier: Ember.Core.Runtime::Ember.Core.Fsm.EmberFsmGraph
+  _entryId: windward-session
+  _nodes:
+  - _id: basic-drive
+    _displayName: Locomotion
+    _definition: {fileID: -9064419911324243574, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: windward-session
+    _defaultChildId: air
+    _bindings:
+    - _slot: land
+      _targetId: land
+    - _slot: hard-land
+      _targetId: hard-land
+    - _slot: rolling
+      _targetId: rolling
+    - _slot: windward-flag-ground
+      _targetId: windward-flag-ground
+    - _slot: windward-flag-air
+      _targetId: windward-flag-air
+    - _slot: life-hit
+      _targetId: life.hit
+    - _slot: life-death
+      _targetId: life.dead
+  - _id: ground
+    _displayName: Ground
+    _definition: {fileID: 5435534463130863696, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: basic-drive
+    _defaultChildId: idle
+    _bindings:
+    - _slot: fall
+      _targetId: fall
+    - _slot: jump
+      _targetId: jump
+    - _slot: ground-dash
+      _targetId: ground-dash
+    - _slot: air-dash
+      _targetId: air-dash
+    - _slot: drop-through
+      _targetId: drop-through
+  - _id: idle
+    _displayName: Idle
+    _definition: {fileID: 1807635823160272714, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: ground
+    _defaultChildId: 
+    _bindings:
+    - _slot: move
+      _targetId: move
+    - _slot: accelerate
+      _targetId: accelerate
+    - _slot: decelerate
+      _targetId: decelerate
+  - _id: move
+    _displayName: Move
+    _definition: {fileID: -868856119398479463, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: ground
+    _defaultChildId: 
+    _bindings:
+    - _slot: idle
+      _targetId: idle
+    - _slot: accelerate
+      _targetId: accelerate
+    - _slot: decelerate
+      _targetId: decelerate
+  - _id: air
+    _displayName: Air
+    _definition: {fileID: 8856507811648194533, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: basic-drive
+    _defaultChildId: fall
+    _bindings:
+    - _slot: head-jump
+      _targetId: head-jump
+    - _slot: ledge-hang
+      _targetId: ledge-hang
+    - _slot: ground
+      _targetId: ground
+    - _slot: jump
+      _targetId: jump
+    - _slot: air-jump
+      _targetId: air-jump
+    - _slot: wall-jump
+      _targetId: wall-jump
+    - _slot: wall-slide
+      _targetId: wall-slide
+    - _slot: ground-dash
+      _targetId: ground-dash
+    - _slot: air-dash
+      _targetId: air-dash
+    - _slot: drop-through
+      _targetId: drop-through
+  - _id: head-jump
+    _displayName: HeadJump
+    _definition: {fileID: 20443377331423317, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: air
+    _defaultChildId: 
+    _bindings:
+    - _slot: fall
+      _targetId: fall
+  - _id: wall-jump
+    _displayName: WallJump
+    _definition: {fileID: -3180621249708292208, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: air
+    _defaultChildId: 
+    _bindings:
+    - _slot: fall
+      _targetId: fall
+  - _id: wall-slide
+    _displayName: WallSlide
+    _definition: {fileID: 7341048148188639479, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: air
+    _defaultChildId: 
+    _bindings:
+    - _slot: fall
+      _targetId: fall
+  - _id: air-jump
+    _displayName: AirJump
+    _definition: {fileID: -3090364868169907818, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: air
+    _defaultChildId: 
+    _bindings:
+    - _slot: fall
+      _targetId: fall
+  - _id: jump
+    _displayName: Jump
+    _definition: {fileID: -651553406916158895, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: air
+    _defaultChildId: 
+    _bindings:
+    - _slot: fall
+      _targetId: fall
+  - _id: fall
+    _displayName: Fall
+    _definition: {fileID: 314413225642407693, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: air
+    _defaultChildId: 
+    _bindings:
+    - _slot: rising
+      _targetId: jump
+  - _id: drop-through
+    _displayName: DropThrough
+    _definition: {fileID: 6226588173357304818, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: ground
+      _targetId: ground
+    - _slot: fall
+      _targetId: fall
+  - _id: ledge-hang
+    _displayName: LedgeHang
+    _definition: {fileID: -2265251973996329921, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: ledge-climb
+      _targetId: ledge-climb
+    - _slot: fall
+      _targetId: fall
+  - _id: ledge-climb
+    _displayName: LedgeClimb
+    _definition: {fileID: -5611717611824241879, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: fall
+      _targetId: fall
+  - _id: rolling
+    _displayName: Rolling
+    _definition: {fileID: 8914449424348288541, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: ground
+      _targetId: ground
+    - _slot: fall
+      _targetId: fall
+    - _slot: jump
+      _targetId: jump
+    - _slot: ground-dash
+      _targetId: ground-dash
+    - _slot: drop-through
+      _targetId: drop-through
+  - _id: land
+    _displayName: Land
+    _definition: {fileID: -5697134495016312737, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: ground
+      _targetId: ground
+    - _slot: fall
+      _targetId: fall
+    - _slot: jump
+      _targetId: jump
+    - _slot: ground-dash
+      _targetId: ground-dash
+    - _slot: drop-through
+      _targetId: drop-through
+  - _id: hard-land
+    _displayName: HardLand
+    _definition: {fileID: 7876548409516516292, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: ground
+      _targetId: ground
+    - _slot: fall
+      _targetId: fall
+  - _id: ground-dash
+    _displayName: GroundDash
+    _definition: {fileID: -4164323252680977954, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: ground
+      _targetId: ground
+    - _slot: fall
+      _targetId: fall
+  - _id: air-dash
+    _displayName: AirDash
+    _definition: {fileID: -3956705577084505198, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: ground
+      _targetId: ground
+    - _slot: fall
+      _targetId: fall
+  - _id: accelerate
+    _displayName: Accelerate
+    _definition: {fileID: -8525341463776653994, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: ground
+    _defaultChildId: 
+    _bindings:
+    - _slot: idle
+      _targetId: idle
+    - _slot: move
+      _targetId: move
+    - _slot: decelerate
+      _targetId: decelerate
+  - _id: decelerate
+    _displayName: Decelerate
+    _definition: {fileID: 62471541071433463, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: ground
+    _defaultChildId: 
+    _bindings:
+    - _slot: idle
+      _targetId: idle
+    - _slot: move
+      _targetId: move
+    - _slot: accelerate
+      _targetId: accelerate
+  - _id: windward-session
+    _displayName: "\u98CE\u5F84\u4F1A\u8BDD"
+    _definition: {fileID: 11400000, guid: 35c42105f7ef3d74297ee3e4b924ab95, type: 2}
+    _parentId: 
+    _defaultChildId: basic-drive
+    _bindings:
+    - _slot: life-hit
+      _targetId: life.hit
+    - _slot: life-death
+      _targetId: life.dead
+  - _id: windward-flag-ground
+    _displayName: "\u5730\u9762\u6325\u65D7"
+    _definition: {fileID: -7934706108237191415, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: return
+      _targetId: air
+  - _id: windward-flag-air
+    _displayName: "\u7A7A\u4E2D\u6325\u65D7"
+    _definition: {fileID: -7934706108237191415, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: basic-drive
+    _defaultChildId: 
+    _bindings:
+    - _slot: return
+      _targetId: air
+  - _id: life.hit
+    _displayName: "\u53D7\u51FB\uFF08\u672A\u542F\u7528\uFF09"
+    _definition: {fileID: 3135608961501274803, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: windward-session
+    _defaultChildId: 
+    _bindings:
+    - _slot: ground
+      _targetId: ground
+    - _slot: fall
+      _targetId: fall
+  - _id: life.dead
+    _displayName: "\u6B7B\u4EA1\u7B49\u5F85\u6062\u590D"
+    _definition: {fileID: -8610585943610185045, guid: 58646a8fcd7e37546aa7c1ad2ab0cbc1, type: 2}
+    _parentId: windward-session
+    _defaultChildId: 
+    _bindings: []
