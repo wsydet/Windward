@@ -53,12 +53,12 @@ namespace Game.WindwardStickers
         public long ViewVersion { get; private set; }
         public int Selected => _selection;
         public WindwardProgress Progress => _life.Flow.ReadProgressSnapshot().Progress;
-        private bool Eligible => _life != null && !_life.SessionReleased && _life.Flow != null &&
+        private bool Eligible => _life != null && !_life.SessionReleased && _life.Flow != null && _life.Flow.FrameworkReady &&
             _life.Flow.Active == _life && !_life.Flow.IsTransitioning && !_life.Flow.UserPaused &&
             _life.Flow.Clock.Phase == WindwardRunPhase.Playing && _life.Flow.Clock.Region == WindwardRegionKind.Safe &&
             !_life.IsDying && !_life.IsRebirthing && !_life.IsWorldRecovery && _player.IsRunning &&
             _player.Context.Health.Current > 0;
-        private void Awake()
+        private void OnEnable()
         {
             _life = GetComponent<WindwardLife>(); _player = GetComponent<PlayerController>();
             _sprite = GetComponentInChildren<PlayerAnimationView>().Sprite;
@@ -195,11 +195,15 @@ namespace Game.WindwardStickers
             if (page != null && EUIManager.IsValid) EUIManager.Instance.ClosePage(page);
         }
         public void PageClosed() { _page = null; if (Opened) Close(); }
-        private void OnDisable() => Close();
-        private void OnDestroy()
+        private void OnDisable() { Close(); ReleaseInput(); }
+        private void OnDestroy() { Close(); ReleaseInput(); }
+        private void ReleaseInput()
         {
-            Close(); _edit?.Dispose(); _confirm?.Dispose(); _cancel?.Dispose(); _input?.Dispose();
+            _edit?.Dispose(); _confirm?.Dispose(); _cancel?.Dispose(); _input?.Dispose();
+            _edit = _confirm = _cancel = null;
+            _input = null; _channel = null;
             if (_actions != null) Destroy(_actions);
+            _actions = null;
         }
     }
 }

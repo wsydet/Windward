@@ -14,6 +14,9 @@ namespace Game.WindwardPlayer
         [SerializeField, Range(0, 1)] private float _volume = .5f;
         private WindwardMushroom _mushroom;
         private Animator _animator;
+        private bool _resetAnimation;
+        private bool AnimatorReady => _animator != null && _animator.isActiveAndEnabled &&
+            _animator.runtimeAnimatorController != null && _animator.isInitialized;
         private bool _pendingAudio;
         private Vector3 _pendingImpulse;
         private readonly List<EmberAudioPlayback> _sounds = new();
@@ -34,6 +37,7 @@ namespace Game.WindwardPlayer
         {
             _mushroom = GetComponent<WindwardMushroom>();
             _animator = GetComponent<Animator>();
+            _resetAnimation = true;
             _mushroom.Launched += Accepted;
             _mushroom.CarrierLaunched += CarrierAccepted;
         }
@@ -46,10 +50,11 @@ namespace Game.WindwardPlayer
                 : new Vector3(Mathf.Sign(request.Velocity.x), 0, 0);
             _pendingAudio = true;
             AcceptedCount++;
+            _resetAnimation = false;
             _animator.SetBool("isOn", true);
         }
         // Original mash-On events are both at t=0; keep their names and order.
-        private void Down() { if (_animator != null) _animator.SetBool("isOn", false); }
+        private void Down() { if (AnimatorReady) _animator.SetBool("isOn", false); }
         private void AudioMush()
         {
             if (!_pendingAudio || !isActiveAndEnabled) return;
@@ -75,6 +80,8 @@ namespace Game.WindwardPlayer
         }
         private void Update()
         {
+            // Re-enable can precede Animator initialization; clear the previous visual trigger once ready.
+            if (_resetAnimation && AnimatorReady) { Down(); _resetAnimation = false; }
             AudioPaused = Time.timeScale == 0;
             // Time.timeScale can change after this frame's animation delta was cached.
             // Freeze this owned source-speed=1 Animator before its evaluation as well.
