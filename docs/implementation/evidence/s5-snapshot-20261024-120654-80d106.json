@@ -1,0 +1,25 @@
+{
+  "result": "PASSED",
+  "failure": "",
+  "checks": [
+    "formal snapshot Item factory and generated bindings: ",
+    "empty snapshot has no items or grants",
+    "snapshot creation/display does not mutate source",
+    "detached snapshot sorts by explicit layer and uses original sprites",
+    "normalized placement remains frozen after source mutation",
+    "source sticker dimensions retained",
+    "aspect fit and sticker scaling match host dimensions",
+    "temporary hide retains owned display",
+    "show does not duplicate children",
+    "resize fits flag without changing relative sticker sizes",
+    "read-only Item has no canvas, controls, raycast ownership or time pause",
+    "pool return closes and releases all children",
+    "new lease reopens immutable snapshot without stale children",
+    "replacement with empty snapshot clears prior display",
+    "dispose is idempotent and releases nested items",
+    "hide, pool reuse and disposal never modify caller data",
+    "no snapshot lifecycle runtime errors"
+  ],
+  "errors": [],
+  "scope": "standalone EUI snapshot display and lifecycle only; no gameplay/save tests"
+}
