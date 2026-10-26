@@ -1,6 +1,8 @@
 ﻿using System;
 using Ember.Core;
 using Game.Player;
+using Game.WindwardFlow;
+using UnityEngine;
 
 namespace Game.UI
 {
@@ -12,6 +14,8 @@ namespace Game.UI
         // --------------------------------------------------------
         #region 内部方法
 
+        private void RestartProgress() => WindwardFlowModule.Instance.RequestRestartConfirmation();
+
         private async void ContinueProgress()
         {
             if (_readingProgress) return;
@@ -20,9 +24,13 @@ namespace Game.UI
             Txt_Status.text = "正在读取槽位 0…";
             try
             {
-                var result = await GameLauncher.Instance.Fsm.RequestTransitionTo<GameplayState>(PlayerEntryRequest.FromSlot(0)).Completion;
-                if (result.Status != EmberTransitionStatus.Completed && Txt_Status != null)
-                    Txt_Status.text = "无法继续：" + result.Status + "。请确认槽位 0 已保存且有效。";
+                var flow = WindwardFlowModule.Instance;
+                if (flow.RestartConfirmationPending) return;
+                var saved = await flow.ReadAsync();
+                var catalog = Resources.Load<WindwardMenuCatalog>("Config/WindwardFlow/MenuCatalog");
+                if (catalog == null) throw new InvalidOperationException("正式关卡目录缺失。");
+                if (!await flow.ContinueAsync(catalog.Find(saved.LevelId)) && Txt_Status != null)
+                    Txt_Status.text = "无法继续：" + flow.LastError;
             }
             catch (Exception error) { if (Txt_Status != null) Txt_Status.text = "读取失败：" + error.Message; }
             finally

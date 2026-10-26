@@ -193,6 +193,7 @@ namespace Game.WindwardFlow
                         throw new InvalidOperationException("复生阶段被中断或玩家已停止。");
                 }
                 await reveal;
+                await UniTask.WaitUntil(() => !flow.ReturnPending, cancellationToken: cancellation);
                 _dying = false; CompletedRecoveries++;
                 flow.Clock.SetPhase(WindwardRunPhase.Playing, Time.realtimeSinceStartupAsDouble);
                 await flow.SaveAsync();

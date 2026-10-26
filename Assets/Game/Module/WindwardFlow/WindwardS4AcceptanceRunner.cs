@@ -6,6 +6,7 @@ using System.Linq;
 using Cysharp.Threading.Tasks;
 using Ember.Camera;
 using Ember.Core;
+using Ember.UI;
 using Game.Entity;
 using Game.Module;
 using Game.Player;
@@ -191,12 +192,12 @@ namespace Game.WindwardFlow
             Check(sprite.sprite == null && life.CompletedRecoveries == 0,
                 "death hides sprite after original 0.533s; no early completion; animation=" +
                 animator.GetCurrentAnimatorStateInfo(0).normalizedTime * deathClip.length + "; death=" + life.DeathElapsed + "; sprite=" + sprite.sprite?.name);
-            Check(life.Presentation.VisiblePhase == "Rebirth-dying", "formal EUI samples original closing wipe");
+            Check(life.DeathCurtain != null && life.DeathCurtain.State == EUICurtainState.Covering, "framework curtain covers after death lead-in");
             trap.transform.position = new Vector2(-600, 0);
             await Wait(() => life.IsRebirthing, "rebirth committed");
             var origin = player.Context.Motor.Position;
-            Check(life.Presentation.VisiblePhase == "Rebirth-Dead" && life.Presentation.StripPositions.sqrMagnitude < 1,
-                "original three strips cover checkpoint placement: " + life.Presentation.StripPositions);
+            Check(life.DeathCurtain != null && life.DeathCurtain.State == EUICurtainState.Covered,
+                "framework curtain holds covered through checkpoint placement");
             Check(Vector2.Distance(origin, checkpoint.RecoveryPosition) < .03f && player.CurrentStateId == "windward-rebirth" &&
                 player.Context.Actions.IsActive && life.RebirthPending && !life.CanActivateCheckpoint,
                 "placement immediately enters owned rebirth phase, checkpoint/input action gated");
@@ -219,8 +220,8 @@ namespace Game.WindwardFlow
                 player.Context.Motor.Body.linearVelocity.sqrMagnitude < .001f, "rebirth holds original point and zero motion");
             Check(life.RebirthSounds == 1 && sprite.sprite != null && animator.GetCurrentAnimatorClipInfo(0).Any(c => c.clip == rebirthClip),
                 "original rebirth frames and sound begin after 0.5s hidden hold");
-            Check(life.Presentation.VisiblePhase == "Rebirth-living" && life.Presentation.StripPositions.x > 0,
-                "formal EUI samples original opening wipe");
+            Check(life.DeathCurtain != null && life.DeathCurtain.State == EUICurtainState.Revealing,
+                "framework curtain reveals during owned rebirth");
             Check(player.Context.Health.Current > 0 && flow.Clock.Deaths == 1, "restored-stage repeated contact remains one death");
             trap.transform.position = new Vector2(-600, 0);
             await Wait(() => life.CompletedRecoveries == 1, "rebirth control release");
@@ -249,6 +250,9 @@ namespace Game.WindwardFlow
             {
                 await WaitForBoot();
                 var flow = WindwardFlowModule.Instance;
+                if (UnityEditor.SessionState.GetBool("WindwardS6.Ending", false)) { await S6EndingAcceptance(); return; }
+                if (UnityEditor.SessionState.GetBool("WindwardS6.Menu", false)) { await S6MenuAcceptance(); return; }
+                if (UnityEditor.SessionState.GetBool("Windward.ReviewDelta", false)) { await ReviewDelta(); return; }
                 if (UnityEditor.SessionState.GetBool("WindwardS5.WorldSticker", false)) { await WorldStickerAcceptance(); return; }
                 if (UnityEditor.SessionState.GetBool("WindwardS5.Presentation", false)) { await S5PresentationAcceptance(); return; }
                 if (UnityEditor.SessionState.GetBool("WindwardS5.ForestPickups", false)) { await ForestPickupAcceptance(); return; }

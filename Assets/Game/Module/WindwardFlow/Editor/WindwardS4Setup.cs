@@ -32,12 +32,51 @@ namespace Game.WindwardFlow.Editor
                 EditorSceneManager.OpenScene(previous);
         }
         [Serializable] private sealed class PreviousReport { public string result, storageRoot; public string[] checks; }
+        public static string LaunchReviewDelta(bool presentationOnly = false)
+        { SessionState.SetBool("Windward.ReviewPresentationOnly", presentationOnly); return Launch(null, reviewDelta: true); }
+        public static string LaunchS6Menu() { SessionState.SetBool("WindwardS6.Remaining", false); SessionState.SetBool("WindwardS6.Tail", false); return Launch(null, s6Menu: true); }
+        public static string LaunchS6MenuTail(string failedReport)
+        {
+            var prior = JsonUtility.FromJson<PreviousReport>(File.ReadAllText(failedReport));
+            string allowed = Path.GetFullPath("Library/WindwardS4") + Path.DirectorySeparatorChar;
+            if (prior.result != "FAILED" || !Path.GetFullPath(prior.storageRoot).StartsWith(allowed, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Retained failed isolated report required.");
+            string copy = Path.Combine(allowed, "s6-tail-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"));
+            Directory.CreateDirectory(copy);
+            foreach (string file in Directory.GetFiles(prior.storageRoot, "*", SearchOption.AllDirectories))
+            {
+                string target = Path.Combine(copy, Path.GetRelativePath(prior.storageRoot, file));
+                Directory.CreateDirectory(Path.GetDirectoryName(target)); File.Copy(file, target, false);
+            }
+            SessionState.SetBool("WindwardS6.Remaining", prior.checks.Contains("new run atomically resets only current run progress and statistics"));
+            SessionState.SetBool("WindwardS6.Tail", true); return Launch(copy, s6Menu: true);
+        }
         public static string LaunchAcceptance() => Launch(null);
+        public static string LaunchS6Ending() { SessionState.SetBool("WindwardS6.EndingViewOnly", false); return Launch(null, s6Ending: true); }
+        public static string LaunchS6EndingView(string passedReport, bool visualTail = false, bool manual = false)
+        {
+            var prior = JsonUtility.FromJson<PreviousReport>(File.ReadAllText(passedReport));
+            string allowed = Path.GetFullPath("Library/WindwardS4") + Path.DirectorySeparatorChar;
+            if (prior.result != "PASSED" || !Path.GetFullPath(prior.storageRoot).StartsWith(allowed, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("Passed isolated ending report required.");
+            string copy = Path.Combine(allowed, "ending-view-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"));
+            Directory.CreateDirectory(copy);
+            foreach (string file in Directory.GetFiles(prior.storageRoot, "*", SearchOption.AllDirectories))
+            {
+                string target = Path.Combine(copy, Path.GetRelativePath(prior.storageRoot, file));
+                Directory.CreateDirectory(Path.GetDirectoryName(target)); File.Copy(file, target, false);
+            }
+            SessionState.SetBool("WindwardS6.EndingViewOnly", true);
+            SessionState.SetBool("WindwardS6.EndingViewTail", visualTail);
+            SessionState.SetBool("WindwardS6.EndingManual", manual);
+            return Launch(copy, manual: manual, s6Ending: !manual);
+        }
         public static string LaunchStickerPickup() => Launch(null, stickerPickup: true);
         public static string LaunchStickerResume(string report) => LaunchResume(report, stickerPickup: true, allowVerifiedPickupSave: true);
         public static string LaunchCurtainAcceptance() => Launch(null, curtain: true);
         public static string LaunchManual()
         {
+            SessionState.SetBool("WindwardS6.EndingManual", false);
             if (!File.Exists(ROOT + "/WindwardS4Boot.unity")) throw new InvalidOperationException("Existing Boot required.");
             return Launch(null, manual: true);
         }
@@ -99,7 +138,7 @@ namespace Game.WindwardFlow.Editor
             return Launch(copy, flagEditor: true);
         }
 
-        private static string Launch(string resumeRoot, bool originalCheckpoints = false, bool lifePresentation = false, bool lifecycle = false, bool worldPolicy = false, bool safePlatforms = false, bool formalEntries = false, bool roomPresentation = false, bool productProgress = false, bool combinationDeath = false, bool manual = false, bool curtain = false, bool stickerPickup = false, bool flagEditor = false, bool s5Presentation = false, bool forestPickups = false, bool presentationTail = false, bool worldSticker = false)
+        private static string Launch(string resumeRoot, bool originalCheckpoints = false, bool lifePresentation = false, bool lifecycle = false, bool worldPolicy = false, bool safePlatforms = false, bool formalEntries = false, bool roomPresentation = false, bool productProgress = false, bool combinationDeath = false, bool manual = false, bool curtain = false, bool stickerPickup = false, bool flagEditor = false, bool s5Presentation = false, bool forestPickups = false, bool presentationTail = false, bool worldSticker = false, bool reviewDelta = false, bool s6Menu = false, bool s6Ending = false)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)
                 throw new InvalidOperationException("Saved edit scene required.");
@@ -122,8 +161,12 @@ namespace Game.WindwardFlow.Editor
                 throw new InvalidOperationException("Dedicated Boot must own exactly one runner.");
             string run = DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N").Substring(0, 6);
             string root = resumeRoot ?? Path.GetFullPath("Library/WindwardS4/" + run);
-            string report = Path.GetFullPath("docs/implementation/evidence/" + (worldSticker ? (manual ? "s5-manual-" : "s5-world-presentation-") : s5Presentation ? "s5-presentation-" : forestPickups ? "s5-forest-pickups-" : flagEditor ? "s5-flag-editor-" : stickerPickup ? "s5-pickup-" : curtain ? "s4-curtain-" : manual ? "s4-keyboard-manual-" : combinationDeath ? "s4-combination-death-" : productProgress ? "s4-product-progress-" : roomPresentation ? "s4-room-presentation-" : formalEntries ? "s4-formal-entries-" : safePlatforms ? "s4-safe-platforms-" : worldPolicy ? "s4-world-policy-" : lifecycle ? "s4-lifecycle-" : lifePresentation ? "s4-life-" : originalCheckpoints ? "s4-original-checkpoints-" : resumeRoot == null ? "s4-business-" : "s4-relaunch-") + run + ".json");
+            string report = Path.GetFullPath("docs/implementation/evidence/" + (s6Menu ? "s6-menu-" : reviewDelta ? "review-delta-" : worldSticker ? (manual ? "s5-manual-" : "s5-world-presentation-") : s5Presentation ? "s5-presentation-" : forestPickups ? "s5-forest-pickups-" : flagEditor ? "s5-flag-editor-" : stickerPickup ? "s5-pickup-" : curtain ? "s4-curtain-" : manual ? "s4-keyboard-manual-" : combinationDeath ? "s4-combination-death-" : productProgress ? "s4-product-progress-" : roomPresentation ? "s4-room-presentation-" : formalEntries ? "s4-formal-entries-" : safePlatforms ? "s4-safe-platforms-" : worldPolicy ? "s4-world-policy-" : lifecycle ? "s4-lifecycle-" : lifePresentation ? "s4-life-" : originalCheckpoints ? "s4-original-checkpoints-" : resumeRoot == null ? "s4-business-" : "s4-relaunch-") + run + ".json");
             Directory.CreateDirectory(root);
+            if (s6Ending) report = Path.Combine(Path.GetDirectoryName(report), "s6-ending-" + run + ".json");
+            SessionState.SetBool("WindwardS6.Ending", s6Ending);
+            SessionState.SetBool("WindwardS6.Menu", s6Menu);
+            SessionState.SetBool("Windward.ReviewDelta", reviewDelta);
             SessionState.SetBool("WindwardS5.WorldSticker", worldSticker);
             SessionState.SetBool("WindwardS5.PresentationTail", presentationTail);
             SessionState.SetBool("WindwardS5.Presentation", s5Presentation);

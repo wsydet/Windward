@@ -13,7 +13,7 @@ namespace Game.WindwardFlow
 {
     /// <summary>Windward 单轮进度协调；仅显式进入 WindwardLevel 时启动产品会话。</summary>
     [EmberModule(ModulePhase.Global, Enabled = true)]
-    public sealed class WindwardFlowModule : EmberSingleton<WindwardFlowModule>, IEmberModule, IEmberUpdate
+    public sealed partial class WindwardFlowModule : EmberSingleton<WindwardFlowModule>, IEmberModule, IEmberUpdate
     {
         public const string DATA_TYPE = "windward.checkpoint.v1";
         private readonly Dictionary<PlayerEntryRequest, CheckpointProgress<WindwardProgress>> _pending = new();
@@ -22,6 +22,22 @@ namespace Game.WindwardFlow
         private WindwardProgress _progress = new();
         private long _progressRevision;
         private bool _transitioning;
+        private EmberLifetime _frameworkLifetime;
+        private IDisposable _frameworkAbort;
+        private bool OwnsSession(EmberLifetime lifetime) => lifetime != null && ReferenceEquals(lifetime, _frameworkLifetime) && lifetime.IsReady;
+        public bool FrameworkReady => _frameworkLifetime != null && _frameworkLifetime.IsReady;
+        private void AbortFrameworkSession()
+        {
+            _transitioning = true;
+            if (Active != null)
+            {
+                var editor = Active.GetComponent<Game.WindwardStickers.WindwardFlagEditor>();
+                if (editor != null) editor.enabled = false;
+                Active.ReleaseSession();
+            }
+            DisposeEnding(); DisposeRunCommands();
+            Active = null; _pending.Clear();
+        }
         private readonly List<long> _failedSaveRequests = new();
         public string LastSaveFailure { get; private set; }
         public WindwardRunClock Clock { get; private set; } = new();
@@ -39,7 +55,7 @@ namespace Game.WindwardFlow
             Clock.SetUserPaused(paused, Now);
         }
 
-        private bool CanEditProgress => Active != null && !Active.SessionReleased && _writes != null &&
+        private bool CanEditProgress => FrameworkReady && Active != null && !Active.SessionReleased && _writes != null &&
             Level != null && !_transitioning && Clock.Phase == WindwardRunPhase.Playing &&
             !Active.IsDying && !Active.IsRebirthing && !Active.IsWorldRecovery;
 
@@ -65,7 +81,9 @@ namespace Game.WindwardFlow
                 // Validate before publishing; caller statistics never replace the authoritative clock.
                 var next = new WindwardProgress { schemaVersion = snapshot.Progress.schemaVersion,
                     collectedPickupIds = snapshot.Progress.collectedPickupIds,
-                    bag = snapshot.Progress.bag, flag = snapshot.Progress.flag }.Copy();
+                    bag = snapshot.Progress.bag, flag = snapshot.Progress.flag,
+                    lastCompleted = _progress.lastCompleted, endingPrevious = _progress.endingPrevious,
+                    completedRunId = _progress.completedRunId }.Copy();
                 var collected = new HashSet<string>(next.collectedPickupIds, StringComparer.Ordinal);
                 foreach (string id in _progress.collectedPickupIds)
                     if (!collected.Contains(id)) throw new ArgumentException("产品提交不能撤销已收集成果。");
@@ -80,12 +98,14 @@ namespace Game.WindwardFlow
         public Func<UniTask<bool>> EndingHandler { get; set; }
         public async UniTask<bool> TransferExitAsync(string sourceId, string destinationId)
         {
+            var lifetime = _frameworkLifetime;
+            if (!OwnsSession(lifetime)) return false;
             if (Active == null || _transitioning || Level == null ||
                 !string.IsNullOrEmpty(sourceId) && sourceId != Level.LevelId) return false;
             if (destinationId == "ending")
             {
-                if (EndingHandler == null) { LastError = "S6 ending transaction is not installed; summit exit was not committed."; return false; }
-                return await EndingHandler();
+                
+                return await (EndingHandler != null ? EndingHandler() : CompleteRunAsync());
             }
             if (Level.Next == null || !string.IsNullOrEmpty(destinationId) && Level.Next.LevelId != destinationId)
             { LastError = "Explicit exit destination does not match the level table."; return false; }
@@ -93,11 +113,21 @@ namespace Game.WindwardFlow
         }
         private double Now => Time.realtimeSinceStartupAsDouble;
 
-        void IEmberModule.OnInit() { Clock = new WindwardRunClock(); }
-        void IEmberModule.ResetModuleData() { UserPaused = false; Active = null; Level = null; _writes = null; _pending.Clear(); _failedSaveRequests.Clear(); LastSaveFailure = null; Clock = new(); }
-        void IEmberModule.OnDestroy() { Active = null; _pending.Clear(); }
+        void IEmberModule.OnInit()
+        {
+            Clock = new WindwardRunClock();
+            _frameworkLifetime = GameLauncher.CurrentLifetime;
+            _frameworkAbort = _frameworkLifetime.RegisterAbort(AbortFrameworkSession);
+            _quitApproved = false;
+            Application.wantsToQuit -= OnApplicationWantsToQuit;
+            Application.wantsToQuit += OnApplicationWantsToQuit;
+        }
+        void IEmberModule.ResetModuleData() { DisposeEnding(); DisposeRunCommands(); UserPaused = false; Active = null; Level = null; _writes = null; _pending.Clear(); _failedSaveRequests.Clear(); LastSaveFailure = null; Clock = new(); }
+        void IEmberModule.OnDestroy() { Application.wantsToQuit -= OnApplicationWantsToQuit; AbortFrameworkSession(); _frameworkAbort?.Dispose(); _frameworkAbort = null; }
         void IEmberUpdate.Update()
         {
+            if (!FrameworkReady) return;
+            UpdateRunCommands();
             if (Active == null) return;
             Active.PausePresentation(PlayerModule.Instance.State == PlayerSessionState.Paused);
             Active.AdvancePresentation(UnityEngine.Time.deltaTime);
@@ -110,15 +140,19 @@ namespace Game.WindwardFlow
         public void Bind(WindwardLife actor)
         {
             Active = actor; _progressRevision++; actor.Bind(this); actor.SetUserPaused(UserPaused);
+            if (_restarting) _restartPause = PlayerModule.Instance.Pause();
             if (actor.GetComponent<Game.WindwardStickers.WindwardFlagEditor>() == null)
                 actor.gameObject.AddComponent<Game.WindwardStickers.WindwardFlagEditor>();
         }
         public void Release(WindwardLife actor) { if (Active == actor) { actor.GetComponent<Game.WindwardStickers.WindwardFlagEditor>()?.Close(); Active = null; _progressRevision++; } }
         public async UniTask<bool> StartNewAsync(WindwardLevel first)
         {
+            var lifetime = _frameworkLifetime;
+            if (!OwnsSession(lifetime)) return false;
             if (_writes != null) throw new InvalidOperationException("当前轮次已存在；S6 重开入口负责覆盖确认。");
             if (first == null) throw new ArgumentNullException(nameof(first));
-            var existing = await PlayerDataModule.Instance.ReadAsync(0, _codec).Completion;
+            var existing = await PlayerDataModule.Instance.ReadAsync(0, _codec, lifetime.Cancellation).Completion;
+            if (!OwnsSession(lifetime)) return false;
             if (existing.Status != ReadStatus.NotFound)
                 throw new InvalidOperationException("当前槽存在或无法确认空槽；请继续游戏或使用 S6 的独立重开事务。状态：" + existing.Status);
             _progress = new(); Clock = new();
@@ -127,6 +161,8 @@ namespace Game.WindwardFlow
         }
         public async UniTask<bool> EnterAsync(WindwardLevel target, CheckpointProgress<WindwardProgress> saved = null)
         {
+            var lifetime = _frameworkLifetime;
+            if (!OwnsSession(lifetime)) return false;
             if (_transitioning || target == null || _writes == null) return false;
             if (saved != null && (saved.RunId != RunId || saved.LevelId != target.LevelId))
                 throw new InvalidOperationException("续玩目标与保存记录不一致。");
@@ -140,10 +176,11 @@ namespace Game.WindwardFlow
                 try
                 {
                     var fsm = GameLauncher.Instance.Fsm;
-                    var result = await ((GameGameplayState)fsm.GetState<GameplayState>()).EnterLevel(fsm, entry).Completion;
+                    var result = await ((GameGameplayState)fsm.GetState<GameplayState>()).EnterLevel(fsm, entry, lifetime.Cancellation).Completion;
+                    if (!OwnsSession(lifetime)) return false;
                     if (result.Status != EmberTransitionStatus.Completed) throw new InvalidOperationException(result.Status + ": " + result.Error);
                 }
-                finally { _pending.Remove(entry); }
+                finally { if (OwnsSession(lifetime)) _pending.Remove(entry); }
                 Level = target;
                 if (saved != null)
                 {
@@ -152,28 +189,32 @@ namespace Game.WindwardFlow
                 }
                 if (Active == null) throw new InvalidOperationException("目标场景未接入 Windward 参与者。");
                 Active.RefreshRegion();
-                Clock.SetPhase(WindwardRunPhase.Playing, Now);
-                await SaveAsync();
-                return true;
+                Clock.SetPhase(_restarting ? WindwardRunPhase.Loading : WindwardRunPhase.Playing, Now);
+                if (!_restarting) await SaveAsync();
+                return OwnsSession(lifetime);
             }
             catch (Exception error)
             {
+                if (!OwnsSession(lifetime)) return false;
                 LastError = error.ToString();
                 Clock.SetPhase(Active != null ? previousPhase : WindwardRunPhase.Faulted, Now);
                 return false;
             }
-            finally { _transitioning = false; }
+            finally { if (OwnsSession(lifetime)) _transitioning = false; }
         }
         public async UniTask<bool> SaveAsync()
         {
-            if (_writes == null || Active == null || Level == null) return false;
+            var lifetime = _frameworkLifetime;
+            if (!OwnsSession(lifetime)) return false;
+            if (_writes == null || Active == null || Level == null || EndingPending || ReturnPending || _restarting) return false;
             Clock.Advance(Now);
             _progress.challengeSeconds = Clock.Seconds; _progress.deaths = Clock.Deaths;
             LastSaveSucceeded = false;
             try
             {
                 var result = await _writes.Save(RunId, 0, Level.LevelId, Active.Recovery.Checkpoint,
-                    _progress, new SaveSummary("风径检查点续玩")).Completion;
+                    _progress, new SaveSummary("风径检查点续玩"), lifetime.Cancellation).Completion;
+                if (!OwnsSession(lifetime)) return false;
                 LastSaveSucceeded = result.Succeeded;
                 if (result.Succeeded)
                 {
@@ -189,39 +230,31 @@ namespace Game.WindwardFlow
                 }
                 return result.Succeeded;
             }
-            catch (Exception error) { LastError = error.ToString(); return false; }
+            catch (Exception error) { if (OwnsSession(lifetime)) LastError = error.ToString(); return false; }
         }
         public async UniTask<CheckpointProgress<WindwardProgress>> ReadAsync()
         {
-            var result = await PlayerDataModule.Instance.ReadAsync(0, _codec).Completion;
+            var lifetime = _frameworkLifetime;
+            if (!OwnsSession(lifetime)) throw new OperationCanceledException("Windward 会话已停止。");
+            var result = await PlayerDataModule.Instance.ReadAsync(0, _codec, lifetime.Cancellation).Completion;
+            if (!OwnsSession(lifetime)) throw new OperationCanceledException("Windward 会话已停止。");
             if (!result.Succeeded) throw new InvalidOperationException("读取组合记录失败：" + result.Status);
             result.Progress.Project.Validate();
             return result.Progress;
         }
         public async UniTask<bool> ContinueAsync(WindwardLevel target)
         {
+            var lifetime = _frameworkLifetime;
+            if (!OwnsSession(lifetime)) return false;
             if (Active != null || _transitioning) return false;
             if (target == null) throw new ArgumentNullException(nameof(target));
             var saved = await ReadAsync();
+            if (!OwnsSession(lifetime)) return false;
             if (saved.LevelId != target.LevelId) throw new InvalidOperationException("指定关卡不匹配存档，禁止回退新游戏。");
             _writes = new CheckpointSaveSession<WindwardProgress>(PlayerDataModule.Instance, _codec, saved.RunId);
+            if (!string.IsNullOrEmpty(saved.Project.completedRunId)) return RestoreEnding(saved);
             return await EnterAsync(target, saved);
         }
-        public async UniTask<bool> SaveAndReturnAsync()
-        {
-            if (Active == null || _transitioning) return false;
-            _transitioning = true;
-            var previous = Clock.Phase; Clock.SetPhase(WindwardRunPhase.Exiting, Now);
-            try
-            {
-                using var pause = PlayerModule.Instance.Pause();
-                if (!await SaveAsync()) { Clock.SetPhase(previous, Now); return false; }
-                var result = await PlayerModule.Instance.ExitToMenuAsync(GameLauncher.Instance.Fsm, null);
-                if (result.Status != PlayerExitStatus.Completed) throw new InvalidOperationException("离场失败：" + result.Status);
-                Clock.SetPhase(WindwardRunPhase.Menu, Now); return true;
-            }
-            catch (Exception error) { LastError = error.ToString(); Clock.SetPhase(previous, Now); return false; }
-            finally { _transitioning = false; }
-        }
+        public UniTask<bool> SaveAndReturnAsync() => RequestReturnAsync();
     }
 }

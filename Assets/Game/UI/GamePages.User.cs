@@ -25,5 +25,11 @@ namespace Game.UI
         /// <summary>WindwardFlag 页面</summary>
         public static readonly EUIPageDef WindwardFlag = new("Assets/GameResource/Resources/UI/Module/WindwardStickers/Prefabs/EUIWindwardFlagPanel.prefab", UILayer.Normal, PageType.Overlay, overlaySortingOrder: 30000);
 
+        /// <summary>WindwardRunDialog 页面</summary>
+        public static readonly EUIPageDef WindwardRunDialog = new("Assets/GameResource/Resources/UI/Module/WindwardFlow/Prefabs/EUIWindwardRunDialogPanel.prefab", UILayer.Normal, PageType.Overlay, overlaySortingOrder: 30000);
+
+        /// <summary>WindwardEnding 页面</summary>
+        public static readonly EUIPageDef WindwardEnding = new("Assets/GameResource/Resources/UI/Module/WindwardFlow/Prefabs/EUIWindwardEndingPanel.prefab", UILayer.Normal, PageType.Overlay, overlaySortingOrder: 30000);
+
     }
 }

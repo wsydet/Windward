@@ -1,0 +1,27 @@
+var report=System.IO.Path.GetFullPath("docs/implementation/evidence/s6-normal-quit-delta-20261024.txt");
+var root=UnityEditor.SessionState.GetString("WindwardS4.Root","");
+var flow=Game.WindwardFlow.WindwardFlowModule.Instance;
+System.Action<string> log=s=>System.IO.File.AppendAllText(report,System.DateTime.UtcNow.ToString("O")+" "+s+"\n");
+System.Func<System.Threading.Tasks.Task> probe=async ()=>{
+ try{
+  var index=System.IO.Path.Combine(root,"EmberProgress/WindwardS4/index.json");
+  using(var block=new System.IO.FileStream(index,System.IO.FileMode.Open,System.IO.FileAccess.Read,System.IO.FileShare.Read)){
+   if(await flow.RequestQuitAsync())throw new System.Exception("failure setup unexpectedly quit");
+  }
+  var until=System.DateTime.UtcNow.AddSeconds(15);
+  while(!flow.RunDialogReady){if(System.DateTime.UtcNow>until)throw new System.TimeoutException("retry dialog");await System.Threading.Tasks.Task.Delay(100);}
+  await System.Threading.Tasks.Task.Delay(150);
+  var count=flow.SuccessfulSaves;var life=Ember.Core.GameLauncher.CurrentLifetime;
+  System.Action<UnityEditor.PlayModeStateChange> changed=null;
+  changed=state=>{
+   if(state!=UnityEditor.PlayModeStateChange.EnteredEditMode)return;
+   UnityEditor.EditorApplication.playModeStateChanged-=changed;
+   log("EXIT saveDelta="+(flow.SuccessfulSaves-count)+" lifetime="+life.State+" Play="+UnityEditor.EditorApplication.isPlaying);
+  };
+  UnityEditor.EditorApplication.playModeStateChanged+=changed;
+  var label=UnityEngine.Object.FindObjectsByType<TMPro.TextMeshProUGUI>().Single(t=>t.text=="重试保存并退出");
+  log("click actual EUI retry after removing file block");
+  label.GetComponentInParent<UnityEngine.UI.Button>().onClick.Invoke();
+ }catch(System.Exception e){log("FAIL "+e);}
+};
+probe();return report;

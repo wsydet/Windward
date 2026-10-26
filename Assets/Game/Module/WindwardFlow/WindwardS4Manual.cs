@@ -24,7 +24,8 @@ namespace Game.WindwardFlow
             {
                 ManualEvent("MANUAL_PENDING; isolated storage=" + _root);
                 await WaitForBoot();
-                await ManualLevelCore("prologue", true);
+                if (UnityEditor.SessionState.GetBool("WindwardS6.EndingManual", false)) await PrepareEndingManual();
+                else await ManualLevelCore("prologue", true);
             }
             catch (Exception ex) { ManualEvent("ERROR " + ex); }
             finally { ManualBusy = false; }
@@ -38,6 +39,38 @@ namespace Game.WindwardFlow
                 throw new InvalidOperationException(flow.LastError);
             await Wait(() => flow.Active != null && flow.Active.PresentationReady, "manual presentation ready");
             ManualEvent("READY " + id + "; visual/audio verdict pending user");
+        }
+        private async UniTask PrepareEndingManual()
+        {
+            var flow = WindwardFlowModule.Instance;
+            var saved = await flow.ReadAsync();
+            var progress = saved.Project.Copy();
+            if (progress.endingPrevious == null) throw new InvalidOperationException("Previous completed flag fixture required.");
+            progress.lastCompleted = progress.endingPrevious.Copy();
+            progress.endingPrevious = null; progress.completedRunId = null;
+            progress.challengeSeconds = 3723; progress.deaths = 7;
+            var codec = new Game.Player.CheckpointProgressCodec<WindwardProgress>(WindwardFlowModule.DATA_TYPE, new WindwardProgressCodec());
+            var result = await Game.Module.PlayerDataModule.Instance.SaveAsync(0,
+                new Game.Player.CheckpointProgress<WindwardProgress>(Guid.NewGuid().ToString("N"), saved.LevelId, saved.Checkpoint, progress),
+                new Game.PlayerData.SaveSummary("isolated ending manual fixture"), codec).Completion;
+            if (!result.Succeeded) throw new InvalidOperationException("Manual fixture save failed.");
+            var summit = UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>("Assets/Game/Levels/Windward/summitLevel.asset");
+            if (!await flow.ContinueAsync(summit)) throw new InvalidOperationException(flow.LastError);
+            await Wait(() => flow.Active != null && flow.Active.CanActivateCheckpoint && !flow.IsTransitioning, "ending manual ready");
+            ManualEvent("READY S6 ending; isolated nonzero score and distinct previous/current flags; verdict pending user");
+        }
+        public async UniTaskVoid ManualEndingComplete()
+        {
+            if (ManualBusy || !UnityEditor.SessionState.GetBool("WindwardS6.EndingManual", false)) return;
+            ManualBusy = true;
+            try
+            {
+                ManualEvent("USER_REQUEST summit ending transaction");
+                await WindwardFlowModule.Instance.TransferExitAsync("summit", "ending");
+                ManualEvent("ENDING committed=" + WindwardFlowModule.Instance.EndingCommitted + "; " + WindwardFlowModule.Instance.EndingMessage);
+            }
+            catch (Exception ex) { ManualEvent("ERROR " + ex); }
+            finally { ManualBusy = false; }
         }
         public async UniTaskVoid ManualLevel(string id)
         {

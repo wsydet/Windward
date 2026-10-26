@@ -70,7 +70,7 @@ namespace Game.WindwardFlow
                 await Keys(); await Keys(Key.E);
                 Check(editor.Opened, "E open request: attempts=" + editor.OpenAttempts + "; error=" + editor.LastError +
                     "; region=" + flow.Clock.Region + "; position=" + p.Context.Motor.Position + "; landing=" + p.Context.Landing.IsActive);
-                await Wait(() => editor.PageReady, "generated EUI finishes opening");
+                await Wait(() => editor.ContentReady, "generated EUI content and unfold animation ready");
                 await Keys();
                 Check(editor.Presentation != null && editor.Presentation.VisibleItemCount == 3 && editor.Presentation.AllItemsBound, "formal EUI page and three dynamic Item controls bound");
                 if (!tail)
@@ -126,7 +126,7 @@ namespace Game.WindwardFlow
                 Place(p, new Vector2(-18.25f, -6.3f));
                 await Wait(() => p.Context.JumpWindow.HasGroundSupport && Mathf.Abs(p.Context.Motor.Velocity.y) < .05f, "return to safe support");
                 life.RefreshRegion(); Check(editor.TryOpen(), "safe editor can reopen after invalidation");
-                await Wait(() => editor.PageReady, "reopened EUI"); Check(editor.Select("s5-probe-c"), "pending edit before death");
+                await Wait(() => editor.ContentReady, "reopened EUI content and unfold animation ready"); Check(editor.Select("s5-probe-c"), "pending edit before death");
                 var trap = Find<EntityContactTrap>(p.gameObject.scene); var original = trap.transform.position;
                 try
                 {

@@ -13,12 +13,15 @@ namespace Game.WindwardFlow
     [Serializable]
     public sealed class WindwardProgress
     {
-        public int schemaVersion = 1;
+        public int schemaVersion = 2;
         public double challengeSeconds;
         public int deaths;
         public string[] collectedPickupIds = Array.Empty<string>();
         public WindwardBagItem[] bag = Array.Empty<WindwardBagItem>();
         public WindwardFlagPlacement[] flag = Array.Empty<WindwardFlagPlacement>();
+        public WindwardCompletionRecord lastCompleted;
+        public WindwardCompletionRecord endingPrevious;
+        public string completedRunId;
 
         public WindwardProgress Copy()
         {
@@ -27,7 +30,8 @@ namespace Game.WindwardFlow
             {
                 schemaVersion = schemaVersion, challengeSeconds = challengeSeconds, deaths = deaths,
                 collectedPickupIds = (string[])collectedPickupIds.Clone(),
-                bag = new WindwardBagItem[bag.Length], flag = new WindwardFlagPlacement[flag.Length]
+                bag = new WindwardBagItem[bag.Length], flag = new WindwardFlagPlacement[flag.Length],
+                lastCompleted = lastCompleted?.Copy(), endingPrevious = endingPrevious?.Copy(), completedRunId = completedRunId
             };
             for (int i = 0; i < bag.Length; i++)
                 copy.bag[i] = new WindwardBagItem { instanceId = bag[i].instanceId, typeId = bag[i].typeId };
@@ -39,9 +43,17 @@ namespace Game.WindwardFlow
 
         public void Validate()
         {
-            if (schemaVersion != 1 || !double.IsFinite(challengeSeconds) || challengeSeconds < 0 || deaths < 0 ||
+            if (schemaVersion != 2 || !double.IsFinite(challengeSeconds) || challengeSeconds < 0 || deaths < 0 ||
                 collectedPickupIds == null || bag == null || flag == null)
                 throw new ArgumentException("Windward 进度格式或统计无效。");
+            lastCompleted?.Copy(); endingPrevious?.Copy();
+            if (!string.IsNullOrEmpty(completedRunId))
+            {
+                if (lastCompleted == null || lastCompleted.runId != completedRunId || endingPrevious?.runId == completedRunId ||
+                    lastCompleted.challengeSeconds != challengeSeconds || lastCompleted.deaths != deaths)
+                    throw new ArgumentException("完成标记与冻结记录不一致。");
+            }
+            else if (endingPrevious != null) throw new ArgumentException("未完成轮次不能携带结尾对比记录。");
             var pickups = new HashSet<string>(StringComparer.Ordinal);
             foreach (var id in collectedPickupIds)
                 if (string.IsNullOrWhiteSpace(id) || !pickups.Add(id)) throw new ArgumentException("拾取ID无效或重复。");
@@ -78,22 +90,36 @@ namespace Game.WindwardFlow
         {
             public int version;
             public WindwardProgress progress;
+            public bool hasLastCompleted, hasEndingPrevious;
         }
         public string DataTypeId => "windward.run.v1";
         public EncodedProgress Encode(WindwardProgress value)
         {
             if (value == null) throw new ArgumentNullException(nameof(value));
             value.Validate();
-            return new EncodedProgress(Encoding.UTF8.GetBytes(JsonUtility.ToJson(new Envelope { version = 1, progress = value })), 1);
+            return new EncodedProgress(Encoding.UTF8.GetBytes(JsonUtility.ToJson(new Envelope { version = 2, progress = value,
+                hasLastCompleted = value.lastCompleted != null, hasEndingPrevious = value.endingPrevious != null })), 2);
         }
         public DecodeResult<WindwardProgress> Decode(ReadOnlyMemory<byte> bytes, int version)
         {
-            if (version != 1) return new DecodeResult<WindwardProgress>(DecodeStatus.DataVersionUnsupported);
+            if (version != 1 && version != 2) return new DecodeResult<WindwardProgress>(DecodeStatus.DataVersionUnsupported);
             try
             {
                 var envelope = JsonUtility.FromJson<Envelope>(new UTF8Encoding(false, true).GetString(bytes.Span));
-                if (envelope == null || envelope.version != 1 || envelope.progress == null) throw new ArgumentException("进度版本或内容缺失。");
+                if (envelope == null || envelope.version != version || envelope.progress == null || envelope.progress.schemaVersion != version)
+                    throw new ArgumentException("进度版本或内容缺失。");
                 var value = envelope.progress;
+                if (version == 1)
+                {
+                    value.schemaVersion = 2; value.lastCompleted = value.endingPrevious = null; value.completedRunId = null;
+                }
+                else
+                {
+                    // JsonUtility serializes null inline classes as empty objects. Presence is explicit.
+                    if (!envelope.hasLastCompleted) value.lastCompleted = null;
+                    if (!envelope.hasEndingPrevious) value.endingPrevious = null;
+                    if (string.IsNullOrEmpty(value.completedRunId)) value.completedRunId = null;
+                }
                 value.Validate();
                 return new DecodeResult<WindwardProgress>(DecodeStatus.Decoded, value);
             }

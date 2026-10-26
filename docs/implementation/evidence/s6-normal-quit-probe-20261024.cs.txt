@@ -1,0 +1,29 @@
+var report=System.IO.Path.GetFullPath("docs/implementation/evidence/s6-normal-quit-delta-20261024.txt");
+var root=UnityEditor.SessionState.GetString("WindwardS4.Root","");
+System.Action<string> log=s=>System.IO.File.AppendAllText(report,System.DateTime.UtcNow.ToString("O")+" "+s+"\n");
+System.Func<System.Threading.Tasks.Task> probe=async ()=>{
+ try{
+  var runner=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardS4AcceptanceRunner>();
+  var until=System.DateTime.UtcNow.AddSeconds(60);
+  while(runner.ManualBusy){if(System.DateTime.UtcNow>until)throw new System.TimeoutException("boot");await System.Threading.Tasks.Task.Delay(100);}
+  var flow=Game.WindwardFlow.WindwardFlowModule.Instance;
+  var index=System.IO.Path.Combine(root,"EmberProgress/WindwardS4/index.json");
+  var before=System.IO.File.ReadAllBytes(index);var phase=flow.Clock.Phase;var actor=flow.Active;
+  log("READY root="+root+" run="+flow.RunId);
+  using(var block=new System.IO.FileStream(index,System.IO.FileMode.Open,System.IO.FileAccess.Read,System.IO.FileShare.Read)){
+   bool result=await flow.RequestQuitAsync();
+   if(result||!UnityEditor.EditorApplication.isPlaying||!flow.QuitPending||flow.Active!=actor||!before.SequenceEqual(System.IO.File.ReadAllBytes(index)))throw new System.Exception("failed-save gate");
+   log("PASS failed save retains Play, actor, old index");
+   until=System.DateTime.UtcNow.AddSeconds(15);
+   while(!flow.RunDialogReady){if(System.DateTime.UtcNow>until)throw new System.TimeoutException("dialog");await System.Threading.Tasks.Task.Delay(100);}
+   await System.Threading.Tasks.Task.Delay(150);
+   var texts=UnityEngine.Object.FindObjectsByType<TMPro.TextMeshProUGUI>().Select(t=>t.text).ToArray();
+   if(!texts.Contains("重试保存并退出")||!texts.Contains("取消退出"))throw new System.Exception("quit labels");
+   log("PASS existing EUI retry/cancel labels");
+   if(await flow.RequestQuitAsync())throw new System.Exception("duplicate accepted");
+   if(!flow.CancelReturn()||flow.QuitPending||flow.ReturnPending||flow.Clock.Phase!=phase||!flow.FrameworkReady)throw new System.Exception("cancel restore");
+   log("PASS duplicate rejected; cancel restores phase/session");
+  }
+ }catch(System.Exception e){log("FAIL "+e);}
+};
+probe();return report;

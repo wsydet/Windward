@@ -1,0 +1,46 @@
+var prefix=System.IO.Path.GetFullPath("docs/implementation/evidence/s6-0220-actual-reload-20261024-2010");
+var flow=Game.WindwardFlow.WindwardFlowModule.Instance;
+var lifetime=Ember.Core.GameLauncher.CurrentLifetime;
+var fsm=Ember.Core.GameLauncher.Instance.Fsm;
+var root=UnityEditor.SessionState.GetString("WindwardS4.Root","");
+var index=System.IO.Path.Combine(root,"EmberProgress/WindwardS4/index.json");
+var originalIndex=System.IO.File.ReadAllBytes(index);
+var originalLevel=flow.Level;var originalSaves=flow.SuccessfulSaves;var originalError=flow.LastError;
+System.Action<string> log=s=>System.IO.File.AppendAllText(prefix+".txt",System.DateTime.UtcNow.ToString("O")+" "+s+"\n");
+var originalWrapper=Ember.Scene.SceneCoordinator.WrapTransitionAsync;
+var release=new System.Threading.Tasks.TaskCompletionSource<bool>();
+var method=System.AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Game.PlayerData.Storage.Tests").GetType("Game.PlayerData.Tests.ProgressStorageServiceTests").GetMethod("ArmReloadEvidence");
+System.Func<System.Threading.Tasks.Task> probe=async ()=>{
+ try {
+  var curtain=await Ember.UI.EUIManager.Instance.CoverAsync(Ember.UI.EUIManager.DefaultLoadingPageDef,null,new Ember.UI.EUICurtainOptions {SkipFakeProgress=true,SkipCustomTransition=true},lifetime.Cancellation);
+  log("curtain-before="+curtain.State);
+  System.Func<Ember.Core.SceneTransitionContext,System.Func<Cysharp.Threading.Tasks.UniTask>,System.Threading.Tasks.Task> gate=async (request,operation)=>{
+    using(request.Cancellation.Register(()=>release.TrySetResult(true))){await release.Task;}
+    await operation();
+  };
+  Ember.Scene.SceneCoordinator.WrapTransitionAsync=(request,operation)=>originalWrapper(request,()=>Cysharp.Threading.Tasks.UniTaskExtensions.AsUniTask(gate(request,operation)));
+  var target=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardLevel>("Assets/Game/Levels/Windward/forestLevel.asset");
+  var pending=Cysharp.Threading.Tasks.UniTaskExtensions.AsTask(flow.EnterAsync(target));
+  log("armed-transition pending="+(!pending.IsCompleted)+" fsm="+fsm.IsTransitioning);
+  lifetime.RegisterStopOwner(async ()=>{
+    try {
+      var result=await pending;
+      var transition=await fsm.StopTransitionsAsync();
+      await System.Threading.Tasks.Task.Yield();
+      bool same=originalIndex.SequenceEqual(System.IO.File.ReadAllBytes(index));
+      bool pass=!result&&curtain.State==Ember.UI.EUICurtainState.Released&&same&&flow.SuccessfulSaves==originalSaves&&flow.LastError==originalError&&flow.Active==null;
+      log("stop-observer pass="+pass+" reason="+lifetime.StopReason+" curtain="+curtain.State+" result="+result+" transition="+(transition==null?"none":transition.Status.ToString())+" diskSame="+same+" oldSceneLoaded="+UnityEngine.SceneManagement.SceneManager.GetSceneByPath(originalLevel.ScenePath).isLoaded+" targetLoaded="+UnityEngine.SceneManagement.SceneManager.GetSceneByPath(target.ScenePath).isLoaded);
+    }catch(System.Exception e){log("OBSERVER_FAIL "+e);}
+  });
+  UnityEditor.Compilation.CompilationPipeline.compilationStarted+=context=>log("compilationStarted lifetime="+lifetime.State+" reason="+lifetime.StopReason);
+  UnityEditor.Compilation.CompilationPipeline.compilationFinished+=context=>log("compilationFinished lifetime="+lifetime.State);
+  UnityEditor.AssemblyReloadEvents.beforeAssemblyReload+=()=>log("beforeAssemblyReload lifetime="+lifetime.State+" ownersCompleted="+lifetime.WhenOwnersStopped.IsCompleted+" curtain="+curtain.State);
+  System.Func<System.Func<System.Threading.Tasks.Task>,System.IDisposable> register=stop=>lifetime.RegisterStopOwner(stop,true);
+  var afterRoot=(string)method.Invoke(null,new object[]{register,true,prefix+"-storage-after.txt"});
+  var beforeRoot=(string)method.Invoke(null,new object[]{register,false,prefix+"-storage-before.txt"});
+  log("storage-armed before="+beforeRoot+" after="+afterRoot+" productRoot="+root);
+  log("request-script-compilation gameMVID="+typeof(Game.WindwardFlow.WindwardFlowModule).Assembly.ManifestModule.ModuleVersionId);
+  UnityEditor.Compilation.CompilationPipeline.RequestScriptCompilation();
+ }catch(System.Exception e){release.TrySetResult(true);log("ARM_FAIL "+e);}
+};
+probe();return prefix;

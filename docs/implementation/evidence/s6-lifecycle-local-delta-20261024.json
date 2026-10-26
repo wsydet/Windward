@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-24",
+  "localResult": "PASSED_SCOPED",
+  "frameworkResult": "REPRODUCED_UNFIXED",
+  "checks": [
+    "Animator disabled before mushroom presentation disable/re-enable: no error",
+    "Whole mushroom GameObject disable/re-enable: initialized, isOn=false, activeSounds=0",
+    "Flag component disable/re-enable: CanEdit=true and TryOpen=true",
+    "Open flag reached ContentReady; disable closed session; re-enable CanEdit=true",
+    "Controlled Play script reload: flag input recreated; no WindwardFlagEditor Console entries",
+    "Controlled Play script reload: no Animator-is-not-playing Console entries"
+  ],
+  "notCovered": [
+    "Full mushroom sound/launch routes unchanged and not rerun",
+    "Framework session resume after hot reload is broken and not claimed fixed"
+  ],
+  "finalState": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"error\":null,\"data\":{\"result\":{\"play\":false,\"compiling\":false,\"updating\":false,\"scene\":\"FrameworkScene\",\"timeScale\":1.0},\"compiler\":\"codedom\"},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "error": null,
+      "data": {
+        "result": {
+          "play": false,
+          "compiling": false,
+          "updating": false,
+          "scene": "FrameworkScene",
+          "timeScale": 1
+        },
+        "compiler": "codedom"
+      },
+      "hint": null
+    },
+    "isError": false
+  }
+}

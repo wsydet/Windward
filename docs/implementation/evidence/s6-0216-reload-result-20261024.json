@@ -1,0 +1,88 @@
+{
+  "compile": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"error\":null,\"data\":{\"result\":{\"play\":false,\"compiling\":false,\"updating\":false,\"core\":\"fadd7d5a-5508-4715-8da0-5f674748b6d9\",\"game\":\"cf6bbc47-fb9b-43fa-80d3-fadaa26e9620\",\"readyApi\":true},\"compiler\":\"codedom\"},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "error": null,
+      "data": {
+        "result": {
+          "play": false,
+          "compiling": false,
+          "updating": false,
+          "core": "fadd7d5a-5508-4715-8da0-5f674748b6d9",
+          "game": "cf6bbc47-fb9b-43fa-80d3-fadaa26e9620",
+          "readyApi": true
+        },
+        "compiler": "codedom"
+      },
+      "hint": null
+    },
+    "isError": false
+  },
+  "after": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"error\":null,\"data\":{\"result\":{\"play\":false,\"compiling\":false,\"updating\":false,\"scene\":\"FrameworkScene\"},\"compiler\":\"codedom\"},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "error": null,
+      "data": {
+        "result": {
+          "play": false,
+          "compiling": false,
+          "updating": false,
+          "scene": "FrameworkScene"
+        },
+        "compiler": "codedom"
+      },
+      "hint": null
+    },
+    "isError": false
+  },
+  "console": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Retrieved 3 log entries.\",\"data\":[{\"type\":\"Warning\",\"message\":\"<color=#40D966><b>[EmberCore.GameLauncher]</b></color> <color=#FFFFFF>Ember 不支持 Play 脚本热重载：当前会话已终止，将退出 Play。未自动保存；请重新进入 Play。</color>\",\"file\":\"./Library/PackageCache/com.ember@46c773273fe2/Core/Editor/EmberPlayReloadGuard.cs\",\"line\":24,\"stackTrace\":\"<color=#888888><i>(at .\\\\Library\\\\PackageCache\\\\com.ember@46c773273fe2\\\\Core\\\\Editor\\\\EmberPlayReloadGuard.cs:24)</i></color>\\nUnityEngine.Debug:LogWarning (object)\\nEmber.Basic.EmberDebug:LogWarning (string,string,string,int)\\nEmber.Core.Editor.EmberPlayReloadGuard:BeforeReload () (at ./Library/PackageCache/com.ember@46c773273fe2/Core/Editor/EmberPlayReloadGuard.cs:24)\\nUnityEditor.AssemblyReloadEvents:OnBeforeAssemblyReload ()\\n\"},{\"type\":\"Warning\",\"message\":\"<b><color=#cc7a00>MCP-FOR-UNITY</color></b>: [WebSocket] Receive loop error: The remote party closed the WebSocket connection without completing the close handshake.\",\"file\":\"./LocalPackages/com.coplaydev.unity-mcp/Editor/Helpers/McpLog.cs\",\"line\":45,\"stackTrace\":\"UnityEngine.Debug:LogWarning (object)\\nMCPForUnity.Editor.Helpers.McpLog:Warn (string) (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Helpers/McpLog.cs:45)\\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<ReceiveLoopAsync>d__41:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:398)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleMessageAsync>d__43:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:485)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleExecuteAsync>d__48:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:664)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<SendJsonAsync>d__52:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:741)\\nSystem.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()\\n\"},{\"type\":\"Warning\",\"message\":\"<b><color=#cc7a00>MCP-FOR-UNITY</color></b>: [WebSocket] Connection closed: The remote party closed the WebSocket connection without completing the close handshake.\",\"file\":\"./LocalPackages/com.coplaydev.unity-mcp/Editor/Helpers/McpLog.cs\",\"line\":45,\"stackTrace\":\"UnityEngine.Debug:LogWarning (object)\\nMCPForUnity.Editor.Helpers.McpLog:Warn (string) (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Helpers/McpLog.cs:45)\\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleSocketClosureAsync>d__53:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:763)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:Start<MCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleSocketClosureAsync>d__53> (MCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleSocketClosureAsync>d__53&)\\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient:HandleSocketClosureAsync (string)\\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<ReceiveLoopAsync>d__41:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:399)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleMessageAsync>d__43:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:485)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleExecuteAsync>d__48:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:664)\\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<SendJsonAsync>d__52:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:741)\\nSystem.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()\\n\"}]}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Retrieved 3 log entries.",
+      "data": [
+        {
+          "type": "Warning",
+          "message": "<color=#40D966><b>[EmberCore.GameLauncher]</b></color> <color=#FFFFFF>Ember 不支持 Play 脚本热重载：当前会话已终止，将退出 Play。未自动保存；请重新进入 Play。</color>",
+          "file": "./Library/PackageCache/com.ember@46c773273fe2/Core/Editor/EmberPlayReloadGuard.cs",
+          "line": 24,
+          "stackTrace": "<color=#888888><i>(at .\\Library\\PackageCache\\com.ember@46c773273fe2\\Core\\Editor\\EmberPlayReloadGuard.cs:24)</i></color>\nUnityEngine.Debug:LogWarning (object)\nEmber.Basic.EmberDebug:LogWarning (string,string,string,int)\nEmber.Core.Editor.EmberPlayReloadGuard:BeforeReload () (at ./Library/PackageCache/com.ember@46c773273fe2/Core/Editor/EmberPlayReloadGuard.cs:24)\nUnityEditor.AssemblyReloadEvents:OnBeforeAssemblyReload ()\n"
+        },
+        {
+          "type": "Warning",
+          "message": "<b><color=#cc7a00>MCP-FOR-UNITY</color></b>: [WebSocket] Receive loop error: The remote party closed the WebSocket connection without completing the close handshake.",
+          "file": "./LocalPackages/com.coplaydev.unity-mcp/Editor/Helpers/McpLog.cs",
+          "line": 45,
+          "stackTrace": "UnityEngine.Debug:LogWarning (object)\nMCPForUnity.Editor.Helpers.McpLog:Warn (string) (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Helpers/McpLog.cs:45)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<ReceiveLoopAsync>d__41:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:398)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleMessageAsync>d__43:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:485)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleExecuteAsync>d__48:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:664)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<SendJsonAsync>d__52:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:741)\nSystem.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()\n"
+        },
+        {
+          "type": "Warning",
+          "message": "<b><color=#cc7a00>MCP-FOR-UNITY</color></b>: [WebSocket] Connection closed: The remote party closed the WebSocket connection without completing the close handshake.",
+          "file": "./LocalPackages/com.coplaydev.unity-mcp/Editor/Helpers/McpLog.cs",
+          "line": 45,
+          "stackTrace": "UnityEngine.Debug:LogWarning (object)\nMCPForUnity.Editor.Helpers.McpLog:Warn (string) (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Helpers/McpLog.cs:45)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleSocketClosureAsync>d__53:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:763)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:Start<MCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleSocketClosureAsync>d__53> (MCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleSocketClosureAsync>d__53&)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient:HandleSocketClosureAsync (string)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<ReceiveLoopAsync>d__41:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:399)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleMessageAsync>d__43:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:485)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleExecuteAsync>d__48:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:664)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<SendJsonAsync>d__52:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:741)\nSystem.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()\n"
+        }
+      ]
+    },
+    "isError": false
+  }
+}

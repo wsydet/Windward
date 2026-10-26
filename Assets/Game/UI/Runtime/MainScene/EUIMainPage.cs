@@ -83,6 +83,8 @@ namespace Game.UI
         private void OnInitUser()
         {
             Btn_Continue.onClick.AddListener(ContinueProgress);
+            Btn_Start.onClick.RemoveAllListeners();
+            Btn_Start.onClick.AddListener(RestartProgress);
         }
 
         /// <summary>用户打开钩子：框架 OnOpen 结束时调用。</summary>
@@ -95,7 +97,7 @@ namespace Game.UI
         private void OnShowUser()
         {
             if (!_readingProgress && Txt_Status != null)
-                Txt_Status.text = "继续将读取槽位 0；新游戏使用配置出生点";
+                Txt_Status.text = "继续读取检查点；重新开始需确认清空本轮。游戏内长按 R 一秒保存回菜单。";
         }
 
         /// <summary>用户隐藏钩子：框架 OnHide 结束时调用。</summary>

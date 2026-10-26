@@ -1,0 +1,16 @@
+{
+    "status": "FAILED",
+    "root": "C:\\Users\\wuyu\\My\\Windward\\Library\\WindwardS6\\History\\20261024-132417-d5775f",
+    "error": "System.InvalidOperationException: failed completion preserves previous persisted history\r\n  at Game.WindwardFlow.Editor.WindwardS6HistoryAcceptance.Check (Game.WindwardFlow.Editor.WindwardS6HistoryAcceptance+Report r, System.Boolean ok, System.String name) [0x00016] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\WindwardS6HistoryAcceptance.cs:32 \r\n  at Game.WindwardFlow.Editor.WindwardS6HistoryAcceptance.Run (Game.WindwardFlow.Editor.WindwardS6HistoryAcceptance+Report r, System.String path) [0x005e4] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\WindwardS6HistoryAcceptance.cs:73 ",
+    "checks": [
+        "v1 product migrates in memory, retains statistics, no invented history",
+        "first completion has no previous flag and does not mutate live source",
+        "completion owns deep copied placements",
+        "new run clears current progress while preserving independent last completion",
+        "second completion and retry keep distinct previous/current flags",
+        "completed snapshot rejects another run identity",
+        "isolated single slot prepared",
+        "first completion committed",
+        "real index replacement failure is reported"
+    ]
+}
