@@ -1,0 +1,21 @@
+var flow=Game.WindwardFlow.WindwardFlowModule.Instance;
+var life=flow.Active;var p=Game.Player.PlayerModule.Instance.Controller;
+var runner=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardS4AcceptanceRunner>();
+if(runner.ManualBusy || !life.CanActivateCheckpoint)throw new System.Exception("not ready");
+string cp=life.Recovery.Checkpoint.CheckpointId;var target=life.Recovery.Checkpoint.Player.Position;
+int deaths=flow.Clock.Deaths, recoveries=life.CompletedRecoveries;
+string path="docs/implementation/evidence/s7-checkpoint-death-"+System.DateTime.Now.ToString("yyyyMMdd-HHmmss")+".json";
+System.Action watch=async()=>{var samples=new System.Collections.Generic.List<object>();try{
+runner.ManualDeath();double end=UnityEngine.Time.realtimeSinceStartupAsDouble+25;bool sawDeath=false;
+while(UnityEngine.Time.realtimeSinceStartupAsDouble<end){
+await Cysharp.Threading.Tasks.UniTask.Yield();
+if(p==null||p.Context==null)throw new System.Exception("player released");
+sawDeath|=life.IsDying;
+var pos=p.Context.Motor.Position;
+samples.Add(new{t=UnityEngine.Time.time,x=pos.x,y=pos.y,state=p.CurrentStateId,dying=life.IsDying,rebirth=life.IsRebirthing,ground=p.Context.JumpWindow.HasGroundSupport});
+if(life.CompletedRecoveries>recoveries && !runner.ManualBusy && p.Context.JumpWindow.HasGroundSupport && UnityEngine.Mathf.Abs(p.Context.Motor.Velocity.y)<.05f){
+var r=new{result=sawDeath && flow.Clock.Deaths==deaths+1 && life.CompletedRecoveries==recoveries+1 && life.Recovery.Checkpoint.CheckpointId==cp && UnityEngine.Mathf.Abs(pos.x-target.x)<.1f && p.IsRunning && !life.Recovery.IsBlocked ? "PASSED":"FAILED",checkpoint=cp,target=target.ToString(),position=pos.ToString(),deathDelta=flow.Clock.Deaths-deaths,recoveryDelta=life.CompletedRecoveries-recoveries,control=p.IsRunning,health=p.Context.Health.Current,ground=p.Context.JumpWindow.HasGroundSupport,error=life.LastError,method="existing ManualDeath temporarily moves original trap; actual contact pipeline; not natural route death",samples=samples};
+System.IO.File.WriteAllText(path,Newtonsoft.Json.JsonConvert.SerializeObject(r,Newtonsoft.Json.Formatting.Indented));return;}}
+throw new System.TimeoutException("checkpoint recovery");
+}catch(System.Exception e){System.IO.File.WriteAllText(path,Newtonsoft.Json.JsonConvert.SerializeObject(new{result="FAILED",checkpoint=cp,error=e.ToString(),samples=samples}));}};
+watch();return path;

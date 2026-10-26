@@ -1,0 +1,33 @@
+var p=Game.Player.PlayerModule.Instance.Controller;
+if(p==null) throw new System.InvalidOperationException("Player not ready");
+var plan=Newtonsoft.Json.Linq.JArray.Parse(System.IO.File.ReadAllText("Library/WindwardS7-plan.json"));
+var keyboard=UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>();
+var actions=Ember.Input.EmberInputManager.Instance.GetAction("Gameplay","Direction").actionMap.asset;
+var old=actions.devices; actions.devices=new UnityEngine.InputSystem.InputDevice[]{keyboard};
+var bg=UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior;
+var ei=UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode;
+UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior=UnityEngine.InputSystem.InputSettings.BackgroundBehavior.IgnoreFocus;
+UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode=UnityEngine.InputSystem.InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+string path="docs/implementation/evidence/s7-route-"+System.DateTime.Now.ToString("yyyyMMdd-HHmmss")+".tsv";
+var lines=new System.Collections.Generic.List<string>(); lines.Add("time\tstep\tx\ty\tvx\tvy\tstate\tground\tdeaths");
+int step=0; float started=UnityEngine.Time.time; int frame=-1; bool sent=false;
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{try {
+if(!UnityEditor.EditorApplication.isPlaying || p==null) throw new System.Exception("Session ended");
+if(frame==UnityEngine.Time.frameCount)return;frame=UnityEngine.Time.frameCount;
+var body=p.Context.Motor; var pos=body.Position;var f=Game.WindwardFlow.WindwardFlowModule.Instance;
+lines.Add(string.Format(System.Globalization.CultureInfo.InvariantCulture,"{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6}\t{7}\t{8}",UnityEngine.Time.time,step,pos.x,pos.y,body.Velocity.x,body.Velocity.y,p.CurrentStateId,p.Context.JumpWindow.HasGroundSupport,f.Clock.Deaths));
+if(step>=plan.Count) throw new System.Exception("SEGMENT_DONE");
+var s=plan[step];
+if(!sent){var keys=new System.Collections.Generic.List<UnityEngine.InputSystem.Key>();foreach(var k in (Newtonsoft.Json.Linq.JArray)s["keys"]) keys.Add((UnityEngine.InputSystem.Key)System.Enum.Parse(typeof(UnityEngine.InputSystem.Key),(string)k));UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(keys.ToArray()));sent=true;started=UnityEngine.Time.time;}
+bool end=UnityEngine.Time.time-started>=(float)s["seconds"];
+if(s["x"]!=null && pos.x>=(float)s["x"])end=true;
+if(end){step++;sent=false;}
+} catch(System.Exception ex) {
+UnityEditor.EditorApplication.update-=tick;
+UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState());actions.devices=old;UnityEngine.InputSystem.InputSystem.RemoveDevice(keyboard);
+UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior=bg;UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode=ei;
+lines.Add(ex.Message);System.IO.File.WriteAllLines(path,lines);UnityEngine.Debug.Log("S7 segment saved "+path);
+}};
+UnityEditor.EditorApplication.update+=tick;
+return path;

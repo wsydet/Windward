@@ -1,0 +1,56 @@
+var p=Game.Player.PlayerModule.Instance.Controller;
+if(p==null) throw new System.InvalidOperationException("Player not ready");
+var plan=Newtonsoft.Json.Linq.JArray.Parse(System.IO.File.ReadAllText("Library/WindwardS7-plan.json"));
+plan.Insert(0,Newtonsoft.Json.Linq.JObject.Parse("{\"keys\":[],\"seconds\":0.6}")); var keyboard=UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>();
+var actions=Game.Input.GameInputModule.Instance.Service.GetChannel("gameplay").GetAction("Direction").actionMap.asset;
+UnityEngine.InputSystem.Utilities.ReadOnlyArray<UnityEngine.InputSystem.InputDevice>? old=actions.devices.HasValue ? new UnityEngine.InputSystem.Utilities.ReadOnlyArray<UnityEngine.InputSystem.InputDevice>(System.Linq.Enumerable.ToArray(actions.devices.Value)) : (UnityEngine.InputSystem.Utilities.ReadOnlyArray<UnityEngine.InputSystem.InputDevice>?)null; actions.devices=new UnityEngine.InputSystem.InputDevice[]{keyboard};
+var bg=UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior;
+var ei=UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode;
+UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior=UnityEngine.InputSystem.InputSettings.BackgroundBehavior.IgnoreFocus;
+UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode=UnityEngine.InputSystem.InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
+string path="docs/implementation/evidence/s7-route-"+System.DateTime.Now.ToString("yyyyMMdd-HHmmss")+".tsv";
+System.IO.File.WriteAllText(path+".plan.json",plan.ToString()); var lines=new System.Collections.Generic.List<string>(); lines.Add("time\tstep\tx\ty\tvx\tvy\tstate\tground\tdeaths");
+float jumpUntil=0, releaseUntil=0; int step=0; float started=UnityEngine.Time.time; int frame=-1; bool sent=false;
+int startDeaths=Game.WindwardFlow.WindwardFlowModule.Instance.Clock.Deaths;
+System.Action tick=null;
+tick=()=>{try {
+if(!UnityEditor.EditorApplication.isPlaying || p==null) throw new System.Exception("Session ended");
+if(UnityEngine.InputSystem.LowLevel.InputState.currentUpdateType!=UnityEngine.InputSystem.LowLevel.InputUpdateType.Dynamic)return;
+if(Game.WindwardFlow.WindwardFlowModule.Instance.Clock.Deaths!=startDeaths)throw new System.Exception("ROUTE_ABORT_DEATH");
+if(frame==UnityEngine.Time.frameCount)return;frame=UnityEngine.Time.frameCount;
+var body=p.Context.Motor; var pos=body.Position;var f=Game.WindwardFlow.WindwardFlowModule.Instance;
+lines.Add(string.Format(System.Globalization.CultureInfo.InvariantCulture,"{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6}\t{7}\t{8}",UnityEngine.Time.time,step,pos.x,pos.y,body.Velocity.x,body.Velocity.y,p.CurrentStateId+"/H"+p.Context.Input.JumpHeld+"/V"+p.Context.VerticalMotion.WallActive+"/W"+p.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session.CanWave+"/G"+p.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session.GeneratedCount+"/Q"+p.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session.Requested+"/B"+p.GetComponent<Game.Player.PlayerLaunchTarget2D>().IsLaunching+"/L"+(p.Context.Sensors.LeftWall!=null)+"/R"+(p.Context.Sensors.RightWall!=null),p.Context.JumpWindow.HasGroundSupport,f.Clock.Deaths));
+if(step>=plan.Count) throw new System.Exception("SEGMENT_DONE");
+var s=plan[step]; var cloud=s["cloud"]==null?null:System.Linq.Enumerable.First(UnityEngine.Object.FindObjectsByType<Game.WindwardPlayer.WindwardCarrierMotion>(UnityEngine.FindObjectsSortMode.None),c=>c.name.Contains((string)s["cloud"]));
+if(!sent){var keys=new System.Collections.Generic.List<UnityEngine.InputSystem.Key>();foreach(var k in (Newtonsoft.Json.Linq.JArray)s["keys"]) keys.Add((UnityEngine.InputSystem.Key)System.Enum.Parse(typeof(UnityEngine.InputSystem.Key),(string)k));if(s["holdJump"]!=null&&!keys.Contains(UnityEngine.InputSystem.Key.Space))keys.Add(UnityEngine.InputSystem.Key.Space);UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(keys.ToArray()));sent=true;started=UnityEngine.Time.time;}
+if(s["targetX"]!=null || cloud!=null){float error=cloud!=null?cloud.transform.position.x-pos.x-(p.Context.Support.Source==cloud.Support?p.Context.ExternalMotion.SelfVelocity.x:body.Velocity.x)*.15f:(float)s["targetX"]-pos.x-body.Velocity.x*UnityEngine.Mathf.Abs(body.Velocity.x)/120f;var keys=new System.Collections.Generic.List<UnityEngine.InputSystem.Key>();float deadband=s["deadband"]==null?.08f:(float)s["deadband"];if(error>deadband)keys.Add(UnityEngine.InputSystem.Key.D);else if(error< -deadband)keys.Add(UnityEngine.InputSystem.Key.A);if(s["holdJump"]!=null)keys.Add(UnityEngine.InputSystem.Key.Space);UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(keys.ToArray()));}
+if(s["wallJumpD"]!=null || s["wallJumpA"]!=null){bool left=s["wallJumpA"]!=null;var contact=left?p.Context.Sensors.LeftWall:p.Context.Sensors.RightWall;if(s["approachHold"]!=null && contact!=null && releaseUntil==0)releaseUntil=UnityEngine.Time.time+.06f;bool jump=UnityEngine.Time.time<jumpUntil;if(!jump && UnityEngine.Time.time>=releaseUntil && (p.Context.JumpWindow.HasGroundSupport || ((left?p.Context.Sensors.LeftWall:p.Context.Sensors.RightWall)!=null && (s["climbAny"]!=null || body.Velocity.y<2)))){jumpUntil=UnityEngine.Time.time+(s["longWall"]!=null?.8f:.32f);releaseUntil=jumpUntil+.09f;jump=true;}var dir=left?UnityEngine.InputSystem.Key.A:UnityEngine.InputSystem.Key.D;UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,(jump||(s["approachHold"]!=null&&releaseUntil==0&&contact==null))?new UnityEngine.InputSystem.LowLevel.KeyboardState(dir,UnityEngine.InputSystem.Key.Space):new UnityEngine.InputSystem.LowLevel.KeyboardState(dir));}
+bool end=UnityEngine.Time.time-started>=(float)s["seconds"];
+if(s["actionFree"]!=null && !p.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session.InAction)end=true;
+if(s["waveReady"]!=null && p.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session.CanWave)end=true;
+if(s["launchRight"]!=null && body.Velocity.x>15f)end=true;
+if(s["apexY"]!=null && pos.y>=(float)s["apexY"] && body.Velocity.y<=2f)end=true;
+if(s["flowerId"]!=null && UnityEditor.SessionState.GetInt("WindwardS7.flower."+(string)s["flowerId"],0)>=(s["count"]==null?1:(int)s["count"]))end=true;
+if(s["launchLeft"]!=null && body.Velocity.x < -15f)end=true;
+if(s["maxY"]!=null && pos.y<=(float)s["maxY"])end=true;
+if(s["groundY"]!=null && p.Context.JumpWindow.HasGroundSupport && pos.y>=(float)s["groundY"])end=true;
+if(s["x"]!=null && pos.x>=(float)s["x"])end=true;
+if(s["minY"]!=null && pos.y>=(float)s["minY"] && (s["vyMin"]==null || body.Velocity.y>=(float)s["vyMin"]))end=true;
+if(s["minX"]!=null && pos.x<=(float)s["minX"])end=true;
+if(s["require"]!=null){string requirement=(string)s["require"];bool satisfied=requirement=="waveLow"?p.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session.CanWave&&pos.y<=(float)s["maxY"]&&body.Velocity.y<0:requirement=="cloudHigh"?cloud!=null&&p.Context.Support.Source==cloud.Support&&pos.y>=(float)s["minY"]:requirement=="launchUp"?p.GetComponent<Game.Player.PlayerLaunchTarget2D>().IsLaunching&&body.Velocity.y>15:requirement=="cloud"?cloud!=null&&p.Context.Support.Source==cloud.Support&&(s["cloudX"]==null||cloud.transform.position.x>=(float)s["cloudX"]):requirement=="leftContact"?p.Context.Sensors.LeftWall!=null:requirement=="rightContact"?p.Context.Sensors.RightWall!=null:requirement=="locatedGround"?UnityEngine.Mathf.Abs(pos.x-(float)s["targetX"])<.2f&&p.Context.JumpWindow.HasGroundSupport&&pos.y>=(float)s["groundY"]:requirement=="ground"?p.Context.JumpWindow.HasGroundSupport&&pos.y>=(float)s["groundY"]:requirement=="height"?pos.y>=(float)s["minY"]:requirement=="launchLeft"?body.Velocity.x < -15f:requirement=="launchRight"?body.Velocity.x>15f:requirement=="flower"?UnityEditor.SessionState.GetInt("WindwardS7.flower."+(string)s["flowerId"],0)>=(s["count"]==null?1:(int)s["count"]):requirement=="apex"?pos.y>=(float)s["apexY"]&&body.Velocity.y<=2f:false;if(UnityEngine.Time.time-started>=(float)s["seconds"]&&!satisfied)throw new System.Exception("CONDITION_TIMEOUT "+requirement+" step="+step);end=satisfied;}
+if(end){step++;sent=false;}
+} catch(System.Exception ex) {
+UnityEngine.InputSystem.InputSystem.onBeforeUpdate-=tick;
+lines.Add(ex.Message);System.IO.File.WriteAllLines(path,lines); UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState());actions.devices=old;UnityEngine.InputSystem.InputSystem.RemoveDevice(keyboard);
+UnityEngine.InputSystem.InputSystem.settings.backgroundBehavior=bg;UnityEngine.InputSystem.InputSystem.settings.editorInputBehaviorInPlayMode=ei;
+lines.Add(ex.Message);System.IO.File.WriteAllLines(path,lines);UnityEngine.Debug.Log("S7 segment saved "+path);
+}};
+UnityEngine.InputSystem.InputSystem.onBeforeUpdate+=tick;
+return path;
+
+
+
+
+
+
+
