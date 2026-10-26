@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-26",
+  "scope": "六项既有配置改动的只读来源核查；本次未修改这些配置，也未启动构建或Unity验证。",
+  "limitation": "源码确认写入机制，文件时间与07构建窗口吻合；没有历史字段写入追踪，不能证明每项最后写入者或声称它们全部是持久配置需求。InputSystem预加载与URP runtime列表属于构建期序列化数据。",
+  "entries": [
+    {
+      "path": "Assets/Ember/Editor/Localization/common_ui_text.asset",
+      "sha256": "899B1D8DDBF30E969913B371D75380E3B38E672B2708489731E188C41E172AE6",
+      "lastWriteUtc": "2026-10-26T03:14:26.3818750Z",
+      "finding": "EmberLocalizationSource 新增公开 ExternalSourcePath 字段，空值且原 Source GUID 保持；源表与文案未改。",
+      "sourceEvidence": [
+        "Library/PackageCache/com.ember@2a56db9026f0/UIExtension/Editor/Localization/EmberLocalizationSource.cs"
+      ],
+      "diff": "diff --git a/Assets/Ember/Editor/Localization/common_ui_text.asset b/Assets/Ember/Editor/Localization/common_ui_text.asset\nindex 9b7e40b..4681c3d 100644\n--- a/Assets/Ember/Editor/Localization/common_ui_text.asset\n+++ b/Assets/Ember/Editor/Localization/common_ui_text.asset\n@@ -15,6 +15,7 @@ MonoBehaviour:\n   DisplayName: \"\\u516C\\u5171 UI \\u6587\\u6848\"\n   TableId: common_ui_text\n   Source: {fileID: 4900000, guid: d0a4b0385b328bc4ab71882a50a28929, type: 3}\n+  ExternalSourcePath: \n   Definition: {fileID: 0}\n   KeyColumn: key\n   SourceLanguage: zh_Hans",
+      "decision": "保留本次已审查构建序列化快照，在独立配置提交中记录，不与产品行为改动混合。"
+    },
+    {
+      "path": "Assets/Settings/DefaultVolumeProfile.asset",
+      "sha256": "463776C51AE49D4FEF980E8FD268081B2F505610D79315003FAAE1ACFF8F4115",
+      "lastWriteUtc": "2026-10-26T01:05:12.0970285Z",
+      "finding": "URP Bloom.filter 新字段，Gaussian=0；当前强度仍为0。对应当前包默认枚举值的显式序列化。",
+      "sourceEvidence": [
+        "Library/PackageCache/com.unity.render-pipelines.universal@e38be786c41e/Runtime/Overrides/Bloom.cs"
+      ],
+      "diff": "diff --git a/Assets/Settings/DefaultVolumeProfile.asset b/Assets/Settings/DefaultVolumeProfile.asset\nindex 9e4bbfd..66d98de 100644\n--- a/Assets/Settings/DefaultVolumeProfile.asset\n+++ b/Assets/Settings/DefaultVolumeProfile.asset\n@@ -379,6 +379,9 @@ MonoBehaviour:\n   highQualityFiltering:\n     m_OverrideState: 1\n     m_Value: 0\n+  filter:\n+    m_OverrideState: 1\n+    m_Value: 0\n   downscale:\n     m_OverrideState: 1\n     m_Value: 0",
+      "decision": "保留本次已审查构建序列化快照，在独立配置提交中记录，不与产品行为改动混合。"
+    },
+    {
+      "path": "Assets/Settings/PC_RPAsset.asset",
+      "sha256": "03C8B650082F3CD08EB020EB8F224BA131A2C882F850ABF72E2D64869D952C75",
+      "lastWriteUtc": "2026-10-26T03:14:25.7629513Z",
+      "finding": "URP ShaderBuildPreprocessor 在构建前调用 UpdateShaderKeywordPrefiltering 并 SaveAssetIfDirty；本 diff 仅 m_Prefilter* 字段。",
+      "sourceEvidence": [
+        "Library/PackageCache/com.unity.render-pipelines.universal@e38be786c41e/Editor/ShaderBuildPreprocessor.cs",
+        "Library/PackageCache/com.unity.render-pipelines.universal@e38be786c41e/Runtime/Data/UniversalRenderPipelineAssetPrefiltering.cs"
+      ],
+      "diff": "diff --git a/Assets/Settings/PC_RPAsset.asset b/Assets/Settings/PC_RPAsset.asset\nindex 9c84532..e7e4a34 100644\n--- a/Assets/Settings/PC_RPAsset.asset\n+++ b/Assets/Settings/PC_RPAsset.asset\n@@ -100,16 +100,16 @@ MonoBehaviour:\n       m_Keys: []\n       m_Values: \n   m_PrefilteringModeMainLightShadows: 3\n-  m_PrefilteringModeAdditionalLight: 4\n-  m_PrefilteringModeAdditionalLightShadows: 0\n+  m_PrefilteringModeAdditionalLight: 0\n+  m_PrefilteringModeAdditionalLightShadows: 2\n   m_PrefilterXRKeywords: 1\n-  m_PrefilteringModeForwardPlus: 1\n+  m_PrefilteringModeForwardPlus: 2\n   m_PrefilteringModeDeferredRendering: 0\n-  m_PrefilteringModeScreenSpaceOcclusion: 1\n+  m_PrefilteringModeScreenSpaceOcclusion: 2\n   m_PrefilterDebugKeywords: 1\n-  m_PrefilterWriteRenderingLayers: 0\n+  m_PrefilterWriteRenderingLayers: 1\n   m_PrefilterHDROutput: 1\n-  m_PrefilterAlphaOutput: 0\n+  m_PrefilterAlphaOutput: 1\n   m_PrefilterSSAODepthNormals: 0\n   m_PrefilterSSAOSourceDepthLow: 1\n   m_PrefilterSSAOSourceDepthMedium: 1\n@@ -121,21 +121,21 @@ MonoBehaviour:\n   m_PrefilterSSAOSampleCountHigh: 1\n   m_PrefilterDBufferMRT1: 1\n   m_PrefilterDBufferMRT2: 1\n-  m_PrefilterDBufferMRT3: 0\n-  m_PrefilterSoftShadowsQualityLow: 0\n-  m_PrefilterSoftShadowsQualityMedium: 0\n-  m_PrefilterSoftShadowsQualityHigh: 0\n+  m_PrefilterDBufferMRT3: 1\n+  m_PrefilterSoftShadowsQualityLow: 1\n+  m_PrefilterSoftShadowsQualityMedium: 1\n+  m_PrefilterSoftShadowsQualityHigh: 1\n   m_PrefilterSoftShadows: 0\n   m_PrefilterScreenCoord: 1\n-  m_PrefilterScreenSpaceIrradiance: 0\n+  m_PrefilterScreenSpaceIrradiance: 1\n   m_PrefilterNativeRenderPass: 1\n-  m_PrefilterUseLegacyLightmaps: 0\n-  m_PrefilterBicubicLightmapSampling: 0\n+  m_PrefilterUseLegacyLightmaps: 1\n+  m_PrefilterBicubicLightmapSampling: 1\n   m_PrefilterReflectionProbeRotation: 0\n   m_PrefilterReflectionProbeBlending: 0\n   m_PrefilterReflectionProbeBoxProjection: 0\n   m_PrefilterReflectionProbeAtlas: 0\n-  m_PrefilterPointSamplingUpsampling: 0\n+  m_PrefilterPointSamplingUpsampling: 1\n   m_ShaderVariantLogLevel: 0\n   m_ShadowCascades: 0\n   m_Textures:",
+      "decision": "保留本次已审查构建序列化快照，在独立配置提交中记录，不与产品行为改动混合。"
+    },
+    {
+      "path": "Assets/Settings/UniversalRenderPipelineGlobalSettings.asset",
+      "sha256": "B87C33066D27962E92DDC44897310A3784093CEB99F5AC11B253EB20993CDE14",
+      "lastWriteUtc": "2026-10-26T03:14:26.3911776Z",
+      "finding": "RenderPipelineGraphicsSettingsContainer.OnBeforeSerialize 在 isBuildingPlayer 时生成裁剪后 m_RuntimeSettings；这些是构建序列化结果，不是新增编辑器渲染设置。",
+      "sourceEvidence": [
+        "Library/PackageCache/com.unity.render-pipelines.core@539ef1c759fb/Runtime/RenderPipeline/RenderPipelineGraphicsSettingsContainer.cs"
+      ],
+      "diff": "diff --git a/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset b/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset\nindex d989e72..291da19 100644\n--- a/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset\n+++ b/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset\n@@ -68,7 +68,23 @@ MonoBehaviour:\n       - rid: 8036277004572557321\n       - rid: 8036277004572557322\n     m_RuntimeSettings:\n-      m_List: []\n+      m_List:\n+      - rid: 6852985685364965378\n+      - rid: 6852985685364965379\n+      - rid: 6852985685364965380\n+      - rid: 6852985685364965381\n+      - rid: 6852985685364965384\n+      - rid: 6852985685364965386\n+      - rid: 6852985685364965392\n+      - rid: 6852985685364965394\n+      - rid: 8712630790384254976\n+      - rid: 4284062438471237637\n+      - rid: 5747374308340793346\n+      - rid: 5747374308340793347\n+      - rid: 5747374308340793348\n+      - rid: 8036277004572557317\n+      - rid: 8036277004572557319\n+      - rid: 8036277004572557321\n   m_AssetVersion: 10\n   m_ObsoleteDefaultVolumeProfile: {fileID: 0}\n   m_RenderingLayerNames:",
+      "decision": "保留本次已审查构建序列化快照，在独立配置提交中记录，不与产品行为改动混合。"
+    },
+    {
+      "path": "ProjectSettings/GraphicsSettings.asset",
+      "sha256": "101EA822449C98696825B169F771A3A79AFFD72BFDD3D4B89D6CCD979AC34523",
+      "lastWriteUtc": "2026-10-26T03:14:26.4061133Z",
+      "finding": "新增图形状态收集与 ShaderBuildSettings 字段，未启用追踪、未增加预热资源或宏覆盖；与07构建期间的 Unity 设置序列化一致。",
+      "sourceEvidence": [
+        "docs/implementation/evidence/s8-delta07-build-20261026.json"
+      ],
+      "diff": "diff --git a/ProjectSettings/GraphicsSettings.asset b/ProjectSettings/GraphicsSettings.asset\nindex d4a70b7..6b49263 100644\n--- a/ProjectSettings/GraphicsSettings.asset\n+++ b/ProjectSettings/GraphicsSettings.asset\n@@ -36,6 +36,15 @@ GraphicsSettings:\n   - {fileID: 10783, guid: 0000000000000000f000000000000000, type: 0}\n   m_PreloadedShaders: []\n   m_PreloadShadersBatchTimeLimit: -1\n+  m_GraphicsStateCollection: {fileID: 0}\n+  m_CollectionStartupAction: 0\n+  m_TraceSavePath: TracedCollection\n+  m_TraceSendToEditor: 1\n+  m_AdditionalWarmupCollections: []\n+  m_WarmupAsync: 1\n+  m_EnableCacheMissTracing: 0\n+  m_WarmupProgressivelyLimit: -1\n+  m_CacheMissCollectionPath: CacheMissCollection\n   m_SpritesDefaultMaterial: {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}\n   m_CustomRenderPipeline: {fileID: 0}\n   m_TransparencySortMode: 0\n@@ -59,6 +68,10 @@ GraphicsSettings:\n   m_AlbedoSwatchInfos: []\n   m_RenderPipelineGlobalSettingsMap:\n     UnityEngine.Rendering.Universal.UniversalRenderPipeline: {fileID: 11400000, guid: 18dc0cd2c080841dea60987a38ce93fa, type: 2}\n+  m_ShaderBuildSettings:\n+    keywordDeclarationOverrides: []\n+    numInternalDefines: 0\n+    defines: []\n   m_LightsUseLinearIntensity: 1\n   m_LightsUseColorTemperature: 1\n   m_LogWhenShaderIsCompiled: 0",
+      "decision": "保留本次已审查构建序列化快照，在独立配置提交中记录，不与产品行为改动混合。"
+    },
+    {
+      "path": "ProjectSettings/ProjectSettings.asset",
+      "sha256": "CADA1720513BA4681CE42D4FD5D30568EEB6A779B9C81341A32C0CE3141B16DD",
+      "lastWriteUtc": "2026-10-26T03:14:26.3856247Z",
+      "finding": "preloadedAssets GUID 对应已登记的 Assets/InputSystem_Actions.inputactions；Input System ProjectWideActionsBuildProvider 在构建前添加、构建后移除。磁盘快照保留构建时写入状态；不把该项当作新增产品输入接线。另有 Standalone batching 显式记录 static=1/dynamic=0。",
+      "sourceEvidence": [
+        "Library/PackageCache/com.unity.inputsystem@21a28c3a6c83/InputSystem/Editor/ProjectWideActions/ProjectWideActionsBuildProvider.cs",
+        "Library/PackageCache/com.unity.inputsystem@21a28c3a6c83/InputSystem/Editor/Internal/BuildProviderHelpers.cs",
+        "ProjectSettings/EditorBuildSettings.asset",
+        "Assets/InputSystem_Actions.inputactions.meta"
+      ],
+      "diff": "diff --git a/ProjectSettings/ProjectSettings.asset b/ProjectSettings/ProjectSettings.asset\nindex 80bf1e7..0273835 100644\n--- a/ProjectSettings/ProjectSettings.asset\n+++ b/ProjectSettings/ProjectSettings.asset\n@@ -149,7 +149,8 @@ PlayerSettings:\n   visionOSBundleVersion: 1.0\n   tvOSBundleVersion: 1.0\n   bundleVersion: 0.1.0\n-  preloadedAssets: []\n+  preloadedAssets:\n+  - {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}\n   metroInputSource: 0\n   wsaTransparentSwapchain: 0\n   xboxOneDisableKinectGpuReservation: 1\n@@ -527,7 +528,10 @@ PlayerSettings:\n       m_Height: 720\n       m_Kind: 1\n       m_SubKind: \n-  m_BuildTargetBatching: []\n+  m_BuildTargetBatching:\n+  - m_BuildTarget: Standalone\n+    m_StaticBatching: 1\n+    m_DynamicBatching: 0\n   m_BuildTargetShaderSettings: []\n   m_BuildTargetGraphicsJobs: []\n   m_BuildTargetGraphicsJobMode: []",
+      "decision": "保留本次已审查构建序列化快照，在独立配置提交中记录，不与产品行为改动混合。"
+    }
+  ]
+}
