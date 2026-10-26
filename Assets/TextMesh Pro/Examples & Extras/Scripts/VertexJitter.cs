@@ -73,8 +73,8 @@ namespace TMPro.Examples
             hasTextChanged = true;
 
             // Create an Array which contains pre-computed Angle Ranges and Speeds for a bunch of characters.
-            VertexAnim[] vertexAnim = new VertexAnim[1024];
-            for (int i = 0; i < 1024; i++)
+            VertexAnim[] vertexAnim = new VertexAnim[textInfo.characterCount];
+            for (int i = 0; i < vertexAnim.Length; i++)
             {
                 vertexAnim[i].angleRange = Random.Range(10f, 25f);
                 vertexAnim[i].speed = Random.Range(1f, 3f);
@@ -95,6 +95,16 @@ namespace TMPro.Examples
                 }
 
                 int characterCount = textInfo.characterCount;
+                if (characterCount > vertexAnim.Length)
+                {
+                    int previousLength = vertexAnim.Length;
+                    System.Array.Resize(ref vertexAnim, characterCount);
+                    for (int i = previousLength; i < characterCount; i++)
+                    {
+                        vertexAnim[i].angleRange = Random.Range(10f, 25f);
+                        vertexAnim[i].speed = Random.Range(1f, 3f);
+                    }
+                }
 
                 // If No Characters then just yield and wait for some text to be added
                 if (characterCount == 0)

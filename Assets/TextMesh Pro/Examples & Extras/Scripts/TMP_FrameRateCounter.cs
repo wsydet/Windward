@@ -83,10 +83,10 @@ namespace TMPro.Examples
                 float fps = m_Frames / (timeNow - m_LastInterval);
                 float ms = 1000.0f / Mathf.Max(fps, 0.00001f);
 
-                if (fps < 30)
-                    htmlColorTag = "<color=yellow>";
-                else if (fps < 10)
+                if (fps < 10)
                     htmlColorTag = "<color=red>";
+                else if (fps < 30)
+                    htmlColorTag = "<color=yellow>";
                 else
                     htmlColorTag = "<color=green>";
 
