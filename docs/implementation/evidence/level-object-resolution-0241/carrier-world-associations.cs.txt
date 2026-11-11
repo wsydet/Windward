@@ -1,0 +1,26 @@
+var checks=new List<string>();Action<bool,string> check=(ok,label)=>{if(!ok)throw new InvalidOperationException(label);checks.Add(label);};
+var s=UnityEngine.SceneManagement.SceneManager.GetActiveScene();var selection=UnityEditor.Selection.objects;
+var life=s.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Game.WindwardFlow.WindwardLife>(true)).Single();
+var scope=s.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Game.Entity.WorldResetScope2D>(true)).Single();
+Func<UnityEngine.Component,string,int> refs=(owner,field)=>{using(var so=new UnityEditor.SerializedObject(owner))return so.FindProperty(field).arraySize;};
+int carriers=refs(life,"_carriers"),worlds=refs(scope,"_participants");
+UnityEditor.Undo.IncrementCurrentGroup();int group=UnityEditor.Undo.GetCurrentGroup();
+try{
+var material=Ember.LevelAuthoring.Editor.EmberLevelAssetService.Find<Ember.LevelAuthoring.Editor.EmberLevelMaterial>().Single(m=>m.Id=="windward.mechanism.4");
+var node=Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Place(material,s,new UnityEngine.Vector3(-100,20,0),UnityEngine.Quaternion.identity,UnityEngine.Vector3.one);
+UnityEditor.PrefabUtility.UnpackPrefabInstance(node,UnityEditor.PrefabUnpackMode.Completely,UnityEditor.InteractionMode.AutomatedAction);
+var reset=UnityEditor.Undo.AddComponent<Game.Entity.TranslationSupportReset2D>(node);
+Ember.LevelAuthoring.Editor.EmberLevelAdapters.GetObject("windward.mechanism").OnCreated(node,false);
+check(!UnityEditor.PrefabUtility.IsPartOfAnyPrefab(node),"new isolated carrier fixture is raw");
+check(refs(life,"_carriers")==carriers+1&&refs(scope,"_participants")==worlds+1,"source carrier/world explicit associations");
+var copy=Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Duplicate(node,null);string id=copy.GetComponent<Game.Entity.TranslationSupportReset2D>().StableId;
+check(id!=reset.StableId&&!string.IsNullOrWhiteSpace(id),"raw world reset copy has unique ID");
+check(refs(life,"_carriers")==carriers+2&&refs(scope,"_participants")==worlds+2,"copy associates carrier and world reset");
+UnityEditor.Undo.PerformUndo();check(copy==null&&refs(life,"_carriers")==carriers+1&&refs(scope,"_participants")==worlds+1,"copy Undo restores both associations");
+UnityEditor.Undo.PerformRedo();copy=s.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Game.Entity.TranslationSupportReset2D>(true)).Single(r=>r.StableId==id).gameObject;
+check(refs(life,"_carriers")==carriers+2&&refs(scope,"_participants")==worlds+2,"copy Redo restores both associations");
+Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Delete(copy);check(copy==null&&refs(life,"_carriers")==carriers+1&&refs(scope,"_participants")==worlds+1,"delete clears both associations");
+UnityEditor.Undo.PerformUndo();check(refs(life,"_carriers")==carriers+2&&refs(scope,"_participants")==worlds+2,"delete Undo restores both associations");
+UnityEditor.Undo.PerformRedo();check(refs(life,"_carriers")==carriers+1&&refs(scope,"_participants")==worlds+1,"delete Redo clears both associations");
+return new{checks,sourceWorldId=reset.StableId,copyWorldId=id,originalCarrierCount=carriers,originalWorldCount=worlds};
+}finally{UnityEditor.Undo.RevertAllDownToGroup(group);UnityEditor.Selection.objects=selection;}

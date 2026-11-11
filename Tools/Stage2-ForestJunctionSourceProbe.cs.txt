@@ -1,0 +1,18 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("Idle editor required");
+var path="Assets/Game/Levels/Windward/forest.unity";var scene=UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);bool opened=!scene.IsValid()||!scene.isLoaded;
+if(!opened&&scene.isDirty)throw new Exception("Preserve unsaved source scene");
+if(opened)scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+try{
+ Physics2D.SyncTransforms();var roots=scene.GetRootGameObjects();var wanted=new[]{"forest/1399359012/","forest/1778836078/","forest/1658144489/"};
+ var rooms=new List<object>();
+ foreach(var prefix in wanted){
+  var trigger=roots.SelectMany(r=>r.GetComponentsInChildren<Game.WindwardFlow.WindwardRoomCameraTrigger>(true)).Single(t=>t.SourceId.StartsWith(prefix)&&t.isActiveAndEnabled);var box=trigger.GetComponent<BoxCollider2D>();
+  var maps=roots.Where(r=>r.name.StartsWith(prefix)).SelectMany(r=>r.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).Select(m=>new{root=m.transform.root.name,position=new[]{m.transform.position.x,m.transform.position.y},map=m.name,paths=m.GetComponents<CompositeCollider2D>().SelectMany(c=>Enumerable.Range(0,c.pathCount).Select(i=>{var p=new Vector2[c.GetPathPointCount(i)];c.GetPath(i,p);return p.Select(v=>new[]{v.x+c.transform.position.x,v.y+c.transform.position.y}).ToArray();})).ToArray()}).ToArray();
+  rooms.Add(new{prefix,trigger.SourceId,cameraKey=trigger.Registration.CameraKey,triggerBounds=new[]{box.bounds.min.x,box.bounds.min.y,box.bounds.max.x,box.bounds.max.y},roots=roots.Where(r=>r.name.StartsWith(prefix)).Select(r=>r.name).ToArray(),maps});
+ }
+ var shapes=roots.SelectMany(r=>r.GetComponentsInChildren<BoxCollider2D>(true)).Where(c=>c.bounds.max.x>=200&&c.bounds.min.x<=300&&c.bounds.max.y>=115&&c.bounds.min.y<=200).Select(c=>new{root=c.transform.root.name,c.name,c.enabled,active=c.gameObject.activeInHierarchy,c.isTrigger,c.usedByEffector,min=new[]{c.bounds.min.x,c.bounds.min.y},max=new[]{c.bounds.max.x,c.bounds.max.y},types=c.transform.root.GetComponentsInChildren<MonoBehaviour>(true).Where(t=>t!=null).Select(t=>t.GetType().FullName).Distinct().ToArray()}).ToArray();
+ var checkpoints=roots.SelectMany(r=>r.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)).Where(c=>wanted.Any(p=>c.CheckpointId.StartsWith(p))).Select(c=>new{root=c.transform.root.name,c.CheckpointId,recovery=new[]{c.RecoveryPosition.x,c.RecoveryPosition.y},position=new[]{c.transform.position.x,c.transform.position.y},boxes=c.GetComponentsInChildren<BoxCollider2D>(true).Select(b=>new{min=new[]{b.bounds.min.x,b.bounds.min.y},max=new[]{b.bounds.max.x,b.bounds.max.y}}).ToArray()}).ToArray();
+ var cameras=roots.SelectMany(r=>r.GetComponentsInChildren<Game.WindwardFlow.WindwardRoomCameraTrigger>(true)).Where(t=>t.isActiveAndEnabled).Select(t=>new{t.SourceId,t.FollowPlayer,min=new[]{t.GetComponent<BoxCollider2D>().bounds.min.x,t.GetComponent<BoxCollider2D>().bounds.min.y},max=new[]{t.GetComponent<BoxCollider2D>().bounds.max.x,t.GetComponent<BoxCollider2D>().bounds.max.y}}).ToArray();
+ var data=new{scope="Read-only source geometry and ownership probe; no independent-room runtime acceptance",rooms,shapes,checkpoints,cameras,sourceDirty=scene.isDirty};
+System.IO.File.WriteAllText("docs/implementation/evidence/stage2-forest-junction-20261029/source-probe.json",Newtonsoft.Json.JsonConvert.SerializeObject(data,Newtonsoft.Json.Formatting.Indented));return new{rooms=rooms.Count,shapes=shapes.Length,checkpoints};
+}finally{if(opened)UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);}

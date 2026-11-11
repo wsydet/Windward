@@ -1,0 +1,467 @@
+ M .agents/ember-ai-skills.json
+ M .agents/skills/ember-eui-build/SKILL.md
+ M AGENTS.md
+ M Assets/Editor/EmberDeployedTemplates.json
+ M Assets/Game/Documentation/TemplateSkills/catalog.json
+ M Assets/Game/Documentation/base/README.md
+ M Assets/Game/Documentation/platformer-2d/README.md
+ M Assets/Game/Module/Entity/LaunchZone2D.cs
+ M Assets/Game/Module/GlobalLight/GlobalLightConfig.cs
+ M Assets/Game/Module/GlobalLight/GlobalLightModule.cs
+ M Assets/Game/Module/Guide/Editor/GuideDefineEditor.cs
+ M Assets/Game/Module/Guide/Editor/GuideEditorFields.cs
+ M Assets/Game/Module/Guide/Editor/GuideEditorMenu.cs
+ M Assets/Game/Module/Guide/Editor/GuideEditorModel.cs
+ M Assets/Game/Module/Guide/Editor/GuideEditorPicker.cs
+ M Assets/Game/Module/Guide/Editor/GuideEditorWindow.cs
+ M Assets/Game/Module/Guide/GuideCondition.cs
+ M Assets/Game/Module/Guide/GuideConfig.cs
+ M Assets/Game/Module/Guide/GuideDefine.cs
+ M Assets/Game/Module/Guide/GuideEventHandle.cs
+ M Assets/Game/Module/Guide/GuideEvents.cs
+ M Assets/Game/Module/Guide/GuideExecutor.cs
+ M Assets/Game/Module/Guide/GuideExecutorExtension.cs
+ M Assets/Game/Module/Guide/GuideGroup.cs
+ M Assets/Game/Module/Guide/GuideModule.cs
+ M Assets/Game/Module/Guide/GuideOverlay.cs
+ M Assets/Game/Module/Guide/GuideProgress.cs
+ M Assets/Game/Module/Guide/GuideStepDefine.cs
+ M Assets/Game/Module/Guide/GuideUtils.cs
+ M Assets/Game/Module/Player/Editor/PlayerDevelopmentEnvironment.cs
+ M Assets/Game/Module/Player/PlayerCheckpointZone2D.cs
+ M Assets/Game/Module/Player/PlayerLabEditorBridge.cs
+ M Assets/Game/Module/Player/PlayerSessionContracts.cs
+ M Assets/Game/Module/PlayerPrefs/PlayerPrefsModule.cs
+ M Assets/Game/Module/RedDot/RedDotConfig.cs
+ M Assets/Game/Module/RedDot/RedDotDefine.cs
+ M Assets/Game/Module/RedDot/RedDotModule.cs
+ M Assets/Game/Module/RedDot/RedDotNode.cs
+ M Assets/Game/Module/SceneFlow/Tests/Game.SceneFlow.Tests.asmdef
+ M Assets/Game/Module/SceneFlow/Tests/GameLoadingProgressTests.cs
+ M Assets/Game/Module/Streaming/Direction8.cs
+ M Assets/Game/Module/Streaming/PriorityQueue.cs
+ M Assets/Game/Module/Streaming/SceneEdge.cs
+ M Assets/Game/Module/Streaming/SceneNode.cs
+ M Assets/Game/Module/Streaming/SceneTopology.cs
+ M Assets/Game/Module/Streaming/SceneTopologyAsset.cs
+ M Assets/Game/Module/Streaming/StreamingCenterTrigger.cs
+ M Assets/Game/Module/Streaming/StreamingModule.cs
+ M Assets/Game/Module/Streaming/StreamingPreloadTrigger.cs
+ M Assets/Game/Module/Streaming/StreamingStartTrigger.cs
+ M Assets/Game/Module/Table/GameTableModule.cs
+ M Assets/Game/Module/WindwardFlow/WindwardFlowModule.cs
+ M Assets/Game/Module/WindwardFlow/WindwardLevel.cs
+ M Assets/Game/Module/WindwardFlow/WindwardS8DeltaDriver.cs
+ M Assets/Game/Module/WindwardStickers/WindwardStickerCatalog.cs
+ M Assets/Game/Module/WindwardStickers/WindwardStickerPickup.cs
+ M Assets/Game/State/GameGameplayState.cs
+ M Assets/Game/State/GameInitState.cs
+ M Assets/Game/State/GameMainState.cs
+ M Assets/Game/UI/CustomBootSplash.cs
+ M Assets/Game/UI/EUIBootSplash.cs
+ M Assets/Game/UI/EUIDefaultMainAnimation.cs
+ M Assets/Game/UI/EUIMainAnimationStarter.cs
+ M Assets/Game/UI/Editor/EditorUIResourceProvider.cs
+ M Assets/Game/UI/GamePages.User.cs
+ M Assets/Game/UI/GamePages.cs
+ M Assets/Game/UI/GamePages.cs.bak
+ M Assets/Game/UI/Runtime/Framework/EUIBackgroundPage.Binding.cs
+ M Assets/Game/UI/Runtime/Framework/EUIBackgroundPage.cs
+ M Assets/Game/UI/Runtime/Framework/EUILoadingPage.Binding.cs
+ M Assets/Game/UI/Runtime/Framework/EUILoadingPage.cs
+ M Assets/Game/UI/Runtime/Framework/GMPage.Binding.cs
+ M Assets/Game/UI/Runtime/Framework/GMPage.cs
+ M Assets/Game/UI/Runtime/GamePlayScene/EUIGamePlayPage.Binding.cs
+ M Assets/Game/UI/Runtime/GamePlayScene/EUIGamePlayPage.cs
+ M Assets/Game/UI/Runtime/MainScene/EUIMainPage.Binding.cs
+ M Assets/Game/UI/Runtime/MainScene/EUIMainPage.cs
+ M Assets/Game/UI/Runtime/SettingScene/EUISettingPage.Binding.cs
+ M Assets/Game/UI/Runtime/SettingScene/EUISettingPage.cs
+ D Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab
+ D Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab.meta
+ D Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab
+ D Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab.meta
+ D Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab
+ D Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab.meta
+ D Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab
+ D Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab.meta
+ D Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPanel.prefab
+ D Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPanel.prefab.meta
+ D Assets/GameResource/Resources/UI/Common/Prefabs/GMPanel.prefab
+ D Assets/GameResource/Resources/UI/Common/Prefabs/GMPanel.prefab.meta
+ M Assets/GameResource/Resources/UI/Module/Player/Prefabs/EUIPlayerHealthItem.prefab
+ M Assets/GameResource/Resources/UI/Module/WindwardFlow/Prefabs/EUIWindwardEndingPanel.prefab
+ M Assets/GameResource/Resources/UI/Module/WindwardFlow/Prefabs/EUIWindwardRunDialogPanel.prefab
+ M Assets/GameResource/Resources/UI/Module/WindwardStickers/Prefabs/EUIWindwardFlagPanel.prefab
+ M CLAUDE.md
+ M Packages/manifest.json
+ M Packages/packages-lock.json
+ M ProjectSettings/EditorBuildSettings.asset
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Ember/Editor/Localization/common_ui_text.asset
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/TemplateSkills/catalog.json
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/base/README.md
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/platformer-2d/README.md
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/platformer-2d/glossary.md
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/Module/Entity/LaunchZone2D.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/Module/Player/Editor/PlayerDevelopmentEnvironment.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/Module/Player/PlayerCheckpointZone2D.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/Module/Player/PlayerLabEditorBridge.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/Module/Player/PlayerSessionContracts.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/Module/SceneFlow/Tests/Game.SceneFlow.Tests.asmdef
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/Module/SceneFlow/Tests/GameLoadingProgressTests.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/State/GameInitState.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/GamePages.User.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/GamePages.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Framework/EUIBackgroundPage.Binding.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Framework/EUIBackgroundPage.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Framework/EUILoadingPage.Binding.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Framework/EUILoadingPage.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Framework/GMPage.Binding.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Framework/GMPage.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/GamePlayScene/EUIGamePlayPage.Binding.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/GamePlayScene/EUIGamePlayPage.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/MainScene/EUIMainPage.Binding.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/MainScene/EUIMainPage.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/SettingScene/EUISettingPage.Binding.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/SettingScene/EUISettingPage.cs
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPanel.prefab.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPanel.prefab.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPanel.prefab.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPanel.prefab.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPanel.prefab
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPanel.prefab.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/GMPanel.prefab
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/GMPanel.prefab.meta
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Settings/PC_RPAsset.asset
+ M ProjectSettings/EmberTemplateBaseline~/template.json
+ M ProjectSettings/ProjectSettings.asset
+ M Windward.slnx
+?? .agents/skills/ember-eui-build/references/artwork-workflow.md
+?? .agents/skills/ember-level-add-background/
+?? .agents/skills/ember-level-add-decoration/
+?? .agents/skills/ember-level-add-mechanism/
+?? .agents/skills/ember-level-add-terrain/
+?? Assets/Ember/Editor/UIContracts.meta
+?? Assets/Ember/Editor/UIContracts/
+?? Assets/Ember/Editor/UILibrary.meta
+?? Assets/Ember/Editor/UILibrary/
+?? Assets/Game/Development/LevelAuthoring.meta
+?? Assets/Game/Development/LevelAuthoring/
+?? Assets/Game/Development/Windward/LevelAuthoring.meta
+?? Assets/Game/Development/Windward/LevelAuthoring/
+?? Assets/Game/Documentation/TemplateSkills/ember-level-add-background.meta
+?? Assets/Game/Documentation/TemplateSkills/ember-level-add-background/
+?? Assets/Game/Documentation/TemplateSkills/ember-level-add-decoration.meta
+?? Assets/Game/Documentation/TemplateSkills/ember-level-add-decoration/
+?? Assets/Game/Documentation/TemplateSkills/ember-level-add-mechanism.meta
+?? Assets/Game/Documentation/TemplateSkills/ember-level-add-mechanism/
+?? Assets/Game/Documentation/TemplateSkills/ember-level-add-terrain.meta
+?? Assets/Game/Documentation/TemplateSkills/ember-level-add-terrain/
+?? Assets/Game/Documentation/base/DefaultUILibrary.md
+?? Assets/Game/Documentation/base/DefaultUILibrary.md.meta
+?? Assets/Game/Documentation/base/dynamic-lists.md
+?? Assets/Game/Documentation/base/dynamic-lists.md.meta
+?? Assets/Game/Documentation/base/ui-artwork-workflow.md
+?? Assets/Game/Documentation/base/ui-artwork-workflow.md.meta
+?? Assets/Game/Documentation/platformer-2d/LevelAuthoring.md
+?? Assets/Game/Documentation/platformer-2d/LevelAuthoring.md.meta
+?? Assets/Game/Generated.meta
+?? Assets/Game/Generated/
+?? Assets/Game/Module/LevelAuthoring.meta
+?? Assets/Game/Module/LevelAuthoring/
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring.meta
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/
+?? Assets/Game/Module/WindwardFlow/WindwardAuthoringBuildProbe.cs
+?? Assets/Game/Module/WindwardFlow/WindwardAuthoringBuildProbe.cs.meta
+?? Assets/Game/Module/WindwardFlow/WindwardAuthoringPresentation.cs
+?? Assets/Game/Module/WindwardFlow/WindwardAuthoringPresentation.cs.meta
+?? Assets/Game/State/Development/PlatformerAuthoringBuildProbe.cs
+?? Assets/Game/State/Development/PlatformerAuthoringBuildProbe.cs.meta
+?? Assets/Game/State/Editor/PlatformerLevelAuthoringAdapter.cs
+?? Assets/Game/State/Editor/PlatformerLevelAuthoringAdapter.cs.meta
+?? Assets/Game/State/Editor/PlatformerLevelFailureAcceptance.cs
+?? Assets/Game/State/Editor/PlatformerLevelFailureAcceptance.cs.meta
+?? Assets/Game/State/Editor/PlatformerLevelSamples.cs
+?? Assets/Game/State/Editor/PlatformerLevelSamples.cs.meta
+?? Assets/Game/UI/Editor/UIFoundation.meta
+?? Assets/Game/UI/Editor/UIFoundation/
+?? Assets/Game/UI/Runtime/Module/SceneFlow.meta
+?? Assets/Game/UI/Runtime/Module/SceneFlow/
+?? Assets/Game/UI/Runtime/Module/UIFoundation.meta
+?? Assets/Game/UI/Runtime/Module/UIFoundation/
+?? Assets/Game/UI/Runtime/UIFoundation.meta
+?? Assets/Game/UI/Runtime/UIFoundation/
+?? Assets/GameResource/Resources/Config/FontSkins.meta
+?? Assets/GameResource/Resources/Config/FontSkins/
+?? Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot.meta
+?? Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/
+?? Assets/GameResource/Resources/UI/Common/Atlas/BuiSettings.meta
+?? Assets/GameResource/Resources/UI/Common/Atlas/BuiSettings/
+?? Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight.meta
+?? Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/
+?? Assets/GameResource/Resources/UI/Common/Fonts.meta
+?? Assets/GameResource/Resources/UI/Common/Fonts/
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIActionButtonItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIActionButtonItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIAmountButtonItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIAmountButtonItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackButtonItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackButtonItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPage.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPage.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIBadgeItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIBadgeItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIChoiceToggleItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIChoiceToggleItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUICircleProgressItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUICircleProgressItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUICloseButtonItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUICloseButtonItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIContentHostItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIContentHostItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIContinuousSliderItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIContinuousSliderItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIDestructiveButtonItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIDestructiveButtonItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIDropdownItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIDropdownItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIEmptyStateItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIEmptyStateItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIFreeScrollHostItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIFreeScrollHostItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIGridHostItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIGridHostItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIHorizontalListHostItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIHorizontalListHostItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIIconButtonItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIIconButtonItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIIconCardItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIIconCardItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIImageItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIImageItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIInputItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIInputItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPage.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPage.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPage.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPage.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIProgressItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIProgressItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIRawImageItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIRawImageItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISearchFieldItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISearchFieldItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISecondaryButtonItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISecondaryButtonItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISectionTitleItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISectionTitleItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISegmentedControlItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISegmentedControlItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPage.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPage.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingSliderRowItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingSliderRowItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingToggleRowItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingToggleRowItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISliderItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISliderItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIStandardPage.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIStandardPage.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIStandardPopupPage.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIStandardPopupPage.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIStepperItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIStepperItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISwitchItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUISwitchItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUITabGroupItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUITabGroupItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUITabItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUITabItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUITextItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUITextItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUITitleBarItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUITitleBarItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIToastItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUIToastItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUITooltipItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUITooltipItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUITransitionSurfaceItem.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/EUITransitionSurfaceItem.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Prefabs/GMPage.prefab
+?? Assets/GameResource/Resources/UI/Common/Prefabs/GMPage.prefab.meta
+?? Assets/GameResource/Resources/UI/Common/Textures.meta
+?? Assets/GameResource/Resources/UI/Common/Textures/
+?? Assets/GameResource/Resources/UI/Module/SceneFlow.meta
+?? Assets/GameResource/Resources/UI/Module/SceneFlow/
+?? Assets/GameResource/Resources/UI/Module/UIFoundation.meta
+?? Assets/GameResource/Resources/UI/Module/UIFoundation/
+?? ProjectSettings/EmberBuildScenes.asset
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Ember/Editor/UIContracts.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Ember/Editor/UIContracts/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Ember/Editor/UILibrary.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Ember/Editor/UILibrary/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Development/LevelAuthoring.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Development/LevelAuthoring/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/TemplateSkills/ember-level-add-background.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/TemplateSkills/ember-level-add-background/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/TemplateSkills/ember-level-add-decoration.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/TemplateSkills/ember-level-add-decoration/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/TemplateSkills/ember-level-add-mechanism.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/TemplateSkills/ember-level-add-mechanism/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/TemplateSkills/ember-level-add-terrain.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/TemplateSkills/ember-level-add-terrain/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/base/DefaultUILibrary.md
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/base/DefaultUILibrary.md.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/base/dynamic-lists.md
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/base/dynamic-lists.md.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/base/ui-artwork-workflow.md
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/base/ui-artwork-workflow.md.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/platformer-2d/LevelAuthoring.md
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/platformer-2d/LevelAuthoring.md.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Generated.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Generated/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Module/LevelAuthoring.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/Module/LevelAuthoring/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/State/Development/PlatformerAuthoringBuildProbe.cs
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/State/Development/PlatformerAuthoringBuildProbe.cs.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/State/Editor/PlatformerLevelAuthoringAdapter.cs
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/State/Editor/PlatformerLevelAuthoringAdapter.cs.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/State/Editor/PlatformerLevelFailureAcceptance.cs
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/State/Editor/PlatformerLevelFailureAcceptance.cs.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/State/Editor/PlatformerLevelSamples.cs
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/State/Editor/PlatformerLevelSamples.cs.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Editor/UIFoundation.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Editor/UIFoundation/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/SceneFlow.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/SceneFlow/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/Config/FontSkins.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/Config/FontSkins/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiSettings.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiSettings/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Fonts.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Fonts/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIActionButtonItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIActionButtonItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIAmountButtonItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIAmountButtonItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackButtonItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackButtonItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPage.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIBackgroundPage.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIBadgeItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIBadgeItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIChoiceToggleItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIChoiceToggleItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUICircleProgressItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUICircleProgressItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUICloseButtonItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUICloseButtonItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIContentHostItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIContentHostItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIContinuousSliderItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIContinuousSliderItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIDestructiveButtonItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIDestructiveButtonItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIDropdownItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIDropdownItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIEmptyStateItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIEmptyStateItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIFreeScrollHostItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIFreeScrollHostItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIGamePlayPage.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIGridHostItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIGridHostItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIHorizontalListHostItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIHorizontalListHostItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIIconButtonItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIIconButtonItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIIconCardItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIIconCardItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIImageItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIImageItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIInputItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIInputItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPage.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUILoadingPage.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPage.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIMainPage.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIProgressItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIProgressItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIRawImageItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIRawImageItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISearchFieldItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISearchFieldItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISecondaryButtonItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISecondaryButtonItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISectionTitleItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISectionTitleItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISegmentedControlItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISegmentedControlItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPage.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPage.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingSliderRowItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingSliderRowItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingToggleRowItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingToggleRowItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISliderItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISliderItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIStandardPage.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIStandardPage.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIStandardPopupPage.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIStandardPopupPage.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIStepperItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIStepperItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISwitchItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUISwitchItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUITabGroupItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUITabGroupItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUITabItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUITabItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUITextItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUITextItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUITitleBarItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUITitleBarItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIToastItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUIToastItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUITooltipItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUITooltipItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUITransitionSurfaceItem.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/EUITransitionSurfaceItem.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/GMPage.prefab
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Prefabs/GMPage.prefab.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Textures.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Textures/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/SceneFlow.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/SceneFlow/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/
+?? "ProjectSettings/EmberTemplateBaseline~/Assets/Settings/Build Profiles.meta"
+?? docs/design/
+?? docs/implementation/b02-0242-20261028.md
+?? docs/implementation/e05-closeout-20261027.md
+?? docs/implementation/evidence/b02-20261028/
+?? docs/implementation/evidence/e05-closeout-20261027/
+?? docs/implementation/evidence/level-authoring-20261027/
+?? docs/implementation/evidence/level-object-resolution-0241/
+?? docs/implementation/evidence/s6-history-20261027-175112-89783e.json
+?? docs/implementation/evidence/stage2-0243-20261028/
+?? docs/implementation/evidence/stage2-0243-followup-20261028/
+?? docs/implementation/level-authoring-20261027.md
+?? docs/implementation/level-object-resolution-0241-20261027.md
+?? docs/implementation/stage2-0243-acceptance-20261028.md
+?? docs/implementation/stage2-0243-handoff-20261028.md

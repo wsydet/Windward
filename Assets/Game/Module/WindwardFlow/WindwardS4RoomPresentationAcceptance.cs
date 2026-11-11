@@ -76,7 +76,7 @@ namespace Game.WindwardFlow
                 _log.Add("Presentation screenshot: "+shot);
                 if(i==2)
                 {
-                    var sprite=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/GameResource/Levels/Mountain/EmbeddedTopSprite.asset");
+                    var sprite=UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>("Assets/GameResource/Windward/Art/SourcePreserved/Mountain/EmbeddedTopSprite.asset");
                     var plan=Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText("Migration/Mountain/s4-presentation-plan.json"));int found=0;
                     foreach(var cell in plan["embeddedSprite"]["cells"])
                     {

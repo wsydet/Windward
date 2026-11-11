@@ -19,6 +19,8 @@ namespace Game.WindwardPlayer.Editor
         [Serializable] private sealed class BounceBox {public float x,y,width,height;}
         public static string PrepareBounceExit()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardBounceExit.PrepareBounceExit");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode||EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit required");
             if(File.Exists(BOUNCE_EXIT)||File.Exists(BOUNCE_EXIT_CONFIG))throw new InvalidOperationException("Existing candidate protected");
             string previous=EditorSceneManager.GetActiveScene().path;
@@ -36,7 +38,7 @@ namespace Game.WindwardPlayer.Editor
                 foreach(var box in input.boxes){var g=new GameObject("SourceRestExitGrid");g.transform.position=new Vector3(box.x,box.y);g.AddComponent<BoxCollider2D>().size=new Vector2(box.width,box.height);}
                 if(!EditorSceneManager.SaveScene(scene))throw new IOException("Save failed");
                 if(!AssetDatabase.CopyAsset(BOUNCE_COLLAPSE_CONFIG,BOUNCE_EXIT_CONFIG))throw new IOException("Config copy failed");
-                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(BOUNCE_EXIT_CONFIG);
+                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(BOUNCE_EXIT_CONFIG));
                 using(var so=new SerializedObject(config)){so.FindProperty("_scene").stringValue="WindwardBounceExit";so.ApplyModifiedPropertiesWithoutUndo();}
                 AssetDatabase.SaveAssetIfDirty(config);
             }

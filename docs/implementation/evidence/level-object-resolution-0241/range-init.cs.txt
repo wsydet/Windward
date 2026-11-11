@@ -1,0 +1,10 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var cp=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)).First();
+var box=cp.GetComponent<UnityEngine.BoxCollider2D>();
+UnityEditor.SessionState.SetString("Windward.Resolver.Range.Selected",UnityEditor.Selection.activeObject==null?"":UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(UnityEditor.Selection.activeObject).ToString());
+UnityEditor.SessionState.SetString("Windward.Resolver.Range.Id",cp.CheckpointId);
+UnityEditor.SessionState.SetString("Windward.Resolver.Range.Size",UnityEngine.JsonUtility.ToJson(box.size));
+UnityEditor.Undo.IncrementCurrentGroup();UnityEditor.SessionState.SetInt("Windward.Resolver.Range.Undo",UnityEditor.Undo.GetCurrentGroup());
+UnityEditor.Selection.activeGameObject=cp.gameObject;
+var view=UnityEngine.ScriptableObject.CreateInstance<UnityEditor.SceneView>();view.titleContent=new UnityEngine.GUIContent("Windward Resolver Range");view.position=new UnityEngine.Rect(50,50,720,650);view.ShowUtility();view.in2DMode=true;view.orthographic=true;view.drawGizmos=false;view.showGrid=false;view.LookAtDirect(cp.transform.position,UnityEngine.Quaternion.identity,8);view.Repaint();
+return new{checkpoint=cp.CheckpointId,size=box.size.ToString(),view=view.titleContent.text};

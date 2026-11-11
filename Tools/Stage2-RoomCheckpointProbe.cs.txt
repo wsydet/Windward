@@ -1,0 +1,26 @@
+if(!UnityEditor.EditorApplication.isPlaying || !Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance.TrialReady) throw new System.InvalidOperationException("Formal checkpoint trial not ready");
+var module=Game.Player.PlayerModule.Instance;
+var player=module.Controller;
+var actor=Game.WindwardFlow.WindwardFlowModule.Instance.Active;
+var chapter=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomChapterParticipant>();
+var presentation=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomPresentation>();
+var channel=Game.Input.GameInputModule.Instance.Service.GetChannel("gameplay").GetAction("Flag").actionMap.asset;
+var previous=channel.devices;
+var keyboard=UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>("RoomCheckpointProbe");
+channel.devices=new UnityEngine.InputSystem.InputDevice[]{keyboard};
+var began=UnityEditor.EditorApplication.timeSinceStartup;
+var frames=new System.Collections.Generic.List<object>();
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{
+ var elapsed=UnityEditor.EditorApplication.timeSinceStartup-began;
+ var flag=player.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session;
+ frames.Add(new{elapsed,x=player.transform.position.x,y=player.transform.position.y,checkpoint=actor.Recovery.Checkpoint.CheckpointId,
+  chapter.CurrentRoom,chapter.LoadedRoomIds,camera=presentation.Current==null?null:presentation.Current.SourceId,
+  flag.WaveUnlocked,flag.RemainingUses,flag.GeneratedCount,actor.IsDying,actor.IsRebirthing});
+ UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(elapsed>.15&&elapsed<.3?new[]{UnityEngine.InputSystem.Key.J}:new UnityEngine.InputSystem.Key[0]));
+ if(elapsed<2.2)return;
+ UnityEditor.EditorApplication.update-=tick;channel.devices=previous;UnityEngine.InputSystem.InputSystem.RemoveDevice(keyboard);
+ System.IO.File.WriteAllText("docs/implementation/evidence/stage2-room-product-20261028/B-single-checkpoint.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{scope="Formal normalized B checkpoint + Ready arrival preset",storage=Game.Player.Editor.PlayerDevelopmentEnvironment.StorageRoot,frames},Newtonsoft.Json.Formatting.Indented));
+};
+UnityEditor.EditorApplication.update+=tick;
+return "Started normalized B checkpoint observation";

@@ -1,0 +1,146 @@
+{
+  "utc": "2026-11-01T06:21:57.8446112Z",
+  "scope": "Saved asset reopen and bounded editor construction only; no Play",
+  "checks": [
+    {
+      "room": "PrologueA",
+      "kind": "endpoint",
+      "key": "Right/1",
+      "safe": true,
+      "obstacles": [],
+      "synced": true,
+      "standard": true
+    },
+    {
+      "room": "PrologueA",
+      "kind": "default",
+      "safe": true,
+      "message": "静态检查通过"
+    },
+    {
+      "room": "PrologueA",
+      "kind": "checkpoint",
+      "id": "prologue/690271518/6271823670815076622/checkpoint-9025530827235013759",
+      "safe": true,
+      "message": "静态检查通过"
+    },
+    {
+      "room": "PrologueB",
+      "kind": "endpoint",
+      "key": "Left/1",
+      "safe": true,
+      "obstacles": [],
+      "synced": true,
+      "standard": true
+    },
+    {
+      "room": "PrologueB",
+      "kind": "endpoint",
+      "key": "Right/0",
+      "safe": true,
+      "obstacles": [],
+      "synced": true,
+      "standard": true
+    },
+    {
+      "room": "PrologueB",
+      "kind": "default",
+      "safe": true,
+      "message": "静态检查通过"
+    },
+    {
+      "room": "PrologueB",
+      "kind": "checkpoint",
+      "id": "prologue/15945071/6271823670815076622/checkpoint-9025530827235013759",
+      "safe": true,
+      "message": "静态检查通过"
+    },
+    {
+      "room": "PrologueC",
+      "kind": "endpoint",
+      "key": "Left/1",
+      "safe": true,
+      "obstacles": [],
+      "synced": true,
+      "standard": true
+    },
+    {
+      "room": "PrologueC",
+      "kind": "endpoint",
+      "key": "Right/1",
+      "safe": true,
+      "obstacles": [],
+      "synced": true,
+      "standard": true
+    },
+    {
+      "room": "PrologueC",
+      "kind": "default",
+      "safe": true,
+      "message": "静态检查通过"
+    },
+    {
+      "room": "PrologueC",
+      "kind": "checkpoint",
+      "id": "prologue/1194812985/6271823670815076622/checkpoint-9025530827235013759",
+      "safe": false,
+      "message": "与实体重叠"
+    },
+    {
+      "room": "PrologueD",
+      "kind": "endpoint",
+      "key": "Left/2",
+      "safe": true,
+      "obstacles": [],
+      "synced": true,
+      "standard": true
+    },
+    {
+      "room": "PrologueD",
+      "kind": "default",
+      "safe": true,
+      "message": "静态检查通过"
+    },
+    {
+      "room": "PrologueD",
+      "kind": "checkpoint",
+      "id": "prologue/1791416312/6271823670815076622/checkpoint-9025530827235013759",
+      "safe": true,
+      "message": "静态检查通过"
+    },
+    {
+      "kind": "connection",
+      "from": "PrologueA",
+      "to": "PrologueB",
+      "actualAnchorDelta": 0.0,
+      "drawingAnchorDelta": 0.0,
+      "overlap": false
+    },
+    {
+      "kind": "connection",
+      "from": "PrologueB",
+      "to": "PrologueC",
+      "actualAnchorDelta": 1.43051147E-06,
+      "drawingAnchorDelta": 0.0,
+      "overlap": false
+    },
+    {
+      "kind": "connection",
+      "from": "PrologueC",
+      "to": "PrologueD",
+      "actualAnchorDelta": 1.90734863E-06,
+      "drawingAnchorDelta": 0.0,
+      "overlap": false
+    },
+    {
+      "kind": "actualAssetSnapPreview",
+      "valid": true,
+      "added": 2,
+      "message": "松手拼接：2个接口，断开2条旧连接；可撤销"
+    }
+  ],
+  "failures": [
+    "PrologueC CP 与实体重叠"
+  ],
+  "passed": false
+}

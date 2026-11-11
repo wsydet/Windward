@@ -1,0 +1,41 @@
+var results=new System.Collections.Generic.List<object>();
+var source=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomDefinition>(Game.WindwardFlow.Editor.WindwardSizedPortsCandidate.Source+"/Crossroad.asset");
+foreach(var size in new[]{new UnityEngine.Vector2Int(1,1),new UnityEngine.Vector2Int(1,2),new UnityEngine.Vector2Int(2,1),new UnityEngine.Vector2Int(1,3),new UnityEngine.Vector2Int(3,2)})
+{
+    var room=UnityEngine.Object.Instantiate(source);
+    try
+    {
+        var so=new UnityEditor.SerializedObject(room);so.FindProperty("_portLayout").enumValueIndex=1;so.FindProperty("_portGridSize").vector2IntValue=size;
+        var ps=so.FindProperty("_ports");ps.arraySize=6*(size.x+size.y);int index=0;
+        foreach(Game.WindwardFlow.WindwardRoomSide side in System.Enum.GetValues(typeof(Game.WindwardFlow.WindwardRoomSide)))
+        {
+            int count=3*((side==Game.WindwardFlow.WindwardRoomSide.Top||side==Game.WindwardFlow.WindwardRoomSide.Bottom)?size.x:size.y);
+            for(int slot=0;slot<count;slot++)
+            {var p=ps.GetArrayElementAtIndex(index++);p.FindPropertyRelative("side").enumValueIndex=(int)side;p.FindPropertyRelative("slot").intValue=slot;p.FindPropertyRelative("enabled").boolValue=false;}
+        }
+        so.FindProperty("_edgeSpans").arraySize=0;so.ApplyModifiedPropertiesWithoutUndo();room.Validate();
+        if(room.Ports.Length!=6*(size.x+size.y))throw new System.Exception("Wrong count.");
+        foreach(var p in room.Ports)
+        {
+            var a=room.Anchor(p);var b=room.ConnectionBoundary;float t=(p.slot+.5f)/room.SlotCount(p.side);
+            UnityEngine.Vector2 expected;
+            switch(p.side)
+            {
+                case Game.WindwardFlow.WindwardRoomSide.Top:expected=new UnityEngine.Vector2(UnityEngine.Mathf.Lerp(b.xMin,b.xMax,t),b.yMax);break;
+                case Game.WindwardFlow.WindwardRoomSide.Bottom:expected=new UnityEngine.Vector2(UnityEngine.Mathf.Lerp(b.xMin,b.xMax,t),b.yMin);break;
+                case Game.WindwardFlow.WindwardRoomSide.Left:expected=new UnityEngine.Vector2(b.xMin,UnityEngine.Mathf.Lerp(b.yMax,b.yMin,t));break;
+                default:expected=new UnityEngine.Vector2(b.xMax,UnityEngine.Mathf.Lerp(b.yMax,b.yMin,t));break;
+            }
+            if(UnityEngine.Vector2.Distance(a,expected)>.001f)throw new System.Exception("Wrong perimeter anchor.");
+        }
+        // A duplicate/missing identity must still fail; increasing capacity must not weaken validation.
+        so.Update();var last=so.FindProperty("_ports").GetArrayElementAtIndex(index-1);int oldSlot=last.FindPropertyRelative("slot").intValue;last.FindPropertyRelative("slot").intValue=oldSlot-1;so.ApplyModifiedPropertiesWithoutUndo();bool rejected=false;
+        try{room.Validate();}catch(System.InvalidOperationException){rejected=true;}if(!rejected)throw new System.Exception("Duplicate slot accepted.");
+        so.Update();so.FindProperty("_ports").GetArrayElementAtIndex(index-1).FindPropertyRelative("slot").intValue=oldSlot;so.ApplyModifiedPropertiesWithoutUndo();room.Validate();
+        results.Add(new{size,slots=room.Ports.Length,top=room.SlotCount(Game.WindwardFlow.WindwardRoomSide.Top),left=room.SlotCount(Game.WindwardFlow.WindwardRoomSide.Left),anchors=true,duplicateRejected=rejected});
+    }
+    finally{UnityEngine.Object.DestroyImmediate(room);}
+}
+source.Validate();if(source.UsesScreenPerimeter||source.Ports.Length!=12)throw new System.Exception("Legacy candidate mutated.");
+var result=new{shapes=results,legacyPreserved=true,project=UnityEngine.Application.dataPath,mvid=typeof(Game.WindwardFlow.WindwardRoomDefinition).Assembly.ManifestModule.ModuleVersionId};
+System.IO.File.WriteAllText(Game.WindwardFlow.Editor.WindwardSizedPortsCandidate.Evidence+"/model-check.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return result;

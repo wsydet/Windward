@@ -1,0 +1,166 @@
+{
+  "passed": true,
+  "scope": "Loading pause, accepted-entry cancellation cleanup, dynamic initial clearance, native new/continue jump-away and menu/exit only",
+  "editor": [
+    {
+      "mode": "Dynamic",
+      "path": "docs/implementation/evidence/stage2-forest-startup-20261029/dynamic-53d3d3cebdc542ad9f06a0d3b85d9601/result.json",
+      "passed": true,
+      "cleanup": true,
+      "cycle": 4,
+      "firstReady": {
+        "elapsed": 7.639890200007358,
+        "trialReady": true,
+        "status": "试玩就绪 · 独立测试进度 · windward-forest-canopy-bounceotherway_single_ready",
+        "moduleValid": true,
+        "hasSession": true,
+        "playerState": "Running",
+        "x": 114.5,
+        "y": 69.66,
+        "health": 100.0,
+        "state": "fall",
+        "playerRunning": true,
+        "simulated": true,
+        "timeScale": 1.0,
+        "lifeBound": true,
+        "phase": "Playing",
+        "dying": false,
+        "rebirthing": false,
+        "recoveries": 0,
+        "deaths": 0,
+        "loadingHeld": false,
+        "platforms": [
+          {
+            "StableId": "forest/578296993/collapsing-platform-2576857570966069325",
+            "phase": "Ready",
+            "remaining": 0.0
+          }
+        ]
+      },
+      "cancelBeforeReady": false
+    },
+    {
+      "mode": "Static",
+      "path": "docs/implementation/evidence/stage2-forest-startup-20261029/static-44856ad97fbc4d82b3f147dd54a79c9e/result.json",
+      "passed": true,
+      "cleanup": true,
+      "cycle": 0,
+      "firstReady": {
+        "elapsed": 7.110979999997653,
+        "trialReady": true,
+        "status": "试玩就绪 · 独立测试进度 · windward-forest-canopy-bounceotherway_single_ready",
+        "moduleValid": true,
+        "hasSession": true,
+        "playerState": "Running",
+        "x": 96.5,
+        "y": 58.66,
+        "health": 100.0,
+        "state": "fall",
+        "playerRunning": true,
+        "simulated": true,
+        "timeScale": 1.0,
+        "lifeBound": true,
+        "phase": "Playing",
+        "dying": false,
+        "rebirthing": false,
+        "recoveries": 0,
+        "deaths": 0,
+        "loadingHeld": false,
+        "platforms": [
+          {
+            "StableId": "forest/578296993/collapsing-platform-2576857570966069325",
+            "phase": "Ready",
+            "remaining": 0.0
+          }
+        ]
+      },
+      "cancelBeforeReady": false
+    },
+    {
+      "mode": "Cancel",
+      "path": "docs/implementation/evidence/stage2-forest-startup-20261029/cancel-8c90ae1d73664b2088812b9ad271b45d/result.json",
+      "passed": true,
+      "cleanup": true,
+      "cycle": 0,
+      "firstReady": null,
+      "cancelBeforeReady": true
+    }
+  ],
+  "clearance": {
+    "empty": "Ready",
+    "occupied": "WaitingForClearance",
+    "occupiedSolid": false,
+    "cleared": "Ready",
+    "mask": 256,
+    "layer": 8,
+    "passed": true,
+    "play": false,
+    "source": "Assets/Game/Development/Windward/CollapseSources/forest_578296993_collapsing-platform-2576857570966069325.prefab"
+  },
+  "build": {
+    "success": true,
+    "message": "Build Succeeded.",
+    "data": {
+      "job_id": "build-d324a8327b",
+      "result": "succeeded",
+      "platform": "StandaloneWindows64",
+      "output_path": "Builds/Windows64/Stage2-ForestStartup-R2-20261029/Windward.exe",
+      "started_at": "2026-10-29T04:27:20.6787205Z",
+      "duration_seconds": 67.9236773,
+      "completed_at": "2026-10-29T04:28:28.6023978Z",
+      "total_size_mb": 275.05,
+      "errors": 0,
+      "warnings": 0
+    }
+  },
+  "native": {
+    "path": "docs/implementation/evidence/stage2-forest-startup-20261029/player-8058841b6b0c4c40899ac4d59b9e37fb/summary.json",
+    "passed": true,
+    "exitCode": 0,
+    "maxPlayers": 1,
+    "errors": [],
+    "menuPlayers": 0,
+    "run": "ee40d59b502e4d57bf4c38120f323e97",
+    "newGame": {
+      "first": {
+        "x": 114.5,
+        "y": 69.6399841,
+        "ground": true,
+        "state": "idle",
+        "deaths": 0,
+        "playerIdentity": "568105584918811274"
+      },
+      "stable": {
+        "x": 112.52401,
+        "y": 63.63996,
+        "ground": true,
+        "state": "idle",
+        "deaths": 0,
+        "playerIdentity": "568105584918811274"
+      }
+    },
+    "continued": {
+      "first": {
+        "x": 114.5,
+        "y": 69.63998,
+        "ground": true,
+        "state": "idle",
+        "deaths": 0,
+        "playerIdentity": "568105584918812432"
+      },
+      "stable": {
+        "x": 112.52401,
+        "y": 63.63996,
+        "ground": true,
+        "state": "idle",
+        "deaths": 0,
+        "playerIdentity": "568105584918812432"
+      }
+    }
+  },
+  "notCovered": [
+    "Natural death and complete rebirth at the volatile local start",
+    "Full main routes in the standalone Player",
+    "Other forest/summit rooms, difficulty grades and X"
+  ]
+}

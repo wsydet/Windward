@@ -16,6 +16,8 @@ namespace Game.WindwardPlayer.Editor
     {
         public static void LaunchS3Mushrooms(string filter = "")
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardS3MushroomAcceptance.LaunchS3Mushrooms");
+
             LaunchOrdinaryRegression("s3-mushroom:" + filter);
             SessionState.SetString("Windward.S2.OrdinaryRegressionRun",
                 "s3-mushroom-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss"));
@@ -23,6 +25,8 @@ namespace Game.WindwardPlayer.Editor
 
         public static string BuildMushroomPrototypes()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardS3MushroomAcceptance.BuildMushroomPrototypes");
+
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("仅在 Edit 模式创建蘑菇逻辑原型。");
             const string folder = "Assets/Game/Development/Windward/Mushrooms";
@@ -34,7 +38,7 @@ namespace Game.WindwardPlayer.Editor
                 bool up = direction == 0;
                 string name = "WindwardMushroom" + (up ? "Up" : direction > 0 ? "Right" : "Left");
                 string path = folder + "/" + name + ".prefab";
-                var asset = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                var asset = AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(path));
                 if (asset == null)
                 {
                     var go = new GameObject(name);
@@ -51,7 +55,7 @@ namespace Game.WindwardPlayer.Editor
                     finally { UnityEngine.Object.DestroyImmediate(go); }
                 }
                 // Existing assets are validated, never overwritten by this tool.
-                var loaded = PrefabUtility.LoadPrefabContents(path);
+                var loaded = PrefabUtility.LoadPrefabContents(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(path));
                 try
                 {
                     var box = loaded.GetComponent<BoxCollider2D>();
@@ -75,7 +79,7 @@ namespace Game.WindwardPlayer.Editor
 
         private static async UniTask VerifyS3Mushrooms(string filter)
         {
-            _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(WAVE_TRAJECTORY_SCHEME);
+            _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME));
             Application.targetFrameRate = 120; QualitySettings.vSyncCount = 0;
             Evidence.Add("S3 player mushroom triggers; frozen approved wave candidate; physical controller deferred.");
             Evidence.Add("OBS actual frozen candidate=" + WAVE_TRAJECTORY_SCHEME);
@@ -290,9 +294,9 @@ namespace Game.WindwardPlayer.Editor
         private static WindwardMushroom MushroomPrefab(PlayerController p, bool up, int side)
         {
             string variant = up ? "Up" : side > 0 ? "Right" : "Left";
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(
                 (_mushroomTailCandidate ? MUSHROOM_TAIL_FOLDER : "Assets/Game/Development/Windward/Mushrooms") +
-                "/WindwardMushroom" + variant + ".prefab");
+                "/WindwardMushroom" + variant + ".prefab"));
             var go = UnityEngine.Object.Instantiate(prefab);
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, p.gameObject.scene);
             go.transform.position = new Vector3(p.transform.position.x + side * 2.5f, up ? 0 : .6f);

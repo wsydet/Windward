@@ -1,7 +1,7 @@
 import pathlib, re, json, hashlib, shutil
 root=pathlib.Path(__file__).resolve().parents[1]
 old=root.parent/'Mountain'
-dest=root/'Assets/GameResource/Mechanisms/Windward/Collapse'
+dest=root/'Assets/GameResource/Windward/Art/Mechanisms/Collapse'
 dest.mkdir(parents=True,exist_ok=True)
 files=list((old/'Assets/Anim/BrokenRock').glob('*.anim'))+[old/'Assets/Anim/BrokenRock/BrokenRock_0.controller',old/'Assets/Art/Machine/BrokenRock.png',old/'Assets/Audio/18360_1464637141.1mp3.mp3']
 guidmap={}

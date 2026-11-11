@@ -37,7 +37,7 @@ namespace Game.WindwardPlayer.Editor
             if (!File.Exists(path))
                 File.Copy("Migration/Mountain/Sources/Assets/Art/temp/" + name + ".png", path);
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
-            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(path));
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Multiple;
             importer.spritePixelsPerUnit = 10;
@@ -75,7 +75,7 @@ namespace Game.WindwardPlayer.Editor
             provider.GetDataProvider<ISpriteNameFileIdDataProvider>().SetNameFileIdPairs(pairs);
             provider.Apply();
             importer.SaveAndReimport();
-            var sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderBy(s => s.rect.x).ToArray();
+            var sprites = AssetDatabase.LoadAllAssetsAtPath(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(path)).OfType<Sprite>().OrderBy(s => s.rect.x).ToArray();
             if (sprites.Length != rects.Length || sprites.Any(s => s.pixelsPerUnit != 10 || s.rect.width != width))
                 throw new InvalidOperationException("Imported slicing mismatch: " + path);
             return sprites;
@@ -113,7 +113,7 @@ namespace Game.WindwardPlayer.Editor
             var rise = Clip("WindwardRise", sheets["jump6"], 0, 4, 12, false);
             var fall = Clip("WindwardFall", sheets["jump6"], 4, 4, 12, false);
             var wall = Clip("WindwardWall", sheets["grab-face2wall"], 0, 3, 10, true);
-            var scheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(SCHEME);
+            var scheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(SCHEME));
             Undo.RecordObject(scheme.Animation, "Bind Windward basic animation candidates");
             using (var serialized = new SerializedObject(scheme.Animation))
             {

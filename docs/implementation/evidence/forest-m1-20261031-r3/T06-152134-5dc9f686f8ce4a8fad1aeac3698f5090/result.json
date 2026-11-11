@@ -1,0 +1,145 @@
+{
+  "name": "T06",
+  "passed": true,
+  "failure": null,
+  "phase": "r3-broken-flight",
+  "checks": [
+    {
+      "passed": true,
+      "label": "T06前序真实训练牌提交一次",
+      "elapsed": 62.722122600011062
+    },
+    {
+      "passed": true,
+      "label": "T04持续接触不重复提交",
+      "elapsed": 63.134013400005642
+    },
+    {
+      "passed": true,
+      "label": "T05同会话实际进入MushroomForest",
+      "elapsed": 64.5130186000024
+    }
+  ],
+  "initialUses": 1,
+  "_maxGenerated": 4,
+  "_minUses": 0,
+  "_wallContacts": 65,
+  "_wallRequests": 27,
+  "_wallStates": 31,
+  "_airWallPresses": 2,
+  "_wallSlideIntents": 42,
+  "_groundJump": true,
+  "_spentRejected": false,
+  "_refreshed": false,
+  "_sawUnlock": true,
+  "_sawMushroom": true,
+  "_sawEarlyF": true,
+  "_sawDeath": false,
+  "contacts": [],
+  "terminal": {
+    "elapsed": 79.0782888000249,
+    "frame": 1306,
+    "gameTime": 77.27689,
+    "gameDelta": 0.0306048039,
+    "fixedDelta": 0.0199999921,
+    "phase": "r3-broken-flight",
+    "keys": [],
+    "x": 18.55882,
+    "y": 2.63999629,
+    "vx": -2.45583988E-06,
+    "vy": 0.0,
+    "ground": true,
+    "wall": 0,
+    "jumpRequested": false,
+    "freshJumpRequested": false,
+    "direction": 0.0,
+    "facesRight": false,
+    "state": "idle",
+    "IsRunning": true,
+    "CanStartWallJump": false,
+    "CanContinueWallSlide": false,
+    "player": "568105589204479660",
+    "run": "f7c2a17b7eae43a18d04ac6ab237fcdb",
+    "flagSession": -2089861532,
+    "room": "wwr-forest-0af5b60b7abb823f",
+    "checkpointRoom": "wwr-forest-0af5b60b7abb823f",
+    "loaded": [
+      "wwr-forest-0af5b60b7abb823f",
+      "wwr-forest-c91a320f94ea770a"
+    ],
+    "Crossings": 4,
+    "UnlockCommits": 1,
+    "expected": [
+      "windward/flag-wave"
+    ],
+    "actual": [
+      "windward/flag-wave"
+    ],
+    "owned": [
+      "ability/wall-jump",
+      "ability/wall-slide",
+      "windward/flag-wave"
+    ],
+    "events": [
+      "forest.unlock.wall-tech.v1"
+    ],
+    "RemainingUses": 1,
+    "CanWave": true,
+    "InAction": false,
+    "ActionElapsed": 0.45999974,
+    "GeneratedCount": 4,
+    "WaveUnlocked": true,
+    "wallPowers": [
+      {
+        "Id": "wall-slide",
+        "IsOpen": false
+      },
+      {
+        "Id": "wall-jump",
+        "IsOpen": false
+      }
+    ],
+    "health": 100.0,
+    "IsDying": false,
+    "IsRebirthing": false,
+    "CompletedRecoveries": 0,
+    "checkpoint": "forest/1057989052/checkpoint-9025530827235013759",
+    "camera": "forest/6271823672192556911/6271823671405316777/camera-6001296953506686644",
+    "musicStarts": 1,
+    "players": 1,
+    "chapterOwner": "568105584921270662",
+    "mainCamera": "568105584921270432",
+    "presentationOwners": [
+      "568105584921270660"
+    ],
+    "presentationReleased": false,
+    "backgroundActive": true,
+    "signs": [],
+    "gate": [
+      {
+        "name": "__RuntimeAbilityGate_Right_1",
+        "enabled": false,
+        "x": 20.0,
+        "y": 2.75
+      },
+      {
+        "name": "__RuntimeAbilityGate_Left_2",
+        "enabled": false,
+        "x": 20.0,
+        "y": 2.75
+      },
+      {
+        "name": "__RuntimeAbilityGate_Top_0",
+        "enabled": true,
+        "x": 26.666666,
+        "y": 20.75
+      }
+    ],
+    "error": null,
+    "contacts": [],
+    "launches": [
+      "forest/1215955169/directional-mushroom-7376168520802427316"
+    ]
+  },
+  "note": "Only this named real-input case. Not full forest, build or human acceptance. Pass also requires separate successful formal cleanup."
+}

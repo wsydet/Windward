@@ -24,7 +24,7 @@ namespace Game.WindwardFlow.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty || Directory.Exists(ROOT))
                 throw new InvalidOperationException("需要干净编辑现场与不存在的Life目标；禁止覆盖部分创建结果。");
             AssetDatabase.CreateFolder(WindwardS4Setup.ROOT, "Life");
-            var source = AssetDatabase.LoadAssetAtPath<PlayerScheme>(WindwardS4Setup.ROOT + "/WindwardS4Scheme.asset");
+            var source = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WindwardS4Setup.ROOT + "/WindwardS4Scheme.asset"));
             var scheme = PlayerSchemeStructureWorkflow.CopyIndependent(source, ROOT + "/Scheme.asset", ROOT + "/Graph.asset", ROOT + "/Player.controller");
             Undo.RecordObjects(new UnityEngine.Object[] { scheme, scheme.Graph, scheme.Animation }, "S4死亡复生独立候选");
             var route = ScriptableObject.CreateInstance<WindwardLifeEntryDefinition>(); route.name = "WindwardLifeEntry";
@@ -62,9 +62,9 @@ namespace Game.WindwardFlow.Editor
         public static string ApplyToA()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("仅编辑模式应用。");
-            var scheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(ROOT + "/Scheme.asset");
+            var scheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ROOT + "/Scheme.asset"));
             PlayerSchemeWorkflow.Validate(scheme);
-            var config = AssetDatabase.LoadAssetAtPath<PlayerConfig>(WindwardS4Setup.ROOT + "/ConfigA.asset");
+            var config = AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WindwardS4Setup.ROOT + "/ConfigA.asset"));
             PlayerSchemeConversion.SelectScheme(config, scheme); AssetDatabase.SaveAssetIfDirty(config);
             return "仅S4 ConfigA采用独立复生候选；B与四个原检查点配置保持既有方案。";
         }
@@ -77,7 +77,7 @@ namespace Game.WindwardFlow.Editor
         }
         private static AnimationClip MakeClip(string name, string sheet, float delay, bool hide, AnimationClip alignment)
         {
-            var sprites = AssetDatabase.LoadAllAssetsAtPath("Assets/GameResource/Player/Windward/Sheets/" + sheet + ".png")
+            var sprites = AssetDatabase.LoadAllAssetsAtPath(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/GameResource/Player/Windward/Sheets/" + sheet + ".png"))
                 .OfType<Sprite>().OrderBy(s => s.name, StringComparer.Ordinal).ToArray();
             if (sprites.Length < 8) throw new InvalidOperationException("原版8帧素材缺失：" + sheet);
             var clip = new AnimationClip { name = "Windward" + name, frameRate = 60 };

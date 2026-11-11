@@ -1,0 +1,20 @@
+// Read-only M2.02 entry preflight. Run after explicit MCP compilation and loaded API confirmation.
+if(EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating) throw new InvalidOperationException("Editor not ready");
+var level=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardLevel>(Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.LevelPath);
+var adapter=Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance;
+var descriptor=adapter.Discover().Single(d=>d.configuration==level);
+var request=new Ember.LevelAuthoring.Editor.EmberLevelTrialRequest {requestId=Guid.NewGuid().ToString("N"),adapterId=adapter.Id,levelId=level.LevelId,sceneGuid=descriptor.sceneGuid,configurationGuid=AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(level)),configurationHash=AssetDatabase.GetAssetDependencyHash(AssetDatabase.GetAssetPath(level)).ToString(),mode=Ember.LevelAuthoring.Editor.EmberLevelStartMode.Checkpoint,checkpointId=Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Checkpoint};
+var issues=adapter.Validate(descriptor,request).Select(d=>new{d.RuleId,d.Message,severity=d.Severity.ToString()}).ToArray();
+if(issues.Any(d=>d.severity=="Error")) throw new InvalidOperationException(Newtonsoft.Json.JsonConvert.SerializeObject(issues));
+if(Mathf.Abs(request.position.x+16.5f)>.001f || Mathf.Abs(request.position.y+6.34f)>.001f || !level.RoomTrial.includeNeighbors) throw new InvalidOperationException("Wrong original low checkpoint/neighbor mode");
+using(var powers=Game.Player.PlayerPowerSession.CreateNewGame(level.PlayerConfig.Powers)) {
+var config=level.PlayerConfig;var life=config.Scheme.Life;
+var snapshot=new Game.Player.PlatformerSnapshot(config.Scene,request.position,Vector2.zero,true,powers.Capture(),config.EnableEffects,Array.Empty<Game.Entity.EntityTimedEffectSnapshot>(),new Game.Player.PlatformerLifeRecord(life.Enabled,level.RoomTrial.initialHealth));
+using(var entry=level.CreateEntry(snapshot)) { }
+}
+using(var plan=level.RoomTrial.Capture(level.PlayerConfig.Powers,level.EntrySpawnId)) {
+if(plan.AfterUnlockDiagnostic || !plan.IncludeNeighbors || !plan.Abilities.AllowedIds.SequenceEqual(new[]{Game.WindwardFlow.WindwardAbilityPlan.FlagWave})) throw new InvalidOperationException("Wrong isolated qualification");
+foreach(var node in plan.Graph.nodes) plan.ValidateContentUnchanged(node.room);
+}
+var result=new{passed=true,issues,x=request.position.x,y=request.position.y,neighbors=level.RoomTrial.includeNeighbors,mode=level.RoomTrial.abilityMode.ToString(),uses=level.RoomTrial.waveUses,health=level.RoomTrial.initialHealth,graphHash=AssetDatabase.GetAssetDependencyHash(AssetDatabase.GetAssetPath(level.RoomTrial.graph)).ToString(),runtime=typeof(Game.WindwardFlow.WindwardRoomDefinition).Assembly.ManifestModule.ModuleVersionId,editor=typeof(Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance).Assembly.ManifestModule.ModuleVersionId,scope="M2.02 edit-only actual CreateEntry and frozen content; no Play/real unlock/route pass"};
+System.IO.File.WriteAllText(Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Evidence+"/entry-preflight.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return result;

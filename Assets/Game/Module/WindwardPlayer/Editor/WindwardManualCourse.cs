@@ -19,6 +19,8 @@ namespace Game.WindwardPlayer.Editor
         // Separate from automated geometry fixtures: changing this course cannot change old test obstacles.
         public static string PrepareManualCourse()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardManualCourse.PrepareManualCourse");
+
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)
                 throw new InvalidOperationException("Saved edit scene required.");
             string reason = Ember.Core.Editor.EmberProjectSetup.GetTemplateSkillExecutionBlockReason("ember-platformer-tune-feel");
@@ -27,7 +29,7 @@ namespace Game.WindwardPlayer.Editor
                 File.ReadAllBytes(MANUAL_COURSE_SCENE).SequenceEqual(File.ReadAllBytes(WindwardFlagPreparation.SCENE));
             if (File.Exists(MANUAL_COURSE_CONFIG) || (File.Exists(MANUAL_COURSE_SCENE) && !pristineCopy))
                 throw new InvalidOperationException("Preserve existing manual course; do not overwrite.");
-            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/GameResource/Player/Windward/S2/WindWhite.png");
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/GameResource/Player/Windward/S2/WindWhite.png"));
             if (sprite == null) throw new InvalidOperationException("Existing whitebox sprite missing.");
             string previous = EditorSceneManager.GetActiveScene().path;
             if (!pristineCopy && !AssetDatabase.CopyAsset(WindwardFlagPreparation.SCENE, MANUAL_COURSE_SCENE))
@@ -69,8 +71,8 @@ namespace Game.WindwardPlayer.Editor
                 if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Course save failed.");
                 if (!AssetDatabase.CopyAsset(WindwardFlagPreparation.CONFIG, MANUAL_COURSE_CONFIG))
                     throw new IOException("Course config copy failed.");
-                var config = AssetDatabase.LoadAssetAtPath<PlayerConfig>(MANUAL_COURSE_CONFIG);
-                PlayerSchemeConversion.SelectScheme(config, AssetDatabase.LoadAssetAtPath<PlayerScheme>(WAVE_TRAJECTORY_SCHEME), false);
+                var config = AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(MANUAL_COURSE_CONFIG));
+                PlayerSchemeConversion.SelectScheme(config, AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME)), false);
                 config.Configure(config.Graph, new Vector2(-8, 1));
                 using (var serialized = new SerializedObject(config))
                 {
@@ -86,6 +88,8 @@ namespace Game.WindwardPlayer.Editor
         [MenuItem("Windward/Acceptance/S2 Original Prologue Keyboard Manual")]
         public static void LaunchOriginalPrologueKeyboard()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardManualCourse.LaunchOriginalPrologueKeyboard");
+
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Finish current trial first.");
             SessionState.SetBool("Windward.S2.ManualOriginalRoute", true);
             LaunchWaveTrajectoryKeyboard();

@@ -1,0 +1,90 @@
+const bool save=false;
+const string work=".utmp/secret-mushroom-adopt-20261105";
+const string evidence="docs/implementation/evidence/secret-mushroom-adopt-20261105";
+var guard=Ember.Core.Editor.EmberProjectSetup.GetTemplateSkillExecutionBlockReason("ember-level-add-mechanism");if(!string.IsNullOrEmpty(guard))throw new Exception(guard);
+Game.WindwardFlow.Editor.WindwardRuleTerrainAuthoring.Require();
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating)throw new Exception("Editor not idle");
+for(int n=0;n<UnityEngine.SceneManagement.SceneManager.sceneCount;n++)if(UnityEngine.SceneManagement.SceneManager.GetSceneAt(n).isDirty)throw new Exception("Protect unsaved scene");
+var p=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(work+"/plan.json"));string path=(string)p["scene"];
+Func<string,string> fileHash=f=>{using(var sha=System.Security.Cryptography.SHA256.Create())return string.Concat(sha.ComputeHash(System.IO.File.ReadAllBytes(f)).Select(b=>b.ToString("x2")));};
+if(fileHash(path)!=(string)p["expectedSceneSha256"])throw new Exception("Source scene changed");
+Func<UnityEngine.Object,string> gid=o=>GlobalObjectId.GetGlobalObjectIdSlow(o).ToString();
+var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var scene=save?UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path,UnityEditor.SceneManagement.OpenSceneMode.Additive):UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene(path);
+string stage="preflight";
+try{
+ var all=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Transform>(true)).ToArray();
+ var maps=all.Select(t=>t.GetComponent<UnityEngine.Tilemaps.Tilemap>()).Where(t=>t!=null).ToDictionary(t=>GlobalObjectId.GetGlobalObjectIdSlow(t).targetObjectId.ToString());
+ var nativeBefore=all.SelectMany(t=>t.GetComponents<Component>()).Where(c=>c!=null&&c.GetType().FullName.StartsWith("Game.")).ToDictionary(c=>gid(c),c=>EditorJsonUtility.ToJson(c));
+ var portsBefore=all.Select(t=>t.GetComponent<Game.WindwardFlow.WindwardRoomPortal>()).Where(c=>c!=null).ToDictionary(c=>gid(c),c=>new{json=EditorJsonUtility.ToJson(c),pos=c.transform.position});
+ var resolvedCache=new Dictionary<string,UnityEngine.Tilemaps.TileBase>();
+ var expected=new List<Newtonsoft.Json.Linq.JObject>();var addedLayers=new List<object>();
+ var body=maps[(string)p["binding"]["bodyLayer"]];float left=(float)p["frame"][0],top=(float)p["frame"][1]+(float)p["frame"][3];
+ // Place actual native tiles, then compare and fix only native anchor differences.
+ Action<UnityEngine.Tilemaps.Tilemap,Vector3Int,UnityEngine.Tilemaps.TileBase,Vector3,string,int,bool> place=(map,cell,tile,low,editorId,spriteIndex,trigger)=>{
+  if(tile==null)throw new Exception("Missing tile "+editorId);
+  map.SetTile(cell,tile);map.SetTileFlags(cell,UnityEngine.Tilemaps.TileFlags.None);map.SetTransformMatrix(cell,Matrix4x4.identity);map.SetColor(cell,Color.white);
+  map.RefreshTile(cell);var sp=map.GetSprite(cell);if(sp==null)throw new Exception("Missing sprite "+editorId);
+  var rt=tile as Ember.LevelAuthoring.EmberTerrainTile;
+  if(rt==null){var pivot=low+new Vector3(sp.pivot.x/sp.pixelsPerUnit,sp.pivot.y/sp.pixelsPerUnit,0);map.SetTransformMatrix(cell,Matrix4x4.Translate(map.transform.InverseTransformPoint(pivot)-map.CellToLocalInterpolated((Vector3)cell+map.tileAnchor)));}
+  else{
+   var m=map.transform.localToWorldMatrix*Matrix4x4.Translate(map.CellToLocalInterpolated((Vector3)cell+map.tileAnchor))*map.GetTransformMatrix(cell);
+   var verts=sp.vertices.Select(v=>m.MultiplyPoint3x4(v)).ToArray();var actual=new Vector3(verts.Min(v=>v.x),verts.Min(v=>v.y),low.z);var delta=map.transform.InverseTransformVector(actual-low);
+   if(delta.sqrMagnitude>.0000001f){
+    var anchor=rt.Anchor+delta;string suffix="-SecretAdopt-A"+anchor.x.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture).Replace(".","p")+"_"+anchor.y.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture).Replace(".","p");string target=AssetDatabase.GetAssetPath(rt).Replace(".asset",suffix+".asset");
+    var aligned=AssetDatabase.LoadAssetAtPath<Ember.LevelAuthoring.EmberTerrainTile>(target);
+    if(aligned==null)aligned=Ember.LevelAuthoring.Editor.EmberLevelAssetService.Upsert<Ember.LevelAuthoring.EmberTerrainTile>(target,t=>t.Configure(rt.Id+suffix,rt.ConnectionGroup,rt.CellSize,anchor,rt.Physics,rt.Fallback,Color.white,rt.Rules));
+    tile=aligned;map.SetTile(cell,tile);map.SetTileFlags(cell,UnityEngine.Tilemaps.TileFlags.None);map.SetTransformMatrix(cell,Matrix4x4.identity);map.RefreshTile(cell);
+   }
+  }
+  var role=trigger?UnityEngine.Tilemaps.Tile.ColliderType.Grid:UnityEngine.Tilemaps.Tile.ColliderType.None;map.SetColliderType(cell,role);
+  expected.Add(new Newtonsoft.Json.Linq.JObject{{"id",editorId},{"layer",GlobalObjectId.GetGlobalObjectIdSlow(map).targetObjectId.ToString()},{"mapPath",AnimationUtility.CalculateTransformPath(map.transform,null)},{"cell",new Newtonsoft.Json.Linq.JArray(cell.x,cell.y,cell.z)},{"tile",AssetDatabase.GetAssetPath(tile)},{"sprite",spriteIndex},{"x",low.x-left},{"y",top-low.y-1},{"w",1},{"h",1}});
+ };
+ foreach(var layer in p["layers"]){
+  string id=(string)layer["id"],role=(string)layer["role"];if(new[]{"pickup","reference","mechanism"}.Contains(role))continue;
+  var batch=p["items"].Where(i=>(string)i["layer"]==id).ToArray();UnityEngine.Tilemaps.Tilemap map;
+  if(!maps.TryGetValue(id,out map)){
+   if(batch.Length==0)continue;if(!id.StartsWith("canonical:"))throw new Exception("Unmapped layer "+id);
+   var go=new GameObject("WebCanonical_"+id.Replace(":","_"),typeof(UnityEngine.Tilemaps.Tilemap),typeof(UnityEngine.Tilemaps.TilemapRenderer));go.transform.SetParent(body.transform.parent,false);go.transform.localPosition=body.transform.localPosition;go.transform.localRotation=body.transform.localRotation;go.transform.localScale=body.transform.localScale;
+   map=go.GetComponent<UnityEngine.Tilemaps.Tilemap>();map.tileAnchor=body.tileAnchor;map.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>().sharedMaterials=body.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>().sharedMaterials;maps[id]=map;
+   addedLayers.Add(new{editorId=id,path=AnimationUtility.CalculateTransformPath(map.transform,null)});
+  }
+  if(!map.gameObject.activeInHierarchy)continue;
+  stage="layer "+id;bool platform=role=="platform";
+  if(!platform)map.ClearAllTiles();
+  var renderer=map.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>();if(renderer!=null){string visual=role=="terrain"?"Terrain":role=="decoration"?((int)layer["order"]<0?"Background":"TerrainDecor"):"WorldObjects";Game.WindwardFlow.Editor.WindwardCanonicalArt.ApplyRole(renderer,visual,(int)layer["order"]);}
+  foreach(var i in batch){
+   stage="tile "+(string)i["id"];var low=new Vector3(left+(float)i["x"],top-(float)i["y"]-(float)i["h"],map.transform.position.z);
+   var cell=platform?new Vector3Int((int)i["cell"][0],(int)i["cell"][1],(int)i["cell"][2]):map.WorldToCell(low+new Vector3(.5f,.5f,0));
+   UnityEngine.Tilemaps.TileBase tile;string cacheKey=id+"|"+(string)i["unityRuleAsset"]+"|"+i["tile"]+"|"+i["terrainVariant"];
+   if(platform)tile=map.GetTile(cell);else if(!resolvedCache.TryGetValue(cacheKey,out tile)){tile=role=="terrain"&&i["terrainGroup"]!=null?Game.WindwardFlow.Editor.WindwardRuleTerrainAuthoring.ResolveDraftTile(map,(Newtonsoft.Json.Linq.JObject)i):AssetDatabase.LoadAssetAtPath<UnityEngine.Tilemaps.TileBase>((string)p["tiles"][(int)i["tile"]]["path"]);resolvedCache[cacheKey]=tile;}
+   place(map,cell,tile,low,(string)i["id"],(int)i["sprite"],role=="collision");
+   if(platform&&i["platformBinding"]?["sourceName"]?.Type==Newtonsoft.Json.Linq.JTokenType.String){var actor=all.Single(t=>t.name==(string)i["platformBinding"]["sourceName"]);var box=actor.GetComponent<BoxCollider2D>();if(box==null||!box.usedByEffector||!actor.GetComponent<PlatformEffector2D>().useOneWay)throw new Exception("Missing native effector");Physics2D.SyncTransforms();Undo.RecordObject(actor,"Move native platform");actor.position+=new Vector3(low.x+.5f-box.bounds.center.x,low.y+1-box.bounds.max.y,0);}
+  }
+  if(platform)foreach(var i in batch){var c=new Vector3Int((int)i["cell"][0],(int)i["cell"][1],(int)i["cell"][2]);map.SetColliderType(c,UnityEngine.Tilemaps.Tile.ColliderType.None);}
+ }
+ stage="mushroom";var create=p["commands"]["creates"].Single();var template=all.Single(t=>gid(t.gameObject)==(string)create["templateGlobalObjectId"]);
+ var oldMush=template.GetComponent<Game.WindwardPlayer.WindwardMushroom>();var oldJson=EditorJsonUtility.ToJson(oldMush);var config=Newtonsoft.Json.Linq.JObject.Parse(oldJson)["MonoBehaviour"];
+ if(all.Any(t=>t.GetComponent<Game.WindwardPlayer.WindwardMushroom>()!=null&&(string)Newtonsoft.Json.Linq.JObject.Parse(EditorJsonUtility.ToJson(t.GetComponent<Game.WindwardPlayer.WindwardMushroom>()))["MonoBehaviour"]["_sourceId"]==(string)create["stableId"]))throw new Exception("Creation already adopted; rebase instead of duplicating");
+ var copy=Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Duplicate(template.gameObject);copy.transform.SetParent(template.parent,true);copy.name="WebMushroom_7ef4e181";var mushroom=copy.GetComponent<Game.WindwardPlayer.WindwardMushroom>();mushroom.Configure((string)create["stableId"],(bool)config["_up"],(int)config["_direction"],(float)config["_upSpeed"],(float)config["_sideSpeedX"],(float)config["_sideSpeedY"],(int)config["_sourceHoldFrames"]);
+ copy.transform.position=new Vector3((float)create["targetWorldPosition"][0],(float)create["targetWorldPosition"][1],(float)create["targetWorldPosition"][2]);PrefabUtility.RecordPrefabInstancePropertyModifications(copy.transform);PrefabUtility.RecordPrefabInstancePropertyModifications(mushroom);
+ var copied=Newtonsoft.Json.Linq.JObject.Parse(EditorJsonUtility.ToJson(mushroom));copied["MonoBehaviour"]["_sourceId"]=config["_sourceId"].DeepClone();if(!Newtonsoft.Json.Linq.JToken.DeepEquals(Newtonsoft.Json.Linq.JObject.Parse(oldJson),copied))throw new Exception("Mushroom behavior changed beyond identity");
+ stage="secret";var secret=p["commands"]["secretWalls"].Single();var root=all.Single(t=>gid(t.gameObject)==(string)secret["globalObjectId"]);var wall=root.GetComponent<Game.WindwardPlayer.WindwardSecretWall>();string wallBefore=EditorJsonUtility.ToJson(wall);var wallId=gid(wall);var tm=root.GetComponent<UnityEngine.Tilemaps.Tilemap>();var composite=root.GetComponent<CompositeCollider2D>();if(composite==null||!composite.isTrigger)throw new Exception("Secret wall must remain trigger-only");
+ tm.ClearAllTiles();tm.color=Color.white;var tr=tm.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>();Game.WindwardFlow.Editor.WindwardCanonicalArt.ApplyRole(tr,"ForegroundOcclusion",100);
+ float rx=(float)secret["worldRect"][0],ry=(float)secret["worldRect"][1]+(float)secret["worldRect"][3];
+ foreach(var part in secret["parts"]){var m=part["matrix"];var low=new Vector3(rx+(float)m[4],ry-(float)m[5]-1,tm.transform.position.z);var cell=tm.WorldToCell(low+new Vector3(.5f,.5f,0));var tile=Game.WindwardFlow.Editor.WindwardTerrainPolicy.Resolve((string)part["terrainGroup"],true,(string)part["terrainVariant"],0,false,0,new Vector3(.5f,.5f,0));place(tm,cell,tile,low,"secret:"+m[4]+","+m[5],-1,true);}
+ tm.RefreshAllTiles();tm.GetComponent<UnityEngine.Tilemaps.TilemapCollider2D>().ProcessTilemapChanges();composite.GenerateGeometry();Physics2D.SyncTransforms();
+ if(EditorJsonUtility.ToJson(wall)!=wallBefore||gid(wall)!=wallId||!composite.isTrigger)throw new Exception("Secret identity/behavior changed");
+ foreach(var c in all.SelectMany(t=>t.GetComponents<Component>()).Where(c=>c!=null&&c.GetType().FullName.StartsWith("Game.")))if(nativeBefore[gid(c)]!=EditorJsonUtility.ToJson(c))throw new Exception("Original gameplay component changed: "+c.GetType().Name);
+ foreach(var port in all.Select(t=>t.GetComponent<Game.WindwardFlow.WindwardRoomPortal>()).Where(c=>c!=null)){var before=portsBefore[gid(port)];if(before.json!=EditorJsonUtility.ToJson(port)||before.pos!=port.transform.position)throw new Exception("Portal changed");}
+ foreach(var map in maps.Values){map.RefreshAllTiles();var col=map.GetComponent<UnityEngine.Tilemaps.TilemapCollider2D>();if(col!=null&&col.enabled&&map.gameObject.activeInHierarchy)col.ProcessTilemapChanges();}
+ stage="geometry";var errors=new List<object>();
+ foreach(var q in expected){var map=maps.Values.Distinct().Single(t=>AnimationUtility.CalculateTransformPath(t.transform,null)==(string)q["mapPath"]);var c=q["cell"].Values<int>().ToArray();var cell=new Vector3Int(c[0],c[1],c[2]);var sp=map.GetSprite(cell);var m=map.transform.localToWorldMatrix*Matrix4x4.Translate(map.CellToLocalInterpolated((Vector3)cell+map.tileAnchor))*map.GetTransformMatrix(cell);var vs=sp.vertices.Select(v=>m.MultiplyPoint3x4(v)).ToArray();var actual=new[]{vs.Min(v=>v.x)-left,top-vs.Max(v=>v.y),vs.Max(v=>v.x)-vs.Min(v=>v.x),vs.Max(v=>v.y)-vs.Min(v=>v.y)};var target=new[]{(float)q["x"],(float)q["y"],(float)q["w"],(float)q["h"]};if(Enumerable.Range(0,4).Any(n=>Math.Abs(actual[n]-target[n])>.002f))errors.Add(new{id=(string)q["id"],actual,target});}
+ System.IO.File.WriteAllText(work+"/geometry-"+(save?"saved":"preview")+".json",Newtonsoft.Json.JsonConvert.SerializeObject(errors));if(errors.Count>0)throw new Exception("Native geometry mismatch: "+errors.Count);
+ AssetDatabase.SaveAssets();
+ if(save){UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new Exception("Save failed");}
+ System.IO.File.WriteAllText(work+"/placement-"+(save?"saved":"preview")+".json",Newtonsoft.Json.JsonConvert.SerializeObject(new{expected,addedLayers,mushroomId=gid(copy),mushroomComponentId=gid(mushroom),mushroomPath=AnimationUtility.CalculateTransformPath(copy.transform,null),secretId=gid(root.gameObject),secretComponentId=gid(wall),secretBehaviorUnchanged=true,portalsUnchanged=true,prefab=PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(copy)},Newtonsoft.Json.Formatting.Indented));
+ return new{saved=save,placements=expected.Count,secretCells=secret["parts"].Count(),originalGameplayComponents=nativeBefore.Count,newMushroom=new[]{copy.transform.position.x,copy.transform.position.y},portalsUnchanged=true};
+}catch(Exception ex){throw new Exception(stage+": "+ex.Message,ex);}
+finally{if(save)UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);else UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);if(active.IsValid()&&active.isLoaded)UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);}
+

@@ -1,0 +1,15 @@
+var view=UnityEngine.Resources.FindObjectsOfTypeAll<UnityEditor.SceneView>().Single(v=>v.titleContent.text=="Windward Resolver Range");
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;
+typeof(UnityEditor.EditorWindow).GetMethod("RepaintImmediately",flags).Invoke(view,null);
+int w=UnityEngine.Mathf.RoundToInt(view.position.width*UnityEditor.EditorGUIUtility.pixelsPerPoint),h=UnityEngine.Mathf.RoundToInt(view.position.height*UnityEditor.EditorGUIUtility.pixelsPerPoint);
+var rt=UnityEngine.RenderTexture.GetTemporary(w,h,0,UnityEngine.RenderTextureFormat.ARGB32);var previous=UnityEngine.RenderTexture.active;
+var texture=new UnityEngine.Texture2D(w,h,UnityEngine.TextureFormat.RGBA32,false);
+try{
+var host=typeof(UnityEditor.EditorWindow).GetField("m_Parent",flags).GetValue(view);host.GetType().GetMethod("GrabPixels",flags).Invoke(host,new object[]{rt,new UnityEngine.Rect(0,0,w,h)});UnityEngine.RenderTexture.active=rt;texture.ReadPixels(new UnityEngine.Rect(0,0,w,h),0,0);texture.Apply();
+var pixels=texture.GetPixels32();int minX=w,minY=h,maxX=-1,maxY=-1,count=0;
+for(int y=0;y<h;y++)for(int x=0;x<w;x++){var p=pixels[y*w+x];if(p.r<230||p.g<205||p.b>40)continue;count++;minX=Math.Min(minX,x);minY=Math.Min(minY,y);maxX=Math.Max(maxX,x);maxY=Math.Max(maxY,y);}
+string step=UnityEditor.SessionState.GetString("Windward.Resolver.Range.Step","before");
+var flipped=new UnityEngine.Color32[pixels.Length];for(int y=0;y<h;y++)Array.Copy(pixels,y*w,flipped,(h-1-y)*w,w);texture.SetPixels32(flipped);texture.Apply();
+string path="docs/implementation/evidence/level-object-resolution-0241/range-"+step+".png";System.IO.File.WriteAllBytes(path,texture.EncodeToPNG());
+return new{step,count,width=maxX-minX+1,height=maxY-minY+1,path};
+}finally{UnityEngine.RenderTexture.active=previous;UnityEngine.RenderTexture.ReleaseTemporary(rt);UnityEngine.Object.DestroyImmediate(texture);}

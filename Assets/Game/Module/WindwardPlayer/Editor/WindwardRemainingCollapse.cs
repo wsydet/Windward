@@ -32,7 +32,7 @@ namespace Game.WindwardPlayer.Editor
                 if(between)
                 {
                     if(!AssetDatabase.CopyAsset(FlowerScene("1399359012"),scenePath)||!AssetDatabase.CopyAsset(FlowerConfig("1399359012"),configPath))throw new IOException("Copy original flower room failed");
-                    var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(configPath);
+                    var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(configPath));
                     using(var so=new SerializedObject(config)){so.FindProperty("_scene").stringValue=Path.GetFileNameWithoutExtension(scenePath);so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(config);
                 }
                 else PrepareDandelionRoom(path,scenePath,configPath);
@@ -41,7 +41,7 @@ namespace Game.WindwardPlayer.Editor
                 {
                     var scene=EditorSceneManager.OpenScene(scenePath);
                     new GameObject("WindwardPlayerOccupancyPolicy").AddComponent<WindwardPlayerOccupancyLayer>();
-                    foreach(var item in sources.items.Where(i=>i.room==input.sourceRoom))PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(CollapseSourcePrefab(item.id)),scene);
+                    foreach(var item in sources.items.Where(i=>i.room==input.sourceRoom))PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(CollapseSourcePrefab(item.id))),scene);
                     foreach(var p in input.platforms)
                     {
                         var g=new GameObject(p.id);g.transform.position=p.worldOrigin;var c=g.AddComponent<BoxCollider2D>();c.size=new Vector2(1,.3f);c.offset=new Vector2(0,.35f);c.usedByEffector=true;
@@ -50,7 +50,7 @@ namespace Game.WindwardPlayer.Editor
                     foreach(var m in input.mushrooms)
                     {
                         string variant=m.up?"Up":m.direction>0?"Right":"Left";
-                        var g=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Development/Windward/Mushrooms/WindwardMushroom"+variant+".prefab"),scene);
+                        var g=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/Game/Development/Windward/Mushrooms/WindwardMushroom"+variant+".prefab")),scene);
                         g.name=m.id;g.transform.position=m.position;g.transform.rotation=Quaternion.Euler(0,0,m.angle);g.transform.localScale=m.scale;
                         var c=g.GetComponent<BoxCollider2D>();c.size=m.size;c.offset=m.offset;
                         g.GetComponent<SpriteRenderer>().drawMode=SpriteDrawMode.Simple;

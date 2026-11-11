@@ -1,0 +1,74 @@
+{
+  "status": "Prepared; new complete main-route duration awaiting explicit authorization",
+  "assetsUnchanged": true,
+  "levels": [
+    {
+      "name": "JumpMushroom_Bottom_Single_Ready",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ForestBranch20261029/JumpMushroom_Bottom_Single_Ready_Level.asset",
+      "guid": "3e77b2dd52580ca4b94fef8c7ed76b13",
+      "levelId": "windward-forest-branch-jumpmushroom_bottom_single_ready",
+      "startRoom": "wwr-forest-ddcf6fc698203d14",
+      "startPort": "Bottom/0",
+      "neighbors": false,
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "spawn": [
+        25.5,
+        23.66
+      ]
+    },
+    {
+      "name": "JumpMushroom_Bottom_Adjacent_Ready",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ForestBranch20261029/JumpMushroom_Bottom_Adjacent_Ready_Level.asset",
+      "guid": "0306fcb78d39dea468be5987880183d7",
+      "levelId": "windward-forest-branch-jumpmushroom_bottom_adjacent_ready",
+      "startRoom": "wwr-forest-ddcf6fc698203d14",
+      "startPort": "Bottom/0",
+      "neighbors": true,
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "spawn": [
+        25.5,
+        23.66
+      ]
+    },
+    {
+      "name": "MushroomForest_Single_Ready",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ForestBranch20261029/MushroomForest_Single_Ready_Level.asset",
+      "guid": "59fa189a58f27e84d8bc47cd7a6bc34e",
+      "levelId": "windward-forest-branch-mushroomforest_single_ready",
+      "startRoom": "wwr-forest-9ce2e49aa8757c03",
+      "startPort": "Left/1",
+      "neighbors": false,
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "spawn": [
+        64.5,
+        19.66
+      ]
+    }
+  ],
+  "selected": [
+    {
+      "name": "J-MainSingle",
+      "from": "Bottom/0 (25.5,23.66)",
+      "to": "Right/2 inner safe point (58.25,22.66)",
+      "evidence": "Original teaching mushroom, existing wave and continuous crossing of original hazards; no deaths; grounded finish"
+    },
+    {
+      "name": "J-MainAdjacent",
+      "from": "Same bottom entrance",
+      "to": "Mushroom Forest original lower checkpoint (69.75,14.66)",
+      "evidence": "Same uninterrupted player/run, original checkpoints, target camera and neighbor lifecycle; no deaths"
+    },
+    {
+      "name": "M-MainSingle",
+      "from": "Left/1 (64.5,19.66)",
+      "to": "Original right checkpoint315962002 (95,33.66)",
+      "evidence": "Original mushroom challenge traversed with existing wave, same follow camera, exact checkpoint and grounded finish; no deaths"
+    }
+  ],
+  "excludes": "Other forest/summit rooms, all optional branches, ratings, X, new abilities, new runtime code and new build",
+  "estimate": "15-25 minutes; input repair duration uncertain",
+  "priorStaticPreflight": "../stage2-forest-branch-20261029/preflight-initial.json"
+}

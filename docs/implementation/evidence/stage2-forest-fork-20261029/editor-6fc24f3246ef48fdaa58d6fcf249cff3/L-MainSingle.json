@@ -1,0 +1,3162 @@
+{
+  "name": "L-MainSingle",
+  "passed": false,
+  "failure": "System.InvalidOperationException: Fresh step jump did not contact original pillar\r\n  at Game.WindwardFlow.Editor.WindwardForestForkAcceptance.LonelyRoute (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player, Game.WindwardFlow.WindwardRoomChapterParticipant chapter) [0x00254] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestForkCases.cs:171 \r\n  at Game.WindwardFlow.Editor.WindwardForestForkAcceptance.MainRoute (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player) [0x00b91] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestForkCases.cs:134 \r\n  at Game.WindwardFlow.Editor.WindwardForestForkAcceptance.Tick () [0x00440] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestForkAcceptance.cs:160 ",
+  "phase": "l-step2-jump",
+  "initialRun": "e1e0d58328c64354b6ac88fb35504f15",
+  "initialPlayer": "568105589213091488",
+  "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\adf09b5a229a4d189d1ffa6c2d070017",
+  "maxPlayers": 1,
+  "cameraMismatch": 0,
+  "recoveries": 0,
+  "deathImpulses": 0,
+  "launched": [],
+  "deathContacts": [],
+  "launchEvents": [],
+  "mechanisms": {
+    "cycles": {},
+    "platformEvents": [],
+    "windAffected": [],
+    "windOccupied": false,
+    "duplicateRejected": false,
+    "reloadError": null
+  },
+  "terminal": {
+    "elapsed": 3.0264145999999528,
+    "gameTime": 6.169238265306122,
+    "deltaTime": 0.0430867,
+    "testDevice": {
+      "added": true,
+      "enabled": true,
+      "right": true,
+      "devices": [
+        "Forest routes input"
+      ]
+    },
+    "input": {
+      "Horizontal": 1.0,
+      "Vertical": 0.0,
+      "JumpRequested": false,
+      "JumpHeld": true,
+      "BufferRemaining": 0.0
+    },
+    "phase": "l-step2-jump",
+    "x": 176.5277,
+    "y": 99.6399841,
+    "vx": 9.999998,
+    "vy": 2.95639038E-05,
+    "ground": true,
+    "state": "move",
+    "run": "e1e0d58328c64354b6ac88fb35504f15",
+    "player": "568105589213091488",
+    "health": 100.0,
+    "IsDying": false,
+    "IsRebirthing": false,
+    "CompletedRecoveries": 0,
+    "DeathImpulses": 0,
+    "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+    "room": "wwr-forest-ec85df5390f4b76a",
+    "loaded": [
+      "wwr-forest-ec85df5390f4b76a"
+    ],
+    "crossings": 0,
+    "error": null,
+    "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+    "cameraY": 106.0,
+    "followsPlayer": false,
+    "musicStarts": 1,
+    "WaveUnlocked": true,
+    "GeneratedCount": 0,
+    "FlagJumpCount": 0,
+    "RemainingUses": 1,
+    "CanWave": true,
+    "wall": 0,
+    "LoadCount": 1,
+    "UnloadCount": 0,
+    "carriers": [],
+    "secrets": [
+      {
+        "name": "OriginalSecretVisual",
+        "Revealed": false,
+        "RevealCount": 0,
+        "Alpha": 0.8784314
+      }
+    ],
+    "dandelions": [],
+    "platforms": []
+  },
+  "frames": [
+    {
+      "elapsed": 0.011789599999247002,
+      "gameTime": 3.0949218679138322,
+      "deltaTime": 0.018234998,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-cross-approach",
+      "x": 154.64,
+      "y": 97.64823,
+      "vx": 0.0,
+      "vy": -0.5885998,
+      "ground": false,
+      "state": "fall",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 0.075924699999632139,
+      "gameTime": 3.1771641652494331,
+      "deltaTime": 0.0822422951,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-cross-approach",
+      "x": 154.64,
+      "y": 97.64001,
+      "vx": 4.350358E-06,
+      "vy": 0.0,
+      "ground": true,
+      "state": "idle",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 0.33378419999917242,
+      "gameTime": 3.4748298681972787,
+      "deltaTime": 0.297665715,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-cross-approach",
+      "x": 157.319962,
+      "y": 97.64001,
+      "vx": 10.0000048,
+      "vy": -7.390976E-05,
+      "ground": true,
+      "state": "move",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 0.52901049999945826,
+      "gameTime": 3.6734592687074827,
+      "deltaTime": 0.1986294,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-cross-jump",
+      "x": 159.319931,
+      "y": 97.11026,
+      "vx": 10.0,
+      "vy": -5.29747152,
+      "ground": false,
+      "state": "fall",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 0.66146959999969113,
+      "gameTime": 3.8060765660430835,
+      "deltaTime": 0.1326173,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-cross-jump",
+      "x": 159.903931,
+      "y": 96.64,
+      "vx": -1.99999666,
+      "vy": 0.0,
+      "ground": true,
+      "state": "decelerate",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 0.77977649999957066,
+      "gameTime": 3.9256243693310657,
+      "deltaTime": 0.0988083,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-cross-jump",
+      "x": 160.311935,
+      "y": 98.31999,
+      "vx": 6.40000057,
+      "vy": 14.0,
+      "ground": false,
+      "state": "jump",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 0.81031919999986712,
+      "gameTime": 3.9580452664399091,
+      "deltaTime": 0.0075732,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-cross-jump",
+      "x": 160.463928,
+      "y": 98.5519943,
+      "vx": 7.60000038,
+      "vy": 11.6,
+      "ground": false,
+      "state": "jump",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 0.83770409999942785,
+      "gameTime": 3.9847788690476187,
+      "deltaTime": 0.0113710035,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-cross-jump",
+      "x": 160.83992,
+      "y": 98.871994,
+      "vx": 10.0,
+      "vy": 6.80000162,
+      "ground": false,
+      "state": "jump",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 0.899603599999864,
+      "gameTime": 4.0465435657596371,
+      "deltaTime": 0.0617647,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-cross-jump",
+      "x": 161.439911,
+      "y": 98.99199,
+      "vx": 10.0,
+      "vy": -0.3999958,
+      "ground": false,
+      "state": "jump",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 0.92496259999916219,
+      "gameTime": 4.0727098639455779,
+      "deltaTime": 0.00728989532,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-cross-jump",
+      "x": 161.639908,
+      "y": 98.93599,
+      "vx": 10.0,
+      "vy": -2.799995,
+      "ground": false,
+      "state": "fall",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 0.957078299999921,
+      "gameTime": 4.1043106646825391,
+      "deltaTime": 0.008298498,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-cross-jump",
+      "x": 162.0399,
+      "y": 98.67999,
+      "vx": 10.0,
+      "vy": -7.599993,
+      "ground": false,
+      "state": "fall",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 0.98260889999983192,
+      "gameTime": 4.1302415674603177,
+      "deltaTime": 0.00874450151,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-cross-jump",
+      "x": 162.2399,
+      "y": 98.4799957,
+      "vx": 10.0,
+      "vy": -9.999992,
+      "ground": false,
+      "state": "fall",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.0547485999995843,
+      "gameTime": 4.20097306547619,
+      "deltaTime": 0.0618582,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-cross-jump",
+      "x": 163.039886,
+      "y": 97.63996,
+      "vx": 9.999996,
+      "vy": 5.91278076E-05,
+      "ground": true,
+      "state": "accelerate",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.0812678999991476,
+      "gameTime": 4.2289771683673472,
+      "deltaTime": 0.00737320026,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step-release",
+      "x": 163.191879,
+      "y": 97.63997,
+      "vx": 7.59999371,
+      "vy": 4.49419022E-05,
+      "ground": true,
+      "state": "decelerate",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.1099283999992622,
+      "gameTime": 4.2576370677437643,
+      "deltaTime": 0.0069705,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step-release",
+      "x": 163.307877,
+      "y": 97.63997,
+      "vx": 5.799991,
+      "vy": 3.427267E-05,
+      "ground": true,
+      "state": "decelerate",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.1391046999997343,
+      "gameTime": 4.28685766723356,
+      "deltaTime": 0.00644139759,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step-release",
+      "x": 163.431885,
+      "y": 97.63997,
+      "vx": 2.1999855,
+      "vy": 1.29938126E-05,
+      "ground": true,
+      "state": "decelerate",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.200054399999317,
+      "gameTime": 4.3466269699546487,
+      "deltaTime": 0.0523686,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step-release",
+      "x": 163.43988,
+      "y": 97.63997,
+      "vx": -3.480282E-06,
+      "vy": 0.0,
+      "ground": true,
+      "state": "idle",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.2285440999994535,
+      "gameTime": 4.376251070011338,
+      "deltaTime": 0.00681170635,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": true,
+        "JumpHeld": true,
+        "BufferRemaining": 0.12
+      },
+      "phase": "l-pillar-jump",
+      "x": 163.43988,
+      "y": 97.63997,
+      "vx": -3.480282E-06,
+      "vy": 0.0,
+      "ground": true,
+      "state": "idle",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.2577459999993152,
+      "gameTime": 4.4051042658730157,
+      "deltaTime": 0.006108397,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-pillar-jump",
+      "x": 163.559891,
+      "y": 98.19997,
+      "vx": 3.59999514,
+      "vy": 14.0,
+      "ground": false,
+      "state": "jump",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.2854464999991251,
+      "gameTime": 4.4332167658730155,
+      "deltaTime": 0.007507596,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-pillar-jump",
+      "x": 163.655884,
+      "y": 98.4799652,
+      "vx": 4.79999447,
+      "vy": 14.0,
+      "ground": false,
+      "state": "jump",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.38151679999919,
+      "gameTime": 4.5267049674036279,
+      "deltaTime": 0.0784485,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-pillar-jump",
+      "x": 164.479874,
+      "y": 99.87996,
+      "vx": 10.0,
+      "vy": 14.0,
+      "ground": false,
+      "state": "jump",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.4074201999992511,
+      "gameTime": 4.5519049674036278,
+      "deltaTime": 0.0252,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-pillar-jump",
+      "x": 164.679871,
+      "y": 100.159958,
+      "vx": 10.0,
+      "vy": 14.0,
+      "ground": false,
+      "state": "jump",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.4469968999992489,
+      "gameTime": 4.594333064058957,
+      "deltaTime": 0.0264573973,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-pillar-jump",
+      "x": 165.079865,
+      "y": 100.719955,
+      "vx": 10.0,
+      "vy": 14.0,
+      "ground": false,
+      "state": "jump",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.6620600999995077,
+      "gameTime": 4.8078664682539678,
+      "deltaTime": 0.2003526,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-pillar-jump",
+      "x": 167.279831,
+      "y": 101.487961,
+      "vx": 10.0,
+      "vy": -3.59998655,
+      "ground": false,
+      "state": "fall",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.7318479999994452,
+      "gameTime": 4.8789233701814059,
+      "deltaTime": 0.0710569,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-pillar-jump",
+      "x": 167.879822,
+      "y": 101.103958,
+      "vx": 10.0,
+      "vy": -8.399984,
+      "ground": false,
+      "state": "fall",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.7568796999994447,
+      "gameTime": 4.9042628684807257,
+      "deltaTime": 0.00702519855,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-pillar-jump",
+      "x": 168.207809,
+      "y": 100.623962,
+      "vx": 7.60000038,
+      "vy": -13.1999836,
+      "ground": false,
+      "state": "fall",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.7892010999994454,
+      "gameTime": 4.9370339640022678,
+      "deltaTime": 0.009066596,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-pillar-jump",
+      "x": 168.335815,
+      "y": 100.311966,
+      "vx": 6.40000057,
+      "vy": -15.5999832,
+      "ground": false,
+      "state": "fall",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.8174387999997634,
+      "gameTime": 4.9647071641156462,
+      "deltaTime": 0.009267198,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-pillar-jump",
+      "x": 168.519821,
+      "y": 99.63994,
+      "vx": 3.99994183,
+      "vy": 1.14440918E-05,
+      "ground": false,
+      "state": "fall",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.8633291999994981,
+      "gameTime": 5.0101597647392291,
+      "deltaTime": 0.0454526022,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-pillar-jump",
+      "x": 168.535812,
+      "y": 99.63996,
+      "vx": -0.80006,
+      "vy": -2.38418579E-06,
+      "ground": true,
+      "state": "decelerate",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.8903326999998171,
+      "gameTime": 5.0380674674036277,
+      "deltaTime": 0.007984602,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-release",
+      "x": 168.535812,
+      "y": 99.63996,
+      "vx": -1.74014269E-06,
+      "vy": 0.0,
+      "ground": true,
+      "state": "decelerate",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.923985299999913,
+      "gameTime": 5.0709449688208617,
+      "deltaTime": 0.0161679983,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-release",
+      "x": 168.475815,
+      "y": 99.63996,
+      "vx": -0.600005,
+      "vy": -1.78813934E-06,
+      "ground": true,
+      "state": "decelerate",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.9523077999992893,
+      "gameTime": 5.0994536635487524,
+      "deltaTime": 0.009649398,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-release",
+      "x": 168.475815,
+      "y": 99.63996,
+      "vx": -1.740141E-06,
+      "vy": 0.0,
+      "ground": true,
+      "state": "decelerate",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 1.9915802999994412,
+      "gameTime": 5.1388736678004534,
+      "deltaTime": 0.0295196,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-release",
+      "x": 168.331818,
+      "y": 99.63996,
+      "vx": -4.80000353,
+      "vy": -1.41859055E-05,
+      "ground": true,
+      "state": "accelerate",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 2.1567699999995966,
+      "gameTime": 5.3026084679705212,
+      "deltaTime": 0.1637348,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 168.247818,
+      "y": 99.63996,
+      "vx": -1.74013564E-06,
+      "vy": 0.0,
+      "ground": true,
+      "state": "idle",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 2.3221712999993542,
+      "gameTime": 5.4624416666666669,
+      "deltaTime": 0.1598332,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 169.5278,
+      "y": 99.63997,
+      "vx": 9.999998,
+      "vy": 2.95639038E-05,
+      "ground": true,
+      "state": "move",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 2.5091998999996576,
+      "gameTime": 5.6553275651927439,
+      "deltaTime": 0.1928859,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 171.327774,
+      "y": 100.620041,
+      "vx": 10.0,
+      "vy": -4.79999828,
+      "ground": false,
+      "state": "fall",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 2.6113083999998707,
+      "gameTime": 5.7580082695578225,
+      "deltaTime": 0.102680705,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 172.327759,
+      "y": 99.63995,
+      "vx": 9.999954,
+      "vy": 2.95639038E-05,
+      "ground": false,
+      "state": "fall",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 2.6526281999995263,
+      "gameTime": 5.7998971655328795,
+      "deltaTime": 0.0220151991,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 172.727753,
+      "y": 99.63998,
+      "vx": 9.999998,
+      "vy": 2.95639038E-05,
+      "ground": true,
+      "state": "move",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 2.7065055999992182,
+      "gameTime": 5.8535442672902489,
+      "deltaTime": 0.0434190966,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 173.327744,
+      "y": 99.63998,
+      "vx": 9.999998,
+      "vy": 2.95639038E-05,
+      "ground": true,
+      "state": "move",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 2.736975099999654,
+      "gameTime": 5.8842697704081628,
+      "deltaTime": 0.007819905,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 173.727737,
+      "y": 99.63998,
+      "vx": 9.999998,
+      "vy": 2.95639038E-05,
+      "ground": true,
+      "state": "move",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 2.7680216999997356,
+      "gameTime": 5.915749468537415,
+      "deltaTime": 0.00715379836,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 173.927734,
+      "y": 99.63998,
+      "vx": 9.999998,
+      "vy": 2.95639038E-05,
+      "ground": true,
+      "state": "move",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 2.7953883999998652,
+      "gameTime": 5.9425581703514734,
+      "deltaTime": 0.00950020552,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 174.327728,
+      "y": 99.6399841,
+      "vx": 9.999998,
+      "vy": 2.95639038E-05,
+      "ground": true,
+      "state": "move",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 2.8577417999995305,
+      "gameTime": 6.0046278698979592,
+      "deltaTime": 0.039275106,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 174.927719,
+      "y": 99.6399841,
+      "vx": 9.999998,
+      "vy": 2.95639038E-05,
+      "ground": true,
+      "state": "move",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 2.8864204999999856,
+      "gameTime": 6.0342590702947847,
+      "deltaTime": 0.009830407,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 175.127716,
+      "y": 99.6399841,
+      "vx": 9.999998,
+      "vy": 2.95639038E-05,
+      "ground": true,
+      "state": "move",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 2.915661099999852,
+      "gameTime": 6.0629304705215414,
+      "deltaTime": 0.005799504,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 175.52771,
+      "y": 99.6399841,
+      "vx": 9.999998,
+      "vy": 2.95639038E-05,
+      "ground": true,
+      "state": "move",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 2.9418302999993102,
+      "gameTime": 6.0895712655895693,
+      "deltaTime": 0.007653699,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 175.7277,
+      "y": 99.6399841,
+      "vx": 9.999998,
+      "vy": 2.95639038E-05,
+      "ground": true,
+      "state": "move",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 2.9788259999995716,
+      "gameTime": 6.1261515660430836,
+      "deltaTime": 0.0128597012,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 176.1277,
+      "y": 99.6399841,
+      "vx": 9.999998,
+      "vy": 2.95639038E-05,
+      "ground": true,
+      "state": "move",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    },
+    {
+      "elapsed": 3.0228929999993852,
+      "gameTime": 6.169238265306122,
+      "deltaTime": 0.0430867,
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest routes input"
+        ]
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "l-step2-jump",
+      "x": 176.5277,
+      "y": 99.6399841,
+      "vx": 9.999998,
+      "vy": 2.95639038E-05,
+      "ground": true,
+      "state": "move",
+      "run": "e1e0d58328c64354b6ac88fb35504f15",
+      "player": "568105589213091488",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+      "room": "wwr-forest-ec85df5390f4b76a",
+      "loaded": [
+        "wwr-forest-ec85df5390f4b76a"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/521500712/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 106.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [],
+      "platforms": []
+    }
+  ]
+}

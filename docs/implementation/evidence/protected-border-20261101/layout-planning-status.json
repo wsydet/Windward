@@ -1,0 +1,18 @@
+{
+  "scope": "32 canonical rooms / 62 endpoints / 31 edges",
+  "applied": false,
+  "constraints": {
+    "maxFrameOriginChange": 3,
+    "maxPortManhattanChange": 6,
+    "originalRecoveryBodiesInsideProtection": true,
+    "originalActorsInsideCoreOrNearbyGate": true,
+    "connectedWorldAnchorsEqual": true
+  },
+  "results": {
+    "Prologue": "candidate feasible, not applied",
+    "Forest": "infeasible within stated constraints",
+    "Summit": "infeasible within stated constraints"
+  },
+  "knownConflict": "Crossroad / TravelWithMantis dual portals: old 10.5 spacing, nearest v3 Crossroad slots 9.6667 versus Travel slot spacing 6.6667 or 13.3333; cannot force small rigid-frame edits to satisfy both",
+  "policy": "Do not clear terrain or move actors to force the solver to pass; transition design is pending."
+}

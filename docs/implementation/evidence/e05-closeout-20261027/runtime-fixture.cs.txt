@@ -1,0 +1,189 @@
+﻿#if UNITY_EDITOR
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Cysharp.Threading.Tasks;
+using Ember.Core;
+using Game.Entity;
+using Game.Input;
+using Game.Module;
+using Game.Player;
+using Game.WindwardPlayer;
+using Game.WindwardStickers;
+using Newtonsoft.Json;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+
+namespace Game.WindwardFlow.Editor
+{
+    // 本轮主动调用的临时验收夹具；完成后删除，不进入产品。
+    [InitializeOnLoad]
+    public static class E05RuntimeAcceptance
+    {
+        private static readonly List<object> Results = new();
+        private static readonly string Output = Path.GetFullPath("docs/implementation/evidence/e05-closeout-20261027/runtime.json");
+        private static WindwardFlowModule Flow => WindwardFlowModule.Instance;
+        private static PlayerController Player => PlayerModule.Instance.Controller;
+        private static WindwardLife Actor => Flow.Active;
+        private static readonly Dictionary<string, double> Startup = new();
+        static E05RuntimeAcceptance()
+        {
+            if (SessionState.GetBool("Windward.E05.WatchStartup", false))
+            { Stamp("domainLoaded"); EditorApplication.update += WatchStartup; }
+        }
+        private static void Stamp(string stage)
+        {
+            if (Startup.ContainsKey(stage)) return;
+            var start = DateTime.Parse(SessionState.GetString("Windward.E05.StartupAt", ""), null, System.Globalization.DateTimeStyles.RoundtripKind);
+            Startup[stage] = (DateTime.UtcNow - start).TotalMilliseconds;
+        }
+        private static void WatchStartup()
+        {
+            if (!EditorApplication.isPlaying) return;
+            if (GameLauncher.CurrentLifetime != null) Stamp("frameworkLifetime");
+            if (PlayerDataModule.IsValid && PlayerDataModule.Instance.State.ToString() == "Ready") Stamp("storageReady");
+            if (GameLauncher.CurrentLifetime != null && GameLauncher.Instance.Fsm != null && GameLauncher.Instance.Fsm.Is<MainState>()) Stamp("main");
+            if (PlayerModule.IsValid && PlayerModule.Instance.Controller?.IsRunning == true) Stamp("playerRunning");
+            if (!WindwardLevelAuthoringAdapter.Instance.TrialReady) return;
+            Stamp("trialReady"); EditorApplication.update -= WatchStartup; SessionState.EraseBool("Windward.E05.WatchStartup");
+            File.WriteAllText(Path.GetFullPath("docs/implementation/evidence/e05-closeout-20261027/forest-startup.json"), JsonConvert.SerializeObject(Startup, Formatting.Indented));
+        }
+        private static GameObject Node(string id) => Actor.gameObject.scene.GetRootGameObjects().Single(g => g.name == "E05 " + id);
+        private static UniTask Wait(float seconds) => UniTask.Delay(TimeSpan.FromSeconds(seconds), ignoreTimeScale: true);
+        private static void Require(bool pass, string message) { if (!pass) throw new InvalidOperationException(message); }
+        private static void Save() => File.WriteAllText(Output, JsonConvert.SerializeObject(Results, Formatting.Indented));
+        private static async UniTask Case(string id, Func<UniTask<object>> test)
+        {
+            try { var value = await test(); Results.Add(new { id, passed = true, value }); }
+            catch (Exception error) { Results.Add(new { id, passed = false, error = error.ToString() }); }
+            Save();
+        }
+        private static void Align(GameObject root, Collider2D shape)
+        {
+            Physics2D.SyncTransforms(); root.transform.position += Player.GetComponent<BoxCollider2D>().bounds.center - shape.bounds.center;
+            Physics2D.SyncTransforms();
+        }
+        private static void Away(GameObject root) { root.transform.position = new Vector3(-1000, 200, 0); Physics2D.SyncTransforms(); }
+        private static async UniTask Key(Key key, float hold, float settle)
+        {
+            var keyboard = InputSystem.AddDevice<Keyboard>("E05 acceptance keyboard");
+            var actions = GameInputModule.Instance.Service.GetChannel("gameplay").GetAction("Direction").actionMap.asset;
+            var oldDevices = actions.devices; var background = InputSystem.settings.backgroundBehavior;
+            try
+            {
+                InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+                actions.devices = new InputDevice[] { keyboard };
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(key)); await Wait(hold);
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState()); await Wait(settle);
+            }
+            finally { actions.devices = oldDevices; InputSystem.settings.backgroundBehavior = background; InputSystem.RemoveDevice(keyboard); }
+        }
+        private static async UniTask<object> Carrier(string id)
+        {
+            var root = Node(id); var carrier = root.GetComponent<WindwardCarrierMotion>();
+            carrier.Configure(carrier.Kind, ~0, normalY: 0, cloudSpeed: .5f, bobSpeed: 0);
+            Physics2D.SyncTransforms(); var solid = root.GetComponents<BoxCollider2D>().OrderByDescending(c => c.bounds.size.x).First();
+            var body = Player.GetComponent<BoxCollider2D>().bounds;
+            var delta = new Vector2(body.center.x - solid.bounds.center.x, body.min.y + .65f - solid.bounds.max.y);
+            carrier.Support.Teleport(carrier.Support.Body.position + delta); carrier.Support.SetVelocity(Vector2.zero);
+            await Key(UnityEngine.InputSystem.Key.Space, .1f, .6f);
+            bool supported = false, rider = false; double until = Time.realtimeSinceStartupAsDouble + 1.2;
+            do { supported |= ReferenceEquals(Player.Context.Support.Source, carrier.Support); rider |= carrier.HasRider; await UniTask.NextFrame(); } while (Time.realtimeSinceStartupAsDouble < until);
+            bool started = false; int generated = 0;
+            if (carrier.Kind == WindwardCarrierKind.Cloud)
+            {
+                int before = Player.GetComponent<WindwardFlagActor>().Session.GeneratedCount;
+                await Key(UnityEngine.InputSystem.Key.J, .08f, .7f);
+                started = carrier.CloudStarted; generated = Player.GetComponent<WindwardFlagActor>().Session.GeneratedCount - before;
+            }
+            carrier.Support.Teleport(new Vector2(-1000, 200)); await Wait(.7f);
+            Require(supported && rider, "实际跳过单向面并落地未形成载具支撑/乘坐关系。");
+            if (carrier.Kind == WindwardCarrierKind.Cloud) Require(started && generated > 0, "挥旗风未实际触发云。");
+            return new { supported, rider, started, generated, oneWay = root.GetComponent<PlatformEffector2D>() != null };
+        }
+        private static async UniTask<object> Launch(string id)
+        {
+            var root = Node(id); var target = Player.GetComponent<PlayerLaunchTarget2D>();
+            var accepted = new List<LaunchRequest2D>(); Action<LaunchRequest2D> receive = request => accepted.Add(request); target.Accepted += receive;
+            try
+            {
+                var shape = root.GetComponent<BoxCollider2D>(); Align(root, shape); await Wait(.3f); Away(root); await Wait(.7f);
+                Require(accepted.Count > 0, "真实碰撞未接受弹射。");
+                return new { count = accepted.Count, source = accepted[0].SourceId, velocity = accepted[0].Velocity.ToString(), position = Player.transform.position.ToString() };
+            }
+            finally { target.Accepted -= receive; }
+        }
+        public static void Run() => RunAsync().Forget();
+        private static async UniTaskVoid RunAsync()
+        {
+            Results.Clear(); Save();
+            if (!WindwardLevelAuthoringAdapter.Instance.TrialReady) { Results.Add(new { id = "ready", passed = false }); Save(); return; }
+            await Wait(1);
+            await Case("windward.mechanism.4", () => Carrier("windward.mechanism.4"));
+            await Case("windward.mechanism.5", () => Carrier("windward.mechanism.5"));
+            foreach (string id in new[] { "windward.mechanism.0", "windward.mechanism.1", "windward.mechanism.2", "windward.mechanism.3", "windward.skill.mushroom" }) await Case(id, () => Launch(id));
+            await Case("windward.flow.region", async () =>
+            {
+                var root = Node("windward.flow.region"); var region = root.GetComponent<EntityRegion2D>();
+                using (var so = new SerializedObject(region)) { so.FindProperty("_priority").intValue = 10000; so.ApplyModifiedProperties(); }
+                Align(root, root.GetComponent<BoxCollider2D>()); await Wait(.2f);
+                bool selected = Player.GetComponent<PlayerRegionTracker2D>().Current == region; Away(root);
+                Require(selected, "实际区域几何未选中。"); return new { selected, region = region.RegionId };
+            });
+            await Case("windward.flow.checkpoint", async () =>
+            {
+                var root = Node("windward.flow.checkpoint"); var checkpoint = root.GetComponent<WindwardCheckpoint>();
+                Align(root, root.GetComponent<BoxCollider2D>()); await Wait(.2f); bool committed = Actor.Recovery.Checkpoint.CheckpointId == checkpoint.CheckpointId; Away(root);
+                Require(committed, "实际检查点触发未提交。"); return new { committed, checkpoint = checkpoint.CheckpointId, recovery = checkpoint.RecoveryPosition.ToString() };
+            });
+            await Case("windward.flow.pickup", async () =>
+            {
+                var root = Node("windward.flow.pickup"); var pickup = root.GetComponent<WindwardStickerPickup>(); Align(root, root.GetComponent<BoxCollider2D>());
+                double until = Time.realtimeSinceStartupAsDouble + 5; do { await UniTask.NextFrame(); } while ((!pickup.Collected || pickup.Saving) && Time.realtimeSinceStartupAsDouble < until);
+                Require(pickup.Collected && pickup.LastSaveSucceeded && pickup.Commits == 1, "实际拾取/保存未完成。"); Away(root);
+                return new { pickup.Collected, pickup.Commits, pickup.LastSaveSucceeded, pickup.LastError };
+            });
+            await Case("windward.flow.room", async () =>
+            {
+                var root = Node("windward.flow.room"); var trigger = root.GetComponentInChildren<WindwardRoomCameraTrigger>(true);
+                var owner = UnityEngine.Object.FindFirstObjectByType<WindwardRoomPresentation>(); int before = owner.Switches;
+                trigger.transform.position += new Vector3(1000, 1000, 0); Physics2D.SyncTransforms(); await Wait(.1f);
+                trigger.transform.position += Player.GetComponent<BoxCollider2D>().bounds.center - trigger.GetComponent<BoxCollider2D>().bounds.center; Physics2D.SyncTransforms(); await Wait(.2f);
+                Require(owner.Current == trigger && owner.Switches > before, "实际房间触发未切换既有镜头所有者。");
+                return new { switches = owner.Switches - before, camera = trigger.Registration.CameraKey, follow = trigger.FollowPlayer };
+            });
+            await Case("windward.mechanism.7", async () =>
+            {
+                var root = Node("windward.mechanism.7"); var wall = root.GetComponentInChildren<WindwardSecretWall>(true); var shape = root.GetComponentInChildren<CompositeCollider2D>(true);
+                float beforeAlpha = wall.Alpha; Align(root, shape); await Wait(.4f); Require(wall.Revealed && wall.RevealCount == 1 && wall.Alpha < beforeAlpha, "秘密墙真实触发未渐隐。"); Away(root);
+                return new { wall.Revealed, wall.RevealCount, wall.Alpha, beforeAlpha, paths = shape.pathCount };
+            });
+            await Case("windward.mechanism.6", async () =>
+            {
+                var root = Node("windward.mechanism.6"); var collapse = root.GetComponent<CollapsingPlatform2D>(); var phases = new List<string>(); collapse.PhaseChanged += phase => phases.Add(phase.ToString());
+                using (var so = new SerializedObject(collapse)) { so.FindProperty("_collapseDelay").floatValue = .15f; so.FindProperty("_recoveryDelay").floatValue = .25f; so.ApplyModifiedProperties(); }
+                var solid = root.GetComponents<BoxCollider2D>().First(c => !c.isTrigger); Physics2D.SyncTransforms(); var body = Player.GetComponent<BoxCollider2D>().bounds;
+                root.transform.position += new Vector3(body.center.x - solid.bounds.center.x, body.min.y - .01f - solid.bounds.max.y, 0); Physics2D.SyncTransforms(); await Wait(.8f); Away(root); await Wait(.4f);
+                Require(phases.Contains("Counting") && phases.Contains("Hidden"), "塌陷平台实际站立探头未计时/消失。"); return new { phases, final = collapse.Phase.ToString() };
+            });
+            await Case("windward.flow.hazard", async () =>
+            {
+                var root = Node("windward.flow.hazard"); int deaths = Flow.Clock.Deaths; Align(root, root.GetComponent<BoxCollider2D>()); await Wait(.15f); Away(root);
+                double until = Time.realtimeSinceStartupAsDouble + 6; do { await UniTask.NextFrame(); } while ((Flow.Clock.Deaths == deaths || !Player.IsRunning || !Actor.CanActivateCheckpoint) && Time.realtimeSinceStartupAsDouble < until);
+                Require(Flow.Clock.Deaths > deaths && Player.IsRunning && Actor.CanActivateCheckpoint, "实际接触伤害未完成死亡恢复。"); return new { deaths = Flow.Clock.Deaths - deaths, running = Player.IsRunning, interactive = Actor.CanActivateCheckpoint };
+            });
+            await Case("windward.flow.exit", async () =>
+            {
+                double readyUntil = Time.realtimeSinceStartupAsDouble + 5; while (!Actor.CanActivateCheckpoint && Time.realtimeSinceStartupAsDouble < readyUntil) await UniTask.NextFrame();
+                string before = Flow.Level.LevelId; var root = Node("windward.flow.exit"); Away(root); await Wait(.1f); Align(root, root.GetComponent<BoxCollider2D>());
+                double until = Time.realtimeSinceStartupAsDouble + 10; do { await UniTask.NextFrame(); } while ((Flow.Level.LevelId == before || Flow.IsTransitioning || !Player.IsRunning) && Time.realtimeSinceStartupAsDouble < until);
+                Require(Flow.Level.LevelId != before && Player.IsRunning && Flow.LastError == null, "实际出口未经正式生命周期进入已有目标关。"); return new { from = before, to = Flow.Level.LevelId, running = Player.IsRunning };
+            });
+            Save();
+        }
+    }
+}
+#endif

@@ -1,5 +1,7 @@
 ﻿using Game.Player;
 using UnityEngine;
+using Game.Entity;
+using System;
 
 namespace Game.WindwardFlow
 {
@@ -9,12 +11,47 @@ namespace Game.WindwardFlow
         [SerializeField] private string _levelId, _scenePath, _entrySpawnId, _bgmKey;
         [SerializeField] private PlayerConfig _playerConfig;
         [SerializeField] private WindwardLevel _next;
+        [SerializeField] private WindwardRoomTrial _roomTrial;
+        [SerializeField] private WindwardChapterRoute _chapterRoute;
+        public WindwardChapterRoute ChapterRoute => _chapterRoute;
+        public WindwardRoomTrial RoomTrial => _roomTrial;
         public string LevelId => _levelId;
         public string ScenePath => _scenePath;
         public string EntrySpawnId => _entrySpawnId;
         public string BgmKey => _bgmKey;
         public WindwardLevel Next => _next;
+        public PlayerConfig PlayerConfig => _playerConfig;
         public PlayerEntryRequest CreateEntry(PlatformerSnapshot snapshot = null)
-            => PlayerEntryRequest.ForLevel(_levelId, _scenePath, _playerConfig, snapshot);
+        {
+            WindwardRoomPlan roomPlan=null;PlayerEntryRequest entry=null;
+            try
+            {
+                _chapterRoute?.Validate();
+                var initialAbilities = _chapterRoute?.first == this
+                    ? _chapterRoute.startingProfile?.Capture(_playerConfig.Powers) : null;
+                roomPlan=_roomTrial?.Capture(_playerConfig.Powers, _entrySpawnId, initialAbilities);
+                if (roomPlan != null && snapshot == null)
+                {
+                    var life = _playerConfig.Scheme.Life;
+                    if (!float.IsFinite(roomPlan.Health) || roomPlan.Health <= 0 || roomPlan.Health > life.Maximum)
+                        throw new InvalidOperationException("小关试玩生命初态超出方案范围。");
+                    using var powers = PlayerPowerSession.CreateNewGame(_playerConfig.Powers);
+                    snapshot = new PlatformerSnapshot(_playerConfig.Scene, roomPlan.StartSpawn, Vector2.zero, true, powers.Capture(),
+                        _playerConfig.EnableEffects, Array.Empty<EntityTimedEffectSnapshot>(), new PlatformerLifeRecord(life.Enabled, roomPlan.Health));
+                }
+                if (roomPlan?.Abilities != null && snapshot != null)
+                {
+                    var effects = new EntityTimedEffectSnapshot[snapshot.EffectCount];
+                    for (int i = 0; i < effects.Length; i++) effects[i] = snapshot.GetEffect(i);
+                    snapshot = new PlatformerSnapshot(snapshot.Scene, snapshot.Position, snapshot.Velocity,
+                        snapshot.FacesRight, roomPlan.Abilities.Restrict(snapshot.Powers), snapshot.EffectsInstalled, effects, snapshot.Life);
+                }
+                entry = PlayerEntryRequest.ForLevel(_levelId, _scenePath, _playerConfig, snapshot);
+                if(roomPlan!=null){entry.OwnScenePreparation(roomPlan);roomPlan=null;}
+                return entry;
+            }
+            catch { entry?.Dispose(); throw; }
+            finally { roomPlan?.Dispose(); }
+        }
     }
 }

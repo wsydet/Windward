@@ -1,0 +1,51 @@
+{
+  "count": 9,
+  "passed": 6,
+  "rows": [
+    {
+      "case": "Cancel",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "Death-E",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "Death-WLeft",
+      "passed": false,
+      "failure": "System.InvalidOperationException: Original Crown hazard not reached by input.\r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.CrownRoute (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player) [0x004a8] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCrownCases.cs:41 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.MainRoute (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player) [0x00014] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestWestCases.cs:92 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.Tick () [0x00497] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestWestAcceptance.cs:226 "
+    },
+    {
+      "case": "Death-WRight",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "E-W",
+      "passed": false,
+      "failure": "System.InvalidOperationException: Crown outward portal not traversed.\r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.CrownEdge (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player, Game.WindwardFlow.WindwardRoomChapterParticipant chapter) [0x00188] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCrownCases.cs:68 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.CrownRoute (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player) [0x00259] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCrownCases.cs:34 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.MainRoute (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player) [0x00014] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestWestCases.cs:92 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.Tick () [0x00497] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestWestAcceptance.cs:226 "
+    },
+    {
+      "case": "Save-E",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "Save-WLeft",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "Save-WRight",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "W-E",
+      "passed": false,
+      "failure": "System.InvalidOperationException: Crown outward portal not traversed.\r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.CrownEdge (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player, Game.WindwardFlow.WindwardRoomChapterParticipant chapter) [0x00188] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCrownCases.cs:68 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.CrownRoute (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player) [0x00259] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCrownCases.cs:34 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.MainRoute (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player) [0x00014] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestWestCases.cs:92 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.Tick () [0x00497] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestWestAcceptance.cs:226 "
+    }
+  ]
+}

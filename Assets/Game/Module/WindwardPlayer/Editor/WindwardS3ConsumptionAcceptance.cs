@@ -23,7 +23,7 @@ namespace Game.WindwardPlayer.Editor
 
         private static async UniTask VerifyS3Consumption(string filter)
         {
-            _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(WAVE_TRAJECTORY_SCHEME);
+            _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME));
             Application.targetFrameRate = 120; QualitySettings.vSyncCount = 0;
             Evidence.Add("CONSUMPTION Ember0.20.4/template0.9.0; frozen scheme=" + WAVE_TRAJECTORY_SCHEME);
             Evidence.Add("Independent request wiring only; not formal S3 mechanisms or stage signoff. Real InputSystem synthetic keyboard.");

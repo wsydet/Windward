@@ -1,0 +1,99 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Game.Entity;
+using Game.Player;
+using Game.WindwardPlayer;
+using UnityEditor;
+using UnityEngine;
+using InputKey=UnityEngine.InputSystem.Key;
+
+namespace Game.WindwardFlow.Editor
+{
+    public static partial class WindwardForestCanopyMainAcceptance
+    {
+        private static bool _rode,_upper;
+        private static int _waveMark;
+        private static readonly HashSet<string> Stepped=new();
+        private static readonly List<object> PlatformEvents=new();
+        private static readonly List<(CollapsingPlatform2D source,Action<CollapsingPlatformPhase> callback)> PlatformSubs=new();
+        private static void ResetMain(){_rode=_upper=false;_waveMark=0;Stepped.Clear();PlatformEvents.Clear();}
+        private static void ObservePlatforms()
+        {
+            foreach(var platform in UnityEngine.Object.FindObjectsByType<CollapsingPlatform2D>())
+            {var source=platform;Action<CollapsingPlatformPhase> callback=phase=>{if(phase==CollapsingPlatformPhase.Counting)Stepped.Add(source.StableId);PlatformEvents.Add(new{elapsed=EditorApplication.timeSinceStartup-_at,source=source.StableId,phase=phase.ToString()});};source.PhaseChanged+=callback;PlatformSubs.Add((source,callback));}
+        }
+        private static void ReleasePlatforms(){foreach(var s in PlatformSubs)if(s.source!=null)s.source.PhaseChanged-=s.callback;PlatformSubs.Clear();}
+        private static InputKey[] Keys(params InputKey[] keys)=>keys;
+        private static InputKey[] Aim(PlayerController player,float target)
+        {float stop=player.Context.Motor.Position.x+player.Context.Motor.Velocity.x*.12f;return stop>target+.12f?Keys(InputKey.A):stop<target-.12f?Keys(InputKey.D):Keys();}
+        private static (InputKey[] keys,bool finished) MainRoute(string name,double now,Vector2 p,bool ground,WindwardFlowModule flow,WindwardLife life,PlayerController player)
+        {
+            double t=now-_phaseAt;var keys=Keys();var flag=player.GetComponent<WindwardFlagActor>().Session;
+            bool Has(string id)=>Launched.Any(x=>x.Contains("/"+id+"/"));
+            _upper|=life.Recovery.Checkpoint?.CheckpointId=="forest/1820702166/6271823670815076622/checkpoint-9025530827235013759";
+            if(_phase=="s-low-left")
+            {keys=ground&&t%.9<.18?Keys(InputKey.A,InputKey.Space):Keys(InputKey.A);if(p.x<=64.6f&&ground)Phase("s-mid-jump",now);else if(p.x<65&&p.y>48&&player.Context.ContactWall!=0)Phase("s-mid-release",now);}
+            else if(_phase=="s-mid-jump")
+            {keys=t<.2?Keys(InputKey.A,InputKey.Space):Keys(InputKey.A);if(player.Context.ContactWall!=0&&p.y>48)Phase("s-mid-release",now);if(ground&&p.y>53)Phase("s-mid-position",now);}
+            else if(_phase=="s-mid-release"){keys=Keys(InputKey.A);if(t>.08)Phase("s-mid-walljump",now);}
+            else if(_phase=="s-mid-walljump")
+            {keys=t<.16?Keys(InputKey.A,InputKey.Space):Keys(InputKey.A);if(ground&&p.y>53)Phase("s-mid-position",now);else if(t>.8&&player.Context.ContactWall!=0)Phase("s-mid-release",now);}
+            else if(_phase=="s-mid-position")
+            {keys=Aim(player,62.5f);if(t>.35&&ground&&Mathf.Abs(p.x-62.5f)<.6f)Phase("s-mantis",now);}
+            else if(_phase=="s-mantis")
+            {var list=Aim(player,65).ToList();if(ground&&t%1<.25)list.Add(InputKey.Space);keys=list.ToArray();if(_rode)Phase("s-upper-jump",now);}
+            else if(_phase=="s-upper-jump")
+            {keys=t<.18?Keys(InputKey.A,InputKey.Space):Keys(InputKey.A);if(player.Context.ContactWall!=0&&p.y>56.5f)Phase("s-upper-release",now);}
+            else if(_phase=="s-upper-release"){keys=Keys(InputKey.A);if(t>.08)Phase("s-upper-walljump",now);}
+            else if(_phase=="s-upper-walljump")
+            {keys=t<.16?Keys(InputKey.A,InputKey.Space):Keys(InputKey.A);if(p.y>60&&t>.16&&flag.CanWave){_waveMark=flag.GeneratedCount;Phase("s-upper-wave",now);}else if(t>.85&&player.Context.ContactWall!=0)Phase("s-upper-release",now);}
+            else if(_phase=="s-upper-wave")
+            {keys=t<.06?Keys(InputKey.D):Keys(InputKey.D,InputKey.J,InputKey.Space);if(flag.GeneratedCount>_waveMark)Phase("s-upper-fly",now);}
+            else if(_phase=="s-upper-fly")
+            {keys=Aim(player,59.96f);if(ground&&p.y>61&&_upper)Phase("s-top-right",now);}
+            else if(_phase=="s-top-right")
+            {keys=Keys(InputKey.D);if(p.x>=64.5f&&ground)Phase("s-exit-jump",now);}
+            else if(_phase=="s-exit-jump")
+            {keys=t<.2?Keys(InputKey.D,InputKey.Space):Keys(InputKey.D);if(p.x>=70&&flag.CanWave){_waveMark=flag.GeneratedCount;Phase("s-exit-wave",now);}}
+            else if(_phase=="s-exit-wave")
+            {keys=t<.06?Keys(InputKey.A):Keys(InputKey.A,InputKey.J,InputKey.Space);if(flag.GeneratedCount>_waveMark)Phase("s-exit-fly",now);}
+            else if(_phase=="s-exit-fly")
+            {keys=p.x<88.5f?Keys(InputKey.D):Keys();if(p.x>87.5f&&ground)Phase(name=="S-MainAdjacent"?"s-to-bounce":"s-finish",now);}
+            else if(_phase=="s-to-bounce")
+            {keys=p.x<95.2f?Keys(InputKey.D):Keys();if(ground&&life.Recovery.Checkpoint?.CheckpointId=="forest/828152402/6271823670815076622/checkpoint-9025530827235013759")Phase("s-finish",now);}
+            else if(_phase=="s-finish")
+            {if(t>.7&&ground){var chapter=UnityEngine.Object.FindAnyObjectByType<WindwardRoomChapterParticipant>();bool adjacent=name=="S-MainAdjacent";Finish(name,_rode&&_upper&&Stepped.Any(x=>x.Contains("/1137387767/"))&&(!adjacent||chapter.Crossings>0&&chapter.UnloadCount>=2&&chapter.LoadedRoomIds.Length==2),null);return(keys,true);}}
+            else if(_phase=="o-left-approach")
+            {keys=Keys(InputKey.D);if(p.x>=99.6f&&ground)Phase("o-left-settle",now);}
+            else if(_phase=="o-left-settle"){if(t>.25)Phase("o-left-jump",now);}
+            else if(_phase=="o-left-jump")
+            {keys=t<.3?Keys(InputKey.Space):t<.5?Keys(InputKey.J,InputKey.Space):p.y>62.7f&&p.x>98.8f?Keys(InputKey.A):Keys();if(Has("334394813"))Phase("o-mid-flight",now);}
+            else if(_phase=="o-mid-flight")
+            {keys=Aim(player,113.05f);if(ground&&p.y>63&&p.x>112&&p.x<115.5f)Phase("o-mid-edge",now);}
+            else if(_phase=="o-mid-edge")
+            {keys=Keys(InputKey.D);if(p.x>=114.8f&&ground)Phase("o-gap-jump",now);}
+            else if(_phase=="o-gap-jump")
+            {keys=Keys(InputKey.D,InputKey.Space);if(t>.1){_waveMark=flag.GeneratedCount;Phase("o-gap-wave",now);}}
+            else if(_phase=="o-gap-wave")
+            {keys=Keys(InputKey.A,InputKey.J,InputKey.Space);if(flag.GeneratedCount>_waveMark)Phase("o-right-floor",now);}
+            else if(_phase=="o-right-floor")
+            {keys=Aim(player,123.9f);if(p.x>122.8f&&ground&&p.y>64)Phase("o-right-mushroom",now);}
+            else if(_phase=="o-right-mushroom")
+            {keys=t<.25?Keys(InputKey.D,InputKey.Space):Keys(InputKey.D);if(Has("449786399"))Phase("o-right-launched",now);}
+            else if(_phase=="o-right-launched")
+            {keys=t<.26?Keys(InputKey.D):Keys(InputKey.D,InputKey.J,InputKey.Space);if(t<.1)_waveMark=flag.GeneratedCount;if(flag.GeneratedCount>_waveMark)Phase("o-platform-land",now);}
+            else if(_phase=="o-platform-land")
+            {keys=p.x>116.5f?Keys(InputKey.A):p.x<114.8f?Keys(InputKey.D):Keys();if(ground&&p.y>69&&Stepped.Any(x=>x.Contains("/578296993/")))Phase("o-upper-jump",now);}
+            else if(_phase=="o-upper-jump")
+            {keys=t<.18?Keys(InputKey.A,InputKey.Space):Keys(InputKey.A);if(p.x<110.5f&&flag.CanWave){_waveMark=flag.GeneratedCount;Phase("o-upper-wave",now);}}
+            else if(_phase=="o-upper-wave")
+            {keys=t<.06?Keys(InputKey.D):Keys(InputKey.D,InputKey.J,InputKey.Space);if(flag.GeneratedCount>_waveMark)Phase("o-upper-fly",now);}
+            else if(_phase=="o-upper-fly")
+            {keys=Aim(player,100);if(ground&&p.y>69&&p.x<103.8f)Phase("o-finish",now);}
+            else if(_phase=="o-finish")
+            {if(t>.7&&ground){Finish(name,Has("334394813")&&Has("449786399")&&Stepped.Any(x=>x.Contains("/578296993/")),null);return(keys,true);}}
+            return(keys,false);
+        }
+    }
+}

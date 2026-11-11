@@ -20,7 +20,7 @@ namespace Game.WindwardPlayer.Editor
     if(!File.Exists(cfg))
     {
      if(!AssetDatabase.CopyAsset(CARRIER_FOLDER+"/WindwardCarrierRoomMantisConfig.asset",cfg))throw new IOException(cfg);
-     var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(cfg);
+     var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(cfg));
      using(var so=new SerializedObject(config)){so.FindProperty("_scene").stringValue="WindwardMantisRoomExit";so.ApplyModifiedPropertiesWithoutUndo();}
      AssetDatabase.SaveAssetIfDirty(config);
     }
@@ -28,7 +28,7 @@ namespace Game.WindwardPlayer.Editor
     if(!AssetDatabase.CopyAsset(CarrierRoomPath(WindwardCarrierKind.Mantis),MANTIS_EXIT_SCENE))throw new IOException(MANTIS_EXIT_SCENE);
     var scene=EditorSceneManager.OpenScene(MANTIS_EXIT_SCENE);
     var data=JsonUtility.FromJson<MantisExitData>(File.ReadAllText("Migration/Mountain/s3-mantis-room-exit-extension.json"));
-    var sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/GameResource/Player/Windward/S2/WindWhite.png");
+    var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/GameResource/Player/Windward/S2/WindWhite.png"));
     for(int i=0;i<data.boxes.Length;i++)
     {
      var b=data.boxes[i];var g=new GameObject("SourceMantisExitAdjacentGrid-"+i);g.layer=0;g.transform.position=new Vector3(b.x,b.y,0);

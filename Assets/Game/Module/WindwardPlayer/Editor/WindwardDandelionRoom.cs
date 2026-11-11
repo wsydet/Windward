@@ -22,6 +22,8 @@ namespace Game.WindwardPlayer.Editor
 
         public static string PrepareDandelionRoom(string inputPath = "Migration/Mountain/s3-dandelion-original-room.json", string scenePath = DANDELION_ROOM, string configPath = DANDELION_CONFIG)
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardDandelionRoom.PrepareDandelionRoom");
+
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)
                 throw new InvalidOperationException("Saved edit scene required");
             var gate = Ember.Core.Editor.EmberProjectSetup.GetTemplateSkillExecutionBlockReason("ember-platformer-tune-feel");
@@ -39,7 +41,7 @@ namespace Game.WindwardPlayer.Editor
                     // Old layer11 never collides with Player/ground/Machine. Keep both shapes
                     // triggers here: probe is detection geometry, never terrain or support.
                     var view = go.AddComponent<SpriteRenderer>();
-                    view.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/GameResource/Player/Windward/S2/WindWhite.png");
+                    view.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/GameResource/Player/Windward/S2/WindWhite.png"));
                     view.drawMode = SpriteDrawMode.Sliced; view.size = Vector2.one * 1.5f;
                     view.color = new Color(.9f,.75f,.3f,.5f);
                     PrefabUtility.SaveAsPrefabAsset(go,DANDELION_PREFAB);
@@ -56,7 +58,7 @@ namespace Game.WindwardPlayer.Editor
                     var surfaces = scene.GetRootGameObjects().Where(g=>g.name.StartsWith("WhiteboxSurface")).ToArray();
                     int layer = surfaces.First().layer;
                     foreach (var g in surfaces) UnityEngine.Object.DestroyImmediate(g);
-                    var white = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/GameResource/Player/Windward/S2/WindWhite.png");
+                    var white = AssetDatabase.LoadAssetAtPath<Sprite>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/GameResource/Player/Windward/S2/WindWhite.png"));
                     foreach (var b in input.boxes)
                     {
                         var g = new GameObject("SourceDandelionRoomGrid") { layer=layer };
@@ -65,7 +67,7 @@ namespace Game.WindwardPlayer.Editor
                         var v = g.AddComponent<SpriteRenderer>(); v.sprite=white; v.drawMode=SpriteDrawMode.Sliced;
                         v.size=new Vector2(b.w,b.h); v.color=new Color(.3f,.45f,.35f);
                     }
-                    var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(DANDELION_PREFAB);
+                    var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(DANDELION_PREFAB));
                     foreach(var f in input.flowers)
                     {
                         var g=(GameObject)PrefabUtility.InstantiatePrefab(prefab,scene);
@@ -80,8 +82,8 @@ namespace Game.WindwardPlayer.Editor
             if (!File.Exists(configPath))
             {
                 if(!AssetDatabase.CopyAsset(S3_PROBE_CONFIG,configPath)) throw new IOException("Config copy failed");
-                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(configPath);
-                PlayerSchemeConversion.SelectScheme(config,AssetDatabase.LoadAssetAtPath<PlayerScheme>(WAVE_TRAJECTORY_SCHEME),false);
+                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(configPath));
+                PlayerSchemeConversion.SelectScheme(config,AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME)),false);
                 config.Configure(config.Graph,input.spawn);
                 using var so=new SerializedObject(config); so.FindProperty("_scene").stringValue=Path.GetFileNameWithoutExtension(scenePath);
                 so.ApplyModifiedProperties(); AssetDatabase.SaveAssetIfDirty(config);

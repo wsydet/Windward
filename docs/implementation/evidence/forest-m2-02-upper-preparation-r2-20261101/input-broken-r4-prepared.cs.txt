@@ -1,0 +1,27 @@
+var p=Game.Player.PlayerModule.Instance.Controller;var chapter=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomChapterParticipant>();string output=Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Output;int stage=0,mark=0,fallbacks=0;float at=Time.time;string sent=null;double renew=0;
+Action<int,string> next=(s,label)=>{stage=s;at=Time.time;var v=p.Context.Motor.Position;System.IO.File.AppendAllText(output+"/broken-input.ndjson",Newtonsoft.Json.JsonConvert.SerializeObject(new{stage,label,time=Time.time,x=v.x,y=v.y,state=p.CurrentStateId})+"\n");};
+Action<string> send=keys=>{if(keys!=sent||EditorApplication.timeSinceStartup-renew>1){sent=keys;renew=EditorApplication.timeSinceStartup;Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Input(keys,2);}};
+Func<float,string> aim=target=>{float error=target-p.Context.Motor.Position.x,vx=p.Context.Motor.Velocity.x;float margin=Mathf.Abs(vx)*Mathf.Max(Time.deltaTime,.02f)*2+vx*vx/160f;return Mathf.Abs(error)<.14f&&Mathf.Abs(vx)<.4f||vx*error>0&&Mathf.Abs(error)<margin?"":error<0?"A":"D";};
+EditorApplication.CallbackFunction drive=null;drive=()=>{var status=Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Status;if(!EditorApplication.isPlaying||status=="idle"||status=="stopping"){EditorApplication.update-=drive;return;}try{var pos=p.Context.Motor.Position;bool ground=p.Context.JumpWindow.HasGroundSupport;var f=p.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session;float t=Time.time-at;
+if(stage>=8&&stage<=15&&ground&&pos.y<9&&pos.x>33.3f&&pos.x<43.4f){fallbacks++;send("");if(fallbacks>1){Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Stop("fallback budget reached; no waiting on counting platform");EditorApplication.update-=drive;return;}next(pos.x<37?90:91,"actual lower support fallback: release held Space");return;}
+if(stage==90&&ground&&t>.08f){send("D,Space");next(4,"fresh ground jump after lower-platform fallback");}
+else if(stage==91&&ground&&t>.08f){send("D");next(7,"re-aim after actual second-platform fallback");}
+else if(stage==0){send("D");if(pos.x>28.4f&&ground){send("D,Space");next(1,"ordinary jump from original edge; no flag recoil across narrow landing");}}
+else if(stage==1&&pos.x>33.7f){send("Space");next(2,"release horizontal over first original collapse");}
+else if(stage==2&&ground&&pos.x>33.3f&&pos.x<36.7f){send("D");next(3,"actual first collapse landing and jump release");}
+else if(stage==3&&ground&&t>.12f){send("D,Space");next(4,"fresh ordinary jump toward second collapse");}
+else if(stage==4&&pos.x>40.2f){send("Space");next(5,"brake over original second collapse");}
+else if(stage==5&&ground&&pos.x>39.6f&&pos.x<43.4f&&pos.y>5){send("");next(6,"actual second original collapse landing");}
+else if(stage==6&&ground&&t>.15f){send("D");next(7,"face right before vertical F ascent");}
+else if(stage==7&&ground&&p.Context.Facing.FacesRight&&p.Context.Input.Horizontal>.5f){send("Space");next(8,"fresh vertical jump from second collapse");}
+else if(stage==8&&!ground&&pos.y>8.9f&&f.CanWave){mark=f.GeneratedCount;send("J,Space");next(9,"real right-facing flag to original left high support");}
+else if(stage==9&&f.GeneratedCount>mark){send("A,Space");next(10,"leftward actual recoil; seek original high pillar landing");}
+else if(stage==10){string a=aim(35);send(a==""?"Space":a+",Space");if(ground&&pos.x>33.4f&&pos.x<35.6f&&Mathf.Abs(pos.y-11.64f)<.2f){send("");next(11,"actual high support landing");}}
+else if(stage==11&&ground&&t>.2f){send("A,Space");next(12,"fresh original leftward gap jump");}
+else if(stage==12&&pos.x<32.5f&&pos.y>12.3f&&f.CanWave){send("D,Space");next(13,"right aim for original upper-left ground");}
+else if(stage==13&&p.Context.Facing.FacesRight&&p.Context.Input.Horizontal>.5f){mark=f.GeneratedCount;send("D,J,Space");next(14,"actual F air flag toward upper-left ground");}
+else if(stage==14&&f.GeneratedCount>mark){send("A,Space");next(15,"leftward flight to original upper platform");}
+else if(stage==15){string a=aim(25.5f);send(a==""?"Space":a+",Space");if(ground&&pos.y>12&&pos.x<29){send("");next(16,"actual original upper-left landing; await portal ascent plan");EditorApplication.update-=drive;}}
+if(t>18){send("");next(99,"bounded stage not reached; release controller for diagnosis");EditorApplication.update-=drive;}
+}catch(Exception e){System.IO.File.WriteAllText(output+"/broken-controller-error.txt",e.ToString());Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Stop(e.ToString());EditorApplication.update-=drive;}};
+System.IO.File.Copy("docs/implementation/evidence/forest-m2-02-upper-preparation-r2-20261101/input-broken-r4-prepared.cs.txt",output+"/input-broken-r4-prepared.cs.txt");EditorApplication.update+=drive;return output;

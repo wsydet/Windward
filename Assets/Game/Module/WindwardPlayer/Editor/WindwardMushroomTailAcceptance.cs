@@ -19,6 +19,8 @@ namespace Game.WindwardPlayer.Editor
 
         public static string PrepareMushroomTailCandidate()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardMushroomTailAcceptance.PrepareMushroomTailCandidate");
+
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("Edit mode required.");
             var reason = Ember.Core.Editor.EmberProjectSetup.GetTemplateSkillExecutionBlockReason("ember-platformer-tune-feel");
@@ -34,7 +36,7 @@ namespace Game.WindwardPlayer.Editor
                 {
                     if (!AssetDatabase.CopyAsset("Assets/Game/Development/Windward/Mushrooms" + file, dest))
                         throw new InvalidOperationException("Candidate copy failed: " + dest);
-                    var go = PrefabUtility.LoadPrefabContents(dest);
+                    var go = PrefabUtility.LoadPrefabContents(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(dest));
                     try
                     {
                         go.GetComponent<WindwardMushroom>().ConfigureTail(MushroomLegacyTail);
@@ -42,7 +44,7 @@ namespace Game.WindwardPlayer.Editor
                     }
                     finally { PrefabUtility.UnloadPrefabContents(go); }
                 }
-                var request = AssetDatabase.LoadAssetAtPath<GameObject>(dest).GetComponent<WindwardMushroom>().PlayerRequest;
+                var request = AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(dest)).GetComponent<WindwardMushroom>().PlayerRequest;
                 if (!request.Tail.Enabled || request.Tail.RiseAcceleration != 120 ||
                     request.Tail.FallAcceleration != 120 || request.Tail.SlowAcceleration != 60 ||
                     request.Tail.SlowSpeed != 5 || request.Tail.FallLimit != 20 || !request.Tail.LatchSlowUntilDescending)

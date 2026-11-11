@@ -1,0 +1,36 @@
+{
+  "count": 6,
+  "passed": 4,
+  "rows": [
+    {
+      "case": "Carrier-W",
+      "passed": false,
+      "failure": "System.InvalidOperationException: Original hazard hit during continuous route.\r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.Tick () [0x004fa] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestWestAcceptance.cs:230 "
+    },
+    {
+      "case": "Death-WLeft",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "E-W",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "Mushroom-W",
+      "passed": false,
+      "failure": "System.InvalidOperationException: Original Crown carrier renewal not reached.\r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.CrownWindMain (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player) [0x00558] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCrownCases.cs:88 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.CrownRoute (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player) [0x00784] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCrownCases.cs:60 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.MainRoute (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player) [0x00014] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestWestCases.cs:92 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.Tick () [0x00497] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestWestAcceptance.cs:226 "
+    },
+    {
+      "case": "W-E",
+      "passed": true,
+      "failure": null
+    },
+    {
+      "case": "Wind-W",
+      "passed": true,
+      "failure": null
+    }
+  ]
+}

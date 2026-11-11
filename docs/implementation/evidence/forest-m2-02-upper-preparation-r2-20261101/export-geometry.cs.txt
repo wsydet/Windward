@@ -1,0 +1,13 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating) throw new InvalidOperationException("Need idle edit mode");
+string[] paths={"Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad_Content.unity","Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom_Content.unity"};
+var original=UnityEngine.SceneManagement.SceneManager.GetActiveScene();var opened=new List<UnityEngine.SceneManagement.Scene>();var data=new List<object>();
+try {
+foreach(string path in paths){var scene=UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);if(!scene.IsValid()||!scene.isLoaded){scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path,UnityEditor.SceneManagement.OpenSceneMode.Additive);opened.Add(scene);}bool before=scene.isDirty;Physics2D.SyncTransforms();
+var colliders=Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Components<Collider2D>(scene).ToArray();var shapes=new List<object>();
+foreach(var c in colliders){var composite=c as CompositeCollider2D;var polygons=new List<object>();if(composite!=null){for(int i=0;i<composite.pathCount;i++){var points=new Vector2[composite.GetPathPointCount(i)];composite.GetPath(i,points);polygons.Add(points.Select(v=>composite.transform.TransformPoint(v+composite.offset)).Select(v=>new{x=v.x,y=v.y}).ToArray());}}
+var b=c.bounds;var effector=c.GetComponentInParent<PlatformEffector2D>();shapes.Add(new{name=c.name,type=c.GetType().Name,enabled=c.enabled,active=c.gameObject.activeInHierarchy,trigger=c.isTrigger,layer=c.gameObject.layer,effector=c.usedByEffector,effectorEnabled=effector!=null&&effector.enabled,oneWay=effector!=null&&effector.useOneWay,minX=b.min.x,maxX=b.max.x,minY=b.min.y,maxY=b.max.y,polygons=polygons.ToArray()});}
+data.Add(new{path,dirtyBefore=before,dirtyAfter=scene.isDirty,dependency=AssetDatabase.GetAssetDependencyHash(path).ToString(),colliders=shapes.ToArray()});
+}
+}finally{foreach(var scene in opened)if(scene.IsValid()&&scene.isLoaded)UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);if(original.IsValid()&&original.isLoaded)UnityEngine.SceneManagement.SceneManager.SetActiveScene(original);}
+var result=new{utc=DateTime.UtcNow.ToString("O"),purpose="read-only source geometry; not runtime support proof",scenes=data.ToArray(),restored=UnityEngine.SceneManagement.SceneManager.GetActiveScene().path};
+System.IO.File.WriteAllText("docs/implementation/evidence/forest-m2-02-upper-preparation-r2-20261101/geometry.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return new{count=data.Count,restored=UnityEngine.SceneManagement.SceneManager.GetActiveScene().path};

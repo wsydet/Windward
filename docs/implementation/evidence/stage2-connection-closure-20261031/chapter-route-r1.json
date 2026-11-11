@@ -1,0 +1,48 @@
+{
+  "route": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Chapters/ThreeThemeRoute.asset",
+  "rows": [
+    {
+      "theme": "Prologue",
+      "room": "wwr-prologue-51717eda4b6b2efa",
+      "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Prologue/PrologueD_Content.unity",
+      "sourceLevel": "windward-closure-route-prologuechapter",
+      "localLevel": "windward-closure-route-prologueexitlocal",
+      "next": "windward-closure-route-forestchapter",
+      "originalExit": "original prologue host exit remains disabled; same geometry used in D content",
+      "position": [
+        142.007477,
+        21.68597
+      ],
+      "bounds": "Center: (142.007477, 21.68597, 0), Extents: (0.5, 7.75, 0)"
+    },
+    {
+      "theme": "Forest",
+      "room": "wwr-forest-fdaecf5e5fc11fc2",
+      "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/EndOfForest_Content.unity",
+      "sourceLevel": "windward-closure-route-forestchapter",
+      "localLevel": "windward-closure-route-forestexitlocal",
+      "next": "windward-closure-route-summitchapter",
+      "originalExit": "forest-exit",
+      "position": [
+        324.56,
+        190.14
+      ],
+      "bounds": "Center: (324.56, 190.14, 0), Extents: (0.5, 7.75, 0)"
+    },
+    {
+      "theme": "Summit",
+      "room": "wwr-summit-2b668dc9eac49684",
+      "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Summit/Top_Content.unity",
+      "sourceLevel": "windward-closure-route-summitchapter",
+      "localLevel": "windward-closure-route-summitexitlocal",
+      "next": "ending",
+      "originalExit": "summit-exit",
+      "position": [
+        368.145142,
+        91.3291245
+      ],
+      "bounds": "Center: (368.145142, 91.3291245, 0), Extents: (0.5, 7.75, 0)"
+    }
+  ],
+  "policy": "Explicit chapter transaction using existing TransferExitAsync/EnterAsync/ending. Same run/product progress; host/player session replaced by existing chapter lifecycle, never simultaneous duplicate owners. Ordinary room crossings remain in same player session. Trial Ready arrival states are explicit test fixtures, not formal ability unlock/persistence. No formal route adoption."
+}

@@ -1,0 +1,3414 @@
+[
+  {
+    "id": "C1",
+    "target": "Tools/__pycache__",
+    "classification": "可再生成缓存/候选删除",
+    "reason": "九份缓存均有当前对应源码，不执行脚本即可核对；没有Unity GUID或业务资产",
+    "rollback": "删除前复制到 .utmp/map-cleanup-approved/C1/ 并逐项核对SHA；需恢复时原路径回拷，或由Python对应版本重新生成；无对应源码则取消该项",
+    "files": [
+      {
+        "path": "Tools/__pycache__/Check-AllThemeProtection.cpython-314.pyc",
+        "bytes": 4562,
+        "sha256": "ebb94bb2fc27088f6860a8c85f2ec69b31314fccf922afb118360bc61c95d801",
+        "action": "candidate-delete-after-approval",
+        "source": "Tools/Check-AllThemeProtection.py",
+        "sourceExists": true,
+        "sourceSha256": "4ef57fb72a7882987fea41d6b094c9a72234361dff743387143e33ef8fb81e33"
+      },
+      {
+        "path": "Tools/__pycache__/Check-RoomRoutesProtection.cpython-314.pyc",
+        "bytes": 5048,
+        "sha256": "c142a9508e7b8ca650397f93028d5d6166251252244b4eb49f1301860acc0143",
+        "action": "candidate-delete-after-approval",
+        "source": "Tools/Check-RoomRoutesProtection.py",
+        "sourceExists": true,
+        "sourceSha256": "74e1e20041362e82b8e8e66f889db1fe8f46738e9c38d77c040aba940d52349f"
+      },
+      {
+        "path": "Tools/__pycache__/ForestWestRecipeTransform.cpython-314.pyc",
+        "bytes": 1892,
+        "sha256": "8d2df9d5cea7f4a2edd58d403a6cf76c3c81234bfb7c48a4742671bd544d2320",
+        "action": "candidate-delete-after-approval",
+        "source": "Tools/ForestWestRecipeTransform.py",
+        "sourceExists": true,
+        "sourceSha256": "ab192dc40e07155273ff753a2a3503ac6f191619dab6acb5bcefeb192f436477"
+      },
+      {
+        "path": "Tools/__pycache__/Import-AllThemeObservers.cpython-314.pyc",
+        "bytes": 4774,
+        "sha256": "7ddd01f2d8ed5f2636c39d2eca02a23cee98533c74a0b2652e0fdbe7346fafaf",
+        "action": "candidate-delete-after-approval",
+        "source": "Tools/Import-AllThemeObservers.py",
+        "sourceExists": true,
+        "sourceSha256": "e1cd3660d5c836e679be0b8564b6b6950876a175a08c0a0e3467643ca4244103"
+      },
+      {
+        "path": "Tools/__pycache__/Restore-AllThemeSideEffects.cpython-314.pyc",
+        "bytes": 4939,
+        "sha256": "c92a4738018bd20cb861031b28339b4787775cd6b5955bad16e5249531b4590e",
+        "action": "candidate-delete-after-approval",
+        "source": "Tools/Restore-AllThemeSideEffects.py",
+        "sourceExists": true,
+        "sourceSha256": "8ee6ece969d616fb968561c6f3295aa7f27c249d251fa65b1f279234e7364271"
+      },
+      {
+        "path": "Tools/__pycache__/Run-AllThemePlayer.cpython-314.pyc",
+        "bytes": 11831,
+        "sha256": "e855a1353148da83234de07eaf12ba3e893cb4bd0c8822c9a7a3d48cb3d958b6",
+        "action": "candidate-delete-after-approval",
+        "source": "Tools/Run-AllThemePlayer.py",
+        "sourceExists": true,
+        "sourceSha256": "8aba7748c7948d7825235020fd3f3b2b4bb2bdd438ee86c159c60ed0942de99b"
+      },
+      {
+        "path": "Tools/__pycache__/Run-ForestEntrancePlayer.cpython-314.pyc",
+        "bytes": 9460,
+        "sha256": "ea837e2da8e9e96688dd5dea7a5999049b0643f947bf5f5e32bde017605c31da",
+        "action": "candidate-delete-after-approval",
+        "source": "Tools/Run-ForestEntrancePlayer.py",
+        "sourceExists": true,
+        "sourceSha256": "f2b75aafcd0800a10968eba4b877009da7cbc42173be68a3c026bdad9752c368"
+      },
+      {
+        "path": "Tools/__pycache__/Stage-AllThemeObservers.cpython-314.pyc",
+        "bytes": 4091,
+        "sha256": "32cfa3a34c3236b355cfc8584db4c1cfc7827be0a3db9a6c7b6f87f2613a42e4",
+        "action": "candidate-delete-after-approval",
+        "source": "Tools/Stage-AllThemeObservers.py",
+        "sourceExists": true,
+        "sourceSha256": "276fbee9a1c54d88c411d0b442eaeb77541dd965a2c7c9ed14d7734953ecac63"
+      },
+      {
+        "path": "Tools/__pycache__/Update-AllThemeProgress.cpython-314.pyc",
+        "bytes": 7904,
+        "sha256": "c02b19aa8ba7aeb1f0a9d262a19e258992778e5646045243137eaac5f98d86eb",
+        "action": "candidate-delete-after-approval",
+        "source": "Tools/Update-AllThemeProgress.py",
+        "sourceExists": true,
+        "sourceSha256": "f12b406dbb8eb3c1c6ec7524cf201279ee1003b84ec0987b9518f9e3405cefd5"
+      }
+    ]
+  },
+  {
+    "id": "C2",
+    "target": "docs/Tools/RoomTerrainLabMiaoda/dist",
+    "classification": "可再生成前端构建输出/候选删除",
+    "reason": "package.json build:server/build:client指定的输出，含多个历次hash bundle；当前网页维护源在client/server，共289文件；未作生产服务占用检查，因此不执行",
+    "rollback": "先整包备份到 .utmp/map-cleanup-approved/C2/ 并校验SHA；不要改client/server/public原资源、package-lock、环境变量或浏览器草稿。恢复整个dist；重建需要正常依赖和环境，本轮不运行build。现有运行进程若依赖dist，必须先停止或取消删除",
+    "files": [
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/tsconfig.node.tsbuildinfo",
+        "bytes": 228165,
+        "sha256": "dc76a33c2b79ef378dcb331446fc4e7fe1c72df699f6543133e7f9540b083596",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/favicon.svg",
+        "bytes": 3810,
+        "sha256": "5a49035079b4619ece5d3d3fa7deaa67ea50065bbc64ce06b4c68dc14728092d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/index.html",
+        "bytes": 5544,
+        "sha256": "57aed0d1814baf5011889551ec0c3966562ae5c2bf27d4495a2ffc8395c939a1",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/routes.json",
+        "bytes": 47,
+        "sha256": "804644f98ff65ff834c32d732705529f2a993cdfc84993103a339694fdbf651a",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-106zX4gJ.js",
+        "bytes": 17811217,
+        "sha256": "3dce9cc39919a392c8c4c94875d004fa169a82188b4fa3687b95a921e1b9146d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-24skup9M.js",
+        "bytes": 18545962,
+        "sha256": "9549a8949be9e141159573451a5f8bbf9d698642876ce5470ebb83f2231677e5",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-2uE3Z-Po.js",
+        "bytes": 17295308,
+        "sha256": "fc22a430819d74383de43105d4c18e27ab6128642f94d7cc53b154171d709667",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-3yLmT-AH.js",
+        "bytes": 16485811,
+        "sha256": "4602a1823bcdfe53e1b7fe6d0b6e612f187f0c7c9ec749fd5778edc01bb44922",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-B2O2bBN9.js",
+        "bytes": 138103,
+        "sha256": "f91a88ee8a7d5da168584b1dd8252b0de8fddee6c6e8b41ba94e142b4582edd7",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-B5457tkA.js",
+        "bytes": 17135373,
+        "sha256": "e47b72b79d2395e97ef6ca9863f0c600dd4d4929db907e8e847db1767698017d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-B5yTV1t4.js",
+        "bytes": 17051477,
+        "sha256": "9ee3c148129d8f5c98a77139fa38382a538d13c151cd06e8a47d6dc283a17b7e",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-BcLryQdR.js",
+        "bytes": 16489847,
+        "sha256": "4c9387888c860333902a7cc5587379cf3e47e08a4b60b4c1e036916da259b3ef",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-BCm3PVa5.js",
+        "bytes": 17049542,
+        "sha256": "ecafcaccdb107232bd732965f98c91b07946b6fe391652e992d822685f73d6a1",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-BemlaWnU.js",
+        "bytes": 17256661,
+        "sha256": "12af8a6af03bbe8bcaa14e275b5a335aed6943ce28b6f0aab9bc2292004ac409",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-BjKh042_.js",
+        "bytes": 20323246,
+        "sha256": "56480cea2c23ba9ed1ca189ac4ea8bd9e83e25a2066b5a67341b89bd3fd9ece6",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-BLeybayv.js",
+        "bytes": 16485746,
+        "sha256": "297241f6b52d011eb4a5eaec852c52a2fd5d1aee00cfe2b561348685090aa2f1",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-BuYPoLP3.js",
+        "bytes": 18541514,
+        "sha256": "9b5be6649eba8f8163ec0aec725bbee2c0e5e6a9b1a17fb8a1911b6b4a7b721a",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-Bx6ZOGjx.js",
+        "bytes": 17194176,
+        "sha256": "d019ee47e1b9a7e71b7056707699904269f8b3b0999dadc42f9b1169d90b46b1",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-BY5Nis7V.js",
+        "bytes": 20285544,
+        "sha256": "6f2fc012258a655dc47fd831697892c778afef72831538974cc947a838e4c7a5",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-BZ3QIhvV.js",
+        "bytes": 17099022,
+        "sha256": "45c0a4a37e03af2ed9c9203a360a7800964d03184e14fd44d5e27300ba44e920",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-BZidXans.js",
+        "bytes": 18545999,
+        "sha256": "5e4312975d99c4b7d066deff1646168c798d3e8c4edd0cdef513e1a14c0c5071",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-BzmLNWJP.js",
+        "bytes": 17733825,
+        "sha256": "acd79a19bea9a855529d00a8f9be2223e49dbff17141b7ed8097c1026f032d57",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-C0Ty6e1h.js",
+        "bytes": 18541560,
+        "sha256": "095a1e9b97cb7ec911af0b9102e8c62a1e3b17d51f8751b756e36811e85c52a4",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-C6PZK1Xb.js",
+        "bytes": 17381404,
+        "sha256": "677a3f8985048b16fa966c5b6168aa40b0acc24e7c8e7ebc8ef1a930e2e40fa2",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-CeOz0kft.js",
+        "bytes": 143290,
+        "sha256": "e3d55e02c715eb6a7718cc4fab907ebf8dcea0658b62a8b810cecde948bc6e07",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-CFRDjK2C.js",
+        "bytes": 20992358,
+        "sha256": "c540d5b1f0049c9337ba4360c5685a95c28f1fd95af0c15810edcd4c495d2905",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-CGUF2Hwm.js",
+        "bytes": 17529792,
+        "sha256": "753b0e5f5b48e6f373ba453ae5f4a89db3988f817951badba5991c964b27edda",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-CJXvgsdv.js",
+        "bytes": 17419081,
+        "sha256": "ade0a86c90a74a889975f0ea1d959cdfd0fbab878c3400e49ca285b49fd894ee",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-CKn-aSon.js",
+        "bytes": 16485713,
+        "sha256": "a8cc2d9981036e5d75150dac0f043b30f007ab463929191e55e5bfe6bc93f363",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-CNaJWZm6.js",
+        "bytes": 16489843,
+        "sha256": "aadaae27916566c185ae6a926c6035d993126b38106caaa782248b3d6c7b40f7",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-CnPxwaxi.js",
+        "bytes": 20322157,
+        "sha256": "bb27e18669082ff493ca7b9d02c474ccc5ec9c7590a0ecb4a95333c0710b186a",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-CO4_Rfdg.js",
+        "bytes": 17099710,
+        "sha256": "c26b29508cd0e405f96af34ca3df303cae8c2aaa4bf23741005bda13b2858f90",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-CO_4X2pM.js",
+        "bytes": 142598,
+        "sha256": "52d1230c450b164efa7d2ee70a58d3ae8e8eaf33c191b59be0857bb92d7c2497",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-Cp1e9ku5.js",
+        "bytes": 17811508,
+        "sha256": "3a3099ae2910b413707876eeb6e2df3f1971c55a329cec88c52fe1be517890b2",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-CpudDV2N.js",
+        "bytes": 142598,
+        "sha256": "d4c1d3346c2cf618228b992b742a1196ae6abd8e1f1d73cc2b0fcb14327e9bd5",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-CqSh2VVz.js",
+        "bytes": 17374374,
+        "sha256": "95c6d2d453ee3515143c2ec82e1dde560a4c2a38f3e553e73cdf1937f03ed3f9",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-CRcHeAR4.js",
+        "bytes": 17818869,
+        "sha256": "cbfecce616668c833878d97a727c697881da09937ca04760147bd3472ae889d8",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-CSRdsEPR.js",
+        "bytes": 17529630,
+        "sha256": "c17f1cd475872a946c7583a6f4454c4e8ce600683b77ae73743bf1c9cf7212d1",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-CSUhpHRi.js",
+        "bytes": 138103,
+        "sha256": "35be6d0e022b516988b3396edf1be2d1885c1769f1992d8c6b11745e5d12e824",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-Czyz6nRA.js",
+        "bytes": 17070840,
+        "sha256": "7123f97541802b79ebaf5017a02ff15818164b5963d1f730eb27c6f7aca38434",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-D3UBGYTL.js",
+        "bytes": 17810748,
+        "sha256": "1cd47f26562105fb584d341c0a53b3c00abca9d6a0d0f0e24b2b0b6a4186754e",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-D4l81sG6.js",
+        "bytes": 17820616,
+        "sha256": "9dbe33a62292f8348a8eb14af5805dddcc4144663c8689c06b816c3880043ab9",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-D7pwS51_.js",
+        "bytes": 17419056,
+        "sha256": "48211714e95089e7acdfa39a527cc1ff110b22770f4165ec5416f4af67548ac3",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-D7tmL8fV.js",
+        "bytes": 17818758,
+        "sha256": "ab774b78a799b3433168b6a3f6ef16aefd09883728e92be35e1d40656f440c9b",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-D7xvfev3.js",
+        "bytes": 17070543,
+        "sha256": "edcfba71d95fe76f2b27254d23b00bd6744c5dfe5f4fe5eef8d1913d59f04b90",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-D9imIITT.js",
+        "bytes": 17374277,
+        "sha256": "a18a1de0f1c668a5b1b80309fb718e74aefe05254ba9069cde870b5cce3d43b2",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-DDnuO6t7.js",
+        "bytes": 16489847,
+        "sha256": "ac3936c36409b72b23a97537691c8bc036395838773206b036ce9489a867f85d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-DmFms336.js",
+        "bytes": 17153723,
+        "sha256": "71f23b89bcc7c70c83a707a13d3e40de8a3463119d933b7f1911495483069024",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-DoBguaNd.js",
+        "bytes": 18545958,
+        "sha256": "2dbb3e02cb1a270e54c60b5b2164dfd53c6fe2f1db3c20023852875a4d34f8e7",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-DR8qr9Os.js",
+        "bytes": 142421,
+        "sha256": "c37d0303432d75fcce42720175f19003ef150e2aeb5b87914cf104655d53986d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-DSyQ5peh.js",
+        "bytes": 16489195,
+        "sha256": "9c46ffee8fef9f9ae32b364a85dee42b6c922306968cc50e2b0393b237224b57",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-DUyG2HHW.js",
+        "bytes": 17040722,
+        "sha256": "ae545237bd9640d176e07351bf04504eaa8b6ce31d0e7604aca2ef44702df271",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-DVSLhcI_.js",
+        "bytes": 20322157,
+        "sha256": "be3990577ea93d86ce63830ad8879df7f1368f78ce83b0259ff96c3830063735",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-DXMmERpL.js",
+        "bytes": 20970178,
+        "sha256": "93fae18c449dd6c7c0f778cd9286e179b7a005f7376b076584236a74f0a4fe55",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-DXsFiuCd.js",
+        "bytes": 18541674,
+        "sha256": "2bb12ae8625bad507b002236200c3f1519623e3be997e43f3b1a42bb0dfb8615",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-DXZ_QE2P.js",
+        "bytes": 17099022,
+        "sha256": "3d4784b795d9d9a6d4d9e7a1a494795ed85dfee39cb1590ce8be75167cc035de",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-g6PK5xE7.js",
+        "bytes": 18541514,
+        "sha256": "5734874cedea4b8f24e1ec16ca34d27f899519124109eb3283da6cac3544c09d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-ijyh30m2.js",
+        "bytes": 142598,
+        "sha256": "fde8e271452fbd71dd5ba15b1266bf3b36f21be7ced7932eb458ddcdc5f70c5e",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-jqYCKDn2.js",
+        "bytes": 21520251,
+        "sha256": "123ac71e4f826abb4f12299b300f645a25d460e515d54efee828f0e71344fc52",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-UEFYeWtF.js",
+        "bytes": 18540449,
+        "sha256": "ecb9e424653147209a72cf59e9d3cc9304c2e0af244297af23d6c2ca1dfb8da8",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-VqPnS_Nv.js",
+        "bytes": 17071261,
+        "sha256": "48f7dd2d1f607607f642186f572d2a4722ded077a4fd826a605fe5964da27095",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-VueUMDzX.js",
+        "bytes": 17821656,
+        "sha256": "ad4efe1bbcd6595335b7ded6c9e456947fe19f17fdde7f939c48fdd7693036e5",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/app-xkcrVt6L.js",
+        "bytes": 16494539,
+        "sha256": "9a2e25d86974296760570a7a69dba62f373b0c2ad5fae2952af829837f8c4d75",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-a07QTT6M.js",
+        "bytes": 1143521,
+        "sha256": "164244a1f05177bd6cfa292f001b457b97d0890b94c082526b50c921446ef9b4",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-B-Ceao4E.js",
+        "bytes": 1143635,
+        "sha256": "ccb57fe7cb8889598af0a4f6bceb489c6e0db4b499d7689686458c28ec84bb66",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-BaoSsXpV.js",
+        "bytes": 1143635,
+        "sha256": "3ecb38bb2b7971f839e5ff02d91076207ed57451f2b53819c895721634c28e30",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-BFAf5_tH.js",
+        "bytes": 1143641,
+        "sha256": "00e67a900c76d815ab99b12c6c3c0c5d5d7e46577b8231a86ad5ee70d8cc3171",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-BfIh_TVG.js",
+        "bytes": 1143635,
+        "sha256": "a04fe05171c52f16c1e1533d3b91c6922b5a5be49eb7419ab011e64acee6b854",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-BhcEZxv9.js",
+        "bytes": 1143577,
+        "sha256": "6a536d96af130c802fef8372c6e07ec430aab8db7636f7fde0ee18d60421298a",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-BId2xiLb.js",
+        "bytes": 1143635,
+        "sha256": "93a2678bc29c77f68e5c6706c11bb7ca4650a2b70a345f9125a1ba43df949d4f",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-Bl6PuqGM.js",
+        "bytes": 1142697,
+        "sha256": "6878391153f57b55a228888acde582b422d7c9760289bc27c7855d19746e0080",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-BlAoKDU1.js",
+        "bytes": 1143635,
+        "sha256": "9f2c1fcde310b853cdfb23adf5ba752124e83dd92c0719f32a19415d62d80d0e",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-BnMWySiN.js",
+        "bytes": 1142842,
+        "sha256": "b4a3d57c7c9b72c2b9a78c9f29156a399a1ac9add4eb9eb3c9f79ed0136c5c1e",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-Bq_341t4.css",
+        "bytes": 224141,
+        "sha256": "7abece3d9e2a1351dcd7102ee4c5b9d87bb7955c314c3f7caab0000299d7e690",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-BSRCh174.js",
+        "bytes": 1143671,
+        "sha256": "8dff02b44bc6a89aa5b755a00fe55251732edd37180c73930156eddb93512be4",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-Bt3rbCRu.js",
+        "bytes": 1143635,
+        "sha256": "b45c5bf8352c35a78d3f207c26dcf0c0fe96cc59f60e95c6279a45af3b3f9acc",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-Bvx6ymM0.js",
+        "bytes": 1143635,
+        "sha256": "6e9a842fa8bbd28d71857516a2a36e49642a82ad226b9be0f47e38fcef00e68d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-B_54o3f5.js",
+        "bytes": 1143635,
+        "sha256": "34c5b859e33c2aabec8eae0119ee0614eef725d50199f007ca85e7ea3cbb2fab",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-C7GoqakH.js",
+        "bytes": 1142574,
+        "sha256": "c28a2e35b8516b349f7d54dd62d0bae7073eb82d1c04711add75373718a211c7",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-C9CaDDck.css",
+        "bytes": 215618,
+        "sha256": "2dd883e529c03d5032ffe7ba9071de80dc861df032609dee51373a4e0033f103",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-CezmQSwt.js",
+        "bytes": 1141973,
+        "sha256": "54fad1e86680a8076fe6cea4f547f83ef4cbfe2f4e3374f36bbae5e225a9598c",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-CFsduHSI.js",
+        "bytes": 1143635,
+        "sha256": "20035fd131c3f6164dcb29947d20b8552bf88947c0c87f8e06e49e6ac95d9654",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-CGSH7rvq.js",
+        "bytes": 1143577,
+        "sha256": "83404bdb9b66cb40a1f5a6b1505b097b6070f3bf6b0ae42c979f036273d2ef39",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-CI16Nj2U.js",
+        "bytes": 1143641,
+        "sha256": "5b0041942b47f850fd5469846f63157655db79271ac5dd1a620f5d473ad38179",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-CikTDChP.js",
+        "bytes": 1143641,
+        "sha256": "4f49454b44d458142a5f9dcabdb3d12716af2e48113e9441359c822f3058495e",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-Cm-VXNK5.js",
+        "bytes": 1143635,
+        "sha256": "c441f7ec8308361ed3c32ffff231c6004446e483f032a22dd8f043565ba3c258",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-CmRxz7i8.css",
+        "bytes": 216528,
+        "sha256": "d0c807ba7f15abdbce09106b765219b7aa13aea269429a4da30dc6d9c2d71ceb",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-CnWh3A2a.css",
+        "bytes": 222813,
+        "sha256": "2ba765fa7a511cec63c373eaf72c7506563742846bc3ccec14d3f451c4756d5b",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-cqFveGSC.js",
+        "bytes": 1143641,
+        "sha256": "351483f9965f9af9050c15fa2708c359d0710b7d2f6808c45808a89d0f1be142",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-CQVZNh29.js",
+        "bytes": 1141923,
+        "sha256": "e9a5114c61e5a6183312735bb0d7ba46720f9fdd49ac6d8140bb7884a149f400",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-Creqy4s5.js",
+        "bytes": 1143635,
+        "sha256": "30923d99cd95cdd533bc7e2f179b009aef1c5a0a2fade92cf6a39527b5170949",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-CsTHSIm2.js",
+        "bytes": 1142987,
+        "sha256": "2995e26e5fb9eac6f0c6d99b96dce1933713bab0bad54ec1da18fe08643de9f5",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-Cs_0NEL7.js",
+        "bytes": 1143641,
+        "sha256": "e751815529b982277c7b296434115c96efb849afdcb00f8c6dc2512c21cab565",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-CWsokqt7.js",
+        "bytes": 1143635,
+        "sha256": "7117e8a3b517abc86efd016f9b6650b3f6da5fa43b871527253c632595099f39",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-CXLjnQa4.css",
+        "bytes": 213462,
+        "sha256": "4e8c70c7fb8603d6211a7f108ea5b68063d95c68a28df2134dfa4f619f03dd46",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-CZ7Shj9H.js",
+        "bytes": 1143641,
+        "sha256": "11fa38e3695cdcf21be303434e5bc2df444308d32bcea605e0952ad8a6d932d7",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-C_Zp70Yf.js",
+        "bytes": 1142842,
+        "sha256": "f244bbf8f2b24a9696cf6618871028a0d9127f89c6daec5dbfc58d418799e2d9",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-D0ibxG0S.js",
+        "bytes": 1142842,
+        "sha256": "b45f683557b46b5bf853630608e3b0b7f29c0bbe3b8070ff7db52cdb51680ab2",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-D6aNXvgh.js",
+        "bytes": 1143635,
+        "sha256": "75401844733fdc7ff4c78be0cfe8e1bb177d9ce3844f493a323f9c8f5335f7a4",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-D6Of4I7O.js",
+        "bytes": 1143635,
+        "sha256": "4bd5b4e44821334f2380d7ba36c0e61c498ce985ab912f294e16bbc109359c3f",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-D8J-AOhJ.js",
+        "bytes": 1143641,
+        "sha256": "9210120342323e1d82409509600a63c16bab0c513f709bc8c92aa8a53f0ef941",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DAoRHAiH.css",
+        "bytes": 217603,
+        "sha256": "62e43bfc857ac85af1cfe7087dedb364a39bdde677a42e8d5cc4046ba0523a85",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DaQStbjJ.js",
+        "bytes": 1142842,
+        "sha256": "69916710172120f43241cdbd2207d8192fb9bbd3ef6a5e4b36986b4aaa9d2c7a",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DAvhW9ba.js",
+        "bytes": 1143635,
+        "sha256": "47964ff1032db23a4740df83f0e9fc8f4b8da6190eb75d652170b572216a3cc6",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DBIQT47b.js",
+        "bytes": 1143635,
+        "sha256": "5f80426f678606d97316a6142dc3178218fa97f0ce56ddadaf8ede05364e9414",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DE5OAJuS.js",
+        "bytes": 1143635,
+        "sha256": "e48f92dd797b17d31d583f775ada35c68c9268404c6e4fff62c79cc464451b2e",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DGwshs_-.js",
+        "bytes": 1143635,
+        "sha256": "01865f242acaf9e1d67408aba75f33d7140e1e4b3068ec916dfd10754320b143",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DIeoBMWz.css",
+        "bytes": 215927,
+        "sha256": "686f34421450ed6a9158e1ba13cdf8dc19d38fe4415c690c0de75bbbcbf7a1c9",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-Dj5qEL1w.js",
+        "bytes": 1143635,
+        "sha256": "8fd2acef350d6aff0c77f244785bd21a18065366c006ca9a2725310693761a32",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DjYTbWcB.js",
+        "bytes": 1143577,
+        "sha256": "91450a1b76d3038931416cca5ba9ec5c19c11a9372227489bd08f7f45eb494bb",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DMgFwHIv.js",
+        "bytes": 1143641,
+        "sha256": "bae9cfebd0fc6d8d93749b7dc760c071ef2b11f7518a9df47b42e66ce3d6b514",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DMHKnDWG.js",
+        "bytes": 1143635,
+        "sha256": "35807b18a5b976b4df22032b2b581a161f1d04145d1e92ee6bf849ee77355a1d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DMseVXvN.css",
+        "bytes": 217073,
+        "sha256": "0039280ea9bd4ee0cc607c2dab2377caf05e2445f6cbbbdce158bd331a31080d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DNhO3T2U.js",
+        "bytes": 1142842,
+        "sha256": "b0cad72bc71f1449a8c17116956ffb0b3ef2fb30bb785e097abbec437da5a98d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DpH0p0NJ.js",
+        "bytes": 1143260,
+        "sha256": "cdf5a26807fb207c0057b4b94a2d0e8a3e91c32a5b4b83101ed0d9081b28d70d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DQ3LXinw.js",
+        "bytes": 1142987,
+        "sha256": "9fd15c81ce0921a2a63cd03774714fccd153df08abcca4c63b8085bf489406f5",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DqvDTouf.js",
+        "bytes": 1143635,
+        "sha256": "9bbe29128dc0a78fcdca0e6c7c41505e67f27b3045bb8a21d66e029acf693726",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-Dv0UNheV.js",
+        "bytes": 1142800,
+        "sha256": "28c2fdb5976ef2b7b3e1cc3e4fb221d13eb61d6134cfb707334fa0388ba0eb07",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DvnAawqh.js",
+        "bytes": 1143635,
+        "sha256": "b9518f59f709c7a19e90a6256d488dae4abcb032b7fe2c4edb73076790079252",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DX7wBEQK.js",
+        "bytes": 1143641,
+        "sha256": "ab4fa2435a55a83a5f9c357c372b7f5305b690f95a5ff9bb882e299d7b716592",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DyuuHpR_.js",
+        "bytes": 1142987,
+        "sha256": "1c8b6429ff7a29e4199861aa22d8113ff4fc83d6c81217551723fd1a5b5399e4",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-DzmORo0J.js",
+        "bytes": 1143577,
+        "sha256": "2ad796e855576f55aaec37081cd84aa4303763676c39e819b928497a2f79ff97",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-FCeREt4j.js",
+        "bytes": 1143641,
+        "sha256": "2a66cc44a10ec1bd69ec995c88af4e52b2596d22607022c47d4cae2fca158792",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-GQ2yu9TU.css",
+        "bytes": 224669,
+        "sha256": "77301a38d768df0b8f746e848ede94680cba0ad25d1e99cdfa910514822aa295",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-HXOEM_re.js",
+        "bytes": 1143641,
+        "sha256": "800cb0bc1f81cdb378d4802b636654bdf780826fa717bb75efc0c47915fc4d49",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-hzxlrfvo.css",
+        "bytes": 222451,
+        "sha256": "fb34384d06abd1608edef048ffc38ce3b705851cd52f77b0be4e41d7811e2511",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-jVT5_wle.css",
+        "bytes": 213014,
+        "sha256": "6dbeb7d4f0eefe74adf70eee4ff3991ea386b4c3dddcfd99ff6430cec3660ed1",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-mnDD1iOO.js",
+        "bytes": 1142987,
+        "sha256": "59cda2805eadd4f3a6c3cd4476ac6dcb3d223041bac41a6e7d177fcb1a251ec8",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-N2MuaN9N.js",
+        "bytes": 1143635,
+        "sha256": "fb01e1d6fd4d573c50796d2bbc05dbc7647119278fa8e9daaf021fa8d75b07a6",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-R1urOKIk.js",
+        "bytes": 1143635,
+        "sha256": "5525c747d4b70a849c111ba66a97378ed0ab0d1d04e0d10f88668c8213588aa4",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-udcbUkpb.js",
+        "bytes": 1143641,
+        "sha256": "8dd289e881564a4f772308c8a3f34b5ffc0846d3e29b5808e760a953c4eb8597",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-X88wKJtI.js",
+        "bytes": 1143641,
+        "sha256": "1ef5012a7e9a024d5f38052e590fbcc2f29dc5e196eb3e8442f833540bcff3dd",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/index-XsYHOrec.js",
+        "bytes": 1143635,
+        "sha256": "3b3e7d1003d308aef58cff962283c05395f8a7f703201c118e35bd14819687ac",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/polyfills.js",
+        "bytes": 54501,
+        "sha256": "39a241924e597613e644f240ce3e95b09c5020d669382f3278bd722ce4134b9f",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/radix-Cv86-gy3.js",
+        "bytes": 74524,
+        "sha256": "b0e5e3675fa4a3fd5290f672dc77964e3288193ab9d43aff060a3d6ff1db8b51",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/rolldown-runtime-hePW80VL.js",
+        "bytes": 716,
+        "sha256": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/terrain-data-B-ycBkOS.bin",
+        "bytes": 2011821,
+        "sha256": "51867caddca81ce1abfb7aa9c5285712bcb6774f8ec2d56a1e32d56412401b8b",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/terrain-data-BAnqvBvl.bin",
+        "bytes": 3917635,
+        "sha256": "b851d1a0c643f73fa5c9576e1768c009fd786dbc0270a53b7b24e9d461537eb4",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/terrain-data-BdtbE6xn.bin",
+        "bytes": 2063974,
+        "sha256": "453c7bca5b5f4cfc00e16b99fb94243be58360dce4124d3e59e4c4f1baaf56d5",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/terrain-data-BzjrpxJl.bin",
+        "bytes": 3608333,
+        "sha256": "a5a8fddd5560a4877056fc7073055d5bba2142fb7cfffb92064f6f1dc2f8f935",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/terrain-data-DAE7TPaN.bin",
+        "bytes": 3521034,
+        "sha256": "66992af25a0536508d6af6f66b62bdf0729a3b2b07d241d7383c54bb28854689",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/terrain-data-DnBK0_JP.bin",
+        "bytes": 3562852,
+        "sha256": "828ef6ae343d6f5a4f0f908a50adb459e67ddfb018b7c77b122c425e31e564f3",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/unity-baseline-Ajup6Rjz.json",
+        "bytes": 11289945,
+        "sha256": "00169ab34bfb319e70e1fec63a08a1d70620b69d249b50814af2f1b6b71424d5",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/unity-baseline-Bcsk-MaU.json",
+        "bytes": 5133134,
+        "sha256": "fd27aab043f3b945b2403f6f1cdbc8eb96e92e51770d754e2342ed0649662d0f",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/unity-baseline-BXt2qumJ.json",
+        "bytes": 12304300,
+        "sha256": "5432742a2da0a88fb94ba2eb94d75a014e63d25072faeb4d2bac174dceac0904",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/unity-baseline-Ceqtef0W.json",
+        "bytes": 12322158,
+        "sha256": "1e30993586461b6c23b277738ef2fa90ee4b748bf5794bac1796aebf8bb4771c",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/unity-baseline-CiFHhzzK.json",
+        "bytes": 4995239,
+        "sha256": "c0e131e9ccaee297fc3689a8cde1153d0b9b2dfa0d6ec20fdbc1e93c0500c453",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/unity-baseline-Cug0WMN0.json",
+        "bytes": 7910627,
+        "sha256": "b886a6954c88c07c9559ba9fb10b6d45e3058dbc9b11d2fb5bf09045b9738cec",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/unity-baseline-DEQ557X3.json",
+        "bytes": 9032181,
+        "sha256": "e5468ce818aff7024c66b94ba6253ef3524f88295f1dfe3b08d1c2f95b7ec3d8",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/unity-baseline-eVxGtdUw.json",
+        "bytes": 10189975,
+        "sha256": "b1e5b560820d61a869054053c448891ff83b05325492562875106d3ad2aff728",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/unity-baseline-KLR3KUv1.json",
+        "bytes": 5034699,
+        "sha256": "7b624c974f53e7a693c1829b5294eeee169e24de3af0b20ee952aebaeca42d5f",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets/unity-baseline-vA-_eKho.json",
+        "bytes": 5133156,
+        "sha256": "ce524b55552b520d4fb6a9fbbad2179b3f68071a1dbce119c2488bed8ad523d2",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/app.module.js",
+        "bytes": 2045,
+        "sha256": "7ce8960a5db91ffe61e43f7990d33cb9157c774269ab554d5f23535b58ce8e4b",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/main.js",
+        "bytes": 1153,
+        "sha256": "ad79c4b715ba6c92e7e60f572c1b2502e6400c3b6c66f2d61170332c64c0bcaf",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/common/constants/api_response_code.js",
+        "bytes": 2564,
+        "sha256": "21105c4373f0d2532a9d917914f264dfe9dca5df4e0a08e3f5b342a8016a5ff0",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/common/filters/exception.filter.js",
+        "bytes": 3756,
+        "sha256": "c387bca188030464b5f8eaa217f61e28a8a74b9262f88daea2710cdcfbc9b33a",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/common/interfaces/api_response.interface.js",
+        "bytes": 103,
+        "sha256": "69934ddec86111e7b5e52e795c56861824c843ff81ba703739eb39ceb85ac861",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/common/interfaces/exception.interface.js",
+        "bytes": 827,
+        "sha256": "6eea66be5384a2039284676c009904077ead7c8f718595a2547255630d62594b",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/database/schema.js",
+        "bytes": 5236,
+        "sha256": "1a7a520cee521c9ea10fab24df01c5b73b6ded3ebd2faa643de3c347f73aa117",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/modules/hello/hello.controller.js",
+        "bytes": 859,
+        "sha256": "296095c4cc75d29d8cc7590ffeb8081f8b83050f4e7c0a86c8fcd54eb121306b",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/modules/hello/hello.dto.js",
+        "bytes": 752,
+        "sha256": "cf470f256c7d727e924ea971e192f757922a5fd02db9a56b8266956c318130f0",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/modules/hello/hello.module.js",
+        "bytes": 316,
+        "sha256": "9fce4982d6996e547b900817fefe7fb0003d9d79c33004b242671f88bb41ef7a",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/modules/hello/hello.service.js",
+        "bytes": 1060,
+        "sha256": "062f55a4e78e30af9fc1543fb8bd4e74ce85f16a49ec7dcc35b331b0b1ac1f57",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/modules/terrain-drafts/forest29-assets.js",
+        "bytes": 2839,
+        "sha256": "44b1a5408785dd787bc1af44fe9eee809599da39283a02c85aa18fb0f5020a9f",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/modules/terrain-drafts/terrain-drafts.controller.js",
+        "bytes": 4525,
+        "sha256": "15ad17f2e788ebb96cd5ac6e57b9067c35809f615bd317cb357dd81f4bffbc76",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/modules/terrain-drafts/terrain-drafts.module.js",
+        "bytes": 1362,
+        "sha256": "5bc0160b83b96db55cc74df96137de9de5078fcb3b4c24f23e911c3985a835f9",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/modules/terrain-drafts/terrain-drafts.service.js",
+        "bytes": 10311,
+        "sha256": "a740d991522366abd7a6d9570c2569a43a48f8f5380b8e29e9ffa84e95d23ded",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/modules/view/view.controller.js",
+        "bytes": 2027,
+        "sha256": "9ec1da24a2fb3ceb47123d4f183f56f691ad5b0b9507a754c0f81240f1ac46ca",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/modules/view/view.module.js",
+        "bytes": 1140,
+        "sha256": "9f7dae5336c08fccc3d825d1958d37f208c7eb81852bfe4d083851a474f7ad40",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/shared/api.interface.js",
+        "bytes": 598,
+        "sha256": "c030370767f8c66306fcb72474a774e5520a777c9a0829054cddd5406c517fe5",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-106zX4gJ.js.map",
+        "bytes": 364171,
+        "sha256": "4c83418efce6e0861e394eca6c32af2e6c7181edb964aa2e7120b0114182621a",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-24skup9M.js.map",
+        "bytes": 288407,
+        "sha256": "2acb47eef1f4473d6c10ef65575838e2711be13ab597033eb9ea4728c6e36056",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-2uE3Z-Po.js.map",
+        "bytes": 262152,
+        "sha256": "5d3ac1f458c1e3b8e45045d4e4dfb33f810dc68a228a809030616f1cfebbd750",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-3yLmT-AH.js.map",
+        "bytes": 294110,
+        "sha256": "e784428567a55188f01022047ae49b9b8714de07314ac801fd7d6c238123a2ff",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-B2O2bBN9.js.map",
+        "bytes": 352242,
+        "sha256": "52b114ac6002ed255c4b024c890ed5668195299a336c6ca4346fc3157365aabe",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-B5457tkA.js.map",
+        "bytes": 243636,
+        "sha256": "8b687b7354970521e12cdc7904083acf57abc651f87686b9f0ace9f86b1f2202",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-B5yTV1t4.js.map",
+        "bytes": 206068,
+        "sha256": "e3433c81ff0dc142de208e5b00cc67e3911b9661cb9c64a83d66aaa7d0aaff34",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-BcLryQdR.js.map",
+        "bytes": 297780,
+        "sha256": "a345c91d839e3f254a6e15cf345ab2dabc215ad9b049b7dd99f453e0cf3405a4",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-BCm3PVa5.js.map",
+        "bytes": 201125,
+        "sha256": "93bc4217cfbfa018440a46b0e70ce809d63d8260da98fa06c4ba257217cbb04b",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-BemlaWnU.js.map",
+        "bytes": 245613,
+        "sha256": "ebde47620c68b92bb7f4f175f70db2d0365c54ff57bdd449c9e03affe3a8e364",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-BjKh042_.js.map",
+        "bytes": 292963,
+        "sha256": "bf506e23343e8e60dcc7be90b67a35ec551aaf0bb51d32b567d29d26fb682a42",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-BLeybayv.js.map",
+        "bytes": 293743,
+        "sha256": "7664d1167c6fa456cfe15bdbe118a27b97a408ed1db0a82aa63c0943deeab62e",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-BuYPoLP3.js.map",
+        "bytes": 277786,
+        "sha256": "d1e693c9c310da1d3dba9bf11a1d0557ba936a97f8ea89306d9862e104df846d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-Bx6ZOGjx.js.map",
+        "bytes": 245268,
+        "sha256": "59982e595912c3c4f8934146db8b1812da653894c3d88508716032c9500dfe21",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-BY5Nis7V.js.map",
+        "bytes": 360296,
+        "sha256": "01eb363015548ec64bf84b793e93a75b6902e00b15eef9c91d8d864ef79af487",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-BZ3QIhvV.js.map",
+        "bytes": 237435,
+        "sha256": "bbf92ff5fc66fb29816c214048272be28938b64cf2366fcd9d74541e4adb2d59",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-BZidXans.js.map",
+        "bytes": 288537,
+        "sha256": "eb082e1c2d98330e77288d4d19504890b71c75cbc9bb4d5b341456f935fd8005",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-BzmLNWJP.js.map",
+        "bytes": 360165,
+        "sha256": "e8b4b497fd6bea75ad88eadae9f32548cfff9e883cb909fa5b8466382bce3e5b",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-C0Ty6e1h.js.map",
+        "bytes": 277912,
+        "sha256": "0e30e024c710fa19b69b2f2a2001a6b47bf098639f183d8cfd8d2a878a4efe6f",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-C6PZK1Xb.js.map",
+        "bytes": 341547,
+        "sha256": "7b42cd4cde200875bb509e82c0720ea074611738b83879efd8ab45a4a03a418c",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-CeOz0kft.js.map",
+        "bytes": 367219,
+        "sha256": "8a0e9a1ade0187a84da38401616f049a748df2748dd71d3f96871931e1860386",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-CFRDjK2C.js.map",
+        "bytes": 292976,
+        "sha256": "8a45ebc360b92cda204f5f6cf023ce4813f1acbdc8662859088f6191d036b89e",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-CGUF2Hwm.js.map",
+        "bytes": 352212,
+        "sha256": "6b397d6a961da1f5ddc47c4cb725b7d8efe7946c1fbd3162d8e24014c963e704",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-CJXvgsdv.js.map",
+        "bytes": 348678,
+        "sha256": "666b1497f7027830a2abf7a9d4e0cb932488cdcac1664f8ede215603d81c3cae",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-CKn-aSon.js.map",
+        "bytes": 293802,
+        "sha256": "ea8baf5486ab9a0325ed321adbdfe60cb62684003f545b9ee52a051a82832643",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-CNaJWZm6.js.map",
+        "bytes": 297780,
+        "sha256": "ccf85a02a862642f91a7b5c3f6a515616a478574a706bb1c15ef425a5108c131",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-CnPxwaxi.js.map",
+        "bytes": 289758,
+        "sha256": "1497303dc203fe16f02788b9682f7e637d37c56ebe7ef2b9beff5c6d24ecd478",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-CO4_Rfdg.js.map",
+        "bytes": 237009,
+        "sha256": "6c579b29ebc2121f757ec1c55463302fa13276f72093cd14add1b4d0cee38848",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-CO_4X2pM.js.map",
+        "bytes": 365275,
+        "sha256": "80131b1c3d81ab761e767dc5b3403b8847532370d4877451e0af7f38f5dbdfec",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-Cp1e9ku5.js.map",
+        "bytes": 364174,
+        "sha256": "d4ea6f101b98b8104cdbc660f0a3f19dd5ded06ac8ec55d26f7a26799dc7d7a4",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-CpudDV2N.js.map",
+        "bytes": 365275,
+        "sha256": "5551544c1d18defbceab663af33c893f594103731fc599046defca7ab382d0d7",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-CqSh2VVz.js.map",
+        "bytes": 323680,
+        "sha256": "95a6495b24e1a11d03855e8d4bd76b06fbc445d8168083d38e515ffdc89b0a13",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-CRcHeAR4.js.map",
+        "bytes": 381978,
+        "sha256": "14b5570598162eeae6497d3559374f616bc2c1a8384a8b4824d2f4223732b8d8",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-CSRdsEPR.js.map",
+        "bytes": 352223,
+        "sha256": "167de532c5aa4e8b8d58b5cf1e5d452f02b8317996655248b1f7bedbf43130b5",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-CSUhpHRi.js.map",
+        "bytes": 352242,
+        "sha256": "8973d7f6578d078802133b28588b6aa85a691c832cede052172561fba4302122",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-Czyz6nRA.js.map",
+        "bytes": 225009,
+        "sha256": "1d53386186c0cbfd53f0461fd0f538b75f6ac7230ca3160405619b2994452344",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-D3UBGYTL.js.map",
+        "bytes": 364162,
+        "sha256": "be33859d3ab494f1ddf1699f7079030dc56e8e0487e0a6cb2831a12cece70585",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-D4l81sG6.js.map",
+        "bytes": 387053,
+        "sha256": "6edfbaa10be6c2de98ef412e27ce7a4e445896121dc31cea79f1167f5b918a6a",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-D7pwS51_.js.map",
+        "bytes": 348585,
+        "sha256": "dd843a3c08730dd7e7d44fa8e1597beed53d4200bd189b8eece55df69dc1812a",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-D7tmL8fV.js.map",
+        "bytes": 381459,
+        "sha256": "9827be3dee9bc80c258370c96d4877746dbc8585b6582f4d8a14fecf391bc5a6",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-D7xvfev3.js.map",
+        "bytes": 224547,
+        "sha256": "b53a7db9dabf88dcc48c6cd532b03f7fad5d1b206741e524d535f0f5e08f267a",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-D9imIITT.js.map",
+        "bytes": 323429,
+        "sha256": "6fdc5d15600332a577286c9cd44dcf89b066dcf8f58243ce5df95c715b48bd33",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-DDnuO6t7.js.map",
+        "bytes": 297780,
+        "sha256": "a721f92aec4e8fc214a116936da71eb63f96126b633f0618a48982ce59206949",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-DmFms336.js.map",
+        "bytes": 245043,
+        "sha256": "b9a6d457ea1dcaeca4580549b639fc3c06d57de17d184d9c1dab2936b59d73e8",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-DoBguaNd.js.map",
+        "bytes": 288380,
+        "sha256": "ecc46ee13e6ae284ca3a63e4e0be516ab000d9e9e71b03a8ebac0d7c5c265f44",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-DR8qr9Os.js.map",
+        "bytes": 364347,
+        "sha256": "4294bfbaddabb0d91a54489ae4f55a566deabde210c438cbef5f491d5c3f0f80",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-DSyQ5peh.js.map",
+        "bytes": 297208,
+        "sha256": "6cabbc23e7aacfe30ddb18a8238e02062e04aca025ad62575cb523a4bc08ca88",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-DUyG2HHW.js.map",
+        "bytes": 196996,
+        "sha256": "f79121f7fc05f82e03b7ad59b7d9f5c1db6d9667b6dab9d525d47977fbbacf1a",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-DVSLhcI_.js.map",
+        "bytes": 289758,
+        "sha256": "d73915188bfde247f4f938bd2e4fffcfc43dd500b4f8d19b3e1a2473577617af",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-DXMmERpL.js.map",
+        "bytes": 292976,
+        "sha256": "09f471a4d820422a39a1f394976a9effb5279ea8f0757fe6bba594cf6a3de418",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-DXsFiuCd.js.map",
+        "bytes": 278448,
+        "sha256": "7e42d33815255629496d7fbe40557bd2cffad9d144d5c73cb8a9f90990f807fe",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-DXZ_QE2P.js.map",
+        "bytes": 237435,
+        "sha256": "e52ef42cb989e8059af777a145e176cc4a5df68893391894bc5ae6e5d667f1c5",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-g6PK5xE7.js.map",
+        "bytes": 277786,
+        "sha256": "480837898c2b1661cce3b5bc21da72c6055fe9f33907403cea2378f64ee41657",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-ijyh30m2.js.map",
+        "bytes": 365275,
+        "sha256": "3be90a27a392ca8db059e7685e0908890c69795ad6fa16103fee33799fc9c26d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-jqYCKDn2.js.map",
+        "bytes": 292976,
+        "sha256": "1797ae3cedd730b99861e4b03078d942eb6cf6af016bc2a5a0e9783105c08002",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-UEFYeWtF.js.map",
+        "bytes": 275758,
+        "sha256": "ad4a6b3234a4b628bd288a50028bc5a89a759e2a928f3c78ca19be5d53d18dc1",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-VqPnS_Nv.js.map",
+        "bytes": 225739,
+        "sha256": "ec65e7aea2a247d6d863c11f1d519a9cf63a005be5a4b6fc289b264bc92569f4",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-VueUMDzX.js.map",
+        "bytes": 390061,
+        "sha256": "e287d42992f70759e91811b8e78c5b8432271d1efce8028595d285a8a6bce8a8",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/app-xkcrVt6L.js.map",
+        "bytes": 191134,
+        "sha256": "731a7c4ee762bcacf995d0dbcfda6c4938f957d7b33faa6ceb06a4bc707239a4",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-a07QTT6M.js.map",
+        "bytes": 5018480,
+        "sha256": "7b868b88920c73ab692b233437d2cb43ef31e808f0b614fcca7dfba5bc44e1bb",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-B-Ceao4E.js.map",
+        "bytes": 5018507,
+        "sha256": "30864be6b09b50eb77efc8b4c8164e6d8213008aac24fe11935b87c08a27e77f",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-BaoSsXpV.js.map",
+        "bytes": 5018480,
+        "sha256": "6f2dcc045e58601a61b4c2d9b3f0d071b63a7bc43407d4b15e85e4919d220a7c",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-BFAf5_tH.js.map",
+        "bytes": 5018480,
+        "sha256": "63736af7b7585f519f54627a3c2386c9791f6ec6ea39bf433a449898e6ee0ef8",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-BfIh_TVG.js.map",
+        "bytes": 5018480,
+        "sha256": "e561e74bdafab72cc2d1982512957d08ae6e170b4127e86455ee10cc0065fd2e",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-BhcEZxv9.js.map",
+        "bytes": 5018480,
+        "sha256": "597e620ab2180fc4255a4c340ac25df53df0a200b2276649ebab7ad971b65149",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-BId2xiLb.js.map",
+        "bytes": 5018480,
+        "sha256": "fec399c41f6bfd20a38eafd6eda4f85f82dec4586ea71c1312ef4693005fd976",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-Bl6PuqGM.js.map",
+        "bytes": 5018479,
+        "sha256": "97d21e1071c41adbd057cd36de8036ad468999352ab4c51d1c001dd3967acd25",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-BlAoKDU1.js.map",
+        "bytes": 5018480,
+        "sha256": "f91635fd1ae197519f7bc7a958123fceb4c3edf1371125c5095cae4d97c6c677",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-BnMWySiN.js.map",
+        "bytes": 5018479,
+        "sha256": "db7c2d4d33ca821e012048911f2b7bde93c0340f8fc357430aa72387a88d3e06",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-BSRCh174.js.map",
+        "bytes": 5018480,
+        "sha256": "e11137a208adc7350852c7b6f6234ef239cf83710f4b5c5e53a530d2752d6d3d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-Bt3rbCRu.js.map",
+        "bytes": 5018480,
+        "sha256": "26926502a4f341b6d273d4e6e2deacafc4366253db7948742df61d93d1e85a9b",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-Bvx6ymM0.js.map",
+        "bytes": 5018507,
+        "sha256": "a884cf10b846410f420b8e29a7e75c6a966789f9601be94b8abb6d6b72ebf23d",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-B_54o3f5.js.map",
+        "bytes": 5018480,
+        "sha256": "df60f01a4e10255c4acfe5d06ea70a9e547eb0c0b715c91f67c1e04a5c2e35e8",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-C7GoqakH.js.map",
+        "bytes": 5018479,
+        "sha256": "692ca4af0e94bbe629d66b0ffec84639d1d8c8af4c18b13f7724063ec79c9a03",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-CezmQSwt.js.map",
+        "bytes": 5018479,
+        "sha256": "af35c2c3cd26e194ef24c12539167120094e0b4c1ffb2413152947d4f5a1e418",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-CFsduHSI.js.map",
+        "bytes": 5018480,
+        "sha256": "985709f2fe1bd33028eeaa930ec0ae2f5a0cb99f48f79b91a5d54b97dc3b30b4",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-CGSH7rvq.js.map",
+        "bytes": 5018480,
+        "sha256": "ca1a1d9cca0b41d76308b9ba1a1c5f70638689e9c84252da034144684b3bf651",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-CI16Nj2U.js.map",
+        "bytes": 5018480,
+        "sha256": "cb6292ea94691e45b5c375f7f74185a1da8b972d252a8a4dcb693d88722f16b8",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-CikTDChP.js.map",
+        "bytes": 5018480,
+        "sha256": "9cf4fd3d2be70a690b4aa46da8b3a35c61f6b6ebf1c624c45a08c32c61a4a428",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-Cm-VXNK5.js.map",
+        "bytes": 5018507,
+        "sha256": "f453b2782072ddf99bfdfc594aac730a1c3c6428377ef2b6f76cb0ac848e14c0",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-cqFveGSC.js.map",
+        "bytes": 5018480,
+        "sha256": "a7c0e9a0f369a5dbf55e9956d85516c52b1b09a5533f61dd60543b49363dd7df",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-CQVZNh29.js.map",
+        "bytes": 5018479,
+        "sha256": "f876bde368919e4d7f0036ddaf219a9002ce24cdcfea977cdb1d708d7566d4a3",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-Creqy4s5.js.map",
+        "bytes": 5018507,
+        "sha256": "15c736a6e5d0698b3d5d918365524e5dc5fd33e45d5bad2ae274c70032e62d33",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-CsTHSIm2.js.map",
+        "bytes": 5018479,
+        "sha256": "82bf98b10f4e91ac1fb276a5485b33c369a082c1dc5b6364663597dc094f1652",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-Cs_0NEL7.js.map",
+        "bytes": 5018480,
+        "sha256": "65be39355f94b7e12100463a4c3202e312cda6c9eb6b5e7f216feac0cfb94016",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-CWsokqt7.js.map",
+        "bytes": 5018507,
+        "sha256": "609805a0bffeab72bfd1b021c72b8c4a2c6c1c80c10bffcada9b12319aef279f",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-CZ7Shj9H.js.map",
+        "bytes": 5018480,
+        "sha256": "435abf65428bb38a9afb19b19a1342e53b7950dab44e2d7d625b1f285201d6cd",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-C_Zp70Yf.js.map",
+        "bytes": 5018479,
+        "sha256": "fc32e9621a2084a927e85d5964320bc1fb3c0e73c8419b50a117f7102a81cb1b",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-D0ibxG0S.js.map",
+        "bytes": 5018479,
+        "sha256": "24ade8380fc70a6ec0b38bf6490597ffba207d887ffc74c0f900d3c1fbf51b53",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-D6aNXvgh.js.map",
+        "bytes": 5018507,
+        "sha256": "2c48172ee6c4432b68e4f40f8d08f29c1f99bbd97a1c08ab502b8c3f3cadf1bf",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-D6Of4I7O.js.map",
+        "bytes": 5018480,
+        "sha256": "cc7438996ad2da405091c84c0112ace986f895395711e4873889ae6eb7b51843",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-D8J-AOhJ.js.map",
+        "bytes": 5018480,
+        "sha256": "c97966e1c96736ff550457b84ce2b167db9172b103208a217f4011708f7ff6a1",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DaQStbjJ.js.map",
+        "bytes": 5018479,
+        "sha256": "6123a8c821b01c5584f0f76da8d9e86acbd7c3a29478417db237a23378c9beb5",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DAvhW9ba.js.map",
+        "bytes": 5018480,
+        "sha256": "c8b9e7557eef288e80938972d98c157acfacbe5f6e49a396e0e7190fb86b5893",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DBIQT47b.js.map",
+        "bytes": 5018480,
+        "sha256": "6d67c2efb3204125229b5af5e508760afaf29b2b1ecce0e604128acc6d406b60",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DE5OAJuS.js.map",
+        "bytes": 5018507,
+        "sha256": "a2c9541ee96703e011a53ba4cfee22d836f8817a2852261a878c02bc1b01d97e",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DGwshs_-.js.map",
+        "bytes": 5018480,
+        "sha256": "fc40c16c26a5c447bda84d1d8e25cf411a350b0a95171fb8617647c442e78dcc",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-Dj5qEL1w.js.map",
+        "bytes": 5018507,
+        "sha256": "f7ee76da38491c780f82effc2865d87e3427b491ae880b0eb22dfc80d768fb80",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DjYTbWcB.js.map",
+        "bytes": 5018480,
+        "sha256": "e45688d12af2a1336a39408b0f03211726ed545819c422f80782a8c3c1662d6a",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DMgFwHIv.js.map",
+        "bytes": 5018480,
+        "sha256": "de1af0e2b4029e2f4459f9844873ad30ab40def09099f1290252f41eb20090cf",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DMHKnDWG.js.map",
+        "bytes": 5018507,
+        "sha256": "f627eac34c6cd2c47020037da06994aac894044afa43716876c18530b70407e1",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DNhO3T2U.js.map",
+        "bytes": 5018479,
+        "sha256": "40b769286f93eabb15fb48601033591aedd65186eb9af684b4dce923a1ab64eb",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DpH0p0NJ.js.map",
+        "bytes": 5018479,
+        "sha256": "b80e5f803ac88c55709424b23b16a3ca418cacacffc81d777325f26827316242",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DQ3LXinw.js.map",
+        "bytes": 5018479,
+        "sha256": "bf8cc0db54b074c6a9a502caaadd84fe03b7b33d16a23212c48158c7a2262250",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DqvDTouf.js.map",
+        "bytes": 5018480,
+        "sha256": "0823b737efa439f89afed03a8c7f19eb32d6a6023de584e9a97522ac16ed54ab",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-Dv0UNheV.js.map",
+        "bytes": 5018479,
+        "sha256": "629f0df6b43598f14ee4256e2c329963c1b5f9bfd6629161e9eb4e441fd25853",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DvnAawqh.js.map",
+        "bytes": 5018480,
+        "sha256": "823cf86db97be9e017d048e1726a7595ec941a12ab2a5f56f493bee27b1f072e",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DX7wBEQK.js.map",
+        "bytes": 5018480,
+        "sha256": "1d0da62ee669725f80f1687a9278e6fbde94e6bae33111596c5d031efb5aa4df",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DyuuHpR_.js.map",
+        "bytes": 5018479,
+        "sha256": "412d4442f508488ec48803d2b3481735030fad5a16e70b3062633a8404b92d41",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-DzmORo0J.js.map",
+        "bytes": 5018480,
+        "sha256": "8e333f056a6a4e2b3e154835c87942ae52bd87e4a8eae8e8ba7a0b9777226950",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-FCeREt4j.js.map",
+        "bytes": 5018480,
+        "sha256": "0fe81ff92e83a6395ab71ad5de487e2a6c3e4361e37d96d429ab5111d7ec25ad",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-HXOEM_re.js.map",
+        "bytes": 5018480,
+        "sha256": "2cd172642efe7055e50d625a7c23617f0b3050f38c7797175f8c19c969205c52",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-mnDD1iOO.js.map",
+        "bytes": 5018479,
+        "sha256": "eaf05d605b48b8284cfaab78a9e488e990c106826096fd6a67285faf849d28d3",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-N2MuaN9N.js.map",
+        "bytes": 5018507,
+        "sha256": "786ac70173013c78690cbb7d26d4ea3103d59ebcf49a4155f21f62c85f079cb8",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-R1urOKIk.js.map",
+        "bytes": 5018507,
+        "sha256": "71d88f53f48e2adc8a90efbe63eeca8a9f1943cbc3b5c58f523a7abb9b1f4296",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-udcbUkpb.js.map",
+        "bytes": 5018480,
+        "sha256": "d1eaa0f34731e33a6e628027ee499d87a696927fffb34a050d221b957e2329c4",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-X88wKJtI.js.map",
+        "bytes": 5018480,
+        "sha256": "e5ff28a3b9aa102668e0f6a697061435ae5bdadb6ccf62123be46f52d89b2288",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/index-XsYHOrec.js.map",
+        "bytes": 5018480,
+        "sha256": "d083355d0ea8fa4aa1446b6901078e854ef3959d234597be4c54b4bb2ce38cf7",
+        "action": "candidate-delete-after-approval-and-service-check"
+      },
+      {
+        "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets/radix-Cv86-gy3.js.map",
+        "bytes": 357332,
+        "sha256": "8e46e879c81849964fd46109ddfd98f080ef880d3ec6ae2d278fdd00d9f89283",
+        "action": "candidate-delete-after-approval-and-service-check"
+      }
+    ]
+  },
+  {
+    "id": "A1",
+    "target": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028",
+    "classification": "被当前序章编辑入口取代/历史专项保留",
+    "proposedDestination": "Assets/Game/Development/Windward/Archive/LevelAuthoring/RoomCoverage20261028 (仅提案)",
+    "reason": "误选旧图已有明确记录；仍有旧Builder/Acceptance和预设引用，不能直接移动",
+    "externalCodeUsers": [
+      "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardAllThemeNormalizer.cs",
+      "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomCoverageAcceptance.cs",
+      "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomCoverageBuilder.cs"
+    ],
+    "rollback": "目前仅加索引标历史。若以后批准移动，先备份所有资产与.meta/代码/文档/脏场景；使用AssetDatabase.MoveAsset保持GUID并逐项修复硬编码路径，按正式编译规范编译后验证旧专项入口和新入口。失败则成对MoveAsset回原路径并恢复本批明确代码差异；不重建GUID",
+    "files": [
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Locked_Config.asset",
+        "bytes": 750,
+        "sha256": "7d21d1f1314db8493dcfec269f722a681c74eb460eac96014e20b8059150f751",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "11ea340cabe05c44a81a5383181ae95b",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Locked_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "2ae874c443325fea3f6abe88e06492e09e7c2fe4acfa4c08f0e94f976f794aaa",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Locked_Level.asset",
+        "bytes": 854,
+        "sha256": "6a6f18fc92aed9dc68784333bb5785d18f59c0b1037ffe9162f1548051074232",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "6948d432787cb114585e3a736acf2da1",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Locked_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "0e1c95ceaf17b7e691d3cf7ac2d1638b4085bfe603cf4ec06eaf16651cb866e6",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Locked_Trial.asset",
+        "bytes": 804,
+        "sha256": "769352e0c474e858461b750e11ef0ca25e7c1859266ee4f85ec02a9665703d81",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "073cf783a11f3c3419af3a1fb6acd3fd",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Locked_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "5ebda32c8a6f94e3f63b3d6b7832eb8b1e0ae263495c28905f16b51891792022",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Ready_Config.asset",
+        "bytes": 749,
+        "sha256": "1734bb7c4a8fda976f4ba9e597632985562569dc50dee56916d74e40d5e4ff5b",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "c82e13fb0c11c864c83d5dfe5262eacb",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Ready_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "46dd15c6cba650a5345517e2def9494785cd992dd968ce9b2994ef05994043c6",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Ready_Level.asset",
+        "bytes": 852,
+        "sha256": "475e90173bd2fd190e0ae80b1b26459941486387a14ab277c5c6f17d932c4d22",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "f09fecbc78c085446b35068b42ff3896",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Ready_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "3cbe27961915d35cb32e1352525dfde60defcf985ed4d4f0c48cd9ff8fad2d6a",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Ready_Trial.asset",
+        "bytes": 803,
+        "sha256": "5f60cc5a54285f8613091fc18cbcfd19e195b9b8a8d502d5d282e467e149b98d",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "2d252e8af7c74434a91f7b23e2c9df9e",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Ready_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "73a222d4da65364ad52fe2315e2819eeae51361faa68ce4d138fd38401403fbb",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Spent_Config.asset",
+        "bytes": 749,
+        "sha256": "5f5ef01471dfd9525a9477fe52a9b945ed1ff1ad87f00c4ac2ed335198f9bbe9",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "f5bd9a306cd782743a0fd0aad1f24607",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Spent_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "ce2cbe7a95ec9923b0870ca36987c99c3e6ea2f8108b64ff380b47bfb7e43f32",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Spent_Level.asset",
+        "bytes": 852,
+        "sha256": "51f606e1136886aff6bc01b45941357d1ae8b438ebd2d6d5d9771c57908f5ef0",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "74b97d5abc2b7fb4699fc691c5e28f58",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Spent_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "776d4ff343ab850c685a53962b5b0138825b1584bbccc6f7eba5765d02c22580",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Spent_Trial.asset",
+        "bytes": 803,
+        "sha256": "051c55b9f83027e55fc1dd54f001caec766d0f04f65a87dc04613aaaa0810fe5",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "b7f998614ac1a654398709a0ebd6d33e",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Adjacent_Spent_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "188955d98e80b17379ffa43410eca87b374feb3763c7bde8db9d54ef4e6397a8",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Locked_Config.asset",
+        "bytes": 748,
+        "sha256": "6057586385cfdb0d9aa16639b929d7a50e8fa8318130020995ef4ada7b08006e",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "2b2940cb850a3e6498f3610dba21b423",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Locked_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "72ec6cbb1255e88db5a455052140547df96e34c52f896d49fd768433d939505b",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Locked_Level.asset",
+        "bytes": 850,
+        "sha256": "c8df4cab4684d4a2c224c0db3a35648a412aae8e7c8101064b2101c411dd3330",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "dacb93328585d9247a65b2de7bcd8024",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Locked_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "778cde112dc5a2d50cc5dd9499627a9f219b281e4751174dd440ee2408cff92d",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Locked_Trial.asset",
+        "bytes": 802,
+        "sha256": "9846edc807e06d14089e2fcaea126d72f8c707be236cdce382b0172f9fc5373e",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "bf2d7fdcd9c4ae344acc52fb4c5e9a5b",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Locked_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "b149782bd354ee8f8968ed2f78cba01de666757e8698beac94f1c53f56e65622",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Ready_Config.asset",
+        "bytes": 747,
+        "sha256": "23df8fe9f81857208007b370876f828bb0077592023f1b2de712533a6b9f533d",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "8286dff61d88c1943963ba832d693f0f",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Ready_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "e665d499efee2240e01c9cbccf960a429eb26a97b27d1984a9a228b67086b834",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Ready_Level.asset",
+        "bytes": 848,
+        "sha256": "feb0eb2986e1dc30f5ca6f32a614c4386d7abedcc971cc2a92a1efe53d39cc35",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "5639e2d4d5084fa4fbcada192b6b285d",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Ready_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "1978536695e78ec8654ad49346d4d1bed562e81b2c2cd0c736230caa11ed7efd",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Ready_Trial.asset",
+        "bytes": 801,
+        "sha256": "9f7e42158138c3d12c044796f9f3fd518dac3027836a8ff27da628a4bcf94d9a",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "fb510c28c12b4d0499730c36fd72be2d",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Ready_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "efea17050f5975c145ea7d1389cfc3d4c88cc2fc6f18647be5baa334c0e5283f",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Spent_Config.asset",
+        "bytes": 747,
+        "sha256": "320ec9dc494b8a776f365bcac21ee4df2c985abd901e99467803e5f526b18c4b",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "7ce8d12cce986024c86f9881873e5d41",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Spent_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "75d755dac10142c318b5e2fae702a6a07c073dc0344bd1f67b9c8bebdcfde0c0",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Spent_Level.asset",
+        "bytes": 848,
+        "sha256": "addc4f94b8d623c2be81864e52045c1c86740c6b400cff86034d27e5de970004",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "a2035169c6a5a0d4192c0792f0ffb24c",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Spent_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "063780403ff00a44ea89f770e6d0617803d8da79346d70dc071b74d8d01a0506",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Spent_Trial.asset",
+        "bytes": 801,
+        "sha256": "3adb66e4d1410ad8eea7064ec870531759574cef6b1bedab18bbacc3ffc74ce0",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "93951068019df414285dd51383b96446",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/A_Single_Spent_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "81ecef9308d7f8e50b9f45e7a7215cfa46da8159e94e0621d25dafc55ab0a002",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Locked_Config.asset",
+        "bytes": 749,
+        "sha256": "8eec5b1dfbb78cfd81d5d0e4415deb696b6961191a17a1594a89eae8be80d13f",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "19737f0ff3b08cd4985c717565e48d0d",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Locked_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "e7c0974afe46a475316fa7640ee3c413498fa69a724fe18bda40912f27ac17f7",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Locked_Level.asset",
+        "bytes": 854,
+        "sha256": "557692fdcb90b078c3b952c08b541a845aca77c698ed039fa47b5a6c7f4348f3",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "63fcd0aae9be95a46a2d39bdef2cfc4a",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Locked_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "759db9cfb70dd0361749f80e1fca89a4dab9e9852c9f31319ec40fa69b44f988",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Locked_Trial.asset",
+        "bytes": 804,
+        "sha256": "a0949e6635d87ea8aafcbc623e1210b3b49487bc05305d090aef005ab5a44b1b",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "0a02bb806e28df74699e068bb2e230bb",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Locked_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "62e30081eec64d4ddd10d205ce7c17f0ba88a116b23062a8b07361d114fee688",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Ready_Config.asset",
+        "bytes": 748,
+        "sha256": "178e558b5c1a64335dfcbce959d89ceb563f5a505920a7aacb69cd2e77119d20",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "34e33cb69d4726545a110a3aba461aff",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Ready_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "30a3675a9fd99d932c392a19b2af52174a5df5d97fa6be88fffd08960e825e3f",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Ready_Level.asset",
+        "bytes": 852,
+        "sha256": "5a6e355b65c084d06280464e2829db43d719390836d1caa8f2c0094c755244de",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "4b2e1aa2e853ccb479048b61b2dc67ed",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Ready_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "a45a7de1db261d8bce443de048d3f8c2bfc66258c7a94eccec3cfc63d1e41bcf",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Ready_Trial.asset",
+        "bytes": 803,
+        "sha256": "ad4b4b1146fecd0cba148662300b6bea663b09f02e6eda57491af8adbe117eba",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "50dbbd9a615f95041934ba87be7b3b4b",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Ready_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "1be89c08f59c41db4318a5b2c31491f90255f9b910431faa79672b2133ec790d",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Spent_Config.asset",
+        "bytes": 748,
+        "sha256": "e923f900a975af7b01293c44dea352cf04b3fea79e1e3ebce419b9ac1c83e8d9",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "92d2d64a105a9a84bb2f496b8d218bb7",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Spent_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "56c46aa1c72ef71b2e5a42155b21cf2d0b41c6a671ae7e970a77b4596919998f",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Spent_Level.asset",
+        "bytes": 852,
+        "sha256": "a1906fa6643d4a4f5b7ba9928caf4b67d5c74b2114c599b1f9e4b2f0b3437e22",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "b35a009ebfc55d947878430c79f7ded8",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Spent_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "c72cad5bfede21ea3ccd00d2224badbf23d784bab56a5ab6ecd68b1c00763159",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Spent_Trial.asset",
+        "bytes": 803,
+        "sha256": "9d768101adc60350dd573c09ffac25082b7b73c722758791260f9914c34f6034",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "fa80d2c2aa0e0004a86bac69aa76b438",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Adjacent_Spent_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "fa16610002123c37da7bf1f90369c44f2a1cc480bd58fe2ba0d7b5f424cf6315",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Locked_Config.asset",
+        "bytes": 747,
+        "sha256": "94499332d8f97bec33f2e2857b721d015ad7ee088b2c5d0bffe26062912b5e21",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "183cc813a197e1a4d988c7d54b7f5e51",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Locked_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "46f9be170eb63ebac1de9bac15028297ce1302661071630fed4813e0c550c562",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Locked_Level.asset",
+        "bytes": 850,
+        "sha256": "b70d39ec6f98a1dd89963c0a85e61fdbe9eb3ae6b710bb853f862c21bbcca4fa",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "743399a8ac7f245418a5b79bf63d2346",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Locked_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "db50b9ed163bca4033fe3972e365746613cc4000ca2c18c049899a08c263816b",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Locked_Trial.asset",
+        "bytes": 802,
+        "sha256": "7b7423e3452d380df1c58a33b8f56e563e486fa8c406bf0307135d266a96ca95",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "9445ea26d70bc7a4c99643eb87cf86be",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Locked_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "22180d406aecae6ac830311409e1ff7db3adaec399043ba5e831697638e489e1",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Ready_Config.asset",
+        "bytes": 746,
+        "sha256": "0658752d6e42f11f13b44bd4bc545abdaabbb196be0c0a192f4e57c191d5a2b9",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "9345f2e9cb47ea541a6e48c9ba30d5b1",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Ready_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "06544c791f06330502ad049d3e5291cf875a1d8a4535cf674d1a7f69e1e3ee6b",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Ready_Level.asset",
+        "bytes": 848,
+        "sha256": "adbaf54f409e389935ac614ef261dc33c6e1172eb01139ff9c40c198d7365d6b",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "88109c40a4994e34f96cea35f3254f01",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Ready_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "13cccbe60e16eff40e66696e65590ea9009f0b8082d48095f6daeec05fba75c2",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Ready_Trial.asset",
+        "bytes": 801,
+        "sha256": "7052a142e9754e2fffe9bb516cafcbaccdd976ac18b5ab6406382fed3d3829cb",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "0eeff57abf2026d429c7b210f10d1b6e",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Ready_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "647da64b4a928548103c91f4ab012a5aa66cafcb3165e9a6e5352b7bb985483d",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Spent_Config.asset",
+        "bytes": 746,
+        "sha256": "c73226f643262a3b4c055973c070b2940f47c50bf5077156443cc4507e00c045",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "367e9b8afde722747b4901d617521308",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Spent_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "d05d3e6471f56ea54cffa31a2e159896178842c4b8467db4b4158cbe85cb944d",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Spent_Level.asset",
+        "bytes": 848,
+        "sha256": "dda4ec0b17259bc2762b3e60b54211643af68a3b7b3a1f93d670b4754685d752",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "60dd40f91dd2468409f4f8e286ea5a4c",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Spent_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "d1a0f992d0ce09b2066cc3371062d3be5bfcb73734321d0afe0184668d06da31",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Spent_Trial.asset",
+        "bytes": 801,
+        "sha256": "16933fa32ebde8c0e8dfe78ed8d720326652747fe162e363bac39d7984a4fb01",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "7ee06001e15e33d4fb31e2bf114fc433",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/B_Single_Spent_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "51030f11822625515777144f4ec612ec338c5ee2f04861b8408c86d652e93b0c",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Locked_Config.asset",
+        "bytes": 749,
+        "sha256": "f74f7ed185beef568b20ac25c4dc9ce0ebc11ea4a988309f116bb299421db7e4",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "8bc3d08023073a148bfb52f597921a9b",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Locked_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "03164ab677b9649a3cdf0b098c0d5eb4edb8613afbd8ef7a0d3cca6c4f4c0a65",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Locked_Level.asset",
+        "bytes": 854,
+        "sha256": "aa51f31afba3add32d83f5a1d66ec3cf24d5eb7383e523b2d945c58d1354e25c",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "e34d19ede0d32124bbe25d2b402929bd",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Locked_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "f8b2eb8375d97ea1c8b71224669dab99fc13bac7aa154003a4c59c4879a7a628",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Locked_Trial.asset",
+        "bytes": 804,
+        "sha256": "40d6aba8db89204aafd2281de955c8114c9ae491f1e64b081de39d8ed8a45e0f",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "33f254fa44455a84d978e553efdf8aa2",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Locked_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "49d357ebf5772fa448944218dcba1c7a049498b05006ee14854cb574345926ee",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Ready_Config.asset",
+        "bytes": 748,
+        "sha256": "3052c0902e9fc0009ca0f5fc0be06bf561dae3b324b4baf5c50a4c81d11d0eb6",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "079aaa3c84234ca4d8f2d45767df1acd",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Ready_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "382847041e6fdbee7e421a97efe373c0df98ccb4ff0043a37a747f59d34e5cd8",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Ready_Level.asset",
+        "bytes": 852,
+        "sha256": "92027dac03522edd99d27b857a3b197bf4508a289f8d91923d95830e9b79ad87",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "38988a41271b5094abac2176a7b7d26f",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Ready_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "fe1538b1dca45843f5bf274df7a509f4666b25996cd83e00d9a74405730a5dc8",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Ready_Trial.asset",
+        "bytes": 803,
+        "sha256": "235320068ec8396b123f040c2de429160a81b0a7f4d9f56a6b9d8cebd145ec99",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "c45f0f810ecb56d42a4eb927268dbaeb",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Ready_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "cb8736ea18acdce05d299f9914ab8fd85baccef6779a779b33b8a63c602cffdc",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Spent_Config.asset",
+        "bytes": 748,
+        "sha256": "a34b813fb27b6d9bc261122e9fcb18defe9a99fe272706533e0d6d366699e267",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "785dc0499d8b7054a9d6eb398f22e14a",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Spent_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "2a107eeb3d3c06f5c26de7ca227d67ba7b5e8a769f49543fc2e7976e4d1ee634",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Spent_Level.asset",
+        "bytes": 852,
+        "sha256": "819ada3aa3bbd6cefbd4a44c282ab298d22d230ced6a282a4628681ccd9adb80",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "1b046f92ad27c804a87e685520f6a3b4",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Spent_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "57568e4e37a209c308f0847b49cf1dd89311b7bdd246f10f777128cbbc33acd9",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Spent_Trial.asset",
+        "bytes": 803,
+        "sha256": "01407829f1f406029d6a5dcaf1ad5c819adbf197dbe354008c7119eee98c39d8",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "bf768116954bcd6449e06b77257e02cf",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Adjacent_Spent_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "4ac839da28da15b35e1619e56f9c48d7b99a35c18161cbb3b990f5c6ccb7306b",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Locked_Config.asset",
+        "bytes": 747,
+        "sha256": "8b27f1c2fb3b728d52bcf9aed8168ed97ebf9ee4312685f5ceddd1e65eee8b8e",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "fe651da97a1de3141b767ea613c301f2",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Locked_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "e4feb4ef21c9dc2126c80cb65ab7e58ab7ba2dfa3e7e0499a90e0667e9e867aa",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Locked_Level.asset",
+        "bytes": 850,
+        "sha256": "f0b40db3078339b3da3a784e50e9268472275764cdcf77509796eaca86a5e668",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "5e7f912821b785b4b92fbb70c2d15897",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Locked_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "7b79b081f6819ad2337047c769363969aa4b058373196a5e167a62103fe9c945",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Locked_Trial.asset",
+        "bytes": 802,
+        "sha256": "3f8bbc30f5fc6b56ac9820f4df5f3ae79fe1bc4e7c19d990eaa406ee1db9db0e",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "db85981a928378740a812549bdd3098f",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Locked_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "9baf2d0c78becae4174f2afd403a142f05b1da4559e03193ddb2cfccc5c57d5c",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Ready_Config.asset",
+        "bytes": 746,
+        "sha256": "726298a7e33627acd631ca421e3e5303735b303a675ba5eff0e52c06ee174287",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "767cdc600ee657c46aa56d4776e74633",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Ready_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "7ef286545c31996f02bfe5d3b3e2f5b718d6e2d2663d94aa8668f0bc511b687b",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Ready_Level.asset",
+        "bytes": 848,
+        "sha256": "5df2377b5098a2f7e472848595c4e04d4c608179a4b45271c3557964982de937",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "18bcf549f09670b41bc127889a6444b6",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Ready_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "d6ea1238b7c57b746072ff418b7a9894c964a25dd89cfdbe39a36a06a390fde3",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Ready_Trial.asset",
+        "bytes": 801,
+        "sha256": "c7ed529bfdaf326ec207ce8baf969815dc4887429dc76264864576a00518bdc4",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "ef218fdd8a2bb0c4f8ba5e7846ee84ae",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Ready_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "b900134e4a14d90704e99e6527a38e1d8cbe5628df1687ec1ed18587193fa83b",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Spent_Config.asset",
+        "bytes": 746,
+        "sha256": "52bb9c5977edc388357eb37e5937fab766c87bd56c12613f128f7012f1a9846f",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "bea9aeaf96e61c84a936aa752b7e79fb",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Spent_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "70ce42825b4981a5d3f0a5c108144a4bdf1cd01930493952b5d513296aa9d9bf",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Spent_Level.asset",
+        "bytes": 848,
+        "sha256": "64b5c0560181a4eeb006cf09ae8ac08ea1dedf54ae7d7cf9dd9f93b5699b7e58",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "69a32d7bb32133740958f14ca6b17ea7",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Spent_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "98811183c3d963b1868aeb4487ad44dde97fe13966ff8263a7cd50c22eeff889",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Spent_Trial.asset",
+        "bytes": 801,
+        "sha256": "03c9cb8d0eeccf167f0064d9a1b1116c2a37cb5069f69f1b7636507c4e64bd33",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "41fb4720dc7df1543b0bf662d05cbfcb",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/C_Single_Spent_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "bc78a70a1254b378a19272fb3e291abe1db0dc736f1337b1b2b41a612cd9279c",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Locked_Config.asset",
+        "bytes": 749,
+        "sha256": "939e323203dc32e6d770c10a19ced309f296e4e994e81873e0a0a3b92b6fa706",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "0fcab85e3b8c4ac4594ef4d505488c19",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Locked_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "19687d70814fce7885c33191de3756968171b5b3a927a85bc65029ff58164c08",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Locked_Level.asset",
+        "bytes": 854,
+        "sha256": "29a69b93b1139f84ff41e21ec95152fad1a4bd3b403116b84b8e2d9374f3d549",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "7569eb16c010f394a95a38723ddb43fb",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Locked_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "d45651384862847433504cb719308bf7b94a26eec22feb808329ba9aaa363ae7",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Locked_Trial.asset",
+        "bytes": 803,
+        "sha256": "cf46a96bad5350c466b60bbff98d5045f5c20ff03e2d125806b3129da4632fc4",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "240570b192b30e44c9a47f835e02f30f",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Locked_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "a4a75e77fb47caf8a18d2d50684fce16e8ad4ab1da630edcecd789da2851d0b1",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Ready_Config.asset",
+        "bytes": 748,
+        "sha256": "b6062618b597820d3ee5df4a8549c476e22856925623e0f94dddfa0aeaf69d38",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "7cf9860d61c52ec4f985978a33d63945",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Ready_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "b592909c5b485984228c805587ce868ccf837c6fbe9b2090e751df6d7cb6380a",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Ready_Level.asset",
+        "bytes": 852,
+        "sha256": "a6d924cb7eade009fe24e37dd78440ea62ccf6bcde2c2ec6793302ac61e972c2",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "5ae9ca69e669ec54d9e077f23446dc56",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Ready_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "daaea758e7856d045f01a5f0823a9f15160ea9effb337c18e8737131f1314b0e",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Ready_Trial.asset",
+        "bytes": 802,
+        "sha256": "0db68cb489944aae895cb090d57a49d0794956c88687cbe5bc5cc2eba235fe78",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "0299315f047603340b42db641989a773",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Ready_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "47377ff40796b84b86f116185ea6394a3d1461a7f714dcf9ebcc6ef21b508f9e",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Spent_Config.asset",
+        "bytes": 748,
+        "sha256": "fdb08780ed548ec19e27f0a0525a391037c492653b745b8675609d5e4e951956",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "06140b1ce311643409291a1f27d308c2",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Spent_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "b01f5af1b44533efb3eee9e5b075db309d50d750ad88dd314b2d34f01d8f42e0",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Spent_Level.asset",
+        "bytes": 852,
+        "sha256": "9ff37fd738df16b789e23add0afdfb45f8563ded8205020194f0ab57308d7260",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "51cd8dd70e7cdc549b8d38a19cf85f84",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Spent_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "e85355896336294cf9b3d9b10c2284569d3150268286457e632d999696268fc1",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Spent_Trial.asset",
+        "bytes": 802,
+        "sha256": "7d6d41ec4ee43915e5dcb32f122d92907d103ba7d8a6acb97875e1bd8ce2ce37",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "a316193906a3cee41b5aa5ed7ee21984",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Adjacent_Spent_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "177ca37a7e45000d7c04c6f41105f7726d07a79e19ed8e5bc9f62bf24c8ae86d",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Locked_Config.asset",
+        "bytes": 747,
+        "sha256": "2329d39c040627afe30b7e171c7d6cbf8f5c5f3267e1d880488d0f11894eb636",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "d302585ea5b4765438f54f6fa8ee104d",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Locked_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "5faf5d2f31e88de722abc64a48ce9ae3fe4f466ea3556f301b0ea68f413712cb",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Locked_Level.asset",
+        "bytes": 850,
+        "sha256": "862666c639ab5e8fbb7da4a46d126b29ef26432bc5118ac99d31624f9b55edc6",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "03fe358549e4fea4eaa9164171b59f9a",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Locked_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "653860642688570d11c35b423ad970ca2814d39be6c6227f2be6d9af35ae1723",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Locked_Trial.asset",
+        "bytes": 801,
+        "sha256": "7606256fe66af41ca5ddead719857667fe57a5b109b9d6b19348f228898f152d",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "2ecd9cefa9503ec4c9f01165d414c917",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Locked_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "4b6d9d8ca675ef26762aa1068a710ac01316ebda0c8d7d5ed4ce7f1622eb9459",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Ready_Config.asset",
+        "bytes": 746,
+        "sha256": "899e93f3e4c1b07d09c682ea5b09ede2b79f1145c108a34dddc3625d6e14037e",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "2eaacac209924af4aa0b901e0fc86f5b",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Ready_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "2cb7b02fd3922974badef96a6f284da035af6b2f26118bbcca1f28665b9d918f",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Ready_Level.asset",
+        "bytes": 848,
+        "sha256": "6b5e7b8651c7b5ac74c714c9d8ad988377293f8e8629a4bf08f00bb7240950d2",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "470530e21ce8d7449ba8df3d37e873fe",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Ready_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "9cf54f8d7b1bd0a2e2667c12f897a6b9b5521c5a3a2ee293379c5098e32e4c0d",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Ready_Trial.asset",
+        "bytes": 800,
+        "sha256": "4aa4789d942ec53de3b6c3aaf38772284e571dc3295eb5940f0ec3067d4abe04",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "7bcf356c97240e24786133cb1150e8b2",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Ready_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "f9a496cb150aafd201772d8d60aac217595b3885e3934a1c604c965769c585df",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Spent_Config.asset",
+        "bytes": 746,
+        "sha256": "c77bde375aefa2242e829eb8d3694d126a90edf39df534c2bed166d6b73c57b7",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "7c069cf511b03a54c8461f420e2e77d9",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Spent_Config.asset.meta",
+        "bytes": 189,
+        "sha256": "f3491372577e8476293f3aef7174f88328cb005914185cf50654fd2354cb96a9",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Spent_Level.asset",
+        "bytes": 848,
+        "sha256": "38baf732273e936bce51cb9209b1f391be4437630cd979f9e9d0cb2bbdceb4f1",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "3b9a429389d2c2a49b81dfd7d15f87d4",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Spent_Level.asset.meta",
+        "bytes": 189,
+        "sha256": "448660a80aa13f7fefb25ceac690aa90bfadf75461b43c338f75ccbf68bae7a7",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Spent_Trial.asset",
+        "bytes": 800,
+        "sha256": "bff5443c5be98c37f9e6a677eeb1f4e0568ecbd5402426881953c0767265a4f4",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "ca3f83e5a04b1b04190442ecf344b6af",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/D_Single_Spent_Trial.asset.meta",
+        "bytes": 189,
+        "sha256": "e06945678cf0b4d5d4a37f084348736860b4966754d62474123d97ecdc1a591c",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor.meta",
+        "bytes": 172,
+        "sha256": "bd6a8ccb84877a3381518477fee3b367e9a4b4b3dc19287db16b809b7345d9cd",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueA.asset",
+        "bytes": 3328,
+        "sha256": "1b8dba31485a24744198f5ce485757514e66ca7df9fdd5442b8e930ebd269697",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "d61a117d224e3614283574de5c9b1309",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueA.asset.meta",
+        "bytes": 189,
+        "sha256": "be6d16ea183514f3aee14bb29a6a5e4b93bffe800ef3bce5597b7079e4934a16",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueA_Content.unity",
+        "bytes": 243967,
+        "sha256": "8ca21ff7e02927b5afbef790185c321f19832c9cec178f0817d97d7788e00852",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "fe8004835c10e5e4590b609db0225c72",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueA_Content.unity.meta",
+        "bytes": 155,
+        "sha256": "db9c4a0643e899b14b800176ea7385594c55c1a50f3bf7785f524abd27af8916",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueB.asset",
+        "bytes": 3337,
+        "sha256": "212452691743641484326a576555ff73a2bfcff70fce2abec71a40531dd2f828",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "c9cbff400c1c6fa458e9ec6d216e5b7b",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueB.asset.meta",
+        "bytes": 189,
+        "sha256": "07e452456b98fa81e8f63d7f765e1f8725364c38fe042c1d7a857f49fc289089",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueB_Content.unity",
+        "bytes": 389735,
+        "sha256": "0e7216f61a6732efbd4f9ef44471aae353994956f091e7f2aa0a513f73deef8a",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "8b001b57885829f44b76e4a6736fd7fe",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueB_Content.unity.meta",
+        "bytes": 155,
+        "sha256": "ec1c6ddbce4d2db2cf6170735b86143bfb3c0fada457495145859d6f1d011dd8",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueC.asset",
+        "bytes": 3750,
+        "sha256": "35d60d6f599ebd4f699ac04f9abbdad75c7ca48323ed8603d6d2bc763a05c27b",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "5fc29ea0fac456147b665cd7833b8921",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueC.asset.meta",
+        "bytes": 189,
+        "sha256": "28cafd0dc1608a9965bb071c0d81588233b72ddeeb9eb3bf08b3a3b0a6ac5fc5",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueChapterHost.unity",
+        "bytes": 37409,
+        "sha256": "57524e8ae74b3e638c7a2dff60b8874919b53530498bb04e1a8e519c01d772d0",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "2252ee12a5147f84fa7c2bd83415079f",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueChapterHost.unity.meta",
+        "bytes": 155,
+        "sha256": "7b61341301dd13874ee7bbcea03e52b30dabac1bf9971e2aef4eb07429860855",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueC_Content.unity",
+        "bytes": 219111,
+        "sha256": "7173e2b9e84898a8c3b6aef96e346f737658e7d5eff576cf4638890b35c21aed",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "7489cc3038674454093106d9e66130d4",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueC_Content.unity.meta",
+        "bytes": 155,
+        "sha256": "0dd565fa3bb483fd15d2fa67a608fd4a0b4ae2f2391a9da56ce246ed012dbb67",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueD.asset",
+        "bytes": 3684,
+        "sha256": "3154cf89cc2c52e5c5609428a166d140f4532c228be37edfc3c00849a08554f5",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "84620cc9221ca7e499c4f1ed3accf503",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueD.asset.meta",
+        "bytes": 189,
+        "sha256": "8eb1edd57d7ebb1c56767e212265a3ec120ef728095227b9d417d2b30198b9ff",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueD_Content.unity",
+        "bytes": 378402,
+        "sha256": "9eade8fa8d5276b832355a0b3bc1b227b4c04b02bfff252cd3b582c68a30b408",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "2c61907204142e94393ee6dd83db8b0d",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/PrologueD_Content.unity.meta",
+        "bytes": 155,
+        "sha256": "b0a8877a4baa2a42e6217040513c10a476ad2f8c1a08c492e750cf6a762a04f2",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Prologue_Graph.asset",
+        "bytes": 1530,
+        "sha256": "994c49091632c2c17560ce1695bb79f69d3070258cc323b854217fc007b015ba",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "f300571edd69dc84f9157b86ff2de0c6",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Prologue_Graph.asset.meta",
+        "bytes": 189,
+        "sha256": "2d7fa8e0352c142102dec0eb90c58a32b891e960a63aaa4010b2569768639e61",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/RoomCoverageBuildBoot.unity",
+        "bytes": 68786,
+        "sha256": "00744eb053227366276d143f7a2463214ad3604bd0e236cb8a29acbdad386408",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "89d94cf134b7c7c498638438631fee3e",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/RoomCoverageBuildBoot.unity.meta",
+        "bytes": 155,
+        "sha256": "f83ebacb16fa59a6e05103a7904d44ebc83e30e95b8844ce58e7cb51fd6aa249",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews.meta",
+        "bytes": 172,
+        "sha256": "2cf7f00a163e52251c58b4d995efeaff02e937fb2fda9bba5b129e03917f8c8f",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-4731e58e3d55a12c 1.png",
+        "bytes": 37828,
+        "sha256": "6de5fc2df3c09d4e376f0eb7f0255b6f292bd7b6eb1c925c3c56049d6f749d98",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "a3c56f02696143644b9f0ccc41b5d5fb",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-4731e58e3d55a12c 1.png.meta",
+        "bytes": 3009,
+        "sha256": "886bf4b0549144fe5791776def8f6e51d689c94d3839963eb14d42c1352a5087",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-4731e58e3d55a12c.png",
+        "bytes": 16531,
+        "sha256": "57cb1a93783b3d338e0ca1717708849efab7023dcf77f3764f7d879adf7af211",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "c43b7c9832d90b14d97e9a96a11bdd76",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-4731e58e3d55a12c.png.meta",
+        "bytes": 3009,
+        "sha256": "a36928469e08090bc20830131fdca440bb8f04f7eaac9ede729ee44b53f77107",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-51717eda4b6b2efa 1.png",
+        "bytes": 38799,
+        "sha256": "c950e4509402be9018aedbff540406f6247d60cc03ec4b23a8d904e67e29af19",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "e66048aca99736e499eb6f3e13a8d8d4",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-51717eda4b6b2efa 1.png.meta",
+        "bytes": 3009,
+        "sha256": "cd665337a135490449eedf8f9367e9fd4ccf3a70c94a81e977f30e06ce77a3c7",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-51717eda4b6b2efa.png",
+        "bytes": 18751,
+        "sha256": "aef49b470570c914f4cff13d6a8010f542a4b83b1836169c4f260c9fcedaf247",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "bd7dcd9147aa5d54ebab0f5f4c30f0ce",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-51717eda4b6b2efa.png.meta",
+        "bytes": 3009,
+        "sha256": "9de6d39cc766188fb8b33049bd263ecea3adcaba4afa66353bd6ab739a1d7bf0",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-80db955d83d136f9 1.png",
+        "bytes": 43674,
+        "sha256": "87606c2f28dba5413a746a56a73ddb8f5abb5ae4b8b1fb9ba5dcd1f7f455f534",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "883bb773f825b184c966cefbbbe85378",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-80db955d83d136f9 1.png.meta",
+        "bytes": 3009,
+        "sha256": "a79695cc8fafa87fe3ad0fcca4355193969e3707f878a18f9473a2f65e107b2a",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-80db955d83d136f9.png",
+        "bytes": 26893,
+        "sha256": "b47b4dcaa69fdb6dcb713724b0078884c16b8fec75ce948496ad9c62493d3173",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "09170027011c27b45b009fbdde6eecbd",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-80db955d83d136f9.png.meta",
+        "bytes": 3009,
+        "sha256": "69c2d7af5aa8e3ce185abab659ded3f1852d50db0e9143b2fcf3da73a6fb5bbe",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-e918f1e550fd598f 1.png",
+        "bytes": 40195,
+        "sha256": "e9a917c4ae0df951bf6e0174c912b3a79af3b5f0182a4e59ad861186ed5150ba",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "274914e5aeb5efa4f9b60c586b4a6553",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-e918f1e550fd598f 1.png.meta",
+        "bytes": 3009,
+        "sha256": "6d39b4d92db92742ca0358a83407e1d9743699aa892c8db8d33fffbd9390cf8d",
+        "action": "candidate-archive-no-move-this-round"
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-e918f1e550fd598f.png",
+        "bytes": 19001,
+        "sha256": "996d5b3d76658dc00e9bbf6b217025dc5e160c7f67efbebdcb4ce2dc8f40c113",
+        "action": "candidate-archive-no-move-this-round",
+        "guid": "d6e3b8573cac0e148a289684bb430f9b",
+        "externalAssetUsers": []
+      },
+      {
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/RoomCoverage20261028/Editor/RoomPreviews/wwr-prologue-e918f1e550fd598f.png.meta",
+        "bytes": 3009,
+        "sha256": "425483567f889edcbbd8efd34479b41be843bc8cc4a69c8f4942be79df51d28b",
+        "action": "candidate-archive-no-move-this-round"
+      }
+    ]
+  },
+  {
+    "id": "A2-travel-crossroad-standard-preview-20261109",
+    "target": "docs/implementation/evidence/passability-20261107/travel-crossroad-standard-preview-20261109",
+    "classification": "历史设计/被否决或被最终追加取代，原证据保留",
+    "proposedDestination": "docs/archive/map-design/travel-crossroad-standard-preview-20261109 (仅提案；建议当前先不搬)",
+    "reason": "最终专用口实施优先；其中B原位预览被采用为基础但E位置再追加，所以不能全部写成被否决",
+    "rollback": "整体复制并核对源/目标SHA后再经批准移动，更新所有相对Markdown/HTML/JSON/脚本路径；保留原来源字段；回退整包至原路径并恢复入链。保留失败、成功与批准原件；不覆盖同名",
+    "files": [
+      {
+        "path": "docs/implementation/evidence/passability-20261107/travel-crossroad-standard-preview-20261109/overview.png",
+        "bytes": 530339,
+        "sha256": "8a25301cf776bfdcf99c9d1f70fa7ff43626b05fecfd25dd1f07fd3b502169ae",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/travel-crossroad-standard-preview-20261109/overview.svg",
+        "bytes": 675973,
+        "sha256": "6d3ff0a9a1a3638efc9147ee58a55b1deb1fff5f68909af6db214da2338ba3ce",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/travel-crossroad-standard-preview-20261109/plan.json",
+        "bytes": 1278,
+        "sha256": "a6ea6d2cf7dc246d60442ab1fdd7b752f19374bff66a4b5aaef7edd533d198da",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/travel-crossroad-standard-preview-20261109/preview.html",
+        "bytes": 175,
+        "sha256": "2d537333966cef224236b685e5db7329a5ab1fb801b3e81f0069b712b4ac9515",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/travel-crossroad-standard-preview-20261109/方案说明.md",
+        "bytes": 4709,
+        "sha256": "677465ac1bcc8f2c6abbfeba713e40412b9ae09eacd5118aff18e1da4f8c2d23",
+        "action": "candidate-archive-only-after-approval"
+      }
+    ]
+  },
+  {
+    "id": "A2-travel-original-route-buffer-preview-20261109",
+    "target": "docs/implementation/evidence/passability-20261107/travel-original-route-buffer-preview-20261109",
+    "classification": "历史设计/被否决或被最终追加取代，原证据保留",
+    "proposedDestination": "docs/archive/map-design/travel-original-route-buffer-preview-20261109 (仅提案；建议当前先不搬)",
+    "reason": "最终专用口实施优先；其中B原位预览被采用为基础但E位置再追加，所以不能全部写成被否决",
+    "rollback": "整体复制并核对源/目标SHA后再经批准移动，更新所有相对Markdown/HTML/JSON/脚本路径；保留原来源字段；回退整包至原路径并恢复入链。保留失败、成功与批准原件；不覆盖同名",
+    "files": [
+      {
+        "path": "docs/implementation/evidence/passability-20261107/travel-original-route-buffer-preview-20261109/before-after.png",
+        "bytes": 862035,
+        "sha256": "e14703878c5ef7f3b5a6e698a0405ff538839de13cbd7873efdc94529ed4cb19",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/travel-original-route-buffer-preview-20261109/before-after.svg",
+        "bytes": 676940,
+        "sha256": "9836ce7f112bf84a080ea876df707bfbb7dfe2fd2cf1c30323d011d5f77d6645",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/travel-original-route-buffer-preview-20261109/plan.json",
+        "bytes": 1810,
+        "sha256": "053f74c2254cac64ba67bb902b31471fd00848474314032daf07828d11926ef0",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/travel-original-route-buffer-preview-20261109/preview.html",
+        "bytes": 128,
+        "sha256": "d3ac01cced04912f95d98267ae9d17f9f4f9b3a12625431fbe0f3c87386a5735",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/travel-original-route-buffer-preview-20261109/方案说明.md",
+        "bytes": 5435,
+        "sha256": "fc3b157d9b4b38e05002a869a22f7bc2a7762bd95e544c2cace945326d82302b",
+        "action": "candidate-archive-only-after-approval"
+      }
+    ]
+  },
+  {
+    "id": "A2-crossroad-linked-solution-20261110",
+    "target": "docs/implementation/evidence/passability-20261107/crossroad-linked-solution-20261110",
+    "classification": "历史设计/被否决或被最终追加取代，原证据保留",
+    "proposedDestination": "docs/archive/map-design/crossroad-linked-solution-20261110 (仅提案；建议当前先不搬)",
+    "reason": "最终专用口实施优先；其中B原位预览被采用为基础但E位置再追加，所以不能全部写成被否决",
+    "rollback": "整体复制并核对源/目标SHA后再经批准移动，更新所有相对Markdown/HTML/JSON/脚本路径；保留原来源字段；回退整包至原路径并恢复入链。保留失败、成功与批准原件；不覆盖同名",
+    "files": [
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-linked-solution-20261110/after.png",
+        "bytes": 1535700,
+        "sha256": "2aaf96af562aea163752c957402dca93d4728bfcb4bb42293b05051591de7a77",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-linked-solution-20261110/after.svg",
+        "bytes": 772767,
+        "sha256": "b039ae2af045537afab1a1d7e2db992bcedbf987725e6cea01a3dd11cf75f8ee",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-linked-solution-20261110/before.png",
+        "bytes": 1539627,
+        "sha256": "b2485240ad6ae78366f88eb4f1d9dce1914be33502f204412d4098ccbee38d4c",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-linked-solution-20261110/before.svg",
+        "bytes": 770710,
+        "sha256": "c4b41db91a8b4d13a9caa6baa7d6089dd5e75b22226e1d6811cb70c76941b455",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-linked-solution-20261110/index.html",
+        "bytes": 747,
+        "sha256": "8c305ac7dd902274d1b57b60ebdd9ed9fd8e11ab0c12bd9a3f4286d5d0d33547",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-linked-solution-20261110/interface-details.png",
+        "bytes": 916294,
+        "sha256": "44ab72109b7b87eb135b4ee71a9775dfad4a9fc20a95c4f3a6ba45c1e1b5b51b",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-linked-solution-20261110/interface-details.svg",
+        "bytes": 82988,
+        "sha256": "2f85a07a49b750d689fb7b299485fc4bc23cf1eeaccef68818c89267e661b79d",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-linked-solution-20261110/plan.json",
+        "bytes": 34639,
+        "sha256": "f36b3296b37d500c285d6387630939a9666b6bbbf98711a9238dd3897e39c022",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-linked-solution-20261110/source-unchanged.json",
+        "bytes": 12168,
+        "sha256": "40531e245a45ec5099d93c6cfba89c0c80a880eeae026ca51758a2b7a86f7e31",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-linked-solution-20261110/方案说明.md",
+        "bytes": 10448,
+        "sha256": "14f18124db6a171c4b437b9d09e96574b331e1203f38eb1c6daf509ee744cb6e",
+        "action": "candidate-archive-only-after-approval"
+      }
+    ]
+  },
+  {
+    "id": "A2-crossroad-special-block-20261110",
+    "target": "docs/implementation/evidence/passability-20261107/crossroad-special-block-20261110",
+    "classification": "历史设计/被否决或被最终追加取代，原证据保留",
+    "proposedDestination": "docs/archive/map-design/crossroad-special-block-20261110 (仅提案；建议当前先不搬)",
+    "reason": "最终专用口实施优先；其中B原位预览被采用为基础但E位置再追加，所以不能全部写成被否决",
+    "rollback": "整体复制并核对源/目标SHA后再经批准移动，更新所有相对Markdown/HTML/JSON/脚本路径；保留原来源字段；回退整包至原路径并恢复入链。保留失败、成功与批准原件；不覆盖同名",
+    "files": [
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-special-block-20261110/after.png",
+        "bytes": 1470881,
+        "sha256": "e64089c231210fe66f50949eea1fb4c95df5a6bb65f7c64c30b380a6106b4479",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-special-block-20261110/after.svg",
+        "bytes": 537087,
+        "sha256": "0cad620132af34e8d9933a6b81713458ea63e530fc734fe600a61031c203a980",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-special-block-20261110/before.png",
+        "bytes": 1470033,
+        "sha256": "ee6fdaf8ee8c0dd2bbaaa03715cc21d3e547e78ca31746a95a3290317a9ac6d4",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-special-block-20261110/before.svg",
+        "bytes": 536548,
+        "sha256": "0fe087612a37fb1e61cb062902ee81994401b63eb8b638a22fc2e396b7d11ac0",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-special-block-20261110/index.html",
+        "bytes": 527,
+        "sha256": "cedfcf936d39c7a48cc73f9610b3a8ab11caebd350f3af4b3edff73cdead0f02",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-special-block-20261110/plan.json",
+        "bytes": 35510,
+        "sha256": "9ce138d41de12828183040f12b0a560bcda7955d4d1f6ce2428615033e1a994e",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-special-block-20261110/source-unchanged.json",
+        "bytes": 12168,
+        "sha256": "40531e245a45ec5099d93c6cfba89c0c80a880eeae026ca51758a2b7a86f7e31",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-special-block-20261110/方案说明.md",
+        "bytes": 7363,
+        "sha256": "8c77a9ac199c4dcf00bd6650ba27060f0921d89f030e2343bd726709f9b445ad",
+        "action": "candidate-archive-only-after-approval"
+      }
+    ]
+  },
+  {
+    "id": "A2-crossroad-travel-special-fixed-b-20261110",
+    "target": "docs/implementation/evidence/passability-20261107/crossroad-travel-special-fixed-b-20261110",
+    "classification": "历史设计/被否决或被最终追加取代，原证据保留",
+    "proposedDestination": "docs/archive/map-design/crossroad-travel-special-fixed-b-20261110 (仅提案；建议当前先不搬)",
+    "reason": "最终专用口实施优先；其中B原位预览被采用为基础但E位置再追加，所以不能全部写成被否决",
+    "rollback": "整体复制并核对源/目标SHA后再经批准移动，更新所有相对Markdown/HTML/JSON/脚本路径；保留原来源字段；回退整包至原路径并恢复入链。保留失败、成功与批准原件；不覆盖同名",
+    "files": [
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-travel-special-fixed-b-20261110/after.png",
+        "bytes": 1466555,
+        "sha256": "6903bc253e3340f31d6375c01bdfbecf8cb8d8a3166b46f26fa99755008a83cd",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-travel-special-fixed-b-20261110/after.svg",
+        "bytes": 537074,
+        "sha256": "f13bd7eda9c3615567bb77afa29c0d2e21f2bc3486b219b891a29c3983643023",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-travel-special-fixed-b-20261110/B-detail.png",
+        "bytes": 1056418,
+        "sha256": "69e82e6c40c32342352ada60104fbfb36a78424470e212f8ed3b7eed469a2b5e",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-travel-special-fixed-b-20261110/B-detail.svg",
+        "bytes": 537744,
+        "sha256": "29f94bddbb6dfd193fef8183a328e9122c015c49eade1cd4d5336800eaaa56b7",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-travel-special-fixed-b-20261110/before.png",
+        "bytes": 1466121,
+        "sha256": "3552b39db5fc1446ef6c7b1fd8247fbefd2c3befbc77406f2d8dad3ded65559f",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-travel-special-fixed-b-20261110/before.svg",
+        "bytes": 536534,
+        "sha256": "99177fe0e08e87e85791e715bfe62ef4a79d8a5cda3456697c1ec608a6af187b",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-travel-special-fixed-b-20261110/index.html",
+        "bytes": 603,
+        "sha256": "55a668ff9a637070ecf9addcf4be55c3b084448f5d4727a955d0585ec9a19b01",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-travel-special-fixed-b-20261110/plan.json",
+        "bytes": 35760,
+        "sha256": "12058e46b745779b71b48b11508318d6826fbf89cf79ac67b4e9e9f448816c2a",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-travel-special-fixed-b-20261110/source-unchanged.json",
+        "bytes": 12168,
+        "sha256": "40531e245a45ec5099d93c6cfba89c0c80a880eeae026ca51758a2b7a86f7e31",
+        "action": "candidate-archive-only-after-approval"
+      },
+      {
+        "path": "docs/implementation/evidence/passability-20261107/crossroad-travel-special-fixed-b-20261110/方案说明.md",
+        "bytes": 3127,
+        "sha256": "e770125652569251e4b20d72391305fa5c4c0580a65c8168f449978406cd8df4",
+        "action": "candidate-archive-only-after-approval"
+      }
+    ]
+  }
+]

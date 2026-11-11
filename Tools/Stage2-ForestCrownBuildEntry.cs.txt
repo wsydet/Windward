@@ -1,0 +1,16 @@
+if(Application.dataPath!="C:/Users/wuyu/My/Windward/Assets"||EditorApplication.isPlayingOrWillChangePlaymode||Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Active)throw new System.Exception("Wrong or active workspace");
+string root=Game.WindwardFlow.Editor.WindwardForestCrownBuilder.Root;
+string receipt=Game.WindwardFlow.Editor.WindwardForestCrownBuilder.Evidence+"/build-entry.json";
+if(System.IO.File.Exists(receipt))throw new System.Exception("Keep previous receipt");
+var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(root+"/ForestCrownBuildBoot.unity",UnityEditor.SceneManagement.OpenSceneMode.Additive);
+try
+{
+    var probe=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Game.WindwardFlow.WindwardAuthoringBuildProbe>(true)).Single();
+    var so=new SerializedObject(probe);var prop=so.FindProperty("_level");string before=AssetDatabase.GetAssetPath(prop.objectReferenceValue);
+    prop.objectReferenceValue=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardLevel>(root+"/EndOfForest_Left_Adjacent_Ready_Level.asset");so.ApplyModifiedPropertiesWithoutUndo();
+    UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+    System.IO.File.WriteAllText(receipt,Newtonsoft.Json.JsonConvert.SerializeObject(new{before,after=AssetDatabase.GetAssetPath(prop.objectReferenceValue),scope="Only new isolated boot; native End-Wind-End/checkpoint continue"},Newtonsoft.Json.Formatting.Indented));
+}
+finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);}
+return new{path=Application.dataPath,scene=active.path,active.isDirty};

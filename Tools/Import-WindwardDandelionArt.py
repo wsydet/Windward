@@ -1,7 +1,7 @@
 import pathlib, re, json, hashlib, shutil
 root=pathlib.Path(__file__).resolve().parents[1]
 old=root.parent/'Mountain'
-dest=root/'Assets/GameResource/Mechanisms/Windward/Dandelion'
+dest=root/'Assets/GameResource/Windward/Art/Mechanisms/Dandelion'
 dest.mkdir(parents=True,exist_ok=True)
 files=list((old/'Assets/Anim/MachineOne').glob('pugy*.anim'))+[old/'Assets/Anim/MachineOne/Dandelion.controller']
 files += [old/'Assets/Art/Machine'/n for n in ['pugy-appear.png','pugy1-boom.png','pugy-idle.png']]

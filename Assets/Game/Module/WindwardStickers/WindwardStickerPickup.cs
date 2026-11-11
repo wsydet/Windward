@@ -16,6 +16,30 @@ namespace Game.WindwardStickers
         private WindwardLife _actor;
         private string _levelId, _runId;
         private int _typeId;
+        private ContentBinding _content;
+        private sealed class ContentBinding : IDisposable
+        {
+            internal WindwardStickerPickup Pickup;
+            internal WindwardLife Actor;
+            internal string RuntimeLevel;
+            public void Dispose()
+            {
+                var pickup = Pickup; Pickup = null;
+                if (pickup == null || !ReferenceEquals(pickup._content, this)) return;
+                pickup._content = null; pickup.Ready = false; pickup._actor = null; pickup.SetVisible(false);
+            }
+        }
+        /// <summary>内容所有者显式绑定同一Gameplay；目录中的原关卡和拾取身份保持。</summary>
+        public IDisposable BindContentSession(WindwardLife actor, string sourceLevel, string runtimeLevel)
+        {
+            if (_content != null || actor == null || !actor.gameObject.scene.isLoaded || !gameObject.scene.isLoaded ||
+                sourceLevel != _levelId || string.IsNullOrWhiteSpace(runtimeLevel))
+                throw new InvalidOperationException("拾取内容会话重复、来源关卡不符或场景未加载。");
+            return _content = new ContentBinding { Pickup = this, Actor = actor, RuntimeLevel = runtimeLevel };
+        }
+        private bool MatchesLevel(WindwardFlowModule flow)
+            => flow.Level != null && (_content == null ? flow.Level.LevelId == _levelId :
+                flow.Active == _content.Actor && flow.Level.LevelId == _content.RuntimeLevel);
         public string PickupId => _pickupId;
         public bool Ready { get; private set; }
         public bool Collected { get; private set; }
@@ -31,7 +55,7 @@ namespace Game.WindwardStickers
             if (_catalog == null) throw new InvalidOperationException("拾取缺少正式目录。");
             _catalog.Validate();
             if (!_catalog.TryResolve(_pickupId, out _levelId, out _typeId, out var position) ||
-                Vector3.Distance(transform.position, position) > .01f || !_area.isTrigger)
+                _catalog.RequiresFixedPlacement && Vector3.Distance(transform.position, position) > .01f || !_area.isTrigger)
                 throw new InvalidOperationException("拾取身份、原位置或触发器配置无效。");
         }
         private void SetVisible(bool visible)
@@ -39,8 +63,8 @@ namespace Game.WindwardStickers
         private void LateUpdate()
         {
             var flow = WindwardFlowModule.Instance;
-            if (flow.Active == null || flow.Active.gameObject.scene != gameObject.scene || flow.IsTransitioning ||
-                flow.Level == null || flow.Level.LevelId != _levelId || flow.Clock.Phase != WindwardRunPhase.Playing) return;
+            if (flow.Active == null || (_content == null ? flow.Active.gameObject.scene != gameObject.scene : flow.Active != _content.Actor) || flow.IsTransitioning ||
+                !MatchesLevel(flow) || flow.Clock.Phase != WindwardRunPhase.Playing) return;
             if (Ready && _actor == flow.Active && _runId == flow.RunId) return;
             var progress = flow.ReadProgressSnapshot().Progress;
             _actor = flow.Active; _runId = flow.RunId; Ready = true;
@@ -57,7 +81,7 @@ namespace Game.WindwardStickers
             if (!Ready || Collected || actor == null || actor != _actor || flow.Active != actor ||
                 actor.SessionReleased || actor.IsDying || actor.IsRebirthing || actor.IsWorldRecovery ||
                 flow.UserPaused || flow.IsTransitioning || flow.RunId != _runId ||
-                flow.Level == null || flow.Level.LevelId != _levelId || flow.Clock.Phase != WindwardRunPhase.Playing) return false;
+                !MatchesLevel(flow) || flow.Clock.Phase != WindwardRunPhase.Playing) return false;
             var draft = flow.ReadProgressSnapshot();
             if (draft.Progress.collectedPickupIds.Contains(_pickupId))
             { Collected = true; SetVisible(false); return false; }

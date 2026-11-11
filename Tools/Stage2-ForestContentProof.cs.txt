@@ -1,0 +1,43 @@
+
+var root=Game.WindwardFlow.Editor.WindwardForestEntranceBuilder.Root;
+var evidence=Game.WindwardFlow.Editor.WindwardForestEntranceBuilder.Evidence;
+var mapping=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(evidence+"/candidate-mapping.json"));
+var wanted=mapping["rooms"].SelectMany(r=>r["sourceRoots"].Values<string>()).ToHashSet();
+System.Func<object,string> Json=v=>Newtonsoft.Json.JsonConvert.SerializeObject(v);
+System.Func<string,string> Hash=s=>System.BitConverter.ToString(System.Security.Cryptography.SHA256.Create().ComputeHash(System.Text.Encoding.UTF8.GetBytes(s))).Replace("-","").ToLowerInvariant();
+System.Func<Vector3,float[]> V=v=>new[]{v.x,v.y,v.z};
+System.Func<Matrix4x4,float[]> M=m=>Enumerable.Range(0,16).Select(i=>m[i]).ToArray();
+System.Func<UnityEngine.Object,string> Asset=o=>o==null?null:AssetDatabase.GetAssetPath(o);
+System.Func<Collider2D,object> Shape=c=>{var b=c as BoxCollider2D;var co=c as CompositeCollider2D;return new {type=c.GetType().FullName,c.enabled,c.isTrigger,offset=new[]{c.offset.x,c.offset.y},transform=M(c.transform.localToWorldMatrix),box=b!=null ? (object)new{size=new[]{b.size.x,b.size.y},b.edgeRadius,b.usedByEffector}:null,composite=co!=null ? (object)new {geometry=co.geometryType.ToString(),offset=new[]{co.offset.x,co.offset.y},paths=Enumerable.Range(0,co.pathCount).Select(i=>{var p=new Vector2[co.GetPathPointCount(i)];co.GetPath(i,p);return p.Select(v=>new[]{v.x,v.y}).ToArray();}).ToArray()}:null};};
+System.Func<UnityEngine.Tilemaps.Tilemap,string> Map=map=>{
+ var tiles=new List<object>(); foreach(var p in map.cellBounds.allPositionsWithin) {var t=map.GetTile(p);if(t==null)continue;string guid;long local;AssetDatabase.TryGetGUIDAndLocalFileIdentifier(t,out guid,out local);var c=map.GetColor(p);tiles.Add(new {p=new[]{p.x,p.y,p.z},guid,local,color=new[]{c.r,c.g,c.b,c.a},matrix=M(map.GetTransformMatrix(p)),flags=(int)map.GetTileFlags(p)});}
+ var grid=map.layoutGrid;var renderer=map.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>();
+ return Hash(Json(new {transform=M(map.transform.localToWorldMatrix),anchor=V(map.tileAnchor),grid=grid==null?null:new{size=V(grid.cellSize),gap=V(grid.cellGap),layout=grid.cellLayout.ToString(),swizzle=grid.cellSwizzle.ToString()},orientation=map.orientation.ToString(),matrix=M(map.orientationMatrix),renderer=renderer==null?null:new {renderer.sortingLayerID,renderer.sortingOrder,material=Asset(renderer.sharedMaterial)},tiles}));
+};
+System.Func<GameObject,object> Root=r=>new {r.name,position=V(r.transform.position),rotation=new[]{r.transform.rotation.x,r.transform.rotation.y,r.transform.rotation.z,r.transform.rotation.w},scale=V(r.transform.lossyScale),prefab=PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(r),components=r.GetComponentsInChildren<Component>(true).Where(c=>c!=null).Select(c=>c.GetType().FullName).ToArray(),shapes=r.GetComponentsInChildren<Collider2D>(true).Select(Shape).ToArray()};
+var source=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Game/Levels/Windward/forest.unity",UnityEditor.SceneManagement.OpenSceneMode.Additive);
+try {
+ Physics2D.SyncTransforms();
+ var originals=source.GetRootGameObjects().Where(r=>wanted.Contains(r.name)).ToDictionary(r=>r.name);
+ var originalMaps=originals.Values.SelectMany(r=>r.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).ToDictionary(m=>m.transform.root.name,Map);
+ var rooms=new List<object>();var allErrors=new List<string>();
+ foreach(var node in mapping["rooms"]){
+  string path=(string)node["path"];var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+  try {
+   Physics2D.SyncTransforms();var expected=node["sourceRoots"].Values<string>().ToHashSet();var roots=scene.GetRootGameObjects().Where(r=>r.GetComponent<Game.WindwardFlow.WindwardRoomContent>()==null).ToDictionary(r=>r.name);
+   if(!expected.SetEquals(roots.Keys))allErrors.Add("Root manifest mismatch: "+path);
+   var mapRows=roots.Values.SelectMany(r=>r.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).Select(m=>new{root=m.transform.root.name,source=originalMaps[m.transform.root.name],candidate=Map(m)}).ToArray();
+   foreach(var m in mapRows)if(m.source!=m.candidate)allErrors.Add("Tilemap mismatch: "+m.root);
+   var moved=new[]{(string)node["checkpoint"]["CheckpointId"]}.ToHashSet();
+   var rootRows=roots.Values.Select(r=>new{r.name,source=Hash(Json(Root(originals[r.name]))),candidate=Hash(Json(Root(r))),expectedCheckpointMove=moved.Contains(r.name)}).ToArray();
+   foreach(var r in rootRows)if(r.source!=r.candidate&&!r.expectedCheckpointMove)allErrors.Add("Unexpected root geometry/prefab change: "+r.name);
+   var hazards=roots.Values.Where(r=>r.name.Contains("/danger-")).Select(r=>new{r.name,source=Root(originals[r.name]),candidate=Root(r)}).ToArray();
+   var platforms=roots.Values.SelectMany(r=>r.GetComponentsInChildren<Game.Entity.CollapsingPlatform2D>(true)).Select(c=>{var so=new SerializedObject(c);var refs=new[]{"_solid","_standingProbe","_clearanceProbe"}.Select(f=>so.FindProperty(f).objectReferenceValue as Collider2D).ToArray();if(refs.Any(v=>v==null||v.transform.root!=c.transform.root)||refs.Distinct().Count()!=3)allErrors.Add("Platform probes invalid: "+c.StableId);return new{c.StableId,roots=refs.Select(v=>v==null?null:v.transform.root.name).ToArray(),distinct=refs.Distinct().Count(),collapseDelay=so.FindProperty("_collapseDelay").floatValue,recoveryDelay=so.FindProperty("_recoveryDelay").floatValue,canRecover=so.FindProperty("_canRecover").boolValue};}).ToArray();
+   rooms.Add(new{path,sourceRoots=roots.Count,maps=mapRows,rootGeometry=rootRows,hazards,platforms,playerCount=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Game.Player.PlayerController>(true)).Count()});
+  }finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);}
+ }
+ var data=new{errors=allErrors.ToArray(),reviewedSourceRoots=wanted.Count,uniqueSourceRoots=originals.Count,sourceTilemaps=originalMaps.Count,rooms};
+ System.IO.File.WriteAllText(evidence+"/content-proof.json",Newtonsoft.Json.JsonConvert.SerializeObject(data,Newtonsoft.Json.Formatting.Indented));
+ return new{data.errors,data.reviewedSourceRoots,data.uniqueSourceRoots,data.sourceTilemaps};
+}finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(source,true);}
+

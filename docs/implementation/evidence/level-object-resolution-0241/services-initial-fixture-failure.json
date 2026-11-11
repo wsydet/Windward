@@ -1,0 +1,24 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":false,\"message\":null,\"error\":\"Runtime error: Sequence contains no elements\",\"data\":{\"exceptionType\":\"InvalidOperationException\",\"stackTrace\":\"  at System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) [0x00010] in <fe644d7ad1cf499ebe4e7ad937bc03bf>:0 \\r\\n  at MCPDynamicCode.Execute () [0x0011e] in <bff42421dc06440eb251011483dc0c40>:0 \\r\\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\\r\\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <816f70bc2a9c4332b0bd119906a8d40e>:0 \",\"compiler\":\"codedom\"},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "success": false,
+      "message": null,
+      "error": "Runtime error: Sequence contains no elements",
+      "data": {
+        "exceptionType": "InvalidOperationException",
+        "stackTrace": "  at System.Linq.Enumerable.First[TSource] (System.Collections.Generic.IEnumerable`1[T] source) [0x00010] in <fe644d7ad1cf499ebe4e7ad937bc03bf>:0 \r\n  at MCPDynamicCode.Execute () [0x0011e] in <bff42421dc06440eb251011483dc0c40>:0 \r\n  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)\r\n  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <816f70bc2a9c4332b0bd119906a8d40e>:0 ",
+        "compiler": "codedom"
+      },
+      "hint": null
+    },
+    "isError": false
+  }
+}

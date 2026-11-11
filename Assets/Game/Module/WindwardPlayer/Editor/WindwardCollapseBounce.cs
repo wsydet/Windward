@@ -17,6 +17,8 @@ namespace Game.WindwardPlayer.Editor
         private const string BOUNCE_COLLAPSE_CONFIG="Assets/Game/Development/Windward/WindwardCollapseBounceConfig.asset";
         public static string PrepareBounceCollapse()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardCollapseBounce.PrepareBounceCollapse");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit required");
             if(File.Exists(BOUNCE_COLLAPSE) || File.Exists(BOUNCE_COLLAPSE_CONFIG))throw new InvalidOperationException("Existing candidate protected");
             string previous=EditorSceneManager.GetActiveScene().path;
@@ -25,7 +27,7 @@ namespace Game.WindwardPlayer.Editor
             {
                 var scene=EditorSceneManager.OpenScene(BOUNCE_COLLAPSE);
                 new GameObject("WindwardPlayerOccupancyPolicy").AddComponent<WindwardPlayerOccupancyLayer>();
-                var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Development/Windward/WindwardCollapseTwoTileCandidate.prefab");
+                var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/Game/Development/Windward/WindwardCollapseTwoTileCandidate.prefab"));
                 var go=(GameObject)PrefabUtility.InstantiatePrefab(prefab,scene);
                 go.name="forest/880314573/collapsing-platform-3726028958213126783";go.transform.position=new Vector3(180,88.25f);
                 int layer=LayerMask.NameToLayer("WindwardPlayer");
@@ -37,12 +39,12 @@ namespace Game.WindwardPlayer.Editor
                 foreach(var audio in go.GetComponentsInChildren<AudioSource>())
                 {
                     audio.volume=audio.transform.position.x<180?.5f:0;audio.pitch=.8f;audio.playOnAwake=false;
-                    audio.clip=AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath("878d5025b3b73b74e9b643b2e1b3c3bf"));
+                    audio.clip=AssetDatabase.LoadAssetAtPath<AudioClip>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(AssetDatabase.GUIDToAssetPath("878d5025b3b73b74e9b643b2e1b3c3bf")));
                 }
                 foreach(var c in go.GetComponentsInChildren<Component>())if(c!=null)PrefabUtility.RecordPrefabInstancePropertyModifications(c);
                 if(!EditorSceneManager.SaveScene(scene))throw new IOException("Save failed");
                 if(!AssetDatabase.CopyAsset("Assets/Game/Development/Windward/WindwardSecretDandelionBounceConfig.asset",BOUNCE_COLLAPSE_CONFIG))throw new IOException("Config copy failed");
-                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(BOUNCE_COLLAPSE_CONFIG);
+                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(BOUNCE_COLLAPSE_CONFIG));
                 using(var so=new SerializedObject(config)){so.FindProperty("_scene").stringValue="WindwardCollapseBounce";so.ApplyModifiedPropertiesWithoutUndo();}
                 AssetDatabase.SaveAssetIfDirty(config);
             }

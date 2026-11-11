@@ -1,0 +1,73 @@
+{
+  "version": "r1",
+  "status": "candidate-await-review",
+  "roomId": "wwr-forest-f832ece3672dc63f",
+  "legacyRoomId": "forest/1778836078",
+  "sceneGuid": "5b812c806d9d4e7a9ca18fce276da900",
+  "reviewFrame": [
+    242,
+    141.75,
+    42,
+    24
+  ],
+  "targetFrame": [
+    255,
+    151.5,
+    42,
+    24
+  ],
+  "gameplayReviewFrame": [
+    242,
+    141.75,
+    42,
+    24
+  ],
+  "gameplayTargetFrame": [
+    255,
+    151.5,
+    42,
+    24
+  ],
+  "rigidTransformFromMountain": [
+    13,
+    9.75
+  ],
+  "ports": [
+    {
+      "key": "Left/2",
+      "anchor": [
+        255,
+        157
+      ],
+      "range": [
+        155,
+        159
+      ],
+      "physicalWidth": 4,
+      "neighbor": "Crossroad",
+      "neighborPort": "Right/5",
+      "status": "paired-local-preview",
+      "neighborCandidate": "../crossroad-mouth-polish-20261107/candidate-native.json"
+    },
+    {
+      "key": "Top/2",
+      "anchor": [
+        276,
+        175.5
+      ],
+      "range": [
+        274,
+        278
+      ],
+      "physicalWidth": 4,
+      "neighbor": "WindAboveMantis",
+      "neighborPort": "Bottom/2",
+      "status": "local-proposal; neighbor-art-and-route-review-pending",
+      "sourceDifference": "Old Mountain roof was closed; existing normalized graph has Top/2. Local candidate opens four cells, without moving gameplay actors or adding permanent platforms."
+    }
+  ],
+  "bodyDecorSeparated": 0,
+  "frameReason": "Original terrain including hazardous floor fits 42x24 frame without moving relative gameplay content",
+  "unityWritten": false,
+  "webWritten": false
+}

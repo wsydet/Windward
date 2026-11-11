@@ -21,6 +21,8 @@ namespace Game.WindwardFlow.Editor
         private static void Set(UnityEngine.Object target, string field, object value) => WindwardS4Setup.Set(target, field, value);
         public static string WireApproved()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardS4SafeSetup.WireApproved");
+
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)
                 throw new InvalidOperationException("Saved edit scene required.");
             if (Directory.Exists(ROOT)) throw new InvalidOperationException("Safe assets exist; inspect actual state before any recovery.");
@@ -78,8 +80,8 @@ namespace Game.WindwardFlow.Editor
             var challenge=Region(id+"-probe-challenge",new Vector2(-1000,-1000),new Vector2(1000,1000),WindwardRegionKind.Challenge,0);
             var safe=Region(id+"-safe-entry",min,max,WindwardRegionKind.Safe,10);
             Set(player.GetComponent<PlayerRegionTracker2D>(),"_regions",new UnityEngine.Object[]{challenge,safe});
-            var config=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<PlayerConfig>(WindwardS4Setup.ROOT+"/ConfigB.asset"));
-            PlayerSchemeConversion.SelectScheme(config,AssetDatabase.LoadAssetAtPath<PlayerScheme>(WindwardS4Setup.ROOT+"/WindwardS4Scheme.asset"),false);
+            var config=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WindwardS4Setup.ROOT+"/ConfigB.asset")));
+            PlayerSchemeConversion.SelectScheme(config,AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WindwardS4Setup.ROOT+"/WindwardS4Scheme.asset")),false);
             // Source Player prefab's sole is origin + (0.848868 - 1.67/2).
             // Preserve that sole height with the accepted centered collider; do not move source checkpoints or terrain.
             var shape=player.GetComponent<BoxCollider2D>();

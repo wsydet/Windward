@@ -1,0 +1,26 @@
+import json
+from pathlib import Path
+out=Path('docs/implementation/evidence/puzzle-j08-forest-summit-20261101');plans=json.loads((out/'selected-layout-plan.json').read_text());current=json.loads((out/'current-map.json').read_text(encoding='utf-8-sig'));measure=json.loads((out/'scene-measurements.json').read_text(encoding='utf-8-sig'));old={r['id']:r for r in current['rooms']};measure={r['id']:r for r in measure};allports={}
+for g in plans:
+ for r in g['rooms']:
+  for p in r['ports']:
+   prev=next(x for x in old[r['id']]['ports'] if x['key']==p['oldKey']);p.update(oldSpawn=prev['spawn'],entrance=prev['entrance'],exit=prev['exit'])
+   if p['side'] in ['Left','Right']:
+    p['floor']=p['anchor'][1]-p['count']*23/6
+    probe=next((t for t in measure[r['id']]['ports'] if t['oldKey']==p['oldKey']),None)
+    candidates=[] if probe is None else [h['y'] for q in probe['probes'] if q['distance']==8 for h in q['hits'] if h['y']<=p['anchor'][1]+p['count']*23/6-1.9]
+    floor=min(candidates,key=lambda v:abs(v-p['floor'])) if candidates else p['floor']
+    p['ramp']=bool(candidates) and abs(floor-p['floor'])<=4
+    p['outerFloor']=floor;p['depth']=8 if p['ramp'] else 2
+    p['passage']='Walk' if p['ramp'] else 'Mechanism'
+   else:p['passage']='Vertical';p['depth']=3
+   if p['oldVersion']==1:p['passage']=prev['passage']
+   allports[(r['id'],p['oldKey'])]=p
+for g in current['graphs']:
+ for e in g['connections']:
+  a,b=allports[(e['fromRoom'],e['fromPort'])],allports[(e['toRoom'],e['toPort'])]
+  if a['passage']!=b['passage']:
+   if {a['passage'],b['passage']}=={'Walk','Mechanism'}:a['passage']=b['passage']='Mechanism'
+   else:raise ValueError(e)
+(out/'construction-plan.json').write_text(json.dumps(plans,indent=2),encoding='utf-8')
+for g in plans:print(Path(g['graph']).stem,'remaps',sum(p['oldKey']!=p['newKey'] for r in g['rooms'] for p in r['ports']),'changed endpoints',sum(p['oldVersion']==0 for r in g['rooms'] for p in r['ports']))

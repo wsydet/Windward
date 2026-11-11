@@ -42,7 +42,7 @@ namespace Game.WindwardPlayer
                     go.transform.position = new Vector3(_field.Direction > 0 ? bounds.min.x : bounds.max.x,
                         Mathf.Lerp(bounds.min.y, bounds.max.y, (i + (float)_random.NextDouble()) / count), transform.position.z);
                     go.transform.localScale = new Vector3(_field.Direction * (_field.Strong ? 2.5f : 1), 1, 1);
-                    var view = go.AddComponent<SpriteRenderer>(); view.sortingOrder = 4;
+                    var view = go.AddComponent<SpriteRenderer>(); WindwardVisualLayers.Wind(view);
                     view.sprite = _sequence.Sample(0);
                     _streaks.Add(new Streak { renderer = view, speed = _field.Direction * (_field.Strong ? 40 : 20),
                         drift = (float)_random.NextDouble() * 2 - 1 }); Emitted++;

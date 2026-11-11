@@ -1,0 +1,224 @@
+[
+  {
+    "path": "Assets/Game/Module/WindwardFlow/WindwardReviewDelta.cs",
+    "lines": [
+      "var level = UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/prologueLevel.asset\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/WindwardS4CombinationAcceptance.cs",
+    "lines": [
+      "var level = UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/forestLevel.asset\");",
+      "var config = Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<PlayerConfig>(\"Assets/Game/Levels/Windward/forestConfig.asset\"));"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/WindwardS4CurtainAcceptance.cs",
+    "lines": [
+      "var level = UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/prologueLevel.asset\");",
+      "var forest = UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/forestLevel.asset\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/WindwardS4FormalAcceptance.cs",
+    "lines": [
+      "var levels=ids.Select(id=>UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/\"+id+\"Level.asset\")).ToArray();"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/WindwardS4Manual.cs",
+    "lines": [
+      "var level = UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/\" + id + \"Level.asset\");",
+      "var summit = UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/summitLevel.asset\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/WindwardS4RoomPresentationAcceptance.cs",
+    "lines": [
+      "string id=ids[i];var level=UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/\"+id+\"Level.asset\");",
+      "var level=UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/forestLevel.asset\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/WindwardS5FlagAcceptance.cs",
+    "lines": [
+      "var level = UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/prologueLevel.asset\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/WindwardS5PickupAcceptance.cs",
+    "lines": [
+      "var level = UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/prologueLevel.asset\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/WindwardS5PresentationAcceptance.cs",
+    "lines": [
+      "var level=UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/prologueLevel.asset\");",
+      "var level=UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/forestLevel.asset\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/WindwardS5WorldStickerAcceptance.cs",
+    "lines": [
+      "var level = UnityEditor.AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/prologueLevel.asset\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardStickers/Editor/WindwardS5PresentationSetup.cs",
+    "lines": [
+      "var scene=EditorSceneManager.OpenScene(\"Assets/Game/Levels/Windward/forest.unity\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardStickers/Editor/WindwardStickerWorldSetup.cs",
+    "lines": [
+      "var scene = EditorSceneManager.OpenScene(\"Assets/Game/Levels/Windward/\" + level + \".unity\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/WindwardFormalAssembly.cs",
+    "lines": [
+      "public const string ROOT=\"Assets/Game/Levels/Windward\";"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardAllThemeNormalizer.cs",
+    "lines": [
+      "var original=AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/\"+(string)item[\"chapter\"]+\"Level.asset\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardAllThemePreparation.cs",
+    "lines": [
+      "var active=SceneManager.GetActiveScene();var source=EditorSceneManager.OpenScene(\"Assets/Game/Levels/Windward/forest.unity\",OpenSceneMode.Additive);var rows=new List<object>();"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardAuthoringAssets.cs",
+    "lines": [
+      "var level = AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/\" + id + \"Level.asset\");",
+      "var scene=SceneManager.GetSceneByPath(\"Assets/Game/Levels/Windward/prologue.unity\"); bool opened=!scene.IsValid()||!scene.isLoaded;",
+      "if(opened)scene=EditorSceneManager.OpenScene(\"Assets/Game/Levels/Windward/prologue.unity\",OpenSceneMode.Additive);"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardForestBranchBuilder.cs",
+    "lines": [
+      "var original = AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/forestLevel.asset\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardForestCanopyBuilder.cs",
+    "lines": [
+      "var source = SceneManager.GetSceneByPath(\"Assets/Game/Levels/Windward/forest.unity\"); bool opened = !source.IsValid() || !source.isLoaded;",
+      "var active = SceneManager.GetActiveScene(); if (opened) source = EditorSceneManager.OpenScene(\"Assets/Game/Levels/Windward/forest.unity\", OpenSceneMode.Additive);"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardForestCanopyWiring.cs",
+    "lines": [
+      "var source = AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/forestLevel.asset\"); int count = 0;"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardForestCrownBuilder.cs",
+    "lines": [
+      "var active=SceneManager.GetActiveScene();var source=EditorSceneManager.OpenScene(\"Assets/Game/Levels/Windward/forest.unity\",OpenSceneMode.Additive);",
+      "var active=SceneManager.GetActiveScene();var source=EditorSceneManager.OpenScene(\"Assets/Game/Levels/Windward/forest.unity\",OpenSceneMode.Additive);var target=EditorSceneManager.OpenScene(e.ContentScenePath,OpenSceneMode.Additive);"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardForestEntranceBuilder.cs",
+    "lines": [
+      "var original = AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/forestLevel.asset\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardForestForkBuilder.cs",
+    "lines": [
+      "var source = SceneManager.GetSceneByPath(\"Assets/Game/Levels/Windward/forest.unity\"); bool opened = !source.IsValid() || !source.isLoaded;",
+      "if (opened) source = EditorSceneManager.OpenScene(\"Assets/Game/Levels/Windward/forest.unity\", OpenSceneMode.Additive);",
+      "var source = AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/forestLevel.asset\"); int count = 0;"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardForestHubBuilder.cs",
+    "lines": [
+      "var source = SceneManager.GetSceneByPath(\"Assets/Game/Levels/Windward/forest.unity\"); bool opened = !source.IsValid() || !source.isLoaded;",
+      "if (opened) source = EditorSceneManager.OpenScene(\"Assets/Game/Levels/Windward/forest.unity\", OpenSceneMode.Additive);",
+      "var source=AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/forestLevel.asset\");int count=0;"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardForestJunctionBuilder.cs",
+    "lines": [
+      "var source = SceneManager.GetSceneByPath(\"Assets/Game/Levels/Windward/forest.unity\"); bool opened = !source.IsValid() || !source.isLoaded;",
+      "if (opened) source = EditorSceneManager.OpenScene(\"Assets/Game/Levels/Windward/forest.unity\", OpenSceneMode.Additive);",
+      "var source=AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/forestLevel.asset\");int count=0;"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardForestRidgeBuilder.cs",
+    "lines": [
+      "var source = SceneManager.GetSceneByPath(\"Assets/Game/Levels/Windward/forest.unity\"); bool opened = !source.IsValid() || !source.isLoaded;",
+      "if (opened) source = EditorSceneManager.OpenScene(\"Assets/Game/Levels/Windward/forest.unity\", OpenSceneMode.Additive);",
+      "var source = AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/forestLevel.asset\"); int count = 0;"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardForestWestBuilder.cs",
+    "lines": [
+      "var source = SceneManager.GetSceneByPath(\"Assets/Game/Levels/Windward/forest.unity\"); bool opened = !source.IsValid() || !source.isLoaded;",
+      "if (opened) source = EditorSceneManager.OpenScene(\"Assets/Game/Levels/Windward/forest.unity\", OpenSceneMode.Additive);",
+      "var source=AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/forestLevel.asset\");int count=0;"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardLevelAuthoringAdapter.cs",
+    "lines": [
+      "=> AssetDatabase.FindAssets(\"t:WindwardLevel\", new[]{\"Assets/Game/Levels/Windward\", \"Assets/Game/Development/Windward\"}.Where(AssetDatabase.IsValidFolder).ToArray())"
+    ],
+    "note": "conditional discovery of an existing folder; not a mandatory dependency"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomCoverageBuilder.cs",
+    "lines": [
+      "var original = AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/prologueLevel.asset\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  },
+  {
+    "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomSampleBuilder.cs",
+    "lines": [
+      "var sourceLevel = AssetDatabase.LoadAssetAtPath<WindwardLevel>(\"Assets/Game/Levels/Windward/prologueLevel.asset\");"
+    ],
+    "note": "historical source/template or original-input replay; restore archived inputs before replay"
+  }
+]

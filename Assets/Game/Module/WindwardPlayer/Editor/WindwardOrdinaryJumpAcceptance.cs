@@ -29,7 +29,7 @@ namespace Game.WindwardPlayer.Editor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("请先结束当前试跑。");
-            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(ORDINARY_SCHEME));
+            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ORDINARY_SCHEME)));
             SessionState.SetBool("Windward.S2.ManualOrdinaryFeel", true);
             LaunchKeyboard();
         }
@@ -42,8 +42,8 @@ namespace Game.WindwardPlayer.Editor
             try
             {
                 QualitySettings.vSyncCount = 0; Application.targetFrameRate = 120;
-                var retained = AssetDatabase.LoadAssetAtPath<PlayerScheme>(RESTORE_SCHEME);
-                var candidate = AssetDatabase.LoadAssetAtPath<PlayerScheme>(ORDINARY_SCHEME);
+                var retained = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(RESTORE_SCHEME));
+                var candidate = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ORDINARY_SCHEME));
                 PlayerSchemeWorkflow.Validate(candidate);
                 var differences = PlayerSchemeWorkflow.Compare(retained, candidate);
                 Check(differences.Count > 0 && differences.All(s => s.Contains("/_ordinaryJump.")), "formal diff contains ordinary-jump fields only");

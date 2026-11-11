@@ -163,7 +163,7 @@ namespace Game.WindwardFlow
         {
             if (Active != null || _transitioning || _restarting || ReturnPending || !GameLauncher.Instance.Fsm.Is<MainState>()) return false;
             RestartConfirmationPending = true;
-            RunCommandMessage = "重新开始将从序章入口开启新一轮。\n本轮检查点、贴纸、旗面、计时和死亡次数将清空。\n设置和已完成的历史记录保留。";
+            RunCommandMessage = "重新开始将从序章入口开启新一轮。\n本轮检查点、能力解锁、贴纸、旗面、计时和死亡次数将清空。\n设置和已完成的历史记录保留。";
             ShowRunDialog(); return true;
         }
         public bool CancelRestart()
@@ -190,6 +190,7 @@ namespace Game.WindwardFlow
             { LastError = "存档服务正在处理其他事务，不能接管排空票据。"; RunCommandMessage = LastError; return false; }
             _restarting = true;
             var oldWrites = _writes; var oldProgress = _progress; var oldClock = Clock; var oldLevel = Level;
+            var oldRoomAbilities = _roomAbilityRun;
             bool committed = false;
             RunCommandMessage = "正在准备新一轮…";
             try
@@ -204,7 +205,7 @@ namespace Game.WindwardFlow
                 if (!prior.Succeeded && prior.Status != ReadStatus.NotFound)
                     throw new InvalidOperationException("无法确认旧轮历史：" + prior.Status);
                 var nextProgress = WindwardCompletion.NewRun(prior.Succeeded ? prior.Progress.Project : null);
-                _writes = candidate; _progress = nextProgress; Clock = new WindwardRunClock(); _progressRevision++;
+                _writes = candidate; _progress = nextProgress; _roomAbilityRun = null; Clock = new WindwardRunClock(); _progressRevision++;
                 bool entered = await EnterAsync(first);
                 if (!OwnsSession(lifetime)) return false;
                 if (!entered) throw new InvalidOperationException(LastError);
@@ -240,7 +241,7 @@ namespace Game.WindwardFlow
             {
                 if (OwnsSession(lifetime))
                 {
-                if (!committed) { _writes = oldWrites; _progress = oldProgress; Clock = oldClock; Level = oldLevel; _progressRevision++; }
+                if (!committed) { _writes = oldWrites; _progress = oldProgress; _roomAbilityRun = oldRoomAbilities; Clock = oldClock; Level = oldLevel; _progressRevision++; }
                 _restartPause?.Dispose(); _restartPause = null; _restarting = false;
                 }
             }

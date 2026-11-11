@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Ember.Core;
@@ -18,6 +19,29 @@ namespace Game.WindwardFlow
     public sealed class WindwardLife : MonoBehaviour, IPlayerDeathHandler
     {
         [SerializeField] private WindwardCarrierPresentation[] _carriers = Array.Empty<WindwardCarrierPresentation>();
+        private readonly HashSet<WindwardCarrierPresentation> _contentCarriers = new();
+        internal event Action<WindwardCheckpoint> CheckpointActivated;
+        public int BoundContentCarrierCount => _contentCarriers.Count;
+        public IDisposable RegisterContentCarriers(WindwardCarrierPresentation[] carriers)
+        {
+            if (carriers == null || carriers.Any(c => c == null || _contentCarriers.Contains(c) || _carriers.Contains(c)) || carriers.Distinct().Count() != carriers.Length)
+                throw new InvalidOperationException("内容载具绑定缺失或重复。");
+            foreach (var carrier in carriers) _contentCarriers.Add(carrier);
+            return new CarrierBinding(this, carriers);
+        }
+        private sealed class CarrierBinding : IDisposable
+        {
+            private WindwardLife _owner;
+            private readonly WindwardCarrierPresentation[] _items;
+            public CarrierBinding(WindwardLife owner, WindwardCarrierPresentation[] items) { _owner = owner; _items = items; }
+            public void Dispose()
+            { var owner = _owner; _owner = null; if (ReferenceEquals(owner, null)) return; foreach (var item in _items) owner._contentCarriers.Remove(item); }
+        }
+        private void ObserveCarriers(bool beforePlacement)
+        {
+            foreach (var carrier in _carriers) if (carrier != null) carrier.ObservePlayerDeath(beforePlacement);
+            foreach (var carrier in _contentCarriers) if (carrier != null) carrier.ObservePlayerDeath(beforePlacement);
+        }
         [SerializeField] private float _beforePlacement = 1.3333334f;
         private PlayerController _player;
         private PlayerCheckpointRecord _entry;
@@ -42,8 +66,10 @@ namespace Game.WindwardFlow
         {
             if (_dying && !IsWorldRecovery && Flow?.UserPaused != true &&
                 _player.FsmStatus != EmberFsmStatus.Paused) DeathElapsed += deltaTime;
-            foreach (var carrier in _carriers)
-                if (carrier != null) carrier.ObservePlayerDeath(_dying && !RebirthPending && !IsWorldRecovery);
+            // Placement temporarily changes RebirthPending while the same death still owns
+            // presentation. Keep its notification latch until that death fully completes.
+            if (!_dying) ObserveCarriers(false);
+            else if (!RebirthPending && !IsWorldRecovery) ObserveCarriers(true);
         }
         private void CancelImpulse()
         {
@@ -123,6 +149,7 @@ namespace Game.WindwardFlow
         {
             if (!CanActivateCheckpoint || Recovery.Checkpoint.CheckpointId == checkpoint.CheckpointId) return;
             Recovery.SetBaseline(checkpoint.Build(_entry));
+            CheckpointActivated?.Invoke(checkpoint);
             Flow.SaveAsync().Forget();
         }
         public void OnDeath(PlayerModule module, PlayerController player)
@@ -139,7 +166,7 @@ namespace Game.WindwardFlow
             _impulseExpires = CinemachineImpulseManager.Instance.CurrentTime + .1f; DeathImpulses++;
             _deathAudio?.Dispose();
             _deathAudio = EmberAudioManager.Instance.PlayOwnedSFX(Resources.Load<AudioClip>("Audio/WindwardPlayer/Death"), 1); DeathSounds++;
-            foreach (var carrier in _carriers) if (carrier != null) carrier.ObservePlayerDeath(true);
+            ObserveCarriers(true);
             Recover(module, _sessionLifetime.Token).Forget();
         }
         private async UniTaskVoid Recover(PlayerModule module, CancellationToken cancellation)

@@ -1,0 +1,89 @@
+        private static bool UpperCandidate=>CandidateRoot==WindwardTravelUpperBuilder.Root;
+        private static double _fixedAt;
+        private static (bool finished,InputKey[] keys) UpperEdge(string name,double now,Vector2 p,bool ground,WindwardLife life,PlayerController player)
+        {
+            bool fromC=name=="Upper-C-T";double t=Time.timeAsDouble-_phaseGameAt;var keys=Keys();
+            var chapter=UnityEngine.Object.FindAnyObjectByType<WindwardRoomChapterParticipant>();string start=fromC?C:T,target=fromC?T:C;
+            if(_phase=="upper-edge-out")
+            {keys=Keys(fromC?InputKey.A:InputKey.D);if(chapter.CurrentRoom==target&&ground)Phase("upper-edge-settle",now);else if(t>6)throw new InvalidOperationException("Original upper mouth not crossed.");}
+            else if(_phase=="upper-edge-settle")
+            {if(Settle(player,fromC?201.5f:204.5f,out keys))Phase("upper-edge-arrived",now);else if(t>7)throw new InvalidOperationException("Upper destination not settled on original floor.");}
+            else if(_phase=="upper-edge-arrived"){if(t>.3)Phase("upper-edge-back",now);}
+            else if(_phase=="upper-edge-back")
+            {keys=Keys(fromC?InputKey.D:InputKey.A);if(chapter.CurrentRoom==start&&ground)Phase("upper-edge-stable",now);else if(t>6)throw new InvalidOperationException("Original upper return not crossed.");}
+            else if(_phase=="upper-edge-stable")
+            {
+                bool settled=Settle(player,fromC?204.5f:201.5f,out keys);var expected=WindwardFlowModule.Instance.Level.RoomTrial.graph.Neighbors(start).Append(start).ToHashSet();
+                if(settled&&t>.8&&expected.SetEquals(chapter.LoadedRoomIds))
+                {Finish(name,chapter.Crossings>=2&&life.CompletedRecoveries==0&&life.DeathImpulses==0&&(fromC||chapter.LoadCount>=6&&chapter.UnloadCount>=4),null);return(true,keys);}
+                if(t>10)throw new InvalidOperationException("Upper return neighbor/initial recovery lease set not stable.");
+            }
+            return(false,keys);
+        }
+        private static (bool finished,InputKey[] keys) TravelMain(string name,double now,Vector2 p,bool ground,WindwardLife life,PlayerController player)
+        {
+            double t=Time.timeAsDouble-_phaseGameAt,fixedTime=Time.fixedTimeAsDouble-_fixedAt,dt=Time.fixedDeltaTime;var keys=Keys();
+            var flag=player.GetComponent<WindwardFlagActor>().Session;
+            var carrier=UnityEngine.Object.FindObjectsByType<WindwardCarrierMotion>().Single(c=>c.name.StartsWith("forest/1682250494/"));
+            bool riding=player.Context.Support.Source==carrier.Support&&carrier.HasRider;
+            if(_phase=="travel-main-prefix")
+            {if(Settle(player,201,out keys)&&ground){Phase("travel-main-prefix-jump",now);keys=Keys(InputKey.A,InputKey.Space);}}
+            else if(_phase=="travel-main-prefix-jump")
+            {
+                keys=fixedTime<18*dt?Keys(InputKey.A,InputKey.Space):Keys(InputKey.A);
+                if(p.x<196.1f){Phase("travel-main-prefix-land",now);keys=Keys();}
+                else if(t>5)throw new InvalidOperationException("Original checkpoint approach did not clear right pillar.");
+            }
+            else if(_phase=="travel-main-prefix-land")
+            {
+                if(ground&&p.x>194.5f&&p.x<196.1f&&Mathf.Abs(player.Context.Motor.Velocity.x)<.5f&&t>.12)
+                {_carrierOriginalX=carrier.transform.position.x;_waveMark=flag.GeneratedCount;Phase("travel-main-wave1",now);keys=Keys(InputKey.A,InputKey.J);}
+                else if(t>5)throw new InvalidOperationException("Original right ledge did not settle before real first wave.");
+            }
+            else if(_phase=="travel-main-wave1")
+            {keys=Keys(InputKey.A,InputKey.J);if(flag.InAction&&flag.ActionElapsed>=.06f){Phase("travel-main-wave1-end",now);keys=Keys();}else if(t>1)throw new InvalidOperationException("First source left wave did not begin.");}
+            else if(_phase=="travel-main-wave1-end")
+            {if(!flag.InAction&&flag.GeneratedCount==_waveMark+1){Phase("travel-main-board-jump",now);keys=Keys(InputKey.A,InputKey.Space);}else if(t>2)throw new InvalidOperationException("First source wave count/end invalid.");}
+            else if(_phase=="travel-main-board-jump")
+            {keys=Keys(InputKey.A,InputKey.Space);if(fixedTime>=16*dt){Phase("travel-main-board-track",now);keys=Aim(player,carrier.transform.position.x,.1f);}}
+            else if(_phase=="travel-main-board-track")
+            {keys=Aim(player,carrier.transform.position.x,.1f);if(riding){_rode=true;Phase("travel-main-board-stable",now);keys=Keys();}else if(t>6)throw new InvalidOperationException("Original carrier not boarded after source wave.");}
+            else if(_phase=="travel-main-board-stable")
+            {if(fixedTime>=6*dt)Phase("travel-main-ride1",now);}
+            else if(_phase=="travel-main-ride1")
+            {
+                keys=Aim(player,carrier.transform.position.x,.1f);
+                if(carrier.LaunchCount>0&&riding){Phase("travel-main-launch",now);keys=Keys();}
+                else if(riding&&flag.GeneratedCount==1&&!flag.InAction&&carrier.transform.position.x<188.8f&&Mathf.Abs(carrier.Support.Velocity.x)<.2f&&flag.CanWave)
+                {_waveMark=flag.GeneratedCount;Phase("travel-main-wave2",now);keys=Keys(InputKey.A,InputKey.J);}
+                else if(t>12)throw new InvalidOperationException("Source first wind did not reach stationary renewal opportunity with rider.");
+            }
+            else if(_phase=="travel-main-wave2")
+            {keys=Keys(InputKey.A,InputKey.J);if(flag.InAction&&flag.ActionElapsed>=.06f){Phase("travel-main-ride2",now);keys=Keys();}else if(t>1)throw new InvalidOperationException("Second source left wave did not begin.");}
+            else if(_phase=="travel-main-ride2")
+            {keys=Aim(player,carrier.transform.position.x,.1f);if(carrier.LaunchCount>0&&riding){Phase("travel-main-launch",now);keys=Keys();}else if(t>10)throw new InvalidOperationException("Renewed real wind did not carry rider onto original up mushroom.");}
+            else if(_phase=="travel-main-launch")
+            {
+                if(fixedTime>=20*dt&&riding&&ground&&player.Context.JumpWindow.CanJump)
+                {Phase("travel-main-depart",now);keys=Keys(InputKey.A,InputKey.Space);}
+                else if(t>3)throw new InvalidOperationException("Original launched rider could not depart at source timing.");
+            }
+            else if(_phase=="travel-main-depart")
+            {
+                keys=fixedTime<16*dt?Keys(InputKey.A,InputKey.Space):Keys(InputKey.A);
+                if(p.y>139&&p.x<180&&flag.CanWave){_waveMark=flag.GeneratedCount;Phase("travel-main-exit-face",now);keys=Keys(InputKey.D);}
+                else if(t>4)throw new InvalidOperationException("Source rider departure did not reach existing air-wave window.");
+            }
+            else if(_phase=="travel-main-exit-face")
+            {keys=Keys(InputKey.D);if(fixedTime>=2*dt){Phase("travel-main-exit-wave",now);keys=Keys(InputKey.D,InputKey.J);}}
+            else if(_phase=="travel-main-exit-wave")
+            {keys=flag.InAction&&flag.ActionElapsed>=.06f?Keys(InputKey.A):Keys(InputKey.D,InputKey.J);if(t>.3&&flag.GeneratedCount>_waveMark)Phase("travel-main-goal",now);else if(t>1)throw new InvalidOperationException("Existing departure air wave did not generate.");}
+            else if(_phase=="travel-main-goal")
+            {
+                keys=p.x<170&&p.y<144.7f?AutoJump(player,-1,.24f):BrakeAim(player,166.5f);
+                if(ground&&p.y>144&&Settle(player,166.5f,out keys))
+                {Finish(name,_rode&&carrier.LaunchCount>0&&CarrierLaunches.Any(x=>x.StartsWith("forest/31322592/"))&&life.CompletedRecoveries==0&&life.DeathImpulses==0,null);return(true,keys);}
+                if(t>12)throw new InvalidOperationException("Original left upper support not reached and stabilized.");
+            }
+            return(false,keys);
+        }

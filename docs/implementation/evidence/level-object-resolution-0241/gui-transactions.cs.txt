@@ -1,0 +1,68 @@
+var checks=new List<string>();
+Action<bool,string> check=(ok,label)=>{if(!ok)throw new InvalidOperationException(label);checks.Add(label);};
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+check(scene.path.EndsWith("/AuthoringCandidate.unity")&&!scene.isDirty,"saved candidate only");
+var source=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)).First();
+string sourceId=source.CheckpointId; var sourcePosition=source.transform.position;
+int before=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)).Count();
+check(!UnityEditor.PrefabUtility.IsPartOfAnyPrefab(source),"original non Prefab checkpoint");
+check(Ember.LevelAuthoring.Editor.EmberLevelAdapters.ResolveObject(source.gameObject)==Ember.LevelAuthoring.Editor.EmberLevelAdapters.GetObject("windward.mechanism"),"registered same adapter instance");
+var oldSelection=UnityEditor.Selection.objects;
+var window=UnityEngine.ScriptableObject.CreateInstance<Ember.LevelAuthoring.Editor.EmberLevelWorkbench>();
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic;
+var statics=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic;
+var debugger=typeof(UnityEditor.EditorWindow).Assembly.GetType("UnityEditor.GUIViewDebuggerHelper");
+var instructionType=typeof(UnityEditor.EditorWindow).Assembly.GetType("UnityEditor.IMGUIDrawInstruction");
+Action repaint=()=>typeof(UnityEditor.EditorWindow).GetMethod("RepaintImmediately",flags).Invoke(window,null);
+var clicks=new List<object>();
+Action<string> click=label=>{
+    repaint();
+    var list=(System.Collections.IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(instructionType));
+    debugger.GetMethod("GetDrawInstructions",statics).Invoke(null,new object[]{list,false});
+    var matches=new List<UnityEngine.Rect>();
+    foreach(var item in list){var content=(UnityEngine.GUIContent)instructionType.GetField("usedGUIContent",flags).GetValue(item);if(content?.text==label)matches.Add((UnityEngine.Rect)instructionType.GetField("rect",flags).GetValue(item));}
+    check(matches.Count==1,"actual GUI button "+label);
+    var rect=matches[0];check(rect.center.y>0&&rect.center.y<window.position.height,"visible button "+label);
+    window.SendEvent(new UnityEngine.Event{type=UnityEngine.EventType.MouseDown,button=0,mousePosition=rect.center});
+    window.SendEvent(new UnityEngine.Event{type=UnityEngine.EventType.MouseUp,button=0,mousePosition=rect.center});
+    UnityEditor.Undo.FlushUndoRecordObjects();repaint();
+    clicks.Add(new{label,rect=rect.ToString(),error=(bool)window.GetType().GetField("_messageError",flags).GetValue(window),message=(string)window.GetType().GetField("_message",flags).GetValue(window)});
+};
+UnityEditor.Undo.IncrementCurrentGroup();int initial=UnityEditor.Undo.GetCurrentGroup();
+string copiedId=null;
+try{
+    window.GetType().GetField("_category",flags).SetValue(window,3);
+    window.GetType().GetField("_search",flags).SetValue(window,"__windward_resolver_gui_no_materials__");
+    window.position=new UnityEngine.Rect(50,50,720,900);window.ShowUtility();window.Focus();
+    debugger.GetMethod("DebugWindow",statics).Invoke(null,new[]{typeof(UnityEditor.EditorWindow).GetField("m_Parent",flags).GetValue(window)});
+    UnityEditor.Selection.activeGameObject=source.gameObject;click("复制");
+    var copy=UnityEditor.Selection.activeGameObject.GetComponent<Game.WindwardFlow.WindwardCheckpoint>();
+    copiedId=copy.CheckpointId;
+    check(copy!=source&&copiedId!=sourceId&&!string.IsNullOrEmpty(copiedId),"GUI copy unique checkpoint identity");
+    check(!UnityEditor.PrefabUtility.IsPartOfAnyPrefab(copy)&&source.transform.position==sourcePosition&&source.CheckpointId==sourceId,"source unchanged and raw copy remains raw");
+    UnityEditor.Undo.PerformUndo();check(copy==null,"GUI copy Undo removes object");
+    UnityEditor.Undo.PerformRedo();
+    copy=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)).Single(c=>c.CheckpointId==copiedId);
+    check(copy!=null,"GUI copy Redo preserves new identity");
+    UnityEditor.Selection.activeGameObject=copy.gameObject;click("删除");check(copy==null,"GUI delete removes copy");
+    UnityEditor.Undo.PerformUndo();check(scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)).Count(c=>c.CheckpointId==copiedId)==1,"GUI delete Undo restores identity");
+    UnityEditor.Undo.PerformRedo();check(scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)).Count()==before,"GUI delete Redo restores original count");
+    var region=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Game.WindwardFlow.WindwardRegion>(true)).First().gameObject;
+    var tracker=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Game.Player.PlayerRegionTracker2D>(true)).Single();
+    Func<int> refs=()=>{using(var so=new UnityEditor.SerializedObject(tracker))return so.FindProperty("_regions").arraySize;};
+    int refBefore=refs();
+    check(!UnityEditor.PrefabUtility.IsPartOfAnyPrefab(region),"original non Prefab region");
+    UnityEditor.Selection.activeGameObject=region;click("复制");var regionCopy=UnityEditor.Selection.activeGameObject;
+    check(refs()==refBefore+1,"GUI region copy adds required tracker association");
+    using(var a=new UnityEditor.SerializedObject(region.GetComponent<Game.Entity.EntityRegion2D>()))using(var b=new UnityEditor.SerializedObject(regionCopy.GetComponent<Game.Entity.EntityRegion2D>()))check(a.FindProperty("_regionId").stringValue!=b.FindProperty("_regionId").stringValue,"region copy unique identity");
+    UnityEditor.Undo.PerformUndo();check(regionCopy==null&&refs()==refBefore,"region copy Undo object and association together");
+    UnityEditor.Undo.PerformRedo();regionCopy=scene.GetRootGameObjects().First(g=>g!=region&&g.name==region.name);check(refs()==refBefore+1,"region copy Redo association");
+    UnityEditor.Selection.activeGameObject=regionCopy;click("删除");check(regionCopy==null&&refs()==refBefore,"GUI region delete clears association");
+    UnityEditor.Undo.PerformUndo();check(refs()==refBefore+1,"region delete Undo restores association");
+    UnityEditor.Undo.PerformRedo();check(refs()==refBefore,"region delete Redo clears association");
+    check(!(bool)window.GetType().GetField("_messageError",flags).GetValue(window),"GUI has no transaction error");
+    return new {checks,sourceId,copiedId,clicks,sourcePosition=sourcePosition.ToString(),countBefore=before};
+}finally{
+    debugger.GetMethod("StopDebugging",statics).Invoke(null,null);window.Close();
+    UnityEditor.Undo.RevertAllDownToGroup(initial);UnityEditor.Selection.objects=oldSelection;
+}

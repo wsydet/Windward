@@ -1,0 +1,101 @@
+{
+  "schema": "windward-teaching-layout-preview/v2",
+  "candidateOnly": true,
+  "sourcePlan": "docs\\implementation\\evidence\\standonmantis-preview-20261106\\candidate-plan.json",
+  "roomId": "wwr-forest-7553d1e6c32e272b",
+  "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/StandOnMantis_Content.unity",
+  "frame": [
+    54.5,
+    50.375,
+    42,
+    24
+  ],
+  "teachingGoal": "Stand on the left safe shelf and wave the flag, then use the mantis to traverse a long thorn lane; use the collapsing platform at its far end as a short landing.",
+  "leftStation": {
+    "rect": [
+      3,
+      14,
+      4,
+      1
+    ],
+    "physics": "one-way required",
+    "surfaceWorldY": 60.375,
+    "templates": [
+      "609967947:5:-11:0",
+      "609967947:6:-11:0"
+    ]
+  },
+  "carrier": {
+    "editorId": "mechanism:GlobalObjectId_V1-2-cf7f865cad3b45c3b61796a5d597a363-7167953041845559235-307041559",
+    "worldPosition": [
+      69,
+      60.625,
+      0
+    ],
+    "unchanged": true
+  },
+  "collapsingPlatform": {
+    "editorId": "mechanism:GlobalObjectId_V1-2-cf7f865cad3b45c3b61796a5d597a363-8329188258473855103-1833328222",
+    "beforeRect": [
+      13.5,
+      6.5,
+      2,
+      1
+    ],
+    "afterRect": [
+      30,
+      14,
+      2,
+      1
+    ],
+    "sourceWorldPosition": [
+      69,
+      67.375,
+      0
+    ],
+    "targetWorldPosition": [
+      85.5,
+      59.875,
+      0
+    ],
+    "deltaWorld": [
+      16.5,
+      -7.5,
+      0
+    ],
+    "identityAndBehaviorPreserved": true
+  },
+  "thornLane": {
+    "beforeBounds": [
+      13,
+      16.75,
+      30,
+      3.0
+    ],
+    "afterBounds": [
+      18,
+      14,
+      12,
+      2
+    ],
+    "beforeImages": 50,
+    "afterImages": 24,
+    "proposedDamageWorldRect": [
+      72.5,
+      58.375,
+      12,
+      2
+    ],
+    "reuseOriginalDamageObject": true,
+    "damageBehaviorUnchanged": true
+  },
+  "collisionWritebackRequired": true,
+  "portAndFramePlanUnchanged": true,
+  "playVerified": false,
+  "notes": [
+    "12 cells is a trial layout value, not a proven maximum traversal distance.",
+    "Do not replay source bindings as new instance identities.",
+    "Original damage collider must be moved/resized together with thorn visuals at adoption.",
+    "New one-way shelf must receive actual Collider2D/Effector at adoption."
+  ]
+}

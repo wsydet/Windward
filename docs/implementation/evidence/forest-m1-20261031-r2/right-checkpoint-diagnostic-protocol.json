@@ -1,0 +1,10 @@
+{
+  "case": "T03-T07-right-checkpoint-diagnostic",
+  "entryApi": "WindwardRoomGraphWindow.Start(existing JumpMushroom_Bottom_Ready Level, original checkpointId)",
+  "checkpointId": "forest/172335416/checkpoint-9025530827235013759",
+  "expectedAtEntry": {"owned": ["windward/flag-wave"], "events": [], "mode": "Profile before F", "seededEvent": false},
+  "inputs": "Neutral settling; stationary full jump above sign; actual movement toward locked Right/2; then actual contact with sign, W actions, transit and recovery within this same run.",
+  "provenanceLimit": "Independent checkpoint diagnostic, not a successful Bottom-to-gate-before-event main route. Earlier Bottom route and failures remain separate. No formal acquisition qualification is claimed.",
+  "forbidden": ["Grant fixture", "TryUnlock direct call", "pose/health writes", "after-event seed", "checkpoint auto-unlock", "source asset changes"],
+  "result": "Pending actual entry, input frames, milestones and formal cleanup. This protocol alone proves no runtime result."
+}

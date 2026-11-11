@@ -1,0 +1,130 @@
+{
+  "utc": "2026-10-31T15:33:00.174347+00:00",
+  "completed": 8,
+  "total": 8,
+  "compiledRuntime": "58d1f6b2-b60b-4ef4-be30-f21df26c1bc3",
+  "humanConfirmed": false,
+  "tasks": {
+    "M1.01": {
+      "status": "已完成",
+      "scope": "Ready真实F移动/地跳/挥旗消耗，before F空中贴墙新按跳与向墙下降均不执行W；由独立分项组合，不宣称任一失败组合整轮通过。",
+      "runs": [
+        "T03-T07-120307-f4944a5b50c642eebda32cf2277f7bab",
+        "T03-T07-before-gate-position-diagnostic-113733-8878a77df3b84086a075bfe2cc14fa4b"
+      ]
+    },
+    "M1.02": {
+      "status": "已完成",
+      "scope": "Spent初始0请求拒绝，原合法地跳/落地刷新后生成1次，全程实际F；不把0次解释为永久禁止，墙技禁止同时引用同一未变运行时代码及before F的T01实体分项。",
+      "runs": [
+        "T02-095453-a973259fbe8b40f4a25135ac64b639a0",
+        "T03-T07-before-gate-position-diagnostic-113733-8878a77df3b84086a075bfe2cc14fa4b"
+      ]
+    },
+    "M1.03": {
+      "status": "已完成",
+      "scope": "Bottom before F真实到牌并接触提交；另由正式Position独立诊断未提交事件前实体门拒绝，无跨界。诊断复用原Right/2坐标，无after事件种子，无Play中搬对象，不冒充同一条未触牌主路或正式授旗资格。",
+      "runs": [
+        "T03-T07-120307-f4944a5b50c642eebda32cf2277f7bab",
+        "T03-T07-before-gate-position-diagnostic-113733-8878a77df3b84086a075bfe2cc14fa4b"
+      ]
+    },
+    "M1.04": {
+      "status": "已完成",
+      "scope": "同Bottom会话实际触牌提交1次，owned只新增W，墙滑/墙跳状态均发生，提示pending转completed，未改变挥旗资源配置。",
+      "runs": [
+        "T03-T07-120307-f4944a5b50c642eebda32cf2277f7bab"
+      ]
+    },
+    "M1.05": {
+      "status": "已完成",
+      "scope": "同解锁会话真实跨入MushroomForest并继续返程操作；稳定加载集合按实际保留检查点计算，目标镜头、玩家/run/旗Session和唯一表现所有者连续，BGM启动1次。不是J06延迟复用验收。",
+      "runs": [
+        "T03-T07-120307-f4944a5b50c642eebda32cf2277f7bab",
+        "T03-T07-120917-326a15491bba4e9eaed096ecc1dc5466"
+      ]
+    },
+    "M1.06": {
+      "status": "已完成",
+      "scope": "同一Bottom F真实训练牌提交会话，经MushroomForest往返，Jump→Broken→First；实际当地F/墙Powers关闭、owned W与事件保留；所有者与正式清理。",
+      "proof": {
+        "run": "T06-152134-5dc9f686f8ce4a8fad1aeac3698f5090",
+        "resultPassed": true,
+        "cleanupPassed": true,
+        "failure": null,
+        "frames": 785,
+        "terminalIncluded": true,
+        "terminalGround": true,
+        "rooms": [
+          "wwr-forest-ddcf6fc698203d14",
+          "wwr-forest-9ce2e49aa8757c03",
+          "wwr-forest-c91a320f94ea770a",
+          "wwr-forest-0af5b60b7abb823f"
+        ],
+        "maxCrossings": 4,
+        "noDeaths": true,
+        "singlePlayerAndRun": true,
+        "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\c9f7cb1ab0834f059d47a78b15075061",
+        "roomSequence": [
+          "wwr-forest-ddcf6fc698203d14",
+          "wwr-forest-9ce2e49aa8757c03",
+          "wwr-forest-ddcf6fc698203d14",
+          "wwr-forest-c91a320f94ea770a",
+          "wwr-forest-0af5b60b7abb823f"
+        ],
+        "singleFlagSession": true,
+        "singlePresentationAndMusic": true,
+        "realUnlockPrefix": true,
+        "localFRetainsOwnedW": true,
+        "milestonePassed": true,
+        "localFPowersClosed": true,
+        "localFExecutedWallStates": []
+      }
+    },
+    "M1.07": {
+      "status": "已完成",
+      "scope": "真实危险柱死亡，完整恢复健康/控制/检查点镜头/依赖后实际输入继续移动，owned与完成事件及当地FW保留。随后T06再次死亡不覆盖本分项，也不将组合记通过。",
+      "runs": [
+        "T03-T07-120307-f4944a5b50c642eebda32cf2277f7bab",
+        "T03-T07-120917-326a15491bba4e9eaed096ecc1dc5466"
+      ]
+    },
+    "M1.08": {
+      "status": "已完成",
+      "scope": "默认点沿用R2未变依赖；原低检查点实际F完整内部路线、三个原落脚段、出口侧落脚与移动，无死亡拼接，资源上限1且真实挥旗4次。单关范围不冒充First→Broken→Jump前段连续路线。",
+      "proof": {
+        "run": "T08-low-143922-9480b87db4654cb9961ba5e513916e0b",
+        "resultPassed": true,
+        "cleanupPassed": true,
+        "failure": null,
+        "frames": 251,
+        "terminalIncluded": true,
+        "terminalGround": true,
+        "rooms": [
+          "wwr-forest-0af5b60b7abb823f"
+        ],
+        "maxCrossings": 0,
+        "noDeaths": true,
+        "singlePlayerAndRun": true,
+        "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\9a9383a294024fdc8252536589c14ce3",
+        "roomSequence": [
+          "wwr-forest-0af5b60b7abb823f"
+        ],
+        "singleFlagSession": true,
+        "singlePresentationAndMusic": true,
+        "allF": true,
+        "landingFiles": [
+          "low-landing-0.json",
+          "low-landing-1.json",
+          "low-landing-2.json"
+        ],
+        "wallPowersClosed": true,
+        "maxRemainingUses": 1,
+        "generated": 4
+      }
+    }
+  },
+  "inheritedProofRoot": "../forest-m1-20261031-r2",
+  "newProofRoot": ".",
+  "scope": "M1 fixed tasks only. R2 immutable. No full forest/build/human acceptance."
+}

@@ -1,0 +1,79 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating)throw new InvalidOperationException("Need compiled edit mode");
+string guard=Ember.Core.Editor.EmberProjectSetup.GetTemplateSkillExecutionBlockReason("ember-level-add-terrain");if(guard!=null)throw new InvalidOperationException(guard);
+string root="Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/",output="docs/implementation/evidence/puzzle-j05-paired-20261101",art="Assets/Game/Development/Windward/LevelAuthoring/NormalizationJ05Paired20261101";
+bool apply=SessionState.GetBool("Windward.J05.Apply",false);
+if(System.IO.File.Exists(output+"/applied.json"))throw new InvalidOperationException("Batch already applied; do not repeat");
+string[] names={"Prologue/PrologueA","Prologue/PrologueB","Forest/WindAboveMantis","Forest/EndOfForest"};string[] keys={"Right/1","Left/1","opening-east-passage","opening-west-passage"};
+var rooms=names.Select(n=>AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomDefinition>(root+n+".asset")).ToArray();
+var allGraphs=AssetDatabase.FindAssets("t:WindwardRoomGraph",new[]{"Assets/Game"}).Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomGraph>).Where(g=>g.nodes.Any(n=>rooms.Contains(n.room))).ToArray();
+var oldJson=rooms.Select(r=>EditorJsonUtility.ToJson(r)).ToArray();var oldGraph=allGraphs.Select(g=>EditorJsonUtility.ToJson(g)).ToArray();
+var oldBoundary=rooms.Select(r=>r.ConnectionBoundary).ToArray();var oldSpawns=rooms.Select(r=>r.Port(keys[Array.IndexOf(rooms,r)]).spawn).ToArray();
+var proposed=new[]{new Rect(-20,-12.25f,40,23),new Rect(20,-12.25f,40,23),new Rect(243,166.75f,40,23),new Rect(283,166.75f,80,23)};
+float[] floors={-4.583333f,-4.583333f,174.416667f,174.416667f},outerFloors={-.25f,-2.25f,176.75f,177.75f};
+Func<Vector2,float[]> v=p=>new[]{p.x,p.y};Func<Rect,float[]> rect=r=>new[]{r.x,r.y,r.width,r.height};
+Func<int,float,float> floorFor=(i,x)=>Mathf.Lerp(floors[i],outerFloors[i],Mathf.Clamp01((Mathf.Abs(x-(i==0?20:i==1?20:283))-2)/6));
+Func<int,float,float> birthFor=(i,x)=>Mathf.Max(floorFor(i,x-.5f),floorFor(i,x+.5f))+.89f;
+Action<Game.WindwardFlow.WindwardRoomDefinition,int> configure=(r,i)=>{
+ var so=new SerializedObject(r);so.FindProperty("_connectionBoundary").rectValue=proposed[i];so.FindProperty("_puzzleGeometryVersion").intValue=i==0||i==3?1:0;
+ if(i==1){var spans=so.FindProperty("_edgeSpans");spans.arraySize=1;var span=spans.GetArrayElementAtIndex(0);span.FindPropertyRelative("side").enumValueIndex=(int)Game.WindwardFlow.WindwardRoomSide.Right;span.FindPropertyRelative("unit").intValue=0;span.FindPropertyRelative("min").floatValue=-12.25f;span.FindPropertyRelative("max").floatValue=9.75f;}
+ if(i==3){so.FindProperty("_edgeSpans").arraySize=0;so.FindProperty("_portGridSize").vector2IntValue=new Vector2Int(2,1);so.FindProperty("_authoringSize").vector2IntValue=new Vector2Int(2,1);var slots=so.FindProperty("_ports");slots.arraySize=18;int at=0;foreach(Game.WindwardFlow.WindwardRoomSide side in Enum.GetValues(typeof(Game.WindwardFlow.WindwardRoomSide)))for(int k=0;k<(side==Game.WindwardFlow.WindwardRoomSide.Top||side==Game.WindwardFlow.WindwardRoomSide.Bottom?6:3);k++){var slot=slots.GetArrayElementAtIndex(at++);slot.FindPropertyRelative("side").enumValueIndex=(int)side;slot.FindPropertyRelative("slot").intValue=k;slot.FindPropertyRelative("enabled").boolValue=false;slot.FindPropertyRelative("geometryVersion").intValue=0;}}
+ so.FindProperty("_validationStatus").stringValue="J05标准口 "+keys[i]+"；"+(i==1||i==2?"其他旧口未规范；":"")+"旧几何证据版本已变化，统一通行/恢复/镜头验收待完成";
+ so.FindProperty("_normalization").stringValue+="\n2026-11-01 J05 paired sample: explicit per-endpoint v1, original room/scene/port identity retained; bounded seam work and references: docs/implementation/puzzle-j05-paired-20261101.md";
+ so.ApplyModifiedPropertiesWithoutUndo();
+ if(i<2){var p=r.Port(keys[i]);p.geometryVersion=1;p.passage=Game.WindwardFlow.WindwardRoomPassage.Walk;p.triggerSize=new Vector2(1,23f/3);p.spawn=new Vector2(p.spawn.x,birthFor(i,p.spawn.x));}
+ else{var o=r.Openings.Single(x=>x.id==keys[i]);o.geometryVersion=1;o.passage=Game.WindwardFlow.WindwardRoomPassage.Walk;o.min=floors[i];o.max=189.75f;o.spawn=new Vector2(o.spawn.x,birthFor(i,o.spawn.x));}
+};
+var probes=rooms.Select(r=>UnityEngine.Object.Instantiate(r)).ToArray();
+try{
+ for(int i=0;i<4;i++){configure(probes[i],i);probes[i].Validate();}
+ foreach(var g in allGraphs){var test=UnityEngine.Object.Instantiate(g);try{test.nodes=g.nodes.Select(n=>new Game.WindwardFlow.WindwardRoomNode{room=rooms.Contains(n.room)?probes[Array.IndexOf(rooms,n.room)]:n.room,graphPosition=n.graphPosition,authoredWorldOrigin=n.authoredWorldOrigin}).ToArray();test.Validate();}finally{UnityEngine.Object.DestroyImmediate(test);}}
+ var plan=new{utc=DateTime.UtcNow.ToString("O"),scope="J05 2 paired real-content samples; no Play or F02 input",depth=8,flatDepth=2,rooms=rooms.Select((r,i)=>new{path=AssetDatabase.GetAssetPath(r),id=r.RoomId,guid=r.ContentSceneGuid,scene=r.ContentScenePath,port=keys[i],oldBoundary=rect(oldBoundary[i]),newBoundary=rect(proposed[i]),oldSpawn=v(oldSpawns[i]),newSpawn=v(probes[i].Port(keys[i]).spawn),floor=floors[i],outerFloor=outerFloors[i],before=oldJson[i],after=EditorJsonUtility.ToJson(probes[i])}).ToArray(),sharedGraphs=allGraphs.Select(AssetDatabase.GetAssetPath).ToArray(),note="EndOfForest connection grid expands to2x1 and lower edge moves down1; authoredWorldOrigin and all original scene transforms stay unchanged. Other B/Wind legacy endpoints keep actual anchors; whole-room standard label only for fully normalized rooms."};
+ if(!apply){System.IO.File.WriteAllText(output+"/plan.json",Newtonsoft.Json.JsonConvert.SerializeObject(plan,Newtonsoft.Json.Formatting.Indented));return new{prepared=true,sharedGraphs=allGraphs.Length};}
+ if(!System.IO.File.Exists(output+"/plan.json"))throw new InvalidOperationException("Save plan before applying");
+}finally{foreach(var p in probes)UnityEngine.Object.DestroyImmediate(p);}
+var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();var opened=new List<UnityEngine.SceneManagement.Scene>();var changes=new List<object>();var meshPaths=new List<string>();
+Undo.IncrementCurrentGroup();int undo=Undo.GetCurrentGroup();Undo.SetCurrentGroupName("J05成对接口规范化");
+try{
+ Game.WindwardFlow.Editor.WindwardAuthoringAssets.EnsureFolder(art);
+ for(int i=0;i<4;i++){
+  var r=rooms[i];var scene=UnityEngine.SceneManagement.SceneManager.GetSceneByPath(r.ContentScenePath);
+  if(scene.IsValid()&&scene.isLoaded)throw new InvalidOperationException("Sample content must be closed/clean before batch: "+scene.path);
+  scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(r.ContentScenePath,UnityEditor.SceneManagement.OpenSceneMode.Additive);opened.Add(scene);
+  var portalKey=keys[i];var old=r.Port(portalKey);float edge=r.Anchor(old).x,sign=old.side==Game.WindwardFlow.WindwardRoomSide.Left?1:-1,outer=edge+sign*8;
+  float top=189.75f;if(i<2)top=3.083333f;
+  var cut=new Rect(Mathf.Min(edge,outer),floors[i]-.1f,8,top-floors[i]+.2f);
+  var maps=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).Where(m=>!m.transform.root.name.Contains("secret-wall")&&m.name!="OriginalSecretVisual").ToArray();
+  var cells=new List<object>();
+  var solid=maps.First(m=>m.GetComponent<CompositeCollider2D>()!=null&&m.GetComponent<CompositeCollider2D>().enabled);var sourceMaterial=solid.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>().sharedMaterial;
+  foreach(var map in maps){
+   var worldCell=Ember.LevelAuthoring.Editor.EmberTerrainEditing.GetWorldCellSize(map);if(Vector2.Distance(worldCell,Vector2.one)>.001f||Mathf.Abs(Mathf.DeltaAngle(map.transform.eulerAngles.z,0))>.01f)throw new InvalidOperationException("Legacy seam selection requires measured orthogonal1x1; never change Grid");
+   var selected=new List<Vector3Int>();foreach(var cell in map.cellBounds.allPositionsWithin){if(!map.HasTile(cell))continue;Vector2 a=map.CellToWorld(cell),b=map.CellToWorld(cell+Vector3Int.one);var box=Rect.MinMaxRect(Mathf.Min(a.x,b.x),Mathf.Min(a.y,b.y),Mathf.Max(a.x,b.x),Mathf.Max(a.y,b.y));if(box.Overlaps(cut)&&box.xMin>=cut.xMin-.001f&&box.xMax<=cut.xMax+.001f)selected.Add(cell);}
+   if(selected.Count==0)continue;Undo.RegisterCompleteObjectUndo(map,"清理选定接缝格子");
+   foreach(var cell in selected){cells.Add(new{map=map.transform.root.name,cell=new[]{cell.x,cell.y,cell.z},tile=AssetDatabase.GetAssetPath(map.GetTile(cell))});map.SetTile(cell,null);}
+   Ember.LevelAuthoring.Editor.EmberTerrainEditing.Refresh(map,map.cellBounds);
+  }
+  foreach(var c in scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<CompositeCollider2D>(true)))if(c.enabled)c.GenerateGeometry();
+  var floor=scene.GetRootGameObjects().FirstOrDefault(g=>g.name=="__WindwardPortSeam_Wind_End_R4");bool reused=floor!=null;
+  if(floor==null){floor=new GameObject("__J05_SeamFloor_"+System.IO.Path.GetFileName(names[i]));UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(floor,scene);Undo.RegisterCreatedObjectUndo(floor,"新增标准接缝支撑");}
+  Undo.RecordObject(floor.transform,"标准接缝局部形状");floor.transform.position=Vector3.zero;floor.transform.rotation=Quaternion.identity;floor.transform.localScale=Vector3.one;floor.layer=solid.gameObject.layer;var poly=floor.GetComponent<PolygonCollider2D>();if(poly==null)poly=Undo.AddComponent<PolygonCollider2D>(floor);else Undo.RecordObject(poly,"更新原接缝支撑");
+  var points=new[]{new Vector2(edge,floors[i]),new Vector2(edge+sign*2,floors[i]),new Vector2(outer,outerFloors[i]),new Vector2(outer,floors[i]-2),new Vector2(edge,floors[i]-2)};poly.points=points;poly.sharedMaterial=solid.GetComponent<CompositeCollider2D>().sharedMaterial;poly.isTrigger=false;
+  string meshPath=art+"/"+System.IO.Path.GetFileName(names[i])+"_Floor.asset";var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(meshPath);bool newMesh=mesh==null;
+  if(!newMesh){if(mesh.name!=System.IO.Path.GetFileNameWithoutExtension(meshPath)||!System.IO.Directory.GetFiles(output,"failed-*.json").Any(f=>System.IO.File.ReadAllText(f).Contains(meshPath)))throw new InvalidOperationException("Existing mesh is not an owned failed-batch asset");Undo.RecordObject(mesh,"修正本批失败保留网格");mesh.Clear();}
+  else mesh=new Mesh{name="J05 "+System.IO.Path.GetFileName(names[i])+" seam whitebox"};mesh.vertices=points.Select(p=>new Vector3(p.x,p.y,0)).ToArray();mesh.triangles=sign>0?new[]{4,0,1,4,1,2,4,2,3}:new[]{4,1,0,4,2,1,4,3,2};mesh.uv=points.Select(p=>new Vector2((p.x-cut.xMin)/8,(p.y-floors[i]+2)/(top-floors[i]+2))).ToArray();mesh.colors=points.Select(p=>new Color(.46f,.52f,.47f,1)).ToArray();mesh.RecalculateNormals();mesh.RecalculateBounds();if(newMesh)AssetDatabase.CreateAsset(mesh,meshPath);EditorUtility.SetDirty(mesh);AssetDatabase.SaveAssetIfDirty(mesh);meshPaths.Add(meshPath);
+  var filter=floor.GetComponent<MeshFilter>();if(filter==null)filter=Undo.AddComponent<MeshFilter>(floor);filter.sharedMesh=mesh;var renderer=floor.GetComponent<MeshRenderer>();if(renderer==null)renderer=Undo.AddComponent<MeshRenderer>(floor);renderer.sharedMaterial=sourceMaterial;renderer.sortingLayerID=solid.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>().sortingLayerID;renderer.sortingOrder=1;
+  Func<float,float> floorAt=x=>Mathf.Lerp(floors[i],outerFloors[i],Mathf.Clamp01((Mathf.Abs(x-edge)-2)/6));
+  Undo.RegisterCompleteObjectUndo(r,"应用标准接口");configure(r,i);
+  var so=new SerializedObject(r);if(r.HasDefaultSpawn&&r.DefaultSpawn.x>=cut.xMin&&r.DefaultSpawn.x<=cut.xMax){var spawn=r.DefaultSpawn;spawn.y=birthFor(i,spawn.x);so.FindProperty("_defaultSpawn").vector2Value=spawn;}so.ApplyModifiedPropertiesWithoutUndo();
+  var cps=new List<object>();foreach(var cp in scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true))){var point=cp.RecoveryPosition;if(point.x<cut.xMin||point.x>cut.xMax||point.y<cut.yMin||point.y>cut.yMax)continue;var next=new Vector2(point.x,birthFor(i,point.x));Undo.RecordObject(cp,"保留身份同步接缝检查点恢复位置");var cso=new SerializedObject(cp);cso.FindProperty("_recoveryPosition").vector2Value=next;cso.ApplyModifiedPropertiesWithoutUndo();cps.Add(new{id=cp.CheckpointId,before=v(point),after=v(next)});}
+  Game.WindwardFlow.Editor.WindwardRoomAuthoring.SyncEndpoints(r,keepOpen:true);Physics2D.SyncTransforms();
+  changes.Add(new{room=r.RoomId,scene=scene.path,port=portalKey,boundary=rect(r.ConnectionBoundary),spawn=v(r.Port(portalKey).spawn),cut=rect(cut),cells,polygon=points.Select(v).ToArray(),reusedOldSeam=reused,mesh=meshPath,checkpoints=cps});
+ }
+ foreach(var graph in allGraphs){
+  Undo.RecordObject(graph,"排列成对标准样板");var a=graph.nodes.FirstOrDefault(n=>n.room==rooms[0]);var b=graph.nodes.FirstOrDefault(n=>n.room==rooms[1]);if(a!=null&&b!=null)b.graphPosition=a.graphPosition+new Vector2(270,0);
+  var w=graph.nodes.FirstOrDefault(n=>n.room==rooms[2]);var e=graph.nodes.FirstOrDefault(n=>n.room==rooms[3]);if(w!=null&&e!=null){float right=graph.nodes.Where(n=>n!=w&&n!=e).Select(n=>n.graphPosition.x+Game.WindwardFlow.Editor.WindwardRoomBoard.Size(n.room).x).DefaultIfEmpty(60).Max()+120;w.graphPosition=new Vector2(right,70);e.graphPosition=w.graphPosition+new Vector2(270,0);}graph.Validate();EditorUtility.SetDirty(graph);
+ }
+ var construction=new List<object>();for(int i=0;i<4;i++){var r=rooms[i];var p=r.Port(keys[i]);var obstacles=Game.WindwardFlow.Editor.WindwardRoomPlacement.ReservationObstacles(opened,r,p);var birth=Game.WindwardFlow.Editor.WindwardRoomPlacement.CheckPoint(opened,p.spawn,r.AuthoringFootprint,Vector2.zero);construction.Add(new{room=r.RoomId,obstacles=obstacles.Select(c=>c.name).ToArray(),birth= birth.Message,safe=birth.Safe});if(obstacles.Length>0||!birth.Safe)throw new InvalidOperationException("Construction clearance/support needs repair: "+r.name+" "+birth.Message+" "+string.Join(",",obstacles.Select(c=>c.name)));}
+ foreach(var r in rooms){EditorUtility.SetDirty(r);AssetDatabase.SaveAssetIfDirty(r);}foreach(var g in allGraphs)AssetDatabase.SaveAssetIfDirty(g);foreach(var scene in opened){UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("Scene save failed");}
+ Undo.CollapseUndoOperations(undo);System.IO.File.WriteAllText(output+"/applied.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{utc=DateTime.UtcNow.ToString("O"),changes,construction,meshPaths,graphs=allGraphs.Select(AssetDatabase.GetAssetPath).ToArray(),runtimeTest=false,wholeRoutePassed=false},Newtonsoft.Json.Formatting.Indented));return new{applied=true,rooms=4,graphs=allGraphs.Length,newMeshes=meshPaths.Count,noPlay=true};
+}catch(Exception error){System.IO.File.WriteAllText(output+"/failed-"+DateTime.UtcNow.ToString("HHmmss")+".json",Newtonsoft.Json.JsonConvert.SerializeObject(new{error=error.ToString(),changes,meshPaths},Newtonsoft.Json.Formatting.Indented));Undo.RevertAllDownToGroup(undo);for(int i=0;i<rooms.Length;i++)EditorJsonUtility.FromJsonOverwrite(oldJson[i],rooms[i]);for(int i=0;i<allGraphs.Length;i++)EditorJsonUtility.FromJsonOverwrite(oldGraph[i],allGraphs[i]);foreach(var path in rooms.SelectMany(r=>new[]{AssetDatabase.GetAssetPath(r),r.ContentScenePath}).Concat(allGraphs.Select(AssetDatabase.GetAssetPath))){var backup=".utmp/j05-paired-20261101/before/"+path;if(System.IO.File.Exists(backup))System.IO.File.Copy(backup,path,true);}throw;}
+finally{foreach(var scene in opened)if(scene.IsValid()&&scene.isLoaded)UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);if(active.IsValid())UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);Game.WindwardFlow.Editor.WindwardRoomSceneGuides.Invalidate();}

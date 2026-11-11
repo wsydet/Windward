@@ -1,0 +1,52 @@
+// Transient editor observer; use only after the formal room trial is ready.
+if(!UnityEditor.EditorApplication.isPlaying || !Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance.TrialReady) throw new System.InvalidOperationException("Room trial not ready.");
+var chapter=UnityEngine.Object.FindFirstObjectByType<Game.WindwardFlow.WindwardRoomChapterParticipant>();
+var life=Game.WindwardFlow.WindwardFlowModule.Instance.Active;
+var presentation=UnityEngine.Object.FindFirstObjectByType<Game.WindwardFlow.WindwardRoomPresentation>();
+var channel=Game.Input.GameInputModule.Instance.Service.GetChannel("gameplay").GetAction("Direction").actionMap.asset;
+var previousDevices=channel.devices;
+var keyboard=UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>("WindwardRoomProductProbe");
+channel.devices=new UnityEngine.InputSystem.InputDevice[]{keyboard};
+var frames=new System.Collections.Generic.List<object>();
+double began=UnityEditor.EditorApplication.timeSinceStartup,phaseAt=began;
+string phase="forward",failure=null;
+var initialPlayer=Game.Player.PlayerModule.Instance.Controller.GetEntityId().ToString();
+var run=Game.WindwardFlow.WindwardFlowModule.Instance.RunId;
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{
+ try{
+  var now=UnityEditor.EditorApplication.timeSinceStartup;
+  var player=Game.Player.PlayerModule.Instance.Controller;
+  if(!UnityEditor.EditorApplication.isPlaying||player==null)throw new System.InvalidOperationException("Formal player lost.");
+  var p=player.Context.Motor.Position;
+  var flag=player.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session;
+  frames.Add(new{elapsed=now-began,phase,x=p.x,y=p.y,currentRoom=chapter.CurrentRoom,loaded=chapter.LoadedRoomIds,chapterError=chapter.LastError,
+   player=player.GetEntityId().ToString(),players=UnityEngine.Object.FindObjectsByType<Game.Player.PlayerController>(FindObjectsSortMode.None).Length,
+   playerSession=Game.Player.PlayerModule.Instance.SessionVersion,run=Game.WindwardFlow.WindwardFlowModule.Instance.RunId,
+   camera=presentation.Current==null?null:presentation.Current.SourceId,blending=Ember.Camera.EmberCameraManager.Instance.Brain.IsBlending,
+   presentation.MusicStarts,chapter.Crossings,checkpoint=life.Recovery.Checkpoint.CheckpointId,life.IsDying,life.IsRebirthing,life.CompletedRecoveries,
+   health=player.Context.Health.Current,ground=player.Context.JumpWindow.HasGroundSupport,flag.CanWave,flag.WaveUnlocked,flag.RemainingUses,flag.GeneratedCount});
+  if(phase=="forward"&&p.x>=23){phase="settle-B";phaseAt=now;}
+  if(phase=="settle-B"&&now-phaseAt>.8){phase="back";phaseAt=now;}
+  if(phase=="back"&&p.x<=18){phase="settle-A";phaseAt=now;}
+  if(phase=="settle-A"&&now-phaseAt>.8){phase="fall";phaseAt=now;}
+  if(phase=="fall"&&life.IsDying){phase="recover";phaseAt=now;}
+  if(phase=="recover"&&life.CompletedRecoveries>0&&!life.IsDying&&!life.IsRebirthing){phase="post-recovery-input";phaseAt=now;}
+  if(phase=="post-recovery-input"&&now-phaseAt>.35){phase="done";phaseAt=now;}
+  if(now-began>25)throw new System.TimeoutException("A/B traversal/death probe exceeded 25s.");
+  var keys=new UnityEngine.InputSystem.Key[0];
+  if(phase=="forward")keys=now-began<.25?new[]{UnityEngine.InputSystem.Key.D,UnityEngine.InputSystem.Key.Space}:new[]{UnityEngine.InputSystem.Key.D};
+  if(phase=="back"||phase=="fall")keys=new[]{UnityEngine.InputSystem.Key.A};
+  if(phase=="post-recovery-input")keys=new[]{UnityEngine.InputSystem.Key.D};
+  UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(keys));
+  if(phase!="done")return;
+ }catch(System.Exception error){failure=error.ToString();phase="failed";}
+ UnityEditor.EditorApplication.update-=tick;
+ UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState());
+ channel.devices=previousDevices;UnityEngine.InputSystem.InputSystem.RemoveDevice(keyboard);
+ var result=new{scope="Independent A/B content + one formal host; real input traversal, original content trap and checkpoint recovery",phase,failure,initialPlayer,run,
+  storage=Game.Player.Editor.PlayerDevelopmentEnvironment.StorageRoot,frames};
+ System.IO.File.WriteAllText("docs/implementation/evidence/stage2-room-product-20261028/adjacent-input-death.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+};
+UnityEditor.EditorApplication.update+=tick;
+return new{started=true,initialPlayer,run};

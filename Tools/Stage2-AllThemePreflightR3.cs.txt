@@ -1,0 +1,31 @@
+if(Application.dataPath!="C:/Users/wuyu/My/Windward/Assets"||EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating||EditorUtility.scriptCompilationFailed)throw new System.Exception("Compiled idle Windward required");
+var adapter=Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance;string root=Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Root;
+var descriptors=adapter.Discover().Where(d=>AssetDatabase.GetAssetPath(d.configuration).StartsWith(root+"/",System.StringComparison.Ordinal)).ToArray();
+if(descriptors.Length!=192)throw new System.Exception("Expected192 new presets");
+var hostChecks=new System.Collections.Generic.List<object>();var roomChecks=new System.Collections.Generic.List<object>();
+var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+foreach(string chapter in new[]{"Prologue","Forest","Summit"})
+{
+    var graph=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomGraph>(root+"/"+chapter+"/"+chapter+"_Graph.asset");
+    foreach(bool adjacent in new[]{false,true})
+    {
+        var descriptor=descriptors.Single(d=>{var l=(Game.WindwardFlow.WindwardLevel)d.configuration;return l.RoomTrial.graph==graph&&l.RoomTrial.startRoom==graph.nodes[0].room.RoomId&&l.RoomTrial.includeNeighbors==adjacent&&l.RoomTrial.waveUnlocked&&l.RoomTrial.waveUses==1;});
+        var errors=adapter.Validate(descriptor,new Ember.LevelAuthoring.Editor.EmberLevelTrialRequest{mode=Ember.LevelAuthoring.Editor.EmberLevelStartMode.Entrance}).Where(d=>d.Severity==Ember.LevelAuthoring.Editor.EmberLevelSeverity.Error).Select(d=>d.Message).ToArray();
+        hostChecks.Add(new{chapter,adjacent,errors});
+    }
+    var host=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(root+"/"+chapter+"/"+chapter+"Host.unity",UnityEditor.SceneManagement.OpenSceneMode.Additive);
+    try
+    {
+        foreach(var node in graph.nodes)foreach(bool adjacent in new[]{false,true})
+        {
+            var descriptor=descriptors.Single(d=>{var l=(Game.WindwardFlow.WindwardLevel)d.configuration;return l.RoomTrial.graph==graph&&l.RoomTrial.startRoom==node.room.RoomId&&l.RoomTrial.includeNeighbors==adjacent&&l.RoomTrial.waveUnlocked&&l.RoomTrial.waveUses==1;});
+            var level=(Game.WindwardFlow.WindwardLevel)descriptor.configuration;
+            var errors=Game.WindwardFlow.Editor.WindwardRoomAuthoring.Validate(level,host,new Ember.LevelAuthoring.Editor.EmberLevelTrialRequest{mode=Ember.LevelAuthoring.Editor.EmberLevelStartMode.Entrance}).Where(d=>d.Severity==Ember.LevelAuthoring.Editor.EmberLevelSeverity.Error).Select(d=>d.Message).ToArray();
+            roomChecks.Add(new{chapter,room=node.room.RoomId,adjacent,errors,scheme=AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(level.PlayerConfig.Scheme))});
+        }
+    }
+    finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(host,true);}
+}
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);
+var result=new{scope="Six full adapter host/default checks plus64 directly-related room/default-scope checks. All192 new state presets frozen structurally by builder. Includes actual vertical full-body policy consistency. No Play, input, death or build acceptance.",hostChecks,roomChecks,editor=typeof(Game.WindwardFlow.Editor.WindwardRoomGraphWindow).Assembly.ManifestModule.ModuleVersionId.ToString(),runtime=typeof(Game.WindwardFlow.WindwardRoomDefinition).Assembly.ManifestModule.ModuleVersionId.ToString()};
+string path=Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Evidence+"/preflight-r3.json";if(System.IO.File.Exists(path))throw new System.Exception("Preserve evidence");System.IO.File.WriteAllText(path,Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return new{hostChecks=hostChecks.Count,roomChecks=roomChecks.Count,path};

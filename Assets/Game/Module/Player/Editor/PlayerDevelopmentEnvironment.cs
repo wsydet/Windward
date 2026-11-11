@@ -62,7 +62,9 @@ namespace Game.Player.Editor
             if (_cleaning) throw new InvalidOperationException("上一轮开发环境尚未清理完成。");
             _generation++; // 任何新一次 Play 都使旧环境回调失效。
             SessionState.EraseBool(Key + "Restart");
-            bool acceptance = PlayerEditorAccess.Available && SessionState.GetBool(Key + "AcceptanceNext", false);
+            // 正式关卡试玩由 LevelTrial 授权，不能受独立 FSM 开发模块开关影响。
+            bool acceptance = SessionState.GetBool(Key + "AcceptanceNext", false);
+            if (acceptance) PlayerEditorAccess.RequireSession(true);
             SessionState.EraseBool(Key + "AcceptanceNext");
             string acceptanceScheme = SessionState.GetString(Key + "AcceptanceSchemeNext", "");
             SessionState.EraseString(Key + "AcceptanceSchemeNext");
@@ -138,6 +140,7 @@ namespace Game.Player.Editor
             catch (Exception error)
             {
                 Status = "开发环境初始化失败：" + error.Message;
+                PlayerLabEditorBridge.ReportDevelopmentFailure?.Invoke(Status);
                 EditorApplication.isPlaying = false;
                 throw;
             }
@@ -155,6 +158,7 @@ namespace Game.Player.Editor
                 if (!result.Succeeded)
                 {
                     Status = "开发库存储初始化失败，已中止播放：" + result.Status;
+                    PlayerLabEditorBridge.ReportDevelopmentFailure?.Invoke(Status);
                     EmberDebug.LogError("Game.Player.Development", Status);
                     EditorApplication.isPlaying = false;
                 }
@@ -248,7 +252,7 @@ namespace Game.Player.Editor
         }
         public static void Play(bool formalAcceptance = false)
         {
-            PlayerEditorAccess.Require();
+            PlayerEditorAccess.RequireSession(formalAcceptance);
             if (_cleaning || EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请等待本次播放及清理完成。");
             SessionState.EraseString(Key + "AcceptanceSchemeNext");
             SessionState.SetBool(Key + "AcceptanceNext", formalAcceptance);
@@ -257,7 +261,7 @@ namespace Game.Player.Editor
         /// <summary>本次正式场景验收使用指定方案与隔离存档，不修改默认方案或白盒偏好。</summary>
         public static void PlayFormalWithScheme(PlayerScheme scheme)
         {
-            PlayerEditorAccess.Require(); PlayerSchemeWorkflow.Validate(scheme);
+            PlayerEditorAccess.RequireSession(true); PlayerSchemeWorkflow.Validate(scheme);
             if (_cleaning || EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("请等待本次播放及清理完成。");
             string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(scheme));

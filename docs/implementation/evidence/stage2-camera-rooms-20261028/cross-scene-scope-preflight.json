@@ -1,0 +1,10 @@
+{
+  "scope": "Cross-scene participant declaration through SerializedObject and official GameSceneScope.PrepareAsync; two temporary preview scenes",
+  "status": "Faulted",
+  "error": "必要参与者缺失、未启用或不属于本场景。",
+  "stack": "System.InvalidOperationException: 必要参与者缺失、未启用或不属于本场景。\r\n  at Game.SceneFlow.GameSceneScope.Collect (Game.SceneFlow.GameSceneParticipant participant, System.Collections.Generic.HashSet`1[T] seen, System.Collections.Generic.List`1[T] owned) [0x0009f] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\SceneFlow\\GameSceneScope.cs:43 \r\n  at Game.SceneFlow.GameSceneScope.PrepareAsync (System.Int64 requestId, System.Object args, System.Threading.CancellationToken cancellation) [0x0007d] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\SceneFlow\\GameSceneScope.cs:60 \r\n  at Cysharp.Threading.Tasks.UniTask+ExceptionResultSource`1[T].GetResult (System.Int16 token) [0x00015] in .\\Library\\PackageCache\\com.ember@9616ed478f71\\UniTask\\Runtime\\UniTask.Factory.cs:370 \r\n  at MCPDynamicCode.Execute () [0x00135] in <0d2c2dc03f1c4eb0b06cc898825558bf>:0 ",
+  "referenceAssigned": true,
+  "participantActive": true,
+  "sameScene": false,
+  "sourceAssetsWritten": false
+}

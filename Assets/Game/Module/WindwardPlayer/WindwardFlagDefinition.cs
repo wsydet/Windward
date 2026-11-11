@@ -36,14 +36,13 @@ namespace Game.WindwardPlayer
             _session.CurrentAction = action;
             _direction = Context.Facing.FacesRight ? 1 : -1;
             action.BindOwner(_actor);
-            if (_tuning.Trajectory.Enabled) PrepareVelocity(Time.fixedDeltaTime);
-            else { action.SetHorizontal(0); action.SetVertical(0, 0); }
+            PrepareVelocity(Time.fixedDeltaTime);
             action.SetFacing(_direction > 0);
         }
         public override void FixedUpdate(float deltaTime)
         {
             float previous = _elapsed; _elapsed += deltaTime; _session.ActionElapsed = _elapsed;
-            if (_tuning.Trajectory.Enabled && !_generated && _elapsed < _tuning.GenerateTime) PrepareVelocity(deltaTime);
+            if (!_generated && _elapsed < _tuning.GenerateTime) PrepareVelocity(deltaTime);
             if (previous < _tuning.DirectionTime && Context.Input.Horizontal != 0)
             { _direction = Context.Input.Horizontal > 0 ? 1 : -1; Action.SetFacing(_direction > 0); }
             if (!_generated && _elapsed >= _tuning.GenerateTime)
@@ -105,6 +104,27 @@ namespace Game.WindwardPlayer
         }
         private void PrepareVelocity(float deltaTime)
         {
+            // 动作拥有运动轴时，外部合成不会再叠加支撑速度。
+            // 准备期间仍站在有效载具上时显式随行，避免下降载具离开脚底，
+            // 把本应可用的地面旗跳变成空中回弹；发风后的原回弹阶段不变。
+            // 通用动作入口已清除 Support 缓存；首次准备必须从真实接触重新解析，
+            // 不能等下一步支撑观察（冻结一步就可能离开下降踏面）。
+            var contact = Context.JumpWindow.Contact;
+            var source = contact.HasContact && contact.Collider != null
+                ? contact.Collider.GetComponentInParent<Game.Entity.EntityTranslationSupport2D>() : null;
+            if (Context.JumpWindow.HasGroundSupport && source != null && source.IsAvailable && source.Owns(contact.Collider))
+            {
+                var support = source.Velocity;
+                Action.SetHorizontal(support.x);
+                Action.SetVertical(support.y, 0, false);
+                return;
+            }
+            if (!_tuning.Trajectory.Enabled)
+            {
+                Action.SetHorizontal(0);
+                Action.SetVertical(0, 0);
+                return;
+            }
             var velocity = Context.ExternalMotion.SelfVelocity;
             Action.SetHorizontal(Mathf.MoveTowards(velocity.x, 0, _tuning.Trajectory.PreparationHorizontal * deltaTime));
             Action.SetVertical(Mathf.MoveTowards(velocity.y, 0, _tuning.Trajectory.PreparationVertical * deltaTime), 0, false);

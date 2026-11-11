@@ -18,15 +18,15 @@ namespace Game.WindwardPlayer.Editor
    try{foreach(var kind in new[]{WindwardCarrierKind.Mantis,WindwardCarrierKind.Cloud})
    {
     string source=kind==WindwardCarrierKind.Mantis?MANTIS_EXIT_SCENE:CLOUD_EXIT_SCENE,dest=PresentationScene(kind),cfg=PresentationConfig(kind);
-    if(!File.Exists(cfg)){if(!AssetDatabase.CopyAsset(source.Replace(".unity","Config.asset"),cfg))throw new IOException(cfg);var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(cfg);using(var so=new SerializedObject(config)){so.FindProperty("_scene").stringValue=Path.GetFileNameWithoutExtension(dest);so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(config);}
+    if(!File.Exists(cfg)){if(!AssetDatabase.CopyAsset(source.Replace(".unity","Config.asset"),cfg))throw new IOException(cfg);var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(cfg));using(var so=new SerializedObject(config)){so.FindProperty("_scene").stringValue=Path.GetFileNameWithoutExtension(dest);so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(config);}
     if(File.Exists(dest))continue;
     if(!AssetDatabase.CopyAsset(source,dest))throw new IOException(dest);
     var scene=EditorSceneManager.OpenScene(dest);var motion=scene.GetRootGameObjects().Select(g=>g.GetComponent<WindwardCarrierMotion>()).Single(c=>c!=null);var g=motion.gameObject;
     if(PrefabUtility.IsPartOfPrefabInstance(g))PrefabUtility.UnpackPrefabInstance(g,PrefabUnpackMode.Completely,InteractionMode.AutomatedAction);
     foreach(var view in g.GetComponentsInChildren<SpriteRenderer>())if(view.gameObject!=g)UnityEngine.Object.DestroyImmediate(view.gameObject);
     var renderer=g.AddComponent<SpriteRenderer>();string guid=kind==WindwardCarrierKind.Mantis?"b99d608b6f9be2741851cc1d0f648007":"6dac960a3584a95458cbe4f4a5905983";long spriteId=kind==WindwardCarrierKind.Mantis?-558790839:-2066137002;
-    renderer.sprite=AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GUIDToAssetPath(guid)).OfType<Sprite>().Single(s=>{string assetGuid;long id;AssetDatabase.TryGetGUIDAndLocalFileIdentifier(s,out assetGuid,out id);return id==spriteId;});
-    var animator=g.AddComponent<Animator>();animator.runtimeAnimatorController=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(AssetDatabase.GUIDToAssetPath(kind==WindwardCarrierKind.Mantis?"e5c90d1308437294989b297ecf66de2f":"55c5d634558048845844e52e839feb07"));animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
+    renderer.sprite=AssetDatabase.LoadAllAssetsAtPath(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(AssetDatabase.GUIDToAssetPath(guid))).OfType<Sprite>().Single(s=>{string assetGuid;long id;AssetDatabase.TryGetGUIDAndLocalFileIdentifier(s,out assetGuid,out id);return id==spriteId;});
+    var animator=g.AddComponent<Animator>();animator.runtimeAnimatorController=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(AssetDatabase.GUIDToAssetPath(kind==WindwardCarrierKind.Mantis?"e5c90d1308437294989b297ecf66de2f":"55c5d634558048845844e52e839feb07")));animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
     g.AddComponent<WindwardCarrierPresentation>();if(kind==WindwardCarrierKind.Mantis)MergeMantisPresentationSeam();EditorSceneManager.SaveScene(scene);
    }}finally{EditorSceneManager.OpenScene(previous);}
    return "Independent original-controller/sprite presentation rooms created; source geometry and existing candidates preserved";

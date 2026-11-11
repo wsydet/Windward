@@ -19,6 +19,8 @@ namespace Game.WindwardPlayer.Editor
         private const string CARRIER_FOLDER="Assets/Game/Development/Windward/Carriers";
         public static string BuildProductCarriers()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardProductCarriers.BuildProductCarriers");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Edit required");
             if(!AssetDatabase.IsValidFolder(CARRIER_FOLDER))AssetDatabase.CreateFolder("Assets/Game/Development/Windward","Carriers");
             foreach(var kind in new[]{WindwardCarrierKind.Mantis,WindwardCarrierKind.Cloud})
@@ -33,7 +35,7 @@ namespace Game.WindwardPlayer.Editor
                     var e=g.AddComponent<PlatformEffector2D>();e.useColliderMask=true;e.colliderMask=1<<LayerMask.NameToLayer("WindwardPlayer");e.useOneWay=true;e.useOneWayGrouping=false;e.surfaceArc=178;e.sideArc=1;e.useSideFriction=false;e.useSideBounce=false;
                     var support=g.AddComponent<EntityTranslationSupport2D>();using(var so=new SerializedObject(support)){so.FindProperty("_departure").enumValueIndex=(int)SupportDepartureVelocity.None;so.ApplyModifiedPropertiesWithoutUndo();}
                     g.AddComponent<TranslationSupportLaunchTarget2D>();g.AddComponent<WindwardCarrierMotion>().Configure(kind,~0);
-                    var visual=new GameObject("CandidateVisual");visual.transform.SetParent(g.transform,false);var view=visual.AddComponent<SpriteRenderer>();view.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/GameResource/Player/Windward/S2/WindWhite.png");visual.transform.localScale=new Vector3(3,1,1);view.color=kind==WindwardCarrierKind.Mantis?Color.green:Color.cyan;
+                    var visual=new GameObject("CandidateVisual");visual.transform.SetParent(g.transform,false);var view=visual.AddComponent<SpriteRenderer>();view.sprite=AssetDatabase.LoadAssetAtPath<Sprite>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/GameResource/Player/Windward/S2/WindWhite.png"));visual.transform.localScale=new Vector3(3,1,1);view.color=kind==WindwardCarrierKind.Mantis?Color.green:Color.cyan;
                     PrefabUtility.SaveAsPrefabAsset(g,path);
                 }
                 finally{UnityEngine.Object.DestroyImmediate(g);}
@@ -42,7 +44,7 @@ namespace Game.WindwardPlayer.Editor
         }
         private static WindwardCarrierMotion ProductCarrier(PlayerController p,WindwardCarrierKind kind,Vector2 at)
         {
-            var g=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(CARRIER_FOLDER+"/Windward"+kind+"Candidate.prefab"));SceneManager.MoveGameObjectToScene(g,p.gameObject.scene);g.transform.position=at;g.layer=p.Context.Sensors.Ground.gameObject.layer;Physics2D.SyncTransforms();return g.GetComponent<WindwardCarrierMotion>();
+            var g=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(CARRIER_FOLDER+"/Windward"+kind+"Candidate.prefab")));SceneManager.MoveGameObjectToScene(g,p.gameObject.scene);g.transform.position=at;g.layer=p.Context.Sensors.Ground.gameObject.layer;Physics2D.SyncTransforms();return g.GetComponent<WindwardCarrierMotion>();
         }
         private static WindwardWindField ProductField(PlayerController p,Vector2 at,int direction,bool strong)
         {
@@ -50,7 +52,7 @@ namespace Game.WindwardPlayer.Editor
         }
         private static async UniTask VerifyProductCarriers(string filter)
         {
-            _feelComparisonScheme=AssetDatabase.LoadAssetAtPath<PlayerScheme>(WAVE_TRAJECTORY_SCHEME);Application.targetFrameRate=120;QualitySettings.vSyncCount=0;
+            _feelComparisonScheme=AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME));Application.targetFrameRate=120;QualitySettings.vSyncCount=0;
             Evidence.Add("PRODUCT CARRIER independent candidates; source shapes and configured source parameters; frozen approved feel; P01/P04 framework gaps closed; S3 product acceptance pending");int pass=0,fail=0;
             async UniTask Case(string n,Func<UniTask> run){if(!filter.Split(',').Any(f=>n.StartsWith(f,StringComparison.Ordinal)))return;Evidence.Add("CASE BEGIN "+n);int firstFrame=Time.frameCount;double firstTime=Time.realtimeSinceStartupAsDouble;try{await run();pass++;Evidence.Add("CASE PASS "+n);}catch(Exception e){fail++;Evidence.Add("CASE FAIL "+n+"\n"+e);}finally{Evidence.Add(FormattableString.Invariant($"PERF {n} target={Application.targetFrameRate} actualFPS={(Time.frameCount-firstFrame)/Math.Max(.001,Time.realtimeSinceStartupAsDouble-firstTime):F3} fixedDelta={Time.fixedDeltaTime} input=synthetic-keyboard"));Keys();if(GameLauncher.IsValid&&!GameLauncher.Instance.Fsm.Is<MainState>())await GameLauncher.Instance.Fsm.RequestTransitionTo<MainState>().Completion;File.WriteAllLines("docs/implementation/evidence/"+RegressionTraceName("progress")+".txt",Evidence);}}
             await Case("product-move-cloud-route",MoveWithCloudRoute);
@@ -167,7 +169,7 @@ namespace Game.WindwardPlayer.Editor
             try
             {
                 var c=ProductCarrier(p,WindwardCarrierKind.Mantis,new Vector2(25+(flower?side:0),25));
-                if(flower){var flowerObject=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Development/Windward/WindwardDandelionCandidate.prefab"));SceneManager.MoveGameObjectToScene(flowerObject,p.gameObject.scene);flowerObject.transform.position=new Vector2(25,24.8f);}
+                if(flower){var flowerObject=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/Game/Development/Windward/WindwardDandelionCandidate.prefab")));SceneManager.MoveGameObjectToScene(flowerObject,p.gameObject.scene);flowerObject.transform.position=new Vector2(25,24.8f);}
                 else{var g=new GameObject("CarrierOriginalMushroom");SceneManager.MoveGameObjectToScene(g,p.gameObject.scene);g.transform.position=new Vector2(25,24.3f);var box=g.AddComponent<BoxCollider2D>();box.isTrigger=true;box.size=new Vector2(1.4f,.5f);box.offset=new Vector2(0,.25f);g.AddComponent<WindwardMushroom>().Configure("carrier-mushroom",side==0,side);}
                 Physics2D.SyncTransforms();await Wait(()=>c.LaunchCount>0,"real original mechanism trigger on Mantis");
                 var expected=flower?(side>=0?new Vector2(7.5f,8):new Vector2(-10.5f,5)):side==0?new Vector2(0,20):new Vector2(side*15,10);

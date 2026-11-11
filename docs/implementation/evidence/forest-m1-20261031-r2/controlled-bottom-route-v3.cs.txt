@@ -1,0 +1,44 @@
+if(Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status!="T03-T07/await-input-start")return Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status;
+var p=Game.Player.PlayerModule.Instance.Controller;
+var chapter=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomChapterParticipant>();
+string output=Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Output;
+var launches=(System.Collections.Generic.HashSet<string>)typeof(Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance).GetField("Launches",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic).GetValue(null);
+int stage=0,mark=0;float at=Time.time;bool released=false;
+System.Action<int,string> next=(s,label)=>{stage=s;at=Time.time;var pos=p.Context.Motor.Position;System.IO.File.AppendAllText(output+"/controlled-route.ndjson",Newtonsoft.Json.JsonConvert.SerializeObject(new{stage,label,time=Time.time,x=pos.x,y=pos.y,state=p.CurrentStateId,room=chapter.CurrentRoom})+"\n");};
+EditorApplication.CallbackFunction drive=null;
+drive=()=>{
+var status=Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status;
+if(!EditorApplication.isPlaying||status=="idle"||status=="stopping"||Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Output!=output){EditorApplication.update-=drive;return;}
+var pos=p.Context.Motor.Position;var flag=p.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session;bool ground=p.Context.JumpWindow.HasGroundSupport;string state=p.CurrentStateId??"";bool launched=launches.Any(n=>n.Contains("/1215955169/"));
+if(stage==0&&status.EndsWith("/j-settle")){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("",5);next(1,"settle on original cap approach");}
+else if(stage==1&&ground&&Mathf.Abs(p.Context.Motor.Velocity.x)<.2f&&Time.time-at>.3f){released=false;Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("D,Space",5);next(2,"actual cap jump");}
+else if(stage==2){
+ if(launched){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("D",5);next(3,"observed original mushroom launch");}
+ else if(!released&&Time.time-at>.18f){released=true;Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("D",5);}
+ else if(pos.x>=35.4f){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("",5);next(22,"stop horizontal input over original cap");}
+}
+else if(stage==22&&launched){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("D",5);next(3,"observed actual mushroom launch event");}
+else if(stage==22&&ground&&pos.y>28){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("D,Space",5);next(23,"ordinary F jump from original right cap");}
+else if(stage==23&&pos.y>31.1f&&flag.CanWave){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A",5);next(4,"real aim from original cap jump");}
+else if(stage==3&&pos.x>=37.5f&&pos.y>33&&flag.CanWave){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A",5);next(4,"real aim left before flag");}
+else if(stage==4&&p.Context.Input.Horizontal<-.5f&&!p.Context.Facing.FacesRight){mark=flag.GeneratedCount;Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A,J,Space",5);next(5,"actual air flag request after facing");}
+else if(stage==5&&flag.GeneratedCount>mark){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("D",5);next(6,"real flight over pillar");}
+else if(stage==6&&pos.x>=50){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("",5);next(7,"settle beyond original pillar");}
+else if(stage==7&&ground&&pos.x>47){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("D",5);next(8,"actual approach to training sign");}
+else if(stage==8&&chapter.HasCompletedGrant("forest.unlock.wall-tech.v1")){
+ System.IO.File.WriteAllText(output+"/T03-main-prefix.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{actualBottomToSign=true,grantCommits=chapter.UnlockCommits,crossings=chapter.Crossings,x=pos.x,y=pos.y,note="Actual F route and contact; not a same-route before-event high gate proof."}));
+ Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Resume("sign-contact");next(9,"resume actual committed unlock chain");
+}
+else if(stage==9&&status.EndsWith("/return-approach")&&ground&&p.Context.ContactWall<0&&pos.x<51){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("",5);next(10,"pause at actual return step");}
+else if(stage==10&&Time.time-at>.2f&&ground){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A,Space",5);next(15,"full ordinary jump to original return steps");}
+else if(stage==11&&!ground){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A",5);next(12,"release jump into actual wall slide");}
+else if(stage==12&&state.Contains("wall-slide")){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A,Space",5);next(13,"fresh real wall jump request");}
+else if(stage==12&&ground){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A,Space",5);next(11,"repeat short jump");}
+else if(stage==13&&state.Contains("wall-jump")){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A",5);next(14,"actual wall jump observed");}
+else if(stage==14&&ground){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A,Space",5);next(15,"full real jump onto original step");}
+else if(stage==15&&pos.x<48.2f&&pos.y>25.2f){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("",5);next(16,"settle on original left step");}
+else if(stage==16&&ground&&pos.y>24){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Resume("return-step-settle");next(17,"resume existing return route");EditorApplication.update-=drive;}
+};
+EditorApplication.update+=drive;
+Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.BeginInputs();
+return new{output,controller="Real input only; no pose/health/ability writes; milestones remain independently evaluated"};

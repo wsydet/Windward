@@ -17,8 +17,8 @@ namespace Game.WindwardPlayer.Editor
             if(EditorApplication.isPlayingOrWillChangePlaymode||EditorSceneManager.GetActiveScene().isDirty) throw new InvalidOperationException("Saved edit scene required");
             var gate=Ember.Core.Editor.EmberProjectSetup.GetTemplateSkillExecutionBlockReason("ember-platformer-tune-feel");
             if(gate!=null) throw new InvalidOperationException(gate);
-            const string art="Assets/GameResource/Mechanisms/Windward/Dandelion/";
-            var controller=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(art+"Dandelion.controller");
+            const string art="Assets/GameResource/Windward/Art/Mechanisms/Dandelion/";
+            var controller=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(art+"Dandelion.controller"));
             var audit=new List<string>();
             foreach(var clip in controller.animationClips.Distinct())
             {
@@ -26,14 +26,14 @@ namespace Game.WindwardPlayer.Editor
                     Check(AnimationUtility.GetObjectReferenceCurve(clip,b).All(k=>k.value!=null),"dandelion sprite references "+clip.name);
                 audit.Add(clip.name+" length="+clip.length+" events="+string.Join(",",AnimationUtility.GetAnimationEvents(clip).Select(e=>e.functionName+"@"+e.time)));
             }
-            var root=PrefabUtility.LoadPrefabContents(DANDELION_PREFAB);
+            var root=PrefabUtility.LoadPrefabContents(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(DANDELION_PREFAB));
             try
             {
                 var old=root.GetComponent<SpriteRenderer>(); if(old!=null) old.enabled=false;
                 var child=root.transform.Find("OriginalVisual");
                 if(child==null) { var g=new GameObject("OriginalVisual"); g.transform.SetParent(root.transform,false); child=g.transform; }
                 var renderer=child.GetComponent<SpriteRenderer>(); if(renderer==null) renderer=child.gameObject.AddComponent<SpriteRenderer>();
-                renderer.sprite=AssetDatabase.LoadAllAssetsAtPath(art+"pugy-idle.png").OfType<Sprite>().OrderBy(s=>s.name).First();
+                renderer.sprite=AssetDatabase.LoadAllAssetsAtPath(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(art+"pugy-idle.png")).OfType<Sprite>().OrderBy(s=>s.name).First();
                 var anim=child.GetComponent<Animator>(); if(anim==null) anim=child.gameObject.AddComponent<Animator>();
                 anim.runtimeAnimatorController=controller; anim.cullingMode=AnimatorCullingMode.AlwaysAnimate;
                 if(child.GetComponent<WindwardDandelionPresentation>()==null) child.gameObject.AddComponent<WindwardDandelionPresentation>();
@@ -46,7 +46,7 @@ namespace Game.WindwardPlayer.Editor
 
         private static WindwardDandelion PresentedDandelion(PlayerController p)
         {
-            var go=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(DANDELION_PREFAB));
+            var go=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(DANDELION_PREFAB)));
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go,p.gameObject.scene);
             go.transform.position=p.transform.position+new Vector3(0,20);
             return go.GetComponent<WindwardDandelion>();

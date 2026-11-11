@@ -1,0 +1,22 @@
+{
+    "status": "PASSED",
+    "root": "C:\\Users\\wuyu\\My\\Windward\\Library\\WindwardS6\\History\\20261027-175112-89783e",
+    "error": "",
+    "checks": [
+        "v1 product migrates in memory, retains statistics, no invented history",
+        "first completion has no previous flag and does not mutate live source",
+        "completion owns deep copied placements",
+        "new run clears current progress while preserving independent last completion",
+        "second completion and retry keep distinct previous/current flags",
+        "completed snapshot rejects another run identity",
+        "v2 empty history roundtrip retains absence, not JsonUtility phantom objects",
+        "isolated single slot prepared",
+        "first completion committed",
+        "real index replacement failure is reported",
+        "failed completion preserves previous persisted history",
+        "retry commits frozen second completion",
+        "fresh service restores frozen statistics and both distinct flags",
+        "new run and retained completion commit together",
+        "new run read retains history without treating it as current flag"
+    ]
+}

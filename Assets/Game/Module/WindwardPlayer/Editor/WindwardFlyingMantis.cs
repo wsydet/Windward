@@ -18,14 +18,14 @@ namespace Game.WindwardPlayer.Editor {
    if(!File.Exists(FLYING_SCENE)){
     if(!AssetDatabase.CopyAsset(FLYING_COLLAPSE,FLYING_SCENE))throw new IOException("copy failed");
     var scene=EditorSceneManager.OpenScene(FLYING_SCENE);
-    var c=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(CARRIER_FOLDER+"/WindwardMantisOriginalPresentation.prefab"),scene);
+    var c=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(CARRIER_FOLDER+"/WindwardMantisOriginalPresentation.prefab")),scene);
     c.name="forest/282293835/wind-machine-7338410049439587099";c.transform.position=new Vector3(144.5f,90.75f);
     string[] kinds={"Left","Up","Right"};string[] ids={"forest/279250985/directional-mushroom-4205716329157744143","forest/792353620/directional-mushroom-7376168520802427316","forest/948052429/directional-mushroom-9037270167134032688"};
     Vector2[] at={new Vector2(161,81.7500005f),new Vector2(156,74.75f),new Vector2(143,84.7500005f)};
-    for(int i=0;i<3;i++){var g=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Development/Windward/Mushrooms/WindwardMushroom"+kinds[i]+".prefab"),scene);g.name=ids[i];g.transform.position=at[i];var m=g.GetComponent<WindwardMushroom>();m.Configure(ids[i],i==1,i-1,20,i==1?0:20,i==1?0:10,12);PrefabUtility.RecordPrefabInstancePropertyModifications(m);}
+    for(int i=0;i<3;i++){var g=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/Game/Development/Windward/Mushrooms/WindwardMushroom"+kinds[i]+".prefab")),scene);g.name=ids[i];g.transform.position=at[i];var m=g.GetComponent<WindwardMushroom>();m.Configure(ids[i],i==1,i-1,20,i==1?0:20,i==1?0:10,12);PrefabUtility.RecordPrefabInstancePropertyModifications(m);}
     EditorSceneManager.SaveScene(scene);
    }
-   if(!File.Exists(FLYING_CONFIG)){AssetDatabase.CopyAsset(FLYING_COLLAPSE_CONFIG,FLYING_CONFIG);var cfg=AssetDatabase.LoadAssetAtPath<PlayerConfig>(FLYING_CONFIG);using(var so=new SerializedObject(cfg)){so.FindProperty("_scene").stringValue="WindwardFlyingMantis";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(cfg);}
+   if(!File.Exists(FLYING_CONFIG)){AssetDatabase.CopyAsset(FLYING_COLLAPSE_CONFIG,FLYING_CONFIG);var cfg=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(FLYING_CONFIG));using(var so=new SerializedObject(cfg)){so.FindProperty("_scene").stringValue="WindwardFlyingMantis";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(cfg);}
    return "Independent source-room carrier/three mushrooms/collapse/secret candidate ready";
   }finally{EditorSceneManager.OpenScene(previous);}
  }

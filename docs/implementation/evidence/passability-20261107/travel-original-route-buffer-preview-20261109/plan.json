@@ -1,0 +1,86 @@
+{
+  "status": "rejected-by-user-not-applied",
+  "approach": "Preserve original two core access points; add external one-module buffer to Crossroad, not relocate access levels.",
+  "frames": {
+    "TravelWithMantis": [
+      128.5,
+      149.5,
+      42,
+      24
+    ],
+    "Crossroad": [
+      170.5,
+      125.5,
+      84,
+      72
+    ],
+    "FallingMantisApproach": [
+      128.5,
+      173.5,
+      42,
+      24
+    ],
+    "FallingMantis": [
+      86.5,
+      159.5,
+      42,
+      48
+    ]
+  },
+  "translations": {
+    "TravelWithMantis": [
+      -42,
+      13
+    ],
+    "FallingMantisApproach": [
+      -42,
+      0
+    ],
+    "FallingMantis": [
+      -42,
+      0
+    ],
+    "CrossroadCore": [
+      0,
+      0
+    ]
+  },
+  "newPairs": [
+    {
+      "travel": "Right/0",
+      "crossroad": "Left/3",
+      "x": 170.5,
+      "range": [
+        165.5,
+        172.5
+      ],
+      "anchorY": 169,
+      "oldCoreExit": [
+        212.5,
+        155
+      ]
+    },
+    {
+      "travel": "Right/2",
+      "crossroad": "Left/5",
+      "x": 170.5,
+      "range": [
+        151.5,
+        158.5
+      ],
+      "anchorY": 155,
+      "oldCoreExit": [
+        212.5,
+        145
+      ]
+    }
+  ],
+  "otherPorts": {
+    "CrossroadBottom": "Bottom/3 -> Bottom/8, physical position unchanged",
+    "CrossroadLeft2": "physical x shift -42; original core endpoint linked by straight buffer corridor",
+    "CrossroadRight": "world positions unchanged"
+  },
+  "overlaps": [],
+  "caveat": "Crossroad grows 1x3 -> 2x3; camera would follow X and Y under existing policy. New stair routes not runtime tested.",
+  "rejectionReason": "2026-11-10 user rejects Crossroad 2x3 expansion and long stairs; restrict analysis to local mouths."
+}

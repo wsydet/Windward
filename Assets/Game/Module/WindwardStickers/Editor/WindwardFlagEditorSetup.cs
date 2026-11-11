@@ -35,7 +35,7 @@ namespace Game.WindwardStickers.Editor
             foreach (string file in Directory.GetFiles(ROOT + "/Atlas", "*.png"))
             {
                 string path = file.Replace('\\', '/'); AssetDatabase.ImportAsset(path);
-                var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                var importer = (TextureImporter)AssetImporter.GetAtPath(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(path));
                 importer.textureType = TextureImporterType.Sprite; importer.spriteImportMode = SpriteImportMode.Single;
                 importer.filterMode = FilterMode.Point; importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.mipmapEnabled = false; importer.SaveAndReimport();
@@ -76,14 +76,14 @@ namespace Game.WindwardStickers.Editor
             const string inputPath = "Assets/GameResource/Resources/Config/WindwardStickers/FlagEditor.inputactions";
             File.WriteAllText(inputPath, actions.ToJson()); UnityEngine.Object.DestroyImmediate(actions); AssetDatabase.ImportAsset(inputPath);
             var config = ScriptableObject.CreateInstance<GameInputConfig>();
-            config.Configure(AssetDatabase.LoadAssetAtPath<InputActionAsset>(inputPath), new GameInputChannelConfig("flag-editor", "FlagEditor", true));
+            config.Configure(AssetDatabase.LoadAssetAtPath<InputActionAsset>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(inputPath)), new GameInputChannelConfig("flag-editor", "FlagEditor", true));
             AssetDatabase.CreateAsset(config, "Assets/GameResource/Resources/Config/WindwardStickers/FlagInput.asset");
             foreach (var request in new[] { pageRequest, itemRequest })
             { var result = EUICreationService.Create(request); if (!result.Success) throw new InvalidOperationException(result.Error + result.BuildAffectedAssetsSummary()); }
             Assemble(PAGE, true); Assemble(ITEM, false); AssetDatabase.SaveAssets();
             return "Created through EUICreationService; saved, validated and regenerated both bindings.";
         }
-        private static Sprite Sprite(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(ROOT + "/Atlas/" + name + ".png");
+        private static Sprite Sprite(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ROOT + "/Atlas/" + name + ".png"));
         private static RectTransform Rect(string name, Transform parent, Vector2 size, Vector2 pos = default)
         {
             var go = new GameObject(name, typeof(RectTransform)); go.layer = LayerMask.NameToLayer("UI");
@@ -91,7 +91,7 @@ namespace Game.WindwardStickers.Editor
         }
         private static void Assemble(string path, bool page)
         {
-            var root = PrefabUtility.LoadPrefabContents(path);
+            var root = PrefabUtility.LoadPrefabContents(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(path));
             try
             {
                 var entries = new List<EUIBindingEntrySnapshot>();
@@ -107,7 +107,7 @@ namespace Game.WindwardStickers.Editor
                     var preview = Rect("Preview", flag, new Vector2(240, 240)).gameObject.AddComponent<Image>(); preview.raycastTarget = false; bind(preview, "Preview");
                     var bag = Rect("Bag", center, new Vector2(1400, 160), new Vector2(-398, -339)); bind(bag, "BagRoot");
                     var text = Rect("Hint", center, new Vector2(1600, 100), new Vector2(0, 460)).gameObject.AddComponent<TextMeshProUGUI>();
-                    text.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Packages/com.ember/SharedAssets/Fonts/NotoSerifSC/NovelSerif SDF.asset");
+                    text.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Packages/com.ember/SharedAssets/Fonts/NotoSerifSC/NovelSerif SDF.asset"));
                     text.fontSize = 26; text.alignment = TextAlignmentOptions.Center; text.raycastTarget = false; bind(text, "Hint");
                 }
                 else { var icon = Rect("Icon", root.transform, new Vector2(96, 96)).gameObject.AddComponent<Image>(); icon.raycastTarget = false; bind(icon, "Icon"); }
@@ -117,7 +117,7 @@ namespace Game.WindwardStickers.Editor
                 PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
-            var saved = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            var saved = AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(path));
             if (!EUIBindingCodeGenUtility.TryRegenerateCode(saved.GetComponent<EUIBinding>(), out var error)) throw new InvalidOperationException(error);
         }
     }

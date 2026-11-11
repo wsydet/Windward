@@ -1,0 +1,16 @@
+if(Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status!="T06/await-input-start")return Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status;
+var p=Game.Player.PlayerModule.Instance.Controller;string output=Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Output;
+var hits=Physics2D.RaycastAll(new Vector2(46.5f,100),Vector2.down,80).Where(h=>h.distance>.01f&&!h.collider.isTrigger&&h.normal.y>.5f&&h.collider.GetComponentInParent<Game.Player.PlayerController>()==null).ToArray();
+if(hits.Length==0)throw new Exception("No measured top surface");
+float top=hits.Max(h=>h.point.y);System.IO.File.WriteAllText(output+"/measured-wall-top.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{top,hits=hits.Select(h=>new{name=h.collider.name,y=h.point.y}).ToArray()}));
+int stage=0,jumps=0;float at=Time.time;bool held=false;
+System.Action<string> log=label=>{var pos=p.Context.Motor.Position;System.IO.File.AppendAllText(output+"/wall-return-input.ndjson",Newtonsoft.Json.JsonConvert.SerializeObject(new{stage,label,time=Time.time,x=pos.x,y=pos.y,state=p.CurrentStateId,wall=p.Context.ContactWall,jumps})+"\n");};
+EditorApplication.CallbackFunction drive=null;drive=()=>{var status=Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status;if(!EditorApplication.isPlaying||status=="idle"||status=="stopping"){EditorApplication.update-=drive;return;}var pos=p.Context.Motor.Position;bool ground=p.Context.JumpWindow.HasGroundSupport;string state=p.CurrentStateId??"";
+if(stage==0&&status.EndsWith("/r3-return-approach")){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A,Space",5);stage=1;held=true;at=Time.time;jumps++;log("real ground jump toward original wall");}
+else if(stage==1){
+if(pos.y>top+.9f&&pos.x<47.4f){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A,Space",5);stage=2;log("actual clearance above measured original solid top");}
+else if(held&&Time.time-at>.18f&&(p.Context.Motor.Velocity.y<=0||Time.time-at>.65f)){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A",5);held=false;at=Time.time;log("release actual jump before next wall request");}
+else if(!held&&Time.time-at>.12f&&(ground||state.Contains("wall-slide"))){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A,Space",5);held=true;at=Time.time;jumps++;log("fresh actual wall or ground jump request");}
+}
+else if(stage==2&&pos.x<38.5f){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Resume("r3-return-left");log("resume actual Bottom return after wall-tech route");EditorApplication.update-=drive;}
+};EditorApplication.update+=drive;Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.BeginInputs();return new{output,top};

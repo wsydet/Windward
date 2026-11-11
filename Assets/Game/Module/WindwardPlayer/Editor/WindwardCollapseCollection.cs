@@ -23,6 +23,8 @@ namespace Game.WindwardPlayer.Editor
         private static string CollapseSourcePrefab(string id)=>"Assets/Game/Development/Windward/CollapseSources/"+id.Replace('/','_')+".prefab";
         public static string PrepareCollapseCollection()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardCollapseCollection.PrepareCollapseCollection");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Edit required");
             const string folder="Assets/Game/Development/Windward/CollapseSources";
             if(!AssetDatabase.IsValidFolder(folder))AssetDatabase.CreateFolder("Assets/Game/Development/Windward","CollapseSources");
@@ -30,7 +32,7 @@ namespace Game.WindwardPlayer.Editor
             foreach(var item in input.items)
             {
                 string path=CollapseSourcePrefab(item.id);if(File.Exists(path))continue;
-                var root=PrefabUtility.LoadPrefabContents(COLLAPSE_PREFAB);
+                var root=PrefabUtility.LoadPrefabContents(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(COLLAPSE_PREFAB));
                 try
                 {
                     root.name=item.id;root.transform.position=item.position;
@@ -40,7 +42,7 @@ namespace Game.WindwardPlayer.Editor
                     {
                         var tile=item.tiles[i];var anchor=UnityEngine.Object.Instantiate(old[0],root.transform);anchor.name="SourceTile"+i;anchor.transform.localPosition=new Vector3(tile.offset,0);
                         var audio=anchor.GetComponentInChildren<AudioSource>();audio.enabled=!tile.audioAbsent;audio.volume=tile.volume;audio.pitch=tile.pitch;audio.playOnAwake=false;
-                        audio.clip=tile.audioAbsent?null:AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath(tile.clip));
+                        audio.clip=tile.audioAbsent?null:AssetDatabase.LoadAssetAtPath<AudioClip>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(AssetDatabase.GUIDToAssetPath(tile.clip)));
                         if(!tile.audioAbsent && audio.clip==null)throw new InvalidOperationException("Missing original clip "+item.id);
                     }
                     foreach(var o in old)UnityEngine.Object.DestroyImmediate(o);
@@ -61,6 +63,8 @@ namespace Game.WindwardPlayer.Editor
         }
         public static string PrepareBrokenRoad()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardCollapseCollection.PrepareBrokenRoad");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit required");
             if(File.Exists(BROKEN_ROAD))throw new InvalidOperationException("Existing candidate protected");
             PrepareDandelionRoom("Migration/Mountain/s3-collapse-broken-road.json",BROKEN_ROAD,BROKEN_ROAD_CONFIG);
@@ -71,7 +75,7 @@ namespace Game.WindwardPlayer.Editor
                 new GameObject("WindwardPlayerOccupancyPolicy").AddComponent<WindwardPlayerOccupancyLayer>();
                 foreach(var g in scene.GetRootGameObjects().Where(g=>g.name=="SourceDandelionRoomGrid"))g.name="SourceBrokenRoadGrid";
                 var input=JsonUtility.FromJson<CollapseCollection>(File.ReadAllText(COLLAPSE_COLLECTION));
-                foreach(var item in input.items.Where(i=>i.room=="forest/518576824"))PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(CollapseSourcePrefab(item.id)),scene);
+                foreach(var item in input.items.Where(i=>i.room=="forest/518576824"))PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(CollapseSourcePrefab(item.id))),scene);
                 var supports=JsonUtility.FromJson<RestInput>(File.ReadAllText("Migration/Mountain/s3-collapse-broken-road.json"));
                 foreach(var p in supports.platforms)
                 {
@@ -85,6 +89,8 @@ namespace Game.WindwardPlayer.Editor
         }
         public static string PreparePlatformlessCollapse()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardCollapseCollection.PreparePlatformlessCollapse");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit required");
             if(File.Exists(PLATFORMLESS_COLLAPSE)||File.Exists(PLATFORMLESS_COLLAPSE_CONFIG))throw new InvalidOperationException("Existing candidate protected");
             string previous=EditorSceneManager.GetActiveScene().path;
@@ -94,10 +100,10 @@ namespace Game.WindwardPlayer.Editor
                 var scene=EditorSceneManager.OpenScene(PLATFORMLESS_COLLAPSE);
                 new GameObject("WindwardPlayerOccupancyPolicy").AddComponent<WindwardPlayerOccupancyLayer>();
                 var input=JsonUtility.FromJson<CollapseCollection>(File.ReadAllText(COLLAPSE_COLLECTION));
-                foreach(var item in input.items.Where(i=>i.room=="forest/1778836078"))PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(CollapseSourcePrefab(item.id)),scene);
+                foreach(var item in input.items.Where(i=>i.room=="forest/1778836078"))PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(CollapseSourcePrefab(item.id))),scene);
                 if(!EditorSceneManager.SaveScene(scene))throw new IOException("Save failed");
                 if(!AssetDatabase.CopyAsset(DANDELION_CONFIG,PLATFORMLESS_COLLAPSE_CONFIG))throw new IOException("Config copy failed");
-                var config=AssetDatabase.LoadAssetAtPath<Game.Player.PlayerConfig>(PLATFORMLESS_COLLAPSE_CONFIG);
+                var config=AssetDatabase.LoadAssetAtPath<Game.Player.PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(PLATFORMLESS_COLLAPSE_CONFIG));
                 using(var so=new SerializedObject(config)){so.FindProperty("_scene").stringValue="WindwardCollapsePlatformless";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(config);
             }
             finally{EditorSceneManager.OpenScene(previous);}

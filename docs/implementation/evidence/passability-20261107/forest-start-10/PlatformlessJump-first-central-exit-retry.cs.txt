@@ -1,0 +1,57 @@
+
+if(!UnityEditor.EditorApplication.isPlaying||!UnityEditor.EditorApplication.isPaused)throw new System.InvalidOperationException("Require existing paused Play.");
+var helper=typeof(Game.WindwardFlow.Editor.WindwardPassabilityProbe);var binding=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic;
+var keysField=helper.GetField("_keys",binding);var untilField=helper.GetField("_until",binding);var wallField=helper.GetField("_wallUntil",binding);
+var keyboard=(UnityEngine.InputSystem.Keyboard)helper.GetField("_keyboard",binding).GetValue(null);
+var player=UnityEngine.Object.FindAnyObjectByType<Game.Player.PlayerController>();
+var chapter=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomChapterParticipant>();
+var initial=Game.WindwardFlow.Editor.WindwardPassabilityProbe.Sample();
+double started=UnityEngine.Time.timeAsDouble,phaseAt=started,deadline=UnityEditor.EditorApplication.timeSinceStartup+60;
+string phase="start",failure=null,lastKeys=null;bool success=false,finishing=false,recorded=false;
+var inputs=new System.Collections.Generic.List<object>();
+var flag=player.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session;bool mush=false,first=false,central=false,second=false,firstHandled=false,secondHandled=false;
+var m=UnityEngine.Object.FindObjectsByType<Game.WindwardPlayer.WindwardMushroom>(UnityEngine.FindObjectsSortMode.None).Single(item=>item.name.StartsWith("forest/1697807787/"));
+var ds=UnityEngine.Object.FindObjectsByType<Game.WindwardPlayer.WindwardDandelion>(UnityEngine.FindObjectsSortMode.None);var d0=ds.Single(item=>item.name.StartsWith("forest/24614580/"));var d1=ds.Single(item=>item.name.StartsWith("forest/1706001060/"));
+System.Action<Game.Player.PlayerLaunchTarget2D> mc=target=>{mush=true;inputs.Add(new{source=m.name,time=UnityEngine.Time.timeAsDouble,p=target.transform.position.ToString()});};
+System.Action<Game.Player.PlayerLaunchTarget2D> c0=target=>{first=true;central=UnityEngine.Mathf.Abs(target.transform.position.x-271f)<.6f;inputs.Add(new{central,source=d0.name,time=UnityEngine.Time.timeAsDouble,p=target.transform.position.ToString()});};
+System.Action<Game.Player.PlayerLaunchTarget2D> c1=target=>{second=true;inputs.Add(new{source=d1.name,time=UnityEngine.Time.timeAsDouble,p=target.transform.position.ToString()});};m.Launched+=mc;d0.Launched+=c0;d1.Launched+=c1;
+
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{try{
+ if(UnityEditor.EditorApplication.isPaused||!UnityEditor.EditorApplication.isPlaying){
+  if(m!=null)m.Launched-=mc;if(d0!=null)d0.Launched-=c0;if(d1!=null)d1.Launched-=c1;
+  System.IO.File.WriteAllText("docs/implementation/evidence/passability-20261107/forest-start-10/PlatformlessJump-first-central-exit-retry.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{success,failure=failure??(success?null:"bounded input ended"),phase,elapsed=UnityEngine.Time.timeAsDouble-started,initial,inputs,state=Game.WindwardFlow.Editor.WindwardPassabilityProbe.Sample()},Newtonsoft.Json.Formatting.Indented));
+  recorded=true;return;
+ }
+ if(finishing)return;
+ player=UnityEngine.Object.FindAnyObjectByType<Game.Player.PlayerController>();if(player==null)return;
+ double now=UnityEngine.Time.timeAsDouble,t=now-phaseAt;var pos=player.Context.Motor.Position;float vx=player.Context.Motor.Velocity.x,vy=player.Context.Motor.Velocity.y;bool ground=player.Context.JumpWindow.HasGroundSupport;int wall=player.Context.ContactWall;
+ var keys=new System.Collections.Generic.List<UnityEngine.InputSystem.Key>();
+ if(player.Context.Health.Current<=0){failure="actual death";finishing=true;}
+ else if(now-started>5||UnityEditor.EditorApplication.timeSinceStartup>deadline){failure="bounded input deadline";finishing=true;}
+ else if(now-started<.08){}else{
+if(phase=="start"){
+ if(pos.x<263.8f){keys.Add(UnityEngine.InputSystem.Key.D);if((now-started)%.4<.28)keys.Add(UnityEngine.InputSystem.Key.Space);}
+ else {float stop=pos.x+vx*.12f;if(stop<264.3f-.1f)keys.Add(UnityEngine.InputSystem.Key.D);else if(stop>264.3f+.1f)keys.Add(UnityEngine.InputSystem.Key.A);if(ground&&pos.x>264.1f&&pos.x<264.5f&&UnityEngine.Mathf.Abs(vx)<1){phase="jump";phaseAt=now;keys.Clear();}}
+}
+else if(phase=="jump"){keys.Add(UnityEngine.InputSystem.Key.Space);if(mush){phase="fly";phaseAt=now;keys.Add(UnityEngine.InputSystem.Key.D);}}
+else if(phase=="fly"){keys.Add(UnityEngine.InputSystem.Key.D);keys.Add(UnityEngine.InputSystem.Key.Space);}
+else if(phase=="first-wait"||phase=="second-wait"){keys.Add(UnityEngine.InputSystem.Key.D);keys.Add(UnityEngine.InputSystem.Key.Space);if(t>.15&&flag.CanWave){phase=phase=="first-wait"?"second-wave":"right-wave";phaseAt=now;keys.Clear();keys.Add(UnityEngine.InputSystem.Key.A);keys.Add(UnityEngine.InputSystem.Key.J);keys.Add(UnityEngine.InputSystem.Key.Space);}}
+else if(phase=="second-wave"||phase=="right-wave"){keys.Add(UnityEngine.InputSystem.Key.A);keys.Add(UnityEngine.InputSystem.Key.J);keys.Add(UnityEngine.InputSystem.Key.Space);if(t>.33){phase=phase=="second-wave"?"second-fly":"right-fly";phaseAt=now;keys.Clear();keys.Add(UnityEngine.InputSystem.Key.Space);}}
+else if(phase=="second-fly"||phase=="right-fly"){float aim=phase=="second-fly"?271f:287f;float stop=pos.x+vx*.12f;if(stop<aim-.15f)keys.Add(UnityEngine.InputSystem.Key.D);else if(stop>aim+.15f)keys.Add(UnityEngine.InputSystem.Key.A);keys.Add(UnityEngine.InputSystem.Key.Space);}
+if(first&&!firstHandled){firstHandled=true;phase="first-wait";phaseAt=now;keys.Clear();keys.Add(UnityEngine.InputSystem.Key.D);keys.Add(UnityEngine.InputSystem.Key.Space);}
+if(second&&!secondHandled){secondHandled=true;phase="second-wait";phaseAt=now;keys.Clear();keys.Add(UnityEngine.InputSystem.Key.D);keys.Add(UnityEngine.InputSystem.Key.Space);}
+if(central)success=true;
+}
+ if(success||failure!=null)finishing=true;
+ var array=finishing?new UnityEngine.InputSystem.Key[0]:keys.ToArray();string label=string.Join("+",array.Select(item=>item.ToString()).ToArray());
+ if(label!=lastKeys){inputs.Add(new{time=now,phase,keys=label,p=pos.ToString(),vx,vy,wall,ground,player.Context.Wall.VerticalBranch});lastKeys=label;}
+ keysField.SetValue(null,array);UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(array));
+ if(finishing)untilField.SetValue(null,now);
+ }catch(System.Exception ex){failure=ex.ToString();finishing=true;keysField.SetValue(null,new UnityEngine.InputSystem.Key[0]);untilField.SetValue(null,UnityEngine.Time.timeAsDouble);}};
+UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState());UnityEngine.InputSystem.InputSystem.Update();Game.WindwardFlow.Editor.WindwardPassabilityProbe.Step(5f,new string[0]);wallField.SetValue(null,deadline);UnityEditor.EditorApplication.CallbackFunction finish=null;
+finish=()=>{if(UnityEditor.EditorApplication.isPaused||!UnityEditor.EditorApplication.isPlaying){tick();UnityEditor.EditorApplication.update-=finish;}};
+UnityEditor.EditorApplication.update+=finish;
+System.Action drive=async()=>{while(!recorded&&UnityEditor.EditorApplication.isPlaying&&!UnityEditor.EditorApplication.isPaused){tick();await Cysharp.Threading.Tasks.UniTask.NextFrame(Cysharp.Threading.Tasks.PlayerLoopTiming.Update);}};
+drive();
+return new{started=true,continuous=true,name="PlatformlessJump-first-central-exit-retry",maxGameSeconds=5,maxWallSeconds=60};

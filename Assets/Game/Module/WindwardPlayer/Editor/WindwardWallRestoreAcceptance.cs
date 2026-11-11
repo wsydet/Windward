@@ -20,7 +20,7 @@ namespace Game.WindwardPlayer.Editor
 
         public static void LaunchWallRestore(string only = "")
         {
-            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(WALL_RESTORE_SCHEME));
+            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WALL_RESTORE_SCHEME)));
             LaunchOrdinaryRegression("wall-restore" + (only.Length == 0 ? "" : ":" + only));
             SessionState.SetString("Windward.S2.OrdinaryRun", SessionState.GetString("Windward.S2.OrdinaryRegressionRun", "wall"));
         }
@@ -29,7 +29,7 @@ namespace Game.WindwardPlayer.Editor
         public static void LaunchWallRestoreKeyboard()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请先结束当前试跑。");
-            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(WALL_RESTORE_SCHEME));
+            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WALL_RESTORE_SCHEME)));
             SessionState.SetBool("Windward.S2.ManualWallRestore", true);
             LaunchKeyboard();
         }
@@ -45,7 +45,7 @@ namespace Game.WindwardPlayer.Editor
             async UniTask Case(string name, string path, Func<UniTask> body)
             {
                 if (only.Length > 0 && !only.Split(',').Any(s => name.StartsWith(s, StringComparison.Ordinal))) return;
-                _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(path);
+                _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(path));
                 PlayerSchemeWorkflow.Validate(_feelComparisonScheme);
                 _wallCandidateCase = "wall-restore-" + name;
                 Evidence.Add("CASE BEGIN " + name + " scheme=" + path);

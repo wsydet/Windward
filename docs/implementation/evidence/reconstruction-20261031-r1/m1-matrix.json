@@ -1,0 +1,24 @@
+{
+  "state":"prepared; not authorized or run",
+  "estimatedMinutes":[30,60],
+  "uncertainty":"Low frame rate, F route navigation and failure fixes can extend elapsed time; stop and report at boundary instead of extending scope.",
+  "observerSource":".utmp/reconstruction-20261031-r1/attach-observer-r3.txt",
+  "storage":"Each formal trial creates a fresh Library/PlayerFormalAcceptance/<guid> before Init. Capture and verify the actual absolute path; never supply a prior root.",
+  "input":"Input System virtual keyboard bound only to gameplay actions; record requested keys and actual state/position/resources. Command deadline releases input. Observe at 10Hz; full frame rate recorded separately when needed.",
+  "timeouts":{"readySeconds":55,"stepSeconds":25,"observerSeconds":120,"cleanupSeconds":60},
+  "cases":[
+    {"id":"M1.01/T01","entry":"JumpMushroom_Bottom_Ready","mode":"Position","state":"before F, Ready","pass":"Actual moving/ground jump/flag and wall input attempts; wall actions refused, flag consumed normally."},
+    {"id":"M1.02/T02","entry":"JumpMushroom_Bottom_Spent","mode":"Position","state":"before F, Spent","pass":"Record initial 0 uses before any legal landing refresh; input cannot invent uses. Separate refresh assertion."},
+    {"id":"M1.03/T03","entry":"JumpMushroom_Bottom_Ready","mode":"Position","state":"same F route","pass":"Reach sign using actual F actions; attempt high gate without event if route permits. No contact-free reachable gate claim if physical route makes it unavailable."},
+    {"id":"M1.04/T04","entry":"same T03 session","state":"physical sign contact","pass":"Exactly one successful event commit grants W; repeat contact idempotent, actual wall slide/jump available, original flag resources unchanged."},
+    {"id":"M1.05/T05","entry":"same T04 session","state":"Jump Right/2 -> MushroomForest Left/3","pass":"Real crossing once, same run/player/flag session, legal landing, correct camera and loaded neighbors."},
+    {"id":"M1.06/T06","entry":"same unlocked session","state":"return Jump -> BrokenRoad -> FirstStep -> FW when reachable","pass":"Real passage each edge, F local wall restriction with W/event still owned; return FW restores eligibility."},
+    {"id":"M1.07/T07","entry":"same successfully unlocked session","state":"actual EntityContactTrap death","pass":"Record hazard identity/overlap, death and full recovery/control, event ownership, local policy/checkpoint/camera; no health-depletion fixture."},
+    {"id":"M1.08/T08-default","entry":"FirstStep_Default_Ready","mode":"Position","state":"16.25,2.66 F","pass":"Actual default route and continuous BrokenRoad/Jump approach where attempted."},
+    {"id":"M1.08/T08-low","entry":"FirstStep_Default_Ready","mode":"Checkpoint","checkpointId":"forest/6271823672192556911/6271823670815076622/checkpoint-9025530827235013759","state":"-16.5,-6.34 F","pass":"Separate low checkpoint internal F route; do not substitute default short route."}
+  ],
+  "diagnosticsOnly":["JumpMushroom_Right_AfterDiagnostic","MushroomForest_Left_Ready"],
+  "stop":"Release virtual keys, restore action devices, remove only own keyboard, EmberLevelTrialSession.Stop, wait Play/Active/IsCleaning false, LastError and remaining actors/owners, restore original clean B02 scene. Preserve failures, screenshots, roots and traces.",
+  "forbiddenSubstitutes":["Grant","Cross","TryUnlock","teleport","motor transform writes","health depletion","flag use/CD changes"],
+  "excluded":["M3 deferred 25 cases","108 legacy presets","all themes routes","build/Player","formal route/save adoption","human acceptance"]
+}

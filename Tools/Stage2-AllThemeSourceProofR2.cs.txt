@@ -1,0 +1,62 @@
+var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var declaredSeams=new System.Collections.Generic.Dictionary<string,Vector3Int[]>{
+ {"forest/1820702166/tilemap-6271823671007955331",new[]{new Vector3Int(8,-11,0),new Vector3Int(9,-11,0)}},
+ {"forest/754588450/tilemap-6271823671007955331",new[]{new Vector3Int(-17,-9,0),new Vector3Int(-16,-9,0)}},
+ {"forest/521500712/tilemap-6271823671007955331",new[]{new Vector3Int(-14,-11,0),new Vector3Int(-13,-11,0)}},
+ {"forest/572031565/tilemap-6271823671007955331",new[]{new Vector3Int(-18,-11,0),new Vector3Int(-17,-11,0)}},
+ {"forest/1658144489/tilemap-4419733978505663982",new[]{new Vector3Int(0,-10,0),new Vector3Int(1,-10,0)}}};
+var seamPresence=new System.Collections.Generic.List<object>();
+System.Func<UnityEngine.Tilemaps.Tilemap,string> fingerprint=map=>{
+    var text=new System.Text.StringBuilder();var t=map.transform;var grid=map.GetComponentInParent<Grid>();
+    text.Append(t.position.ToString("R")).Append(t.rotation.ToString("R")).Append(t.lossyScale.ToString("R")).Append(map.tileAnchor.ToString("R")).Append(map.orientationMatrix.ToString("R"));
+    if(grid!=null)text.Append(grid.cellSize.ToString("R")).Append(grid.cellGap.ToString("R")).Append(grid.cellLayout).Append(grid.cellSwizzle);
+    var renderer=map.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>();text.Append(renderer.sortingLayerID).Append(':').Append(renderer.sortingOrder);
+    foreach(var material in renderer.sharedMaterials){if(material==null){text.Append("null");continue;}string guid;long local;AssetDatabase.TryGetGUIDAndLocalFileIdentifier(material,out guid,out local);text.Append(guid).Append(':').Append(local);}
+    foreach(var cell in map.cellBounds.allPositionsWithin)
+    {
+        var tile=map.GetTile(cell);if(tile==null)continue;if(declaredSeams.ContainsKey(map.transform.root.name)&&declaredSeams[map.transform.root.name].Contains(cell))continue;string guid;long local;AssetDatabase.TryGetGUIDAndLocalFileIdentifier(tile,out guid,out local);
+        text.Append(cell.ToString()).Append(':').Append(guid).Append(':').Append(local).Append(map.GetColor(cell).ToString("R")).Append(map.GetTransformMatrix(cell).ToString("R")).Append(map.GetTileFlags(cell));
+    }
+    var prefab=PrefabUtility.GetCorrespondingObjectFromSource(map);if(prefab!=null){string guid;long local;AssetDatabase.TryGetGUIDAndLocalFileIdentifier(prefab,out guid,out local);text.Append(guid).Append(':').Append(local);}
+    using(var sha=System.Security.Cryptography.SHA256.Create())return System.BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(text.ToString()))).Replace("-","");
+};
+System.Func<UnityEngine.Tilemaps.Tilemap,string> key=map=>map.transform.root.name+"/"+AnimationUtility.CalculateTransformPath(map.transform,map.transform.root);
+System.Func<Game.Entity.EntityContactTrap,string> hazardKey=trap=>trap.StableId;
+System.Func<Game.Entity.EntityContactTrap,string> hazardPrint=trap=>{var c=trap.Shape;return trap.isActiveAndEnabled+"/"+c.enabled+"/"+c.isTrigger+"/"+c.GetType().Name+"/"+c.bounds.center.ToString("R")+"/"+c.bounds.size.ToString("R");};
+var chapters=new System.Collections.Generic.List<object>();int allMaps=0,allCells=0,allHazards=0;
+foreach(string chapter in new[]{"Prologue","Forest","Summit"})
+{
+    var expected=new System.Collections.Generic.Dictionary<string,string>();var counts=new System.Collections.Generic.Dictionary<string,int>();var hazardExpected=new System.Collections.Generic.Dictionary<string,string>();var hazardCounts=new System.Collections.Generic.Dictionary<string,int>();string[] roots;
+    var original=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Game/Levels/Windward/"+chapter.ToLowerInvariant()+".unity",UnityEditor.SceneManagement.OpenSceneMode.Additive);
+    try
+    {
+        Physics2D.SyncTransforms();roots=original.GetRootGameObjects().Select(r=>r.name).ToArray();
+        foreach(var map in Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Components<UnityEngine.Tilemaps.Tilemap>(original)){string id=key(map);expected.Add(id,fingerprint(map));counts.Add(id,0);if(declaredSeams.ContainsKey(map.transform.root.name))foreach(var p in declaredSeams[map.transform.root.name])if(!map.HasTile(p))throw new System.Exception("Original declared seam cell missing: "+id+p);}
+        foreach(var trap in Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Components<Game.Entity.EntityContactTrap>(original)){string id=hazardKey(trap);hazardExpected.Add(id,hazardPrint(trap));hazardCounts.Add(id,0);}
+    }
+    finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(original,true);}
+    var graph=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomGraph>(Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Root+"/"+chapter+"/"+chapter+"_Graph.asset");
+    var paths=graph.nodes.Select(n=>n.room.ContentScenePath).Concat(new[]{Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Root+"/"+chapter+"/"+chapter+"Host.unity"}).ToArray();
+    var mismatches=new System.Collections.Generic.List<string>();var hazardMismatches=new System.Collections.Generic.List<string>();var rootCounts=roots.ToDictionary(r=>r,r=>0);int cells=0,maps=0,hazards=0;
+    foreach(string path in paths)
+    {
+        var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+        try
+        {
+            Physics2D.SyncTransforms();foreach(var root in scene.GetRootGameObjects())if(rootCounts.ContainsKey(root.name))rootCounts[root.name]++;
+            foreach(var map in Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Components<UnityEngine.Tilemaps.Tilemap>(scene))
+            {
+                maps++;if(declaredSeams.ContainsKey(map.transform.root.name)){bool absent=declaredSeams[map.transform.root.name].All(p=>!map.HasTile(p));seamPresence.Add(new{root=map.transform.root.name,removedCells=declaredSeams[map.transform.root.name].Select(p=>p.ToString()).ToArray(),absent});if(!absent)throw new System.Exception("Approved normalized seam reverted: "+map.transform.root.name);}string id=key(map);if(!expected.ContainsKey(id)){mismatches.Add("Unknown "+id);continue;}counts[id]++;if(expected[id]!=fingerprint(map))mismatches.Add(id);
+                foreach(var cell in map.cellBounds.allPositionsWithin)if(map.HasTile(cell))cells++;
+            }
+            foreach(var trap in Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Components<Game.Entity.EntityContactTrap>(scene))
+            {hazards++;string id=hazardKey(trap);if(!hazardExpected.ContainsKey(id)){hazardMismatches.Add("Unknown "+id);continue;}hazardCounts[id]++;if(hazardExpected[id]!=hazardPrint(trap))hazardMismatches.Add(id);}
+        }
+        finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);}
+    }
+    allMaps+=maps;allCells+=cells;allHazards+=hazards;
+    chapters.Add(new{chapter,maps,cells,hazards,sourceRoots=roots.Length,rootCoverage=rootCounts.Where(p=>p.Value!=1).Select(p=>new{name=p.Key,count=p.Value}).ToArray(),sourceMaps=expected.Count,exactlyOnce=counts.All(p=>p.Value==1),missing=counts.Where(p=>p.Value!=1).Select(p=>p.Key).ToArray(),mismatches,hazardExactlyOnce=hazardCounts.All(p=>p.Value==1),hazardMissing=hazardCounts.Where(p=>p.Value!=1).Select(p=>p.Key).ToArray(),hazardMismatches});
+}
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);
+var result=new{allMaps,allCells,allHazards,seamPresence,originalCells=51468,declaredPreviouslyAcceptedSeamRemovals=10,chapters,scope="All source maps including prefab layers and shared host Edge: actual tile/color/matrix/flags, world transform, Grid/Anchor, material/renderer/prefab references; actual hazard enabled/shape/world bounds and source-root exactly-once coverage. Only ten exact previously documented accepted seam cells are normalized from original hashes and their absence is asserted; all other map data compared. No runtime acceptance."};
+string receipt=Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Evidence+"/all-theme-source-proof-r2.json";if(System.IO.File.Exists(receipt))throw new System.Exception("Preserve receipt");System.IO.File.WriteAllText(receipt,Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return result;

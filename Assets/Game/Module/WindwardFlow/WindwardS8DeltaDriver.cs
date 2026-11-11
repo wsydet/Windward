@@ -100,6 +100,18 @@ namespace Game.WindwardFlow
                         case "resolution":
                             Screen.SetResolution((int)step["width"], (int)step["height"], FullScreenMode.Windowed);
                             break;
+                        case "reenter-level":
+                            ReleaseKeyboard();
+                            var recovery = flow.Active.Recovery;
+                            if (!await recovery.RecoverAsync(PlayerModule.Instance, Ember.Core.GameLauncher.Instance.Fsm,
+                                Game.Entity.WorldResetReason2D.Load)) throw new InvalidOperationException(recovery.LastError);
+                            break;
+                        case "reload-level":
+                            ReleaseKeyboard();
+                            var reloadLevel = flow.Level;
+                            if (!await flow.RequestReturnAsync()) throw new InvalidOperationException(flow.LastError);
+                            if (!await flow.ContinueAsync(reloadLevel)) throw new InvalidOperationException(flow.LastError);
+                            break;
                         case "return":
                             ReleaseKeyboard();
                             if (!await flow.RequestReturnAsync()) throw new InvalidOperationException(flow.LastError);
@@ -151,6 +163,7 @@ namespace Game.WindwardFlow
             var context = player?.Context; var move = player?.GetComponent<WindwardMovementPresentation>();
             var wind = player?.GetComponent<WindwardFlagActor>()?.Session;
             var fields = UnityEngine.Object.FindObjectsByType<WindwardFieldPresentation>();
+            var rooms = UnityEngine.Object.FindAnyObjectByType<WindwardRoomChapterParticipant>();
             return new { time = Time.realtimeSinceStartupAsDouble, gameTime = Time.time, scale = Time.timeScale,
                 flow.RunId, level = flow.Level?.LevelId, error = flow.LastError, phase = flow.Clock.Phase.ToString(),
                 state = player?.CurrentStateId, x = player?.transform.position.x, y = player?.transform.position.y,
@@ -158,6 +171,12 @@ namespace Game.WindwardFlow
                 jumpPress = context?.Input.JumpPressVersion, ordinary = context?.VerticalMotion.OrdinaryActive,
                 jump = move?.JumpSounds, land = move?.LandSounds, step = move?.StepSounds, dust = move?.DustBursts,
                 generated = wind?.GeneratedCount, flagSound = wind?.SoundCount, fields = fields.Length,
+                waveUnlocked = wind?.WaveUnlocked, waveUses = wind?.RemainingUses,
+                room = rooms?.CurrentRoom, roomContent = rooms?.LoadedRoomIds, roomError = rooms?.LastError,
+                playerIdentity = player == null ? null : player.GetEntityId().ToString(),
+                playerCount = UnityEngine.Object.FindObjectsByType<PlayerController>().Length,
+                loadedScenes = Enumerable.Range(0, UnityEngine.SceneManagement.SceneManager.sceneCount)
+                    .Select(i => UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).path).ToArray(),
                 emitted = fields.Sum(f => f.Emitted), streaks = fields.Sum(f => f.LiveStreaks),
                 dustLive = UnityEngine.Object.FindObjectsByType<WindwardTransientSprite>().Length,
                 fieldAudio = fields.Sum(f => f.GetComponentsInChildren<AudioSource>(true).Length),

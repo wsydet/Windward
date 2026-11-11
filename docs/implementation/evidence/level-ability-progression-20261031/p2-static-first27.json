@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "passedCount": 27,
+  "failedCount": 0,
+  "scope": "P2 focused metadata/state analysis only; no actual portal, gate collision or human acceptance claims",
+  "cases": [
+    {
+      "name": "Correct A-X-B preserves physical anchor and direction validation",
+      "passed": true
+    },
+    {
+      "name": "Normal rooms with identical normalized sets connect",
+      "passed": true
+    },
+    {
+      "name": "Different normal sets reject direct bypass",
+      "passed": true
+    },
+    {
+      "name": "Existing correct route does not excuse an extra bypass",
+      "passed": true
+    },
+    {
+      "name": "Wrong grant difference rejects",
+      "passed": true
+    },
+    {
+      "name": "After cannot remove or substitute the before set",
+      "passed": true
+    },
+    {
+      "name": "Grant already present in before rejects",
+      "passed": true
+    },
+    {
+      "name": "Missing explicit event rejects",
+      "passed": true
+    },
+    {
+      "name": "Missing port phase rejects",
+      "passed": true
+    },
+    {
+      "name": "Unknown port phase rejects",
+      "passed": true
+    },
+    {
+      "name": "Missing Profile is not interpreted as full or empty",
+      "passed": true
+    },
+    {
+      "name": "High exit is closed before event, low exit remains eligible",
+      "passed": true
+    },
+    {
+      "name": "Owning capability alone does not bypass this room event",
+      "passed": true
+    },
+    {
+      "name": "Event grants exactly once and opens the high exit",
+      "passed": true
+    },
+    {
+      "name": "Return to low room masks use without revoking owned progress",
+      "passed": true
+    },
+    {
+      "name": "Bidirectional loop analyses terminate without dropping event state",
+      "passed": true
+    },
+    {
+      "name": "State budget exhaustion is rejected rather than reported passed",
+      "passed": true
+    },
+    {
+      "name": "Multiple formal entrances include the unqualified high entrance",
+      "passed": true
+    },
+    {
+      "name": "Unreachable room is reported",
+      "passed": true
+    },
+    {
+      "name": "Content dependencies do not become traversable edges",
+      "passed": true
+    },
+    {
+      "name": "Frozen after/grants survive edits to source Profile",
+      "passed": true
+    },
+    {
+      "name": "Returned progress snapshots do not expose mutable collections",
+      "passed": true
+    },
+    {
+      "name": "Explicit after diagnostic seeds completed event and after set",
+      "passed": true
+    },
+    {
+      "name": "Control characters and empty stable capability IDs reject",
+      "passed": true
+    },
+    {
+      "name": "Independent branches are not unioned into a fictitious both-capabilities state",
+      "passed": true
+    },
+    {
+      "name": "Duplicate grant identities across rooms reject",
+      "passed": true
+    },
+    {
+      "name": "Branch merge retains distinct completed-event states even for equal owned sets",
+      "passed": true
+    }
+  ]
+}

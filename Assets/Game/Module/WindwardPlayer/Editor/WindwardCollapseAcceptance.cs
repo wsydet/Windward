@@ -14,9 +14,11 @@ namespace Game.WindwardPlayer.Editor
         private const string COLLAPSE_PREFAB="Assets/Game/Development/Windward/WindwardCollapseCandidate.prefab";
         public static string PrepareCollapsePresentation()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardCollapseAcceptance.PrepareCollapsePresentation");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit mode required");
-            const string art="Assets/GameResource/Mechanisms/Windward/Collapse/";
-            var controller=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(art+"BrokenRock_0.controller");
+            const string art="Assets/GameResource/Windward/Art/Mechanisms/Collapse/";
+            var controller=AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(art+"BrokenRock_0.controller"));
             if(controller==null) throw new InvalidOperationException("Original controller missing");
             var audit=new System.Collections.Generic.List<string>();
             foreach(var clip in controller.animationClips.Distinct())
@@ -25,7 +27,7 @@ namespace Game.WindwardPlayer.Editor
                     if(AnimationUtility.GetObjectReferenceCurve(clip,binding).Any(k=>k.value==null)) throw new InvalidOperationException("Missing sprite "+clip.name);
                 audit.Add(clip.name+" length="+clip.length+" events="+string.Join(",",AnimationUtility.GetAnimationEvents(clip).Select(e=>e.functionName+"@"+e.time)));
             }
-            var root=PrefabUtility.LoadPrefabContents(COLLAPSE_PREFAB);
+            var root=PrefabUtility.LoadPrefabContents(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(COLLAPSE_PREFAB));
             try
             {
                 for(int i=-1;i<=1;i++)
@@ -33,10 +35,10 @@ namespace Game.WindwardPlayer.Editor
                     if(root.transform.Find("OriginalTile"+i)!=null) continue;
                     var anchor=new GameObject("OriginalTile"+i); anchor.transform.SetParent(root.transform,false); anchor.transform.localPosition=new Vector3(i,0);
                     var visual=new GameObject("OriginalVisual"); visual.transform.SetParent(anchor.transform,false);
-                    visual.AddComponent<SpriteRenderer>().sprite=AssetDatabase.LoadAllAssetsAtPath(art+"BrokenRock.png").OfType<Sprite>().OrderBy(s=>s.name).First();
+                    visual.AddComponent<SpriteRenderer>().sprite=AssetDatabase.LoadAllAssetsAtPath(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(art+"BrokenRock.png")).OfType<Sprite>().OrderBy(s=>s.name).First();
                     var animator=visual.AddComponent<Animator>(); animator.runtimeAnimatorController=controller; animator.cullingMode=AnimatorCullingMode.AlwaysAnimate;
                     var audio=visual.AddComponent<AudioSource>(); audio.playOnAwake=false; audio.pitch=.8f; audio.volume=i==1?.5f:0;
-                    audio.clip=AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath("878d5025b3b73b74e9b643b2e1b3c3bf"));
+                    audio.clip=AssetDatabase.LoadAssetAtPath<AudioClip>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(AssetDatabase.GUIDToAssetPath("878d5025b3b73b74e9b643b2e1b3c3bf")));
                     visual.AddComponent<WindwardCollapsePresentation>();
                 }
                 PrefabUtility.SaveAsPrefabAsset(root,COLLAPSE_PREFAB);
@@ -47,6 +49,8 @@ namespace Game.WindwardPlayer.Editor
         }
         public static string PrepareCollapseCandidate()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardCollapseAcceptance.PrepareCollapseCandidate");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Edit mode required");
             if(File.Exists(COLLAPSE_PREFAB)) return "Existing candidate preserved";
             var go=new GameObject("WindwardCollapseCandidate"); go.SetActive(false);
@@ -81,7 +85,7 @@ namespace Game.WindwardPlayer.Editor
         private static async UniTask CollapseOccupancyLifecycle(bool presentation = false)
         {
             var p=await Enter(S3_PROBE_SCENE,S3_PROBE_CONFIG);
-            var go=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(COLLAPSE_PREFAB));
+            var go=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(COLLAPSE_PREFAB)));
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go,p.gameObject.scene);
             go.transform.position=p.transform.position+Vector3.up*12;
             var platform=go.GetComponent<CollapsingPlatform2D>(); var solid=go.GetComponent<BoxCollider2D>();
@@ -141,7 +145,7 @@ namespace Game.WindwardPlayer.Editor
         private static async UniTask CollapseRealPlayer(bool earlyLeave)
         {
             var p=await Enter(S3_PROBE_SCENE,S3_PROBE_CONFIG);
-            var go=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(COLLAPSE_PREFAB));
+            var go=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(COLLAPSE_PREFAB)));
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go,p.gameObject.scene);
             go.transform.position=p.transform.position+Vector3.up*8;
             var sourcePosition=go.transform.position;

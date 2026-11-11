@@ -1,0 +1,64 @@
+{
+  "passed": true,
+  "passedCount": 14,
+  "failedCount": 0,
+  "scope": "P4 focused in-memory codec/value/route-compatibility checks; no actual lifecycle or disk failure claims",
+  "cases": [
+    {
+      "name": "Schema3 round trip restores exactly U/events without encoding runtime RunId",
+      "passed": true
+    },
+    {
+      "name": "Progress copy deeply isolates owned/event/route arrays",
+      "passed": true
+    },
+    {
+      "name": "Legacy schema2 remains pending migration and encodes as2",
+      "passed": true
+    },
+    {
+      "name": "Legacy schema1 upgrade retains old ability-pending state and does not mutate input bytes",
+      "passed": true
+    },
+    {
+      "name": "Unsupported future schema explicitly refuses",
+      "passed": true
+    },
+    {
+      "name": "Schema3 missing presence declaration rejects",
+      "passed": true
+    },
+    {
+      "name": "Old schema cannot carry adopted ability progress",
+      "passed": true
+    },
+    {
+      "name": "Duplicate and control-character identities refuse",
+      "passed": true
+    },
+    {
+      "name": "Duplicate and malformed route bindings refuse",
+      "passed": true
+    },
+    {
+      "name": "Rule signature ignores node order and graph layout",
+      "passed": true
+    },
+    {
+      "name": "Changed port/connection rules reject saved binding",
+      "passed": true
+    },
+    {
+      "name": "Completed event with missing grant capability cannot self-repair",
+      "passed": true
+    },
+    {
+      "name": "New run clears current unlocks while preserving completed history contract",
+      "passed": true
+    },
+    {
+      "name": "Runtime copy and returned persistence snapshot cannot mutate live run",
+      "passed": true
+    }
+  ]
+}

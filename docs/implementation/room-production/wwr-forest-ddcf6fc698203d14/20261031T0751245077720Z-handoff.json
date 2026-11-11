@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "stage": "handoff",
+  "evidence": "docs/implementation/forest-ability-migration-implementation-20261031.md",
+  "roomId": "wwr-forest-ddcf6fc698203d14",
+  "sceneGuid": "6a7df1304b7f40c29dc2b1d955083d7f",
+  "room": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom.asset",
+  "graph": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Forest_AbilityMigration_Graph.asset",
+  "theme": "Forest",
+  "triggerObjectPlan": "主动接触独立训练牌ForestWallTrainingSign，(56.75,22.66)，Trigger 0.75x1.5；不以出生/检查点/进房授予，不要求蘑菇前置。",
+  "allowed": [
+    "windward/flag-wave"
+  ],
+  "after": [
+    "ability/wall-jump",
+    "ability/wall-slide",
+    "windward/flag-wave"
+  ],
+  "grants": [
+    "ability/wall-jump",
+    "ability/wall-slide"
+  ],
+  "grantEventId": "forest.unlock.wall-tech.v1",
+  "afterAbilityPorts": [
+    "Right/2"
+  ],
+  "plan": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"JumpMushroom\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::Game.WindwardFlow.WindwardRoomDefinition\",\"_roomId\":\"wwr-forest-ddcf6fc698203d14\",\"_contentScenePath\":\"Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom_Content.unity\",\"_contentSceneGuid\":\"6a7df1304b7f40c29dc2b1d955083d7f\",\"_portLayout\":1,\"_portGridSize\":{\"x\":1,\"y\":1},\"_contentScene\":{\"fileID\":102900000,\"guid\":\"6a7df1304b7f40c29dc2b1d955083d7f\",\"type\":3},\"_authoringTitle\":\"蘑菇教学 · Jump using Mushroom\",\"_authoringTheme\":\"Forest\",\"_unlockTriggerPlan\":\"主动接触独立训练牌ForestWallTrainingSign，(56.75,22.66)，Trigger 0.75x1.5；不以出生/检查点/进房授予，不要求蘑菇前置。\",\"_authoringSize\":{\"x\":1,\"y\":1},\"_authoringScreenshot\":{\"fileID\":2800000,\"guid\":\"d33f1fa0f9144f67b4e522d91d1d7105\",\"type\":3},\"_authoringFootprint\":{\"x\":1.0,\"y\":1.75},\"_authoringCameraTemplate\":{\"instanceID\":0},\"_authoringGameplayTemplate\":{\"instanceID\":0},\"_sourceSceneGuid\":\"3fa7d7539d542a94b9fe4bf1c2a6b07d\",\"_sourceCameraKey\":\"forest/75565365/6271823671405316777/vcam-4602254655166140382\",\"_legacyLevelId\":\"forest\",\"_connectionBoundary\":{\"serializedVersion\":\"2\",\"x\":20.0,\"y\":20.75,\"width\":40.0,\"height\":22.0},\"_ports\":[{\"side\":0,\"slot\":0,\"enabled\":false,\"entrance\":true,\"exit\":true,\"spawn\":{\"x\":0.0,\"y\":0.0},\"triggerSize\":{\"x\":1.0,\"y\":4.0}},{\"side\":0,\"slot\":1,\"enabled\":false,\"entrance\":true,\"exit\":true,\"spawn\":{\"x\":0.0,\"y\":0.0},\"triggerSize\":{\"x\":1.0,\"y\":4.0}},{\"side\":0,\"slot\":2,\"enabled\":false,\"entrance\":true,\"exit\":true,\"spawn\":{\"x\":0.0,\"y\":0.0},\"triggerSize\":{\"x\":1.0,\"y\":4.0}},{\"side\":1,\"slot\":0,\"enabled\":true,\"entrance\":true,\"exit\":true,\"spawn\":{\"x\":25.5,\"y\":23.65999984741211},\"triggerSize\":{\"x\":6.0,\"y\":1.0}},{\"side\":1,\"slot\":1,\"enabled\":false,\"entrance\":true,\"exit\":true,\"spawn\":{\"x\":0.0,\"y\":0.0},\"triggerSize\":{\"x\":1.0,\"y\":4.0}},{\"side\":1,\"slot\":2,\"enabled\":false,\"entrance\":true,\"exit\":true,\"spawn\":{\"x\":0.0,\"y\":0.0},\"triggerSize\":{\"x\":1.0,\"y\":4.0}},{\"side\":2,\"slot\":0,\"enabled\":false,\"entrance\":true,\"exit\":true,\"spawn\":{\"x\":0.0,\"y\":0.0},\"triggerSize\":{\"x\":1.0,\"y\":4.0}},{\"side\":2,\"slot\":1,\"enabled\":false,\"entrance\":true,\"exit\":true,\"spawn\":{\"x\":0.0,\"y\":0.0},\"triggerSize\":{\"x\":1.0,\"y\":4.0}},{\"side\":2,\"slot\":2,\"enabled\":false,\"entrance\":true,\"exit\":true,\"spawn\":{\"x\":0.0,\"y\":0.0},\"triggerSize\":{\"x\":1.0,\"y\":4.0}},{\"side\":3,\"slot\":0,\"enabled\":false,\"entrance\":true,\"exit\":true,\"spawn\":{\"x\":0.0,\"y\":0.0},\"triggerSize\":{\"x\":1.0,\"y\":4.0}},{\"side\":3,\"slot\":1,\"enabled\":false,\"entrance\":true,\"exit\":true,\"spawn\":{\"x\":0.0,\"y\":0.0},\"triggerSize\":{\"x\":1.0,\"y\":4.0}},{\"side\":3,\"slot\":2,\"enabled\":true,\"entrance\":true,\"exit\":true,\"spawn\":{\"x\":58.25,\"y\":22.65999984741211},\"triggerSize\":{\"x\":1.0,\"y\":6.0}}],\"_edgeSpans\":[],\"_openings\":[],\"_wholeBodyVerticalCrossing\":true,\"_hasDefaultSpawn\":true,\"_defaultSpawn\":{\"x\":29.5,\"y\":23.65999984741211},\"_challengeEvidence\":\"保留有效根Grid、1原蘑菇、2完整危险区、3检查点及原贴纸。正式底口起步，经原台阶、蘑菇弹射和1次既有挥旗到右端；同一路线继续进入跟随段下检查点，均同一player/run、无死亡。两危险区均有直接StableId致死、完整恢复及继续输入证据。其他可选分支未整体通行；能力要求和评级仍待明确，不由测试预设反推。\",\"_normalization\":\"下左对接BrokenRoad上左；实际竖口在槽位6×1包络内，出生(25.5,23.66)。右下槽(60,24.416667)、1×6覆盖原y22.66通道，出生(58.25,22.66)。原根Grid及真实碰撞/危险区完整保留；三个保存点落地修正。\",\"_requiredAbilities\":[],\"_checkpointIds\":[\"forest/75565365/6271823670815076622/checkpoint-9025530827235013759\",\"forest/172335416/checkpoint-9025530827235013759\",\"forest/1486690034/checkpoint-9025530827235013759\"],\"_requiredRoomIds\":[],\"_grade\":\"\",\"_validationStatus\":\"独立内容/尺寸接口/默认与入口出生已制作；静态落脚检查通过，集中连接与恢复/构建待验；未评级\\n已登记渐进候选能力分区；本轮真实输入/通行待验，未采用正式路线。\",\"_abilityProfile\":{\"fileID\":11400000,\"guid\":\"ade7bda609e681e42aabb56a13107173\",\"type\":2},\"unlockAfterProfile\":{\"fileID\":11400000,\"guid\":\"30537c64abe3629459df6514ea0f5195\",\"type\":2},\"grantProfile\":{\"fileID\":11400000,\"guid\":\"23962c049c516a84eb0ff4da5dfba81d\",\"type\":2},\"grantEventId\":\"forest.unlock.wall-tech.v1\",\"afterAbilityPorts\":[\"Right/2\"]}}",
+  "verification": "阶段记录及外部证据；不自动宣称白盒、运行、美术或人工验收通过"
+}

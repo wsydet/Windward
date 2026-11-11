@@ -1,0 +1,112 @@
+{
+  "name": "T08-low",
+  "passed": false,
+  "failure": "System.InvalidOperationException: 路线在解锁前触及危险区；保留失败轨迹。\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x0051e] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:222 ",
+  "phase": "manual",
+  "checks": [],
+  "initialUses": 1,
+  "_maxGenerated": 3,
+  "_minUses": 0,
+  "_wallContacts": 12,
+  "_wallRequests": 12,
+  "_wallStates": 0,
+  "_airWallPresses": 0,
+  "_wallSlideIntents": 9,
+  "_groundJump": true,
+  "_spentRejected": false,
+  "_refreshed": false,
+  "_sawUnlock": false,
+  "_sawMushroom": false,
+  "_sawEarlyF": false,
+  "_sawDeath": true,
+  "contacts": [
+    "forest/351540712/danger-9159914072777334422"
+  ],
+  "terminal": {
+    "elapsed": 8.4047585999942385,
+    "frame": 236,
+    "gameTime": 10.9231367,
+    "phase": "manual",
+    "keys": [],
+    "x": 11.9689894,
+    "y": -11.416,
+    "vx": 0.0,
+    "vy": 0.0,
+    "ground": false,
+    "wall": 0,
+    "jumpRequested": false,
+    "freshJumpRequested": false,
+    "direction": 0.0,
+    "facesRight": true,
+    "state": "life.dead",
+    "IsRunning": true,
+    "CanStartWallJump": false,
+    "CanContinueWallSlide": false,
+    "player": "568105589204792394",
+    "run": "ff60a47ad1134ddb80a5da2a60591873",
+    "flagSession": -1372753848,
+    "room": "wwr-forest-0af5b60b7abb823f",
+    "checkpointRoom": "wwr-forest-0af5b60b7abb823f",
+    "loaded": [
+      "wwr-forest-0af5b60b7abb823f"
+    ],
+    "Crossings": 0,
+    "UnlockCommits": 0,
+    "expected": [
+      "windward/flag-wave"
+    ],
+    "actual": [
+      "windward/flag-wave"
+    ],
+    "owned": [
+      "windward/flag-wave"
+    ],
+    "events": [],
+    "RemainingUses": 1,
+    "CanWave": false,
+    "InAction": false,
+    "ActionElapsed": 0.45999974,
+    "GeneratedCount": 3,
+    "WaveUnlocked": true,
+    "wallPowers": [
+      {
+        "Id": "wall-slide",
+        "IsOpen": false
+      },
+      {
+        "Id": "wall-jump",
+        "IsOpen": false
+      }
+    ],
+    "health": 0.0,
+    "IsDying": true,
+    "IsRebirthing": false,
+    "CompletedRecoveries": 0,
+    "checkpoint": "forest/6271823672192556911/6271823670815076622/checkpoint-9025530827235013759",
+    "camera": "forest/6271823672192556911/6271823671405316777/camera-6001296953506686644",
+    "musicStarts": 1,
+    "players": 1,
+    "chapterOwner": "568105584921196562",
+    "mainCamera": "568105584921196332",
+    "presentationOwners": [
+      "568105584921196560"
+    ],
+    "presentationReleased": false,
+    "backgroundActive": true,
+    "signs": [],
+    "gate": [
+      {
+        "name": "__RuntimeAbilityGate_Right_1",
+        "enabled": true,
+        "x": 20.0,
+        "y": 2.75
+      }
+    ],
+    "error": null,
+    "contacts": [
+      "forest/351540712/danger-9159914072777334422"
+    ],
+    "launches": []
+  },
+  "note": "Only this named real-input case. Not full forest, build or human acceptance. Pass also requires separate successful formal cleanup."
+}

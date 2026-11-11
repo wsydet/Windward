@@ -1,0 +1,1062 @@
+{
+  "passed": 10,
+  "checks": [
+    "original mushroom unchanged",
+    "new identity",
+    "new mushroom on platform",
+    "secret coverage 91 native cells",
+    "move coverage with root",
+    "reject unknown template",
+    "reject forged binding",
+    "reject non-secret coverage",
+    "reject original deletion",
+    "JSON round-trip and move new mushroom"
+  ],
+  "plan": {
+    "creates": [
+      {
+        "schema": "windward-mushroom-create/v1",
+        "roomId": "wwr-forest-ddcf6fc698203d14",
+        "stableId": "web-mushroom-7ef4e181-1f85-469a-bec7-d069b2c4c554",
+        "editorId": "new:7ef4e181-1f85-469a-bec7-d069b2c4c554",
+        "targetScene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom_Content.unity",
+        "templateScene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom_Content.unity",
+        "templateGlobalObjectId": "GlobalObjectId_V1-2-6a7df1304b7f40c29dc2b1d955083d7f-5293099725790238228-2111317271",
+        "templateGlobalComponentId": "GlobalObjectId_V1-2-6a7df1304b7f40c29dc2b1d955083d7f-2758147557789400431-2111317271",
+        "expectedTemplateSceneSha256": "4d3c970ebf5012fe35489ce219a886352a5d840e4e1c61056e342492543f7f53",
+        "expectedBehaviorSha256": "937728759b09230b16a181a591643fb793e48b6be128b0daf212d47789684162",
+        "targetWorldPosition": [
+          58,
+          33,
+          0
+        ],
+        "copyBehaviorFromTemplate": true,
+        "allocateNewIdentity": true
+      }
+    ],
+    "secretWalls": [
+      {
+        "schema": "windward-secret-coverage/v1",
+        "roomId": "wwr-forest-ddcf6fc698203d14",
+        "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom_Content.unity",
+        "expectedSceneSha256": "4d3c970ebf5012fe35489ce219a886352a5d840e4e1c61056e342492543f7f53",
+        "globalObjectId": "GlobalObjectId_V1-2-6a7df1304b7f40c29dc2b1d955083d7f-1072284033605129730-1118784863",
+        "globalComponentId": "GlobalObjectId_V1-2-6a7df1304b7f40c29dc2b1d955083d7f-875792983757066258-1118784863",
+        "expectedBehaviorSha256": "8d86c91ada7d7d00c4febc25cf428f924c74162d760498d2999365d338c601a0",
+        "preserveIdentity": true,
+        "preserveBehavior": true,
+        "visualOnly": true,
+        "triggerOnly": true,
+        "worldRect": [
+          22,
+          37.25,
+          13,
+          7
+        ],
+        "parts": [
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744072017263939-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744073078055369-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744073145261154-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              2,
+              0
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744072387863615-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              3,
+              0
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744073078055369-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              4,
+              0
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744073145261154-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              5,
+              0
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744072387863615-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              6,
+              0
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744073078055369-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              7,
+              0
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744073145261154-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              8,
+              0
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744072387863615-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              9,
+              0
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744073078055369-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              10,
+              0
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744073145261154-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              11,
+              0
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-443761048-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              12,
+              0
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2f13c1aaf2bf410469bd68becc49b3ba-18446744071791362236-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              2,
+              1
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              3,
+              1
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              4,
+              1
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              5,
+              1
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              6,
+              1
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              7,
+              1
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              8,
+              1
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              9,
+              1
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              10,
+              1
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              11,
+              1
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744072286858993-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              12,
+              1
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2f13c1aaf2bf410469bd68becc49b3ba-2073639249-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              2
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              1,
+              2
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              2,
+              2
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              3,
+              2
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              4,
+              2
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              5,
+              2
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              6,
+              2
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              7,
+              2
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              8,
+              2
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              9,
+              2
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              10,
+              2
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              11,
+              2
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2f13c1aaf2bf410469bd68becc49b3ba-3130970-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              12,
+              2
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2f13c1aaf2bf410469bd68becc49b3ba-1596672938-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              3
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              1,
+              3
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              3,
+              3
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              4,
+              3
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              5,
+              3
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              6,
+              3
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              7,
+              3
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              8,
+              3
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              9,
+              3
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              10,
+              3
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              11,
+              3
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2f13c1aaf2bf410469bd68becc49b3ba-648738946-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              12,
+              3
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-923547458-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              4
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              1,
+              4
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              2,
+              4
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              4,
+              4
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              5,
+              4
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              6,
+              4
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              7,
+              4
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              8,
+              4
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              9,
+              4
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              10,
+              4
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              11,
+              4
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2f13c1aaf2bf410469bd68becc49b3ba-1661879164-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              12,
+              4
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2f13c1aaf2bf410469bd68becc49b3ba-18446744071791362236-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              5
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              1,
+              5
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              3,
+              5
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              4,
+              5
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              5,
+              5
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              6,
+              5
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              7,
+              5
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              8,
+              5
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              9,
+              5
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              10,
+              5
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-926928730-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              11,
+              5
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744072286858993-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              12,
+              5
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744073691831980-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              0,
+              6
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2afb2f6176c167741a2a72a88803a818-18446744073278099377-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              1,
+              6
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2afb2f6176c167741a2a72a88803a818-207705161-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              2,
+              6
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2afb2f6176c167741a2a72a88803a818-359855296-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              3,
+              6
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2afb2f6176c167741a2a72a88803a818-18446744073278099377-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              4,
+              6
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2afb2f6176c167741a2a72a88803a818-207705161-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              5,
+              6
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2afb2f6176c167741a2a72a88803a818-359855296-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              6,
+              6
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2afb2f6176c167741a2a72a88803a818-18446744073278099377-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              7,
+              6
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2afb2f6176c167741a2a72a88803a818-207705161-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              8,
+              6
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2afb2f6176c167741a2a72a88803a818-359855296-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              9,
+              6
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2afb2f6176c167741a2a72a88803a818-18446744073278099377-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              10,
+              6
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-2afb2f6176c167741a2a72a88803a818-207705161-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              11,
+              6
+            ]
+          },
+          {
+            "sourceSprite": "GlobalObjectId_V1-1-39da0e60d11d4f64abd33bc092be5d77-18446744072055167365-0",
+            "matrix": [
+              1,
+              0,
+              0,
+              1,
+              12,
+              6
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

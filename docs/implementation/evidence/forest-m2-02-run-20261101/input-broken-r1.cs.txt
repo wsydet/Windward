@@ -1,0 +1,28 @@
+var p=Game.Player.PlayerModule.Instance.Controller;var chapter=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomChapterParticipant>();string output=Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Output;int stage=0,mark=0;float at=Time.time;string sent=null;double renew=0;
+Action<int,string> next=(s,label)=>{stage=s;at=Time.time;var v=p.Context.Motor.Position;System.IO.File.AppendAllText(output+"/broken-input.ndjson",Newtonsoft.Json.JsonConvert.SerializeObject(new{stage,label,time=Time.time,x=v.x,y=v.y,state=p.CurrentStateId})+"\n");};
+Action<string> send=keys=>{if(keys!=sent||EditorApplication.timeSinceStartup-renew>1){sent=keys;renew=EditorApplication.timeSinceStartup;Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Input(keys,2);}};
+Func<float,string> aim=target=>{float error=target-p.Context.Motor.Position.x,vx=p.Context.Motor.Velocity.x;float margin=Mathf.Abs(vx)*Mathf.Max(Time.deltaTime,.02f)*2+vx*vx/160f;return Mathf.Abs(error)<.14f&&Mathf.Abs(vx)<.4f||vx*error>0&&Mathf.Abs(error)<margin?"":error<0?"A":"D";};
+EditorApplication.CallbackFunction drive=null;drive=()=>{var status=Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Status;if(!EditorApplication.isPlaying||status=="idle"||status=="stopping"){EditorApplication.update-=drive;return;}try{var pos=p.Context.Motor.Position;bool ground=p.Context.JumpWindow.HasGroundSupport;var f=p.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session;float t=Time.time-at;
+if(stage==0){send("D");if(pos.x>26.5f&&ground){send("D,Space");next(1,"fresh F jump from original left ground");}}
+else if(stage==1&&pos.x>29.5f&&pos.y>5&&f.CanWave){send("A,Space");next(2,"actual left aim toward first collapse");}
+else if(stage==2&&!p.Context.Facing.FacesRight&&p.Context.Input.Horizontal<-.5f){mark=f.GeneratedCount;send("A,J,Space");next(3,"actual F air flag");}
+else if(stage==3&&f.GeneratedCount>mark){send("D,Space");next(4,"fly toward first original collapse");}
+else if(stage==4){string a=aim(35);send(a==""?"Space":a+",Space");if(ground&&pos.x>33.4f&&pos.x<36.5f&&pos.y>3){send("");next(5,"actual first collapse landing");}}
+else if(stage==5&&ground&&t>.12f){send("D,Space");next(6,"fresh jump around original pillar right side");}
+else if(stage==6&&pos.x>37&&pos.y>6.2f&&f.CanWave){send("A,Space");next(7,"left aim while above lower platform");}
+else if(stage==7&&!p.Context.Facing.FacesRight&&p.Context.Input.Horizontal<-.5f){mark=f.GeneratedCount;send("A,J,Space");next(8,"real F wave beside pillar");}
+else if(stage==8&&f.GeneratedCount>mark){send("A,Space");next(9,"steer left toward original pillar top");}
+else if(stage==9){string a=aim(35);send(a==""?"Space":a+",Space");if(ground&&pos.y>8){send("");next(10,"actual original pillar top landing");}}
+else if(stage==10&&ground&&t>.2f){send("A,Space");next(11,"fresh left jump to original upper entrance platform");}
+else if(stage==11&&pos.x<32.8f&&pos.y>11.2f&&f.CanWave){send("D,Space");next(12,"right aim over leftward gap");}
+else if(stage==12&&p.Context.Facing.FacesRight&&p.Context.Input.Horizontal>.5f){mark=f.GeneratedCount;send("D,J,Space");next(13,"real F wave toward upper left support");}
+else if(stage==13&&f.GeneratedCount>mark){send("A,Space");next(14,"fly to original upper-left ground");}
+else if(stage==14){string a=aim(26);send(a==""?"Space":a+",Space");if(ground&&pos.y>12&&pos.x<29){send("");next(15,"actual original upper-left landing");}}
+else if(stage==15&&ground&&t>.2f){send("A");next(16,"left aim for neutral vertical F jump");}
+else if(stage==16&&!p.Context.Facing.FacesRight&&ground){send("Space");next(17,"fresh vertical jump into original top passage");}
+else if(stage==17&&!ground&&pos.y>15.5f&&f.CanWave){mark=f.GeneratedCount;send("J,Space");next(18,"actual vertical air flag");}
+else if(stage==18&&f.GeneratedCount>mark){send("Space");next(19,"neutral ascent through original F02");}
+else if(stage==19){send("Space");if(chapter.CurrentRoom=="wwr-forest-ddcf6fc698203d14"){send("");next(20,"actual F02 crossing");EditorApplication.update-=drive;}}
+if(t>18){send("");next(99,"bounded input stage did not reach actual target; stop controller for diagnosis");EditorApplication.update-=drive;}
+}catch(Exception e){System.IO.File.WriteAllText(output+"/broken-controller-error.txt",e.ToString());Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Stop(e.ToString());EditorApplication.update-=drive;}};
+System.IO.File.Copy("docs/implementation/evidence/forest-m2-02-run-20261101/input-broken-r1.cs.txt",output+"/input-broken-r1.cs.txt");EditorApplication.update+=drive;return output;

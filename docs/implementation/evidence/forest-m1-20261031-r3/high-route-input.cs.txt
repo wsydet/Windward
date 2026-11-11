@@ -1,0 +1,12 @@
+if(Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status!="T06/await-input-start")return Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status;
+var p=Game.Player.PlayerModule.Instance.Controller;string output=Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Output;int stage=0,mark=0;
+System.Action<int,string> next=(s,label)=>{stage=s;var pos=p.Context.Motor.Position;System.IO.File.AppendAllText(output+"/high-route-input.ndjson",Newtonsoft.Json.JsonConvert.SerializeObject(new{stage,label,time=Time.time,x=pos.x,y=pos.y,state=p.CurrentStateId})+"\n");};
+EditorApplication.CallbackFunction drive=null;
+drive=()=>{var status=Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status;if(!EditorApplication.isPlaying||status=="idle"||status=="stopping"||Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Output!=output){EditorApplication.update-=drive;return;}
+var pos=p.Context.Motor.Position;var flag=p.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session;
+if(stage==0&&status.EndsWith("/r3-high-jump")){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A,Space",5);next(1,"continue full ordinary jump toward original left edge");}
+else if(stage==1&&pos.x<=48&&pos.y>30&&flag.CanWave){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("D,Space",5);next(2,"actual right aim close to pillar");}
+else if(stage==2&&p.Context.Input.Horizontal>.5f&&p.Context.Facing.FacesRight){mark=flag.GeneratedCount;Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("D,J,Space",5);next(3,"actual flag request only after observed facing");}
+else if(stage==3&&flag.GeneratedCount>mark){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Resume("r3-high-flight");next(4,"real generated recoil resumes unchanged physical return route");EditorApplication.update-=drive;}
+};
+EditorApplication.update+=drive;Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.BeginInputs();return output;

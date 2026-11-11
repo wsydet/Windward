@@ -1,0 +1,12 @@
+string root="docs/implementation/evidence/forest-m2-02-upper-preparation-r2-20261101";
+var auth=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(root+"/authorization.json"));
+if((bool?)auth["approved"]!=true||(string)auth["scope"]!="M2.02-F02-R2")throw new InvalidOperationException("Need new bounded F02 diagnostic authorization; prior three attempts are closed.");
+if(DateTimeOffset.UtcNow>=DateTimeOffset.Parse((string)auth["deadlineUtc"]))throw new InvalidOperationException("25 minute batch deadline reached before new start.");
+if(System.IO.Directory.GetDirectories(root,"F02-*").Length>=3)throw new InvalidOperationException("Three-case batch limit reached.");
+if(EditorApplication.isPlayingOrWillChangePlaymode||Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Active||Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance.IsCleaning||Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Status!="idle")throw new InvalidOperationException("Wait for formal cleanup.");
+string mode=SessionState.GetString("Windward.M2.F02.Mode","");if(!new[]{"checkpoint-air","highest-air","ground-window"}.Contains(mode))throw new InvalidOperationException("Choose one frozen case.");
+string output=root+"/F02-"+mode+"-"+DateTime.UtcNow.ToString("HHmmss")+"-"+Guid.NewGuid().ToString("N");System.IO.Directory.CreateDirectory(output);SessionState.SetString("Windward.M2.F02.Output",output);
+string path="Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Trials/BrokenRoad_F02_Adjacent_Ready_R220261101/Level.asset";var level=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardLevel>(path);
+var request=new{utc=DateTime.UtcNow.ToString("O"),mode,level=path,checkpoint="forest/427226069/checkpoint-9025530827235013759",scope="local F02 diagnostic; not original low-point continuous route",auth,graphHash=AssetDatabase.GetAssetDependencyHash(AssetDatabase.GetAssetPath(level.RoomTrial.graph)).ToString(),runtime=typeof(Game.WindwardFlow.WindwardRoomDefinition).Assembly.ManifestModule.ModuleVersionId,editor=typeof(Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance).Assembly.ManifestModule.ModuleVersionId,fps=Application.targetFrameRate,background=Application.runInBackground};
+System.IO.File.WriteAllText(output+"/request.json",Newtonsoft.Json.JsonConvert.SerializeObject(request,Newtonsoft.Json.Formatting.Indented));
+Game.WindwardFlow.Editor.WindwardRoomGraphWindow.Start(level,request.checkpoint);return output;

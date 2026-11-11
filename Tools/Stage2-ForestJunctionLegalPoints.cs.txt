@@ -1,0 +1,17 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("Idle required");
+var source=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Game/Levels/Windward/forest.unity",UnityEditor.SceneManagement.OpenSceneMode.Additive);
+try{
+ Physics2D.SyncTransforms();var roots=source.GetRootGameObjects();var player=roots.SelectMany(r=>r.GetComponentsInChildren<Game.Player.PlayerController>(true)).Single();var shape=player.GetComponent<BoxCollider2D>();var size=Vector2.Scale(shape.size,new Vector2(Mathf.Abs(player.transform.lossyScale.x),Mathf.Abs(player.transform.lossyScale.y)))*.98f;var offset=Vector2.Scale(shape.offset,new Vector2(player.transform.lossyScale.x,player.transform.lossyScale.y));
+ var manifest=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("docs/implementation/evidence/stage2-forest-junction-20261029/content-created.json"));var rows=new List<object>();
+ foreach(var entry in manifest["mapping"]){var names=entry["roots"].Values<string>().ToHashSet();var legal=new List<Tuple<Vector2,string>>();bool between=((string)entry["path"]).Contains("BetweenWall");
+  for(int x=243;x<283;x++)for(int y=between?114:143;y<=(between?137:165);y++){
+   var point=new Vector2(x+.5f,y+.66f);var overlaps=Physics2D.OverlapBoxAll(point+offset,size,0).Where(c=>c.gameObject.scene==source&&c.enabled&&c.gameObject.activeInHierarchy).ToArray();
+   if(overlaps.Any(c=>!c.isTrigger&&!c.transform.IsChildOf(player.transform)||c.GetComponentInParent<Game.Entity.EntityContactTrap>()!=null))continue;
+   var supports=Physics2D.BoxCastAll(point+offset,size,0,Vector2.down,.12f).Where(h=>h.collider!=null&&h.collider.gameObject.scene==source&&!h.collider.isTrigger&&h.collider.enabled&&h.collider.gameObject.activeInHierarchy&&h.normal.y>.5f&&names.Contains(h.collider.transform.root.name)).ToArray();
+   if(supports.Length>0)legal.Add(Tuple.Create(point,supports[0].collider.transform.root.name));
+  }
+  var targets=between?new[]{new Vector2(248,126.66f),new Vector2(267.5f,125.66f),new Vector2(280,117.66f),new Vector2(252.3f,120.66f),new Vector2(245.5f,128.66f)}:new[]{new Vector2(249,148.66f),new Vector2(266.5f,148.66f),new Vector2(274.5f,148.66f),new Vector2(277,159.66f)};
+  rows.Add(new{path=(string)entry["path"],legalCount=legal.Count,targets=targets.Select(target=>new{target=new[]{target.x,target.y},nearest=legal.OrderBy(p=>Vector2.Distance(p.Item1,target)).Take(5).Select(p=>new{point=new[]{p.Item1.x,p.Item1.y},support=p.Item2}).ToArray()}).ToArray()});
+ }
+ System.IO.File.WriteAllText("docs/implementation/evidence/stage2-forest-junction-20261029/legal-source-points.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{scope="Edit geometry only; not route or runtime acceptance",size=new[]{size.x,size.y},offset=new[]{offset.x,offset.y},rows},Newtonsoft.Json.Formatting.Indented));return rows;
+}finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(source,true);}

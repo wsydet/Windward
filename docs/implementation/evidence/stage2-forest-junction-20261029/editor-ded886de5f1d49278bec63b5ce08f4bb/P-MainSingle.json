@@ -1,0 +1,5769 @@
+{
+  "name": "P-MainSingle",
+  "passed": false,
+  "failure": "System.InvalidOperationException: Original hazard hit during continuous route.\r\n  at Game.WindwardFlow.Editor.WindwardForestJunctionAcceptance.Tick () [0x004b5] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestJunctionAcceptance.cs:195 ",
+  "phase": "p-second",
+  "initialRun": "c1d32701ec944944a8b16ba3b86b0897",
+  "initialPlayer": "568105589212659814",
+  "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\33fd81888ac949b3b457566376304454",
+  "maxPlayers": 1,
+  "cameraMismatch": 0,
+  "recoveries": 0,
+  "deathImpulses": 1,
+  "launched": [
+    "forest/24614580/dandelion-5119023265160500952"
+  ],
+  "deathContacts": [
+    "forest/2125452871/danger-9159914072777334422"
+  ],
+  "launchEvents": [
+    {
+      "source": "forest/24614580/dandelion-5119023265160500952",
+      "elapsed": 0.91536980000000767,
+      "x": 257.527863,
+      "y": 152.350357
+    },
+    {
+      "source": "forest/24614580/dandelion-5119023265160500952",
+      "elapsed": 1.3766082000001916,
+      "x": 257.4199,
+      "y": 155.206329
+    }
+  ],
+  "mechanisms": {
+    "cycles": {
+      "forest/1055567370/collapsing-platform-2576857570966069325": 0,
+      "forest/89930769/collapsing-platform-2576857570966069325": 0
+    },
+    "completedPlatforms": [],
+    "platformEvents": [],
+    "windAffected": [],
+    "duplicateRejected": false,
+    "reloadError": null
+  },
+  "terminal": {
+    "elapsed": 2.2931257000000187,
+    "gameTime": 4.8456122661564622,
+    "deltaTime": 0.0148150017,
+    "pacing": {
+      "runInBackground": true,
+      "targetFps": 60,
+      "actualFps": 48.86442138722569
+    },
+    "testDevice": {
+      "added": true,
+      "enabled": true,
+      "right": true,
+      "devices": [
+        "Forest junction input1"
+      ]
+    },
+    "clock": {
+      "Seconds": 2.4104158000000098,
+      "Counting": true,
+      "region": "Challenge",
+      "phase": "Dying"
+    },
+    "input": {
+      "Horizontal": 0.0,
+      "Vertical": 0.0,
+      "JumpRequested": false,
+      "JumpHeld": false,
+      "BufferRemaining": 0.0
+    },
+    "phase": "p-second",
+    "x": 257.059967,
+    "y": 145.64,
+    "vx": 0.0,
+    "vy": 0.0,
+    "ground": true,
+    "state": "life.dead",
+    "run": "c1d32701ec944944a8b16ba3b86b0897",
+    "player": "568105589212659814",
+    "health": 0.0,
+    "IsDying": true,
+    "IsRebirthing": false,
+    "CompletedRecoveries": 0,
+    "DeathImpulses": 1,
+    "checkpoint": "forest/entry",
+    "room": "wwr-forest-f832ece3672dc63f",
+    "loaded": [
+      "wwr-forest-f832ece3672dc63f"
+    ],
+    "crossings": 0,
+    "error": null,
+    "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+    "cameraY": 154.0,
+    "followsPlayer": false,
+    "musicStarts": 1,
+    "WaveUnlocked": true,
+    "GeneratedCount": 2,
+    "FlagJumpCount": 0,
+    "RemainingUses": 1,
+    "CanWave": false,
+    "wall": 0,
+    "LoadCount": 1,
+    "UnloadCount": 0,
+    "carriers": [],
+    "secrets": [
+      {
+        "name": "OriginalSecretVisual",
+        "Revealed": false,
+        "RevealCount": 0,
+        "Alpha": 0.8784314
+      }
+    ],
+    "dandelions": [
+      {
+        "name": "forest/1706001060/dandelion-5119023265160500952",
+        "InWind": false,
+        "Occupied": false,
+        "LaunchEnabled": true
+      },
+      {
+        "name": "forest/24614580/dandelion-5119023265160500952",
+        "InWind": false,
+        "Occupied": false,
+        "LaunchEnabled": true
+      }
+    ],
+    "platforms": [
+      {
+        "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+        "phase": "Ready"
+      },
+      {
+        "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+        "phase": "Ready"
+      }
+    ]
+  },
+  "frames": [
+    {
+      "elapsed": 0.00980379999964498,
+      "gameTime": 2.5468207695578231,
+      "deltaTime": 0.010912599,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 0.0
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.09787400000004709,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-route-start",
+      "x": 249.5,
+      "y": 148.648239,
+      "vx": 0.0,
+      "vy": -0.5885998,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.034724199999800476,
+      "gameTime": 2.5901630668934241,
+      "deltaTime": 0.043342296,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 29.714326465239907
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.14433229999940522,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-route-start",
+      "x": 249.5,
+      "y": 148.639954,
+      "vx": -5.706937E-06,
+      "vy": 0.0,
+      "ground": true,
+      "state": "idle",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.066030799999680312,
+      "gameTime": 2.6287859693877551,
+      "deltaTime": 0.0136491,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 46.182194916243226
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.18054940000001807,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-route-start",
+      "x": 249.644,
+      "y": 148.919952,
+      "vx": 4.799987,
+      "vy": 14.0,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.13088449999941076,
+      "gameTime": 2.695341468253968,
+      "deltaTime": 0.0504606,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 38.516824919498291
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.20914790000006178,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-route-start",
+      "x": 250.075989,
+      "y": 149.759949,
+      "vx": 8.399986,
+      "vy": 14.0,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.16898049999963405,
+      "gameTime": 2.7326693664965984,
+      "deltaTime": 0.0159633011,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 41.688875918944582
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.28118679999988672,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-route-start",
+      "x": 250.467987,
+      "y": 150.319946,
+      "vx": 10.0,
+      "vy": 14.0,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.2004335000001447,
+      "gameTime": 2.7649851686507936,
+      "deltaTime": 0.0190304983,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 45.143941457371163
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.31022369999936927,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-route-start",
+      "x": 250.867981,
+      "y": 150.860031,
+      "vx": 10.0,
+      "vy": 0.0,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.28120779999972,
+      "gameTime": 2.8454855654761904,
+      "deltaTime": 0.0616421,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 39.26652978115893
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.34788099999968836,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-route-start",
+      "x": 251.667969,
+      "y": 150.620026,
+      "vx": 10.0,
+      "vy": -4.79999828,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.3171001000000615,
+      "gameTime": 2.881713669217687,
+      "deltaTime": 0.0147960037,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 44.299760021883657
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.43019389999972191,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-route-start",
+      "x": 252.067963,
+      "y": 150.284027,
+      "vx": 10.0,
+      "vy": -9.599997,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.34545329999946262,
+      "gameTime": 2.910698370181406,
+      "deltaTime": 0.0098608,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 46.460035658047239
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.46415519999936805,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-route-start",
+      "x": 252.26796,
+      "y": 150.044022,
+      "vx": 10.0,
+      "vy": -11.9999962,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.42603679999956512,
+      "gameTime": 2.9903243693310655,
+      "deltaTime": 0.0591934025,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 42.35637951783427
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.49450439999964146,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-route-start",
+      "x": 253.067947,
+      "y": 148.636032,
+      "vx": 10.0,
+      "vy": -20.0,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.46152559999973164,
+      "gameTime": 3.0254794713718818,
+      "deltaTime": 0.0161460042,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 45.607161627434593
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.57209539999985282,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-route-start",
+      "x": 253.467941,
+      "y": 148.638382,
+      "vx": 10.0,
+      "vy": 0.0,
+      "ground": true,
+      "state": "move",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.4930303000001004,
+      "gameTime": 3.05739316893424,
+      "deltaTime": 0.0193241984,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 46.751853965028111
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.60092159999931027,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-route-start",
+      "x": 253.667938,
+      "y": 148.918381,
+      "vx": 10.0,
+      "vy": 14.0,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.52853159999995114,
+      "gameTime": 3.0927976686507934,
+      "deltaTime": 0.0188105013,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 47.396923067538864
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.63719259999925271,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-route-start",
+      "x": 254.067932,
+      "y": 149.478378,
+      "vx": 10.0,
+      "vy": 14.0,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.57007410000005621,
+      "gameTime": 3.134480569727891,
+      "deltaTime": 0.0416829027,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 45.693975495382851
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.65718259999994189,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": true,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-route-start",
+      "x": 254.467926,
+      "y": 150.038376,
+      "vx": 10.0,
+      "vy": 14.0,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.61020490000009886,
+      "gameTime": 3.1723008715986394,
+      "deltaTime": 0.0151482,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 47.608564353882535
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.72020530000008876,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-wave",
+      "x": 254.831924,
+      "y": 150.550369,
+      "vx": 8.200001,
+      "vy": 11.6,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.64413989999957266,
+      "gameTime": 3.2089007653061223,
+      "deltaTime": 0.0173625,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.206350549114191
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.75619579999965936,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-wave",
+      "x": 255.051926,
+      "y": 150.870377,
+      "vx": 4.60000229,
+      "vy": 6.80000162,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.67446829999971669,
+      "gameTime": 3.2397061649659862,
+      "deltaTime": 0.0167996958,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.005289155707786
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.78623129999959929,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-wave",
+      "x": 255.107925,
+      "y": 150.958374,
+      "vx": 2.800003,
+      "vy": 4.40000248,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.7303461999999854,
+      "gameTime": 3.2947720663265305,
+      "deltaTime": 0.0550659,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 46.621644784165255
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.80306859999927838,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-wave",
+      "x": 255.12793,
+      "y": 150.998367,
+      "vx": 0.0,
+      "vy": 0.0,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 0,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.7667500999996264,
+      "gameTime": 3.3298764668367347,
+      "deltaTime": 0.017703196,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.323128663971865
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.87494229999992967,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-wave",
+      "x": 255.427933,
+      "y": 150.998367,
+      "vx": 15.0,
+      "vy": 0.0,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 1,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.79742889999943145,
+      "gameTime": 3.3623227678571426,
+      "deltaTime": 0.0162579,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.972980099996974
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.91189359999953012,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-wave",
+      "x": 256.027924,
+      "y": 150.998367,
+      "vx": 15.0,
+      "vy": 0.0,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 1,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.82599690000006376,
+      "gameTime": 3.3897515660430839,
+      "deltaTime": 0.0274287984,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.489227208998805
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.92601489999924524,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-wave",
+      "x": 256.3279,
+      "y": 151.278366,
+      "vx": 15.0,
+      "vy": 14.0,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 1,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.88839759999973467,
+      "gameTime": 3.4531278698979588,
+      "deltaTime": 0.0439054,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.460210617081472
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 0.97203319999971427,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-wave",
+      "x": 257.227875,
+      "y": 152.118362,
+      "vx": 15.0,
+      "vy": 14.0,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 1,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.91617789999963861,
+      "gameTime": 3.4755465702947843,
+      "deltaTime": 0.0224187,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.08180901246034
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.0168838999998115,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-wave",
+      "x": 257.527863,
+      "y": 152.350357,
+      "vx": 15.0,
+      "vy": 11.6,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 1,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": true,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.9431375999993179,
+      "gameTime": 3.5064655683106576,
+      "deltaTime": 0.0175051019,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.828855815678338
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.0542692999997598,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second-ready",
+      "x": 256.9279,
+      "y": 152.750351,
+      "vx": -15.0,
+      "vy": 10.0,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 1,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 0.97691209999993589,
+      "gameTime": 3.5415847647392287,
+      "deltaTime": 0.0187568944,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.188341133422654
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.0861406999993051,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second-ready",
+      "x": 256.3279,
+      "y": 153.150345,
+      "vx": -15.0,
+      "vy": 10.0,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 1,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.0408686000000671,
+      "gameTime": 3.6033088647959182,
+      "deltaTime": 0.0482729934,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.086286031630614
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.1177462999994532,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second-ready",
+      "x": 255.499924,
+      "y": 153.606339,
+      "vx": -12.6,
+      "vy": 5.20000172,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 1,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.067073000000164,
+      "gameTime": 3.6317939696712016,
+      "deltaTime": 0.0164309032,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.780419164499122
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.1789529999996375,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second-wave",
+      "x": 255.28392,
+      "y": 153.662338,
+      "vx": -10.8000011,
+      "vy": 2.80000257,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 1,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.1011488999993162,
+      "gameTime": 3.6645885700113379,
+      "deltaTime": 0.0146929,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.0874506568755
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.213227199999892,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second-wave",
+      "x": 254.95993,
+      "y": 153.670334,
+      "vx": -7.20000267,
+      "vy": 0.0,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 1,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.1328609000001961,
+      "gameTime": 3.6978155683106575,
+      "deltaTime": 0.0174303,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.479113055080091
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.2440523999994184,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second-wave",
+      "x": 254.851929,
+      "y": 153.670334,
+      "vx": -5.40000343,
+      "vy": 0.0,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 1,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.190356499999325,
+      "gameTime": 3.7549296697845804,
+      "deltaTime": 0.0571141019,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 47.927956713472128
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.26159589999952,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second-wave",
+      "x": 254.743927,
+      "y": 153.670334,
+      "vx": -5.722046E-06,
+      "vy": 0.0,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 1,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.2267950999994355,
+      "gameTime": 3.7882199688208615,
+      "deltaTime": 0.0159526,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.9506250545951
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.3349184999997306,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second-wave",
+      "x": 255.04393,
+      "y": 153.670334,
+      "vx": 15.0,
+      "vy": 0.0,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.2594184999998106,
+      "gameTime": 3.8243072704081631,
+      "deltaTime": 0.020741,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.270984134635469
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.3668963000000076,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second-wave",
+      "x": 255.643936,
+      "y": 153.670334,
+      "vx": 15.0,
+      "vy": 0.0,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.2924114999996164,
+      "gameTime": 3.8572558673469386,
+      "deltaTime": 0.0176741984,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.560925051571921
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.4024351999996725,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second-wave",
+      "x": 255.943939,
+      "y": 153.950333,
+      "vx": 15.0,
+      "vy": 14.0,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.35199829999965,
+      "gameTime": 3.9165400651927436,
+      "deltaTime": 0.0592842,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.115112668178504
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.4209604999996372,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second-wave",
+      "x": 256.8439,
+      "y": 154.790329,
+      "vx": 15.0,
+      "vy": 14.0,
+      "ground": false,
+      "state": "windward-flag-air",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 0,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.3772872999998071,
+      "gameTime": 3.9419924674036277,
+      "deltaTime": 0.0167173967,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.684207562426032
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": false,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.4885544999997364,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 257.4199,
+      "y": 155.206329,
+      "vx": 13.8,
+      "vy": 9.200001,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": true,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.4094570999995994,
+      "gameTime": 3.9741697704081633,
+      "deltaTime": 0.0167586021,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.992261139810708
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.5204504999992423,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 257.1199,
+      "y": 155.406326,
+      "vx": -15.0,
+      "vy": 10.0,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": true,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.4436097999996491,
+      "gameTime": 4.0083955711451242,
+      "deltaTime": 0.0161026,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.218786935744468
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.5556516999995438,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 256.519928,
+      "y": 155.80632,
+      "vx": -15.0,
+      "vy": 10.0,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.4868833999998969,
+      "gameTime": 4.0514723710317462,
+      "deltaTime": 0.0430768,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.458341608817264
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.572306999999455,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 255.919937,
+      "y": 156.206314,
+      "vx": -15.0,
+      "vy": 10.0,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.5288462999997137,
+      "gameTime": 4.0936760700113375,
+      "deltaTime": 0.0179435015,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.0910079869758
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.6385555999995631,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 255.391937,
+      "y": 156.462311,
+      "vx": -12.6,
+      "vy": 5.20000172,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.5628704000000653,
+      "gameTime": 4.1275465702947844,
+      "deltaTime": 0.0174421,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.302115745875454
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.6732268999994631,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 254.959946,
+      "y": 156.550308,
+      "vx": -10.2000008,
+      "vy": 1.600003,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.5929037999994762,
+      "gameTime": 4.1581145691609978,
+      "deltaTime": 0.0160988029,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.628337152299785
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.7051845999994839,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 254.779953,
+      "y": 156.5583,
+      "vx": -9.000001,
+      "vy": 0.400003433,
+      "ground": false,
+      "state": "jump",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.6446589999995922,
+      "gameTime": 4.2088269699546483,
+      "deltaTime": 0.0507124,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.674013400545093
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.721475599999394,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 254.18396,
+      "y": 156.438309,
+      "vx": -10.4000015,
+      "vy": -3.19999528,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.6845112000000881,
+      "gameTime": 4.2493004676870747,
+      "deltaTime": 0.0158991,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.303800633951859
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.796659799999361,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 253.839951,
+      "y": 156.238312,
+      "vx": -8.000002,
+      "vy": -5.59999466,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.7170930000002045,
+      "gameTime": 4.2818757653061219,
+      "deltaTime": 0.0168625,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.533178925778365
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.8282884000000195,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 253.591949,
+      "y": 155.870316,
+      "vx": -5.60000229,
+      "vy": -10.3999929,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.7495576999999685,
+      "gameTime": 4.3147677650226752,
+      "deltaTime": 0.0146569945,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.757293075141476
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.8634259999998903,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 253.503952,
+      "y": 155.614319,
+      "vx": -4.40000248,
+      "vy": -12.7999916,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.7904453999999532,
+      "gameTime": 4.3550353670634916,
+      "deltaTime": 0.0402676,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.179210159531955
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.8781165999998848,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 253.399963,
+      "y": 154.958313,
+      "vx": -2.00000334,
+      "vy": -17.59999,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.8260245000001305,
+      "gameTime": 4.3907572704081632,
+      "deltaTime": 0.0270248018,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.316314236763546
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.9270168999992165,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 253.391953,
+      "y": 154.158325,
+      "vx": 0.3999958,
+      "vy": -20.0,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.8533081999994465,
+      "gameTime": 4.4181904691043083,
+      "deltaTime": 0.018372301,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.669683110124147
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.9626427999992302,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 253.42395,
+      "y": 153.758331,
+      "vx": 1.59999561,
+      "vy": -20.0,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.8880860999997822,
+      "gameTime": 4.4528373653628117,
+      "deltaTime": 0.0193576962,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.814134983377187
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 1.9967512999992323,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 253.559952,
+      "y": 152.958344,
+      "vx": 3.99999523,
+      "vy": -20.0,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.9531557999998768,
+      "gameTime": 4.5175506660997726,
+      "deltaTime": 0.0492933,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.17819647774278
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 2.0315061000001151,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 253.85997,
+      "y": 151.758362,
+      "vx": 5.0,
+      "vy": -20.0,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 1.9956136999999217,
+      "gameTime": 4.560442368197279,
+      "deltaTime": 0.0186610967,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.635445202852608
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 2.1050322000000961,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 254.459961,
+      "y": 150.55838,
+      "vx": 10.0,
+      "vy": -20.0,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 2.0288485999999466,
+      "gameTime": 4.5936281675170063,
+      "deltaTime": 0.0177629963,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.808230913702786
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 2.1387795999999071,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 254.659958,
+      "y": 150.158386,
+      "vx": 10.0,
+      "vy": -20.0,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 2.0614924000001338,
+      "gameTime": 4.6262001700680271,
+      "deltaTime": 0.0170120038,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.989786067490357
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 2.1723474999998871,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 255.059952,
+      "y": 149.3584,
+      "vx": 10.0,
+      "vy": -20.0,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 2.1105001999994784,
+      "gameTime": 4.6749987670068025,
+      "deltaTime": 0.0487986,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.302439223960079
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 2.1900827999998,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 255.459946,
+      "y": 148.558411,
+      "vx": 10.0,
+      "vy": -20.0,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 2.1437938999997641,
+      "gameTime": 4.7086574688208618,
+      "deltaTime": 0.0223697,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.469777326266986
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 2.2495522999997775,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 255.85994,
+      "y": 147.758423,
+      "vx": 10.0,
+      "vy": -20.0,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 2.176409099999546,
+      "gameTime": 4.7412015660430837,
+      "deltaTime": 0.0174422972,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.64746164939752
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 2.2869981999992888,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 256.259949,
+      "y": 146.958435,
+      "vx": 10.0,
+      "vy": -20.0,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 2.2092555999997785,
+      "gameTime": 4.7740139668367343,
+      "deltaTime": 0.017533,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 49.814689355595512
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 2.3194401999999172,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 256.459961,
+      "y": 146.558441,
+      "vx": 10.0,
+      "vy": -20.0,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": true,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    },
+    {
+      "elapsed": 2.2707549999995535,
+      "gameTime": 4.8307972647392292,
+      "deltaTime": 0.0567832962,
+      "pacing": {
+        "runInBackground": true,
+        "targetFps": 60,
+        "actualFps": 48.90549071196255
+      },
+      "testDevice": {
+        "added": true,
+        "enabled": true,
+        "right": true,
+        "devices": [
+          "Forest junction input1"
+        ]
+      },
+      "clock": {
+        "Seconds": 2.3378012999992279,
+        "Counting": true,
+        "region": "Challenge",
+        "phase": "Playing"
+      },
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "JumpRequested": false,
+        "JumpHeld": false,
+        "BufferRemaining": 0.0
+      },
+      "phase": "p-second",
+      "x": 257.059967,
+      "y": 145.639984,
+      "vx": 10.0000219,
+      "vy": -1.14440918E-05,
+      "ground": false,
+      "state": "fall",
+      "run": "c1d32701ec944944a8b16ba3b86b0897",
+      "player": "568105589212659814",
+      "health": 0.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "CompletedRecoveries": 0,
+      "DeathImpulses": 0,
+      "checkpoint": "forest/entry",
+      "room": "wwr-forest-f832ece3672dc63f",
+      "loaded": [
+        "wwr-forest-f832ece3672dc63f"
+      ],
+      "crossings": 0,
+      "error": null,
+      "camera": "forest/1778836078/6271823671405316777/camera-6001296953506686644",
+      "cameraY": 154.0,
+      "followsPlayer": false,
+      "musicStarts": 1,
+      "WaveUnlocked": true,
+      "GeneratedCount": 2,
+      "FlagJumpCount": 0,
+      "RemainingUses": 1,
+      "CanWave": false,
+      "wall": 0,
+      "LoadCount": 1,
+      "UnloadCount": 0,
+      "carriers": [],
+      "secrets": [
+        {
+          "name": "OriginalSecretVisual",
+          "Revealed": false,
+          "RevealCount": 0,
+          "Alpha": 0.8784314
+        }
+      ],
+      "dandelions": [
+        {
+          "name": "forest/1706001060/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        },
+        {
+          "name": "forest/24614580/dandelion-5119023265160500952",
+          "InWind": false,
+          "Occupied": false,
+          "LaunchEnabled": true
+        }
+      ],
+      "platforms": [
+        {
+          "StableId": "forest/1055567370/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        },
+        {
+          "StableId": "forest/89930769/collapsing-platform-2576857570966069325",
+          "phase": "Ready"
+        }
+      ]
+    }
+  ]
+}

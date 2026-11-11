@@ -28,6 +28,8 @@ namespace Game.WindwardFlow.Editor
         private static void Set(UnityEngine.Object target, string field, object value) => WindwardS4Setup.Set(target, field, value);
         public static string Prepare()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardS4OriginalSetup.Prepare");
+
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)
                 throw new InvalidOperationException("Saved edit scene required.");
             if (Directory.Exists(ROOT)) throw new InvalidOperationException("Original checkpoint candidates already exist; inspect instead of overwriting.");
@@ -82,8 +84,8 @@ namespace Game.WindwardFlow.Editor
                     trapBox.transform.position = new Vector2(-600, 0); trapBox.size = new Vector2(4, 4); trapBox.isTrigger = true;
                     var trap = trapBox.gameObject.AddComponent<EntityContactTrap>(); Set(trap, "_shape", trapBox);
                     Set(trap, "_stableId", "original-trap-" + Names[i]); Set(trap, "_payload._damage", 10000f); Set(trap, "_payload._stunSeconds", 0f);
-                    var config = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<PlayerConfig>(source + "Config.asset"));
-                    PlayerSchemeConversion.SelectScheme(config, AssetDatabase.LoadAssetAtPath<PlayerScheme>(WindwardS4Setup.ROOT + "/WindwardS4Scheme.asset"), false);
+                    var config = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(source + "Config.asset")));
+                    PlayerSchemeConversion.SelectScheme(config, AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WindwardS4Setup.ROOT + "/WindwardS4Scheme.asset")), false);
                     Set(config, "_scene", Names[i]); AssetDatabase.CreateAsset(config, ROOT + "/" + Names[i] + "Config.asset");
                     var level = ScriptableObject.CreateInstance<WindwardLevel>(); Set(level, "_levelId", "original-" + Names[i]);
                     Set(level, "_scenePath", scenePath); Set(level, "_playerConfig", config); Set(level, "_entrySpawnId", "original-" + Names[i] + "-entry");

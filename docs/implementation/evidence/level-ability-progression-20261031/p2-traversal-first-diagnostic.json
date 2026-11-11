@@ -1,0 +1,12 @@
+{
+  "result": "p2-traversal-20261031T0232113860090Z.json",
+  "inputFrames": 0,
+  "cleanup": "p2-traversal-20261031T0232113860090Z.json.cleanup.json",
+  "consoleErrors": [],
+  "consoleWarnings": [
+    "[EmberUI.Manager] 页面 EUIGamePlayPage 处于 Showing，操作 Close 已挂起。"
+  ],
+  "finding": "Chapter belongs to Scope; Life belongs to player GameObject. Runner null access before input; same invalid GetComponent assumption also rejected product grants.",
+  "fix": "Use explicit bound Life and shared Flow-owned run identity; locate unique chapter in current player host scene.",
+  "status": "Explicit compilation requested; not yet verified."
+}

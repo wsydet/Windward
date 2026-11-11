@@ -1,0 +1,88 @@
+{
+  "status": "preview-only",
+  "thirdRoomSource": {
+    "scene": "Assets/Level/Level-Forest/Level-Forest.unity",
+    "instance": 608916339,
+    "line": 260712,
+    "prefab": "Assets/Prefab/LevelChip-.prefab",
+    "room": "LevelChip-Falling Mantis"
+  },
+  "frames": {
+    "TravelWithMantis": [
+      170.5,
+      135.5,
+      42,
+      24
+    ],
+    "FallingMantis": [
+      170.5,
+      159.5,
+      42,
+      48
+    ],
+    "Crossroad": [
+      212.5,
+      125.5,
+      42,
+      72
+    ]
+  },
+  "translationFromCurrent": {
+    "TravelWithMantis": [
+      0,
+      -1
+    ],
+    "FallingMantis": [
+      42,
+      0
+    ],
+    "Crossroad": [
+      0,
+      0
+    ]
+  },
+  "approach": "remove FallingMantisApproach from candidate route only; preserve its asset",
+  "connections": [
+    {
+      "route": "Falling -> Crossroad",
+      "ports": [
+        "Right/3",
+        "Left/2"
+      ],
+      "range": [
+        175.5,
+        182.5
+      ],
+      "center": 179,
+      "standard": true
+    },
+    {
+      "route": "Travel upper -> Crossroad",
+      "ports": [
+        "Right/0",
+        "Left/5"
+      ],
+      "range": [
+        151.5,
+        158.5
+      ],
+      "center": 155,
+      "standard": true
+    },
+    {
+      "route": "Travel lower -> Crossroad",
+      "ports": [
+        "travel-lower",
+        "Left/6"
+      ],
+      "range": [
+        141.5,
+        148.5
+      ],
+      "center": 145,
+      "standard": false,
+      "reason": "Travel 1x1 fixed slots cannot provide this lower coordinate; retain explicit Opening"
+    }
+  ],
+  "activeFrameOverlaps": []
+}

@@ -1,0 +1,50 @@
+{
+  "result": "p4-lifecycle-20261031T0352565527132Z.json",
+  "passedAssertions": 20,
+  "actualFinding": "Sustained directionX1, timeScale1, currentX has exact expected/actual flag allowance, all4 runtime gates disabled; body stuckx59.4801369 with vx0. B death ->A physical/current/checkpoint/mask check passed.",
+  "lastMovement": {
+    "label": "continued high exit actual traversal",
+    "kind": "movement observation",
+    "x": 59.4801369,
+    "y": -2.36000037,
+    "vx": 0.0,
+    "state": "accelerate",
+    "timeScale": 1.0,
+    "directionX": 1.0,
+    "directionY": 0.0,
+    "currentRoom": "wwr-authored-f994e060801244229ff87797bb769146",
+    "checkpointRoom": "wwr-authored-51799df413634fc7b0e09a1b4c95b434",
+    "lastError": null,
+    "lastDenial": null,
+    "expected": [
+      "windward/flag-wave"
+    ],
+    "actual": [
+      "windward/flag-wave"
+    ],
+    "gates": [
+      {
+        "name": "__RuntimeAbilityGate_Right_1",
+        "enabled": false,
+        "x": 20.0
+      },
+      {
+        "name": "__RuntimeAbilityGate_Left_1",
+        "enabled": false,
+        "x": 20.0
+      },
+      {
+        "name": "__RuntimeAbilityGate_Right_1",
+        "enabled": false,
+        "x": 60.0
+      },
+      {
+        "name": "__RuntimeAbilityGate_Left_1",
+        "enabled": false,
+        "x": 60.0
+      }
+    ]
+  },
+  "hypothesis": "The new diagnostic floors are separate BoxCollider end faces meeting atx60. Position matches floor edge60 minus player halfwidth/contact margin, unlike closed runtime gate position58.985. This is an authoring-contact hypothesis pending actual revalidation, not a proved framework defect.",
+  "next": "Append small bevel cap only in new diagnostic X content, following existing project authored-seam geometry pattern; preserve GUID/old transforms and pre-cap bytes. Do not alter player/motor/package or old rooms."
+}

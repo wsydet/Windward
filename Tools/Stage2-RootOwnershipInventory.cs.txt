@@ -1,0 +1,26 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode||UnityEditor.EditorApplication.isCompiling||UnityEditor.EditorApplication.isUpdating)throw new System.InvalidOperationException("Idle edit mode required.");
+var prior=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var chapters=new System.Collections.Generic.List<object>();
+foreach(var id in new[]{"prologue","forest","summit"}){
+ var scenePath="Assets/Game/Levels/Windward/"+id+".unity";
+ var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(scenePath,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+ try{
+  var roots=new System.Collections.Generic.List<object>();
+  foreach(var root in scene.GetRootGameObjects()){
+   var components=root.GetComponentsInChildren<Component>(true).Where(c=>c!=null).ToArray();
+   var refs=new System.Collections.Generic.List<object>();
+   foreach(var component in components.OfType<MonoBehaviour>())using(var so=new UnityEditor.SerializedObject(component)){
+    var p=so.GetIterator();while(p.NextVisible(true))if(p.propertyType==UnityEditor.SerializedPropertyType.ObjectReference&&p.objectReferenceValue!=null){
+     var target=p.objectReferenceValue;var tc=target as Component;var tg=target as GameObject;var t=tc!=null?tc.transform:tg!=null?tg.transform:null;
+     if(t!=null&&t.gameObject.scene==scene)refs.Add(new{component=UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(component).ToString(),type=component.GetType().FullName,field=p.propertyPath,target=UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(target).ToString(),targetRoot=t.root.name,sameRoot=t.root==root.transform});
+    }
+   }
+   roots.Add(new{name=root.name,key=UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(root).ToString(),root.activeSelf,position=new[]{root.transform.position.x,root.transform.position.y,root.transform.position.z},rotation=new[]{root.transform.rotation.x,root.transform.rotation.y,root.transform.rotation.z,root.transform.rotation.w},scale=new[]{root.transform.localScale.x,root.transform.localScale.y,root.transform.localScale.z},prefab=UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(root),components=components.Select(c=>new{key=UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(c).ToString(),type=c.GetType().FullName}).ToArray(),refs,colliders=components.OfType<Collider2D>().Select(c=>new{key=UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(c).ToString(),type=c.GetType().FullName,active=c.isActiveAndEnabled,c.isTrigger,min=new[]{c.bounds.min.x,c.bounds.min.y},max=new[]{c.bounds.max.x,c.bounds.max.y}}).ToArray()});
+  }
+  chapters.Add(new{id,scenePath,roots});
+  if(scene.isDirty)throw new System.InvalidOperationException("Source dirty after inspection.");
+ }finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);}
+}
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(prior);
+System.IO.File.WriteAllText("docs/implementation/evidence/stage2-camera-rooms-r2-20261028/live-root-inventory.json",Newtonsoft.Json.JsonConvert.SerializeObject(chapters,Newtonsoft.Json.Formatting.Indented));
+return new{chapters=chapters.Count};

@@ -15,8 +15,14 @@ namespace Game.WindwardFlow
         {
             private readonly WindwardLife _life;
             private readonly WindwardFlowModule _flow;
-            public Prepared(WindwardLife life, WindwardFlowModule flow) { _life = life; _flow = flow; }
-            public void Start() => _flow.Bind(_life);
+            private readonly WindwardRoomChapterParticipant _freshChapter;
+            public Prepared(WindwardLife life, WindwardFlowModule flow, WindwardRoomChapterParticipant freshChapter)
+            { _life = life; _flow = flow; _freshChapter = freshChapter; }
+            public void Start()
+            {
+                _freshChapter?.InitializeDeclaredEntryBaseline();
+                _flow.Bind(_life);
+            }
             public void Dispose()
             {
                 if (_life != null) _life.ReleaseSession();
@@ -37,7 +43,8 @@ namespace Game.WindwardFlow
                 _world.Restore(saved.Checkpoint.CopyWorld(), WorldResetReason2D.Load);
                 _life.Recovery.SetBaseline(saved.Checkpoint);
             }
-            return UniTask.FromResult<IGameScenePreparedParticipant>(new Prepared(_life, flow));
+            return UniTask.FromResult<IGameScenePreparedParticipant>(new Prepared(_life, flow,
+                saved == null ? GetComponent<WindwardRoomChapterParticipant>() : null));
         }
     }
 }

@@ -1,0 +1,17 @@
+if(Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status!="T08-low/await-input-start")return Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status;
+var p=Game.Player.PlayerModule.Instance.Controller;string output=Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Output;int stage=0,mark=0;float at=Time.time;
+System.Action<int,string> next=(s,label)=>{stage=s;at=Time.time;var pos=p.Context.Motor.Position;System.IO.File.AppendAllText(output+"/low-route-input.ndjson",Newtonsoft.Json.JsonConvert.SerializeObject(new{stage,label,time=Time.time,x=pos.x,y=pos.y,state=p.CurrentStateId})+"\n");};
+EditorApplication.CallbackFunction drive=null;drive=()=>{var status=Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status;if(!EditorApplication.isPlaying||status=="idle"||status=="stopping"){EditorApplication.update-=drive;return;}var pos=p.Context.Motor.Position;var f=p.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session;bool ground=p.Context.JumpWindow.HasGroundSupport;
+if(stage==0&&status.EndsWith("/r3-low-takeoff")&&ground){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("D,Space",5);next(1,"full ordinary initial jump from original low checkpoint side");}
+else if(stage==1&&pos.x>-14&&pos.y>-4&&f.CanWave){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A,Space",5);next(2,"actual left aim while still rising");}
+else if(stage==2&&p.Context.Input.Horizontal<-.5f&&!p.Context.Facing.FacesRight){mark=f.GeneratedCount;Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A,J,Space",5);next(3,"actual first air flag request");}
+else if(stage==3&&f.GeneratedCount>mark){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("D,Space",5);next(4,"actual first flag flight");}
+else if(stage==4&&pos.x>-9.7f){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("Space",5);next(5,"release horizontal before first original ledge");}
+else if(stage==5&&ground&&pos.x>-10&&pos.y>-5.2f){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("",5);next(6,"observed real first landing");}
+else if(stage==6&&ground&&Time.time-at>.25f){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Resume("r3-low-flight");next(7,"resume existing central and early-air-flag route after actual landing");EditorApplication.update-=drive;}
+else if(stage==7&&status.EndsWith("/r3-low-last-jump")){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("D,Space",5);next(8,"retain full ordinary final jump");}
+else if(stage==8&&pos.x>5.4f&&pos.y>3.1f&&f.CanWave){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A,Space",5);next(9,"actual final left aim over original gap");}
+else if(stage==9&&p.Context.Input.Horizontal<-.5f&&!p.Context.Facing.FacesRight){mark=f.GeneratedCount;Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("A,J,Space",5);next(10,"actual final air flag");}
+else if(stage==10&&f.GeneratedCount>mark){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold("D,Space",5);next(11,"actual final gap flight");}
+else if(stage==11&&ground&&pos.x>13.3f&&pos.y>2){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Resume("r3-low-last-flight");next(12,"actual original exit-side landing, resume final walk");EditorApplication.update-=drive;}
+};EditorApplication.update+=drive;Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.BeginInputs();return output;

@@ -1,0 +1,508 @@
+{
+  "utc": "2026-10-31T15:33:00.092679+00:00",
+  "scope": "R3 M1.06/M1.08 only. R2 original evidence immutable; no full forest/build/human claim.",
+  "runs": [
+    {
+      "run": "T06-130836-d810be9cae27418fae387f6570eed467",
+      "resultPassed": false,
+      "cleanupPassed": false,
+      "failure": "System.InvalidOperationException: T07完整复生后实际继续移动\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Assert (System.Boolean condition, System.String label) [0x00026] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:100 \r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Chain (System.Double t, UnityEngine.Vector2 p, System.Boolean ground) [0x00957] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:323 \r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x006bc] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:243 ",
+      "frames": 438,
+      "terminalIncluded": true,
+      "terminalGround": true,
+      "rooms": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03"
+      ],
+      "maxCrossings": 2,
+      "noDeaths": false,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\04b68f142ef6470fadea4eff44383137",
+      "roomSequence": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-ddcf6fc698203d14"
+      ],
+      "singleFlagSession": false,
+      "singlePresentationAndMusic": true,
+      "realUnlockPrefix": true,
+      "localFRetainsOwnedW": false,
+      "milestonePassed": false,
+      "localFPowersClosed": false,
+      "localFExecutedWallStates": []
+    },
+    {
+      "run": "T06-131940-f38ed44b23c947de8e1743297eedf3b1",
+      "resultPassed": false,
+      "cleanupPassed": true,
+      "failure": "R3第二轮输入控制器中止：高平台定位时反向制动反复，离开平台后未再次核对高度，导致低处进入high-jump。保留原帧，修正控制器；不判定几何缺口。",
+      "frames": 1308,
+      "terminalIncluded": true,
+      "terminalGround": true,
+      "rooms": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03"
+      ],
+      "maxCrossings": 2,
+      "noDeaths": true,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\34e66c87b6f34441a854eaa6cb7fedb9",
+      "roomSequence": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-ddcf6fc698203d14"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "realUnlockPrefix": true,
+      "localFRetainsOwnedW": false,
+      "milestonePassed": false,
+      "localFPowersClosed": false,
+      "localFExecutedWallStates": []
+    },
+    {
+      "run": "T06-132945-482b25ff9f7c4be78e85f945ad02e80f",
+      "resultPassed": false,
+      "cleanupPassed": true,
+      "failure": "System.TimeoutException: 输入步骤未完成：r3-step-settle\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x00797] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:247 ",
+      "frames": 764,
+      "terminalIncluded": true,
+      "terminalGround": true,
+      "rooms": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03"
+      ],
+      "maxCrossings": 2,
+      "noDeaths": true,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\ca8d5d4095e1407aab2966552a3ed720",
+      "roomSequence": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-ddcf6fc698203d14"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "realUnlockPrefix": true,
+      "localFRetainsOwnedW": false,
+      "milestonePassed": false,
+      "localFPowersClosed": false,
+      "localFExecutedWallStates": []
+    },
+    {
+      "run": "T06-134214-ff84eaf62f844193a478284e017b023a",
+      "resultPassed": false,
+      "cleanupPassed": true,
+      "failure": "System.InvalidOperationException: T06真实返程触及危险区，保留失败；不拼接旧T07复生或自动重启路线。\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x00565] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:236 ",
+      "frames": 1002,
+      "terminalIncluded": true,
+      "terminalGround": false,
+      "rooms": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03"
+      ],
+      "maxCrossings": 2,
+      "noDeaths": false,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\81ee1c11628644a5bd8a6badbb9c06a0",
+      "roomSequence": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-ddcf6fc698203d14"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "realUnlockPrefix": true,
+      "localFRetainsOwnedW": false,
+      "milestonePassed": false,
+      "localFPowersClosed": false,
+      "localFExecutedWallStates": []
+    },
+    {
+      "run": "T06-135358-8b24005129d64dcebf73e5dbe013d442",
+      "resultPassed": false,
+      "cleanupPassed": true,
+      "failure": "System.InvalidOperationException: T06真实返程触及危险区，保留失败；不拼接旧T07复生或自动重启路线。\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x00565] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:236 ",
+      "frames": 332,
+      "terminalIncluded": true,
+      "terminalGround": false,
+      "rooms": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03"
+      ],
+      "maxCrossings": 2,
+      "noDeaths": false,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\42fa21ede7f848f187b2714b37adf146",
+      "roomSequence": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-ddcf6fc698203d14"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "realUnlockPrefix": true,
+      "localFRetainsOwnedW": false,
+      "milestonePassed": false,
+      "localFPowersClosed": false,
+      "localFExecutedWallStates": []
+    },
+    {
+      "run": "T06-140024-374e898ee7764500843db6330c8b2bcc",
+      "resultPassed": false,
+      "cleanupPassed": true,
+      "failure": "System.InvalidOperationException: T06真实返程触及危险区，保留失败；不拼接旧T07复生或自动重启路线。\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x00565] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:236 ",
+      "frames": 372,
+      "terminalIncluded": true,
+      "terminalGround": false,
+      "rooms": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03"
+      ],
+      "maxCrossings": 2,
+      "noDeaths": false,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\28d6ee52fde5420d866275895f16dd39",
+      "roomSequence": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-ddcf6fc698203d14"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "realUnlockPrefix": true,
+      "localFRetainsOwnedW": false,
+      "milestonePassed": false,
+      "localFPowersClosed": false,
+      "localFExecutedWallStates": []
+    },
+    {
+      "run": "T06-140715-b219f5f29dab415c91d5b29c5c0ae20e",
+      "resultPassed": false,
+      "cleanupPassed": true,
+      "failure": "System.TimeoutException: 本次输入观察达到180秒边界。\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x0041b] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:224 ",
+      "frames": 2861,
+      "terminalIncluded": true,
+      "terminalGround": true,
+      "rooms": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03"
+      ],
+      "maxCrossings": 2,
+      "noDeaths": true,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\33743aefb3b34a12905cacab4c43a656",
+      "roomSequence": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-ddcf6fc698203d14"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "realUnlockPrefix": true,
+      "localFRetainsOwnedW": false,
+      "milestonePassed": false,
+      "localFPowersClosed": false,
+      "localFExecutedWallStates": []
+    },
+    {
+      "run": "T06-141706-58a3c14a328648c083fdd541851cf291",
+      "resultPassed": false,
+      "cleanupPassed": true,
+      "failure": "System.InvalidOperationException: T06真实返程触及危险区，保留失败；不拼接旧T07复生或自动重启路线。\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x00565] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:236 ",
+      "frames": 155,
+      "terminalIncluded": true,
+      "terminalGround": false,
+      "rooms": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03"
+      ],
+      "maxCrossings": 2,
+      "noDeaths": false,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\8a25a443c33f4c3d94ffcbceddb00f32",
+      "roomSequence": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-ddcf6fc698203d14"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "realUnlockPrefix": true,
+      "localFRetainsOwnedW": false,
+      "milestonePassed": false,
+      "localFPowersClosed": false,
+      "localFExecutedWallStates": []
+    },
+    {
+      "run": "T06-144357-b8d539ac0aca4a1c9e9cea34b2a97044",
+      "resultPassed": false,
+      "cleanupPassed": true,
+      "failure": "System.InvalidOperationException: T06真实返程触及危险区，保留失败；不拼接旧T07复生或自动重启路线。\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x00565] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:236 ",
+      "frames": 339,
+      "terminalIncluded": true,
+      "terminalGround": false,
+      "rooms": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-c91a320f94ea770a"
+      ],
+      "maxCrossings": 3,
+      "noDeaths": false,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\0254d6a39af7490aa7bb3af3adfe898d",
+      "roomSequence": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-c91a320f94ea770a"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "realUnlockPrefix": true,
+      "localFRetainsOwnedW": true,
+      "milestonePassed": false,
+      "localFPowersClosed": true,
+      "localFExecutedWallStates": []
+    },
+    {
+      "run": "T06-144945-46c35800a8d3423abdddaf4b25fddd58",
+      "resultPassed": false,
+      "cleanupPassed": true,
+      "failure": "System.InvalidOperationException: T06真实返程触及危险区，保留失败；不拼接旧T07复生或自动重启路线。\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x00565] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:236 ",
+      "frames": 1259,
+      "terminalIncluded": true,
+      "terminalGround": false,
+      "rooms": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03"
+      ],
+      "maxCrossings": 2,
+      "noDeaths": false,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\63f2e411def64a7e92332bdb293eda39",
+      "roomSequence": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-ddcf6fc698203d14"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "realUnlockPrefix": true,
+      "localFRetainsOwnedW": false,
+      "milestonePassed": false,
+      "localFPowersClosed": false,
+      "localFExecutedWallStates": []
+    },
+    {
+      "run": "T06-145722-7ced001558504db588a8217b1b181ab6",
+      "resultPassed": false,
+      "cleanupPassed": true,
+      "failure": "System.InvalidOperationException: T06真实返程触及危险区，保留失败；不拼接旧T07复生或自动重启路线。\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x00565] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:236 ",
+      "frames": 391,
+      "terminalIncluded": true,
+      "terminalGround": false,
+      "rooms": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03"
+      ],
+      "maxCrossings": 2,
+      "noDeaths": false,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\306c6bcb5aff483ebb0ad209feed2dc8",
+      "roomSequence": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-ddcf6fc698203d14"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "realUnlockPrefix": true,
+      "localFRetainsOwnedW": false,
+      "milestonePassed": false,
+      "localFPowersClosed": false,
+      "localFExecutedWallStates": []
+    },
+    {
+      "run": "T06-150536-c6231f841fc7400f856d413cd75f11ad",
+      "resultPassed": false,
+      "cleanupPassed": true,
+      "failure": "System.TimeoutException: 输入步骤未完成：r3-broken-flight\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x0079c] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:248 ",
+      "frames": 1072,
+      "terminalIncluded": true,
+      "terminalGround": true,
+      "rooms": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-c91a320f94ea770a"
+      ],
+      "maxCrossings": 3,
+      "noDeaths": true,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\2242e6a3821240e28d2211a9e2b09922",
+      "roomSequence": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-c91a320f94ea770a"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "realUnlockPrefix": true,
+      "localFRetainsOwnedW": true,
+      "milestonePassed": false,
+      "localFPowersClosed": true,
+      "localFExecutedWallStates": []
+    },
+    {
+      "run": "T06-151240-f99ea0c7f0164fe1bcc56d49b1fd8fa9",
+      "resultPassed": false,
+      "cleanupPassed": true,
+      "failure": "System.InvalidOperationException: T06真实返程触及危险区，保留失败；不拼接旧T07复生或自动重启路线。\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x00565] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:236 ",
+      "frames": 627,
+      "terminalIncluded": true,
+      "terminalGround": false,
+      "rooms": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03"
+      ],
+      "maxCrossings": 2,
+      "noDeaths": false,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\b1807d6e50ac45faba3dfc5f46564d70",
+      "roomSequence": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-ddcf6fc698203d14"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "realUnlockPrefix": true,
+      "localFRetainsOwnedW": false,
+      "milestonePassed": false,
+      "localFPowersClosed": false,
+      "localFExecutedWallStates": []
+    },
+    {
+      "run": "T06-152134-5dc9f686f8ce4a8fad1aeac3698f5090",
+      "resultPassed": true,
+      "cleanupPassed": true,
+      "failure": null,
+      "frames": 785,
+      "terminalIncluded": true,
+      "terminalGround": true,
+      "rooms": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-c91a320f94ea770a",
+        "wwr-forest-0af5b60b7abb823f"
+      ],
+      "maxCrossings": 4,
+      "noDeaths": true,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\c9f7cb1ab0834f059d47a78b15075061",
+      "roomSequence": [
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-9ce2e49aa8757c03",
+        "wwr-forest-ddcf6fc698203d14",
+        "wwr-forest-c91a320f94ea770a",
+        "wwr-forest-0af5b60b7abb823f"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "realUnlockPrefix": true,
+      "localFRetainsOwnedW": true,
+      "milestonePassed": true,
+      "localFPowersClosed": true,
+      "localFExecutedWallStates": []
+    },
+    {
+      "run": "T08-low-142407-8a4432054ebb4619bcf67a8875a6b36a",
+      "resultPassed": false,
+      "cleanupPassed": true,
+      "failure": "System.InvalidOperationException: 路线在解锁前触及危险区；保留失败轨迹。\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x0057e] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:237 ",
+      "frames": 409,
+      "terminalIncluded": true,
+      "terminalGround": false,
+      "rooms": [
+        "wwr-forest-0af5b60b7abb823f"
+      ],
+      "maxCrossings": 0,
+      "noDeaths": false,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\d29f9370a0164b2db297f9817bc25811",
+      "roomSequence": [
+        "wwr-forest-0af5b60b7abb823f"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "allF": true,
+      "landingFiles": [
+        "low-landing-0.json",
+        "low-landing-1.json"
+      ],
+      "wallPowersClosed": true,
+      "maxRemainingUses": 1,
+      "generated": 4
+    },
+    {
+      "run": "T08-low-143157-65e7928324954a92af08e2088bf69beb",
+      "resultPassed": false,
+      "cleanupPassed": true,
+      "failure": "System.InvalidOperationException: 路线在解锁前触及危险区；保留失败轨迹。\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x0057e] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:237 ",
+      "frames": 794,
+      "terminalIncluded": true,
+      "terminalGround": false,
+      "rooms": [
+        "wwr-forest-0af5b60b7abb823f"
+      ],
+      "maxCrossings": 0,
+      "noDeaths": false,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\1db00023227b47eb93f9ae7c33963888",
+      "roomSequence": [
+        "wwr-forest-0af5b60b7abb823f"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "allF": true,
+      "landingFiles": [
+        "low-landing-0.json",
+        "low-landing-1.json"
+      ],
+      "wallPowersClosed": true,
+      "maxRemainingUses": 1,
+      "generated": 4
+    },
+    {
+      "run": "T08-low-143922-9480b87db4654cb9961ba5e513916e0b",
+      "resultPassed": true,
+      "cleanupPassed": true,
+      "failure": null,
+      "frames": 251,
+      "terminalIncluded": true,
+      "terminalGround": true,
+      "rooms": [
+        "wwr-forest-0af5b60b7abb823f"
+      ],
+      "maxCrossings": 0,
+      "noDeaths": true,
+      "singlePlayerAndRun": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\9a9383a294024fdc8252536589c14ce3",
+      "roomSequence": [
+        "wwr-forest-0af5b60b7abb823f"
+      ],
+      "singleFlagSession": true,
+      "singlePresentationAndMusic": true,
+      "allF": true,
+      "landingFiles": [
+        "low-landing-0.json",
+        "low-landing-1.json",
+        "low-landing-2.json"
+      ],
+      "wallPowersClosed": true,
+      "maxRemainingUses": 1,
+      "generated": 4
+    }
+  ]
+}

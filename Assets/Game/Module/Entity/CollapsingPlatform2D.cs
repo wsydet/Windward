@@ -24,7 +24,7 @@ namespace Game.Entity
         // --------------------------------------------------------
         #region 内部参数
         private readonly List<Collider2D> _overlaps = new(8);
-        private bool _paused;
+        private bool _paused, _residencySuspended;
         private bool _configured;
         private float _remaining;
         public string StableId => _stableId;
@@ -36,12 +36,20 @@ namespace Game.Entity
         #region 生命周期
         private void OnEnable()
         {
+            if(_configured&&_residencySuspended)
+            { if(_solid!=null)_solid.enabled=Phase is CollapsingPlatformPhase.Ready or CollapsingPlatformPhase.Counting;return; }
             _configured = !string.IsNullOrWhiteSpace(_stableId) && _solid != null && !_solid.isTrigger &&
                 _standingProbe != null && _clearanceProbe != null && _standingProbe != _solid &&
                 _clearanceProbe != _solid && _standingProbe != _clearanceProbe && _standingProbe.isTrigger && _clearanceProbe.isTrigger &&
                 float.IsFinite(_collapseDelay) && _collapseDelay >= 0 && float.IsFinite(_recoveryDelay) && _recoveryDelay >= 0;
             if (!_configured) { EmberDebug.LogError("Game.Entity", "塌陷平台需要稳定ID、实体碰撞体和两个独立触发探头，以及有效秒数。", this); return; }
             RequestReset();
+            // Scene preparation can run while world time is paused. Resolve an
+            // initially empty platform before a new player occupies its clearance;
+            // an occupied platform still waits through the normal recovery path.
+            Physics2D.SyncTransforms();
+            if (_standingProbe.isActiveAndEnabled && _clearanceProbe.isActiveAndEnabled && !Occupied(_clearanceProbe))
+                Change(CollapsingPlatformPhase.Ready, 0);
         }
         private void FixedUpdate()
         {
@@ -102,6 +110,8 @@ namespace Game.Entity
         // --------------------------------------------------------
         #region 外部方法
         public void SetPaused(bool paused) => _paused = paused;
+        /// <summary>内容缓存暂停不复位机关；显式世界 RequestReset 仍然有效。</summary>
+        public void SetResidencySuspended(bool suspended)=>_residencySuspended=suspended;
         /// <summary>显式复位同样等待净空；不会把碰撞直接恢复到占位玩家内部。</summary>
         public void RequestReset()
         {

@@ -15,10 +15,21 @@ namespace Game.WindwardStickers
         }
         [SerializeField] private int[] _definitionIds = Array.Empty<int>();
         [SerializeField] private Pickup[] _pickups = Array.Empty<Pickup>();
+        [SerializeField] private bool _authoringCatalog;
         public int DefinitionCount => _definitionIds.Length;
         public int PickupCount => _pickups.Length;
+        public bool RequiresFixedPlacement => !_authoringCatalog;
         public void Validate()
         {
+            if (_authoringCatalog)
+            {
+                if (_definitionIds.Length == 0 || _pickups.Any(p => p == null || string.IsNullOrWhiteSpace(p.pickupId) ||
+                    string.IsNullOrWhiteSpace(p.levelId) || !_definitionIds.Contains(p.typeId) || p.typeId == 0 || p.typeId == 3 ||
+                    !float.IsFinite(p.position.x) || !float.IsFinite(p.position.y)) ||
+                    _pickups.Select(p => p.pickupId).Distinct(StringComparer.Ordinal).Count() != _pickups.Length)
+                    throw new InvalidOperationException("候选拾取目录身份或位置无效。");
+                return;
+            }
             if (!_definitionIds.OrderBy(x => x).SequenceEqual(new[] { 0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 }) ||
                 _pickups.Length != 11 || _pickups.Any(p => p == null || string.IsNullOrWhiteSpace(p.pickupId) ||
                     string.IsNullOrWhiteSpace(p.sourceScene) || string.IsNullOrWhiteSpace(p.sourcePrefabInstance) ||

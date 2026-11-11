@@ -1,0 +1,164 @@
+{
+  "status": "proposal-only-not-implemented",
+  "assumptions": "one terrain against empty; diagonals affect a corner only when both adjacent cardinal neighbors connect; no rotations or mirrors assumed",
+  "normalizedMaskCount": 47,
+  "currentBasicShapeCount": 17,
+  "unmappedShapeCount": 30,
+  "canonicalMasks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    19,
+    23,
+    27,
+    31,
+    38,
+    39,
+    46,
+    47,
+    55,
+    63,
+    76,
+    77,
+    78,
+    79,
+    95,
+    110,
+    111,
+    127,
+    137,
+    139,
+    141,
+    143,
+    155,
+    159,
+    175,
+    191,
+    205,
+    207,
+    223,
+    239,
+    255
+  ],
+  "currentCanonicalMasks": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    8,
+    10,
+    15,
+    19,
+    38,
+    55,
+    76,
+    110,
+    137,
+    155,
+    205,
+    255
+  ],
+  "unmappedCategories": [
+    {
+      "label": "两正交相邻方向连接、对应对角为空的转折",
+      "count": 4,
+      "masks": [
+        3,
+        6,
+        9,
+        12
+      ]
+    },
+    {
+      "label": "三正交方向连接的凹角组合",
+      "count": 12,
+      "masks": [
+        7,
+        11,
+        13,
+        14,
+        23,
+        27,
+        39,
+        46,
+        77,
+        78,
+        139,
+        141
+      ]
+    },
+    {
+      "label": "四正交方向连接、部分对角缺失的组合",
+      "count": 14,
+      "masks": [
+        31,
+        47,
+        63,
+        79,
+        95,
+        111,
+        127,
+        143,
+        159,
+        175,
+        191,
+        207,
+        223,
+        239
+      ]
+    }
+  ],
+  "visibleDemoGaps": [
+    {
+      "title": "阶梯",
+      "masks": [
+        39,
+        139,
+        239
+      ]
+    },
+    {
+      "title": "L形",
+      "masks": [
+        239
+      ]
+    },
+    {
+      "title": "T形",
+      "masks": [
+        127,
+        191
+      ]
+    },
+    {
+      "title": "凹角",
+      "masks": [
+        127
+      ]
+    },
+    {
+      "title": "带孔地形",
+      "masks": [
+        127,
+        191,
+        223,
+        239
+      ]
+    }
+  ],
+  "note": "30 unmapped shapes do not imply 30 brand-new images: original manual extras and existing art must be audited first. Current manual-only policy is unchanged pending approval."
+}

@@ -21,9 +21,9 @@ namespace Game.WindwardPlayer.Editor {
    string id=ids[n],scenePath=OtherCloudScene(id);
    string data="Migration/Mountain/s3-remaining-cloud-"+id+".json";PrepareDandelionRoom(data,scenePath,OtherCloudConfig(id));string previous=EditorSceneManager.GetActiveScene().path;
    try{var scene=EditorSceneManager.OpenScene(scenePath);if(scene.GetRootGameObjects().Any(g=>g.GetComponent<WindwardCarrierMotion>()!=null))continue;
-    for(int i=0;i<positions[n].Length;i++){var g=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(CARRIER_FOLDER+"/WindwardCloudOriginalPresentation.prefab"),scene);g.name="summit/"+owners[n][i]+"/cloud-6456879110428914513";g.transform.position=positions[n][i];}
+    for(int i=0;i<positions[n].Length;i++){var g=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(CARRIER_FOLDER+"/WindwardCloudOriginalPresentation.prefab")),scene);g.name="summit/"+owners[n][i]+"/cloud-6456879110428914513";g.transform.position=positions[n][i];}
     var input=JsonUtility.FromJson<RestInput>(File.ReadAllText(data));foreach(var platform in input.platforms){var g=new GameObject(platform.id);g.transform.position=platform.worldOrigin;var c=g.AddComponent<BoxCollider2D>();c.offset=new Vector2(0,.35f);c.size=new Vector2(1,.3f);c.usedByEffector=true;var e=g.AddComponent<PlatformEffector2D>();e.useOneWay=true;e.surfaceArc=179.5f;e.sideArc=1;e.useSideFriction=false;e.useSideBounce=false;}
-    var wall=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Development/Windward/SecretWalls/summit_"+id+"_secret-wall-6758363641896236044.prefab");if(wall==null)throw new InvalidOperationException("Source wall missing");PrefabUtility.InstantiatePrefab(wall,scene);EditorSceneManager.SaveScene(scene);
+    var wall=AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/Game/Development/Windward/SecretWalls/summit_"+id+"_secret-wall-6758363641896236044.prefab"));if(wall==null)throw new InvalidOperationException("Source wall missing");PrefabUtility.InstantiatePrefab(wall,scene);EditorSceneManager.SaveScene(scene);
    }finally{EditorSceneManager.OpenScene(previous);}
   }
   return "Four original cloud room candidates; runtime acceptance separate";

@@ -18,7 +18,7 @@ namespace Game.WindwardPlayer.Editor
         public static void LaunchOrdinaryRegression(string only = "")
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Regression needs edit mode");
-            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(ORDINARY_SCHEME));
+            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ORDINARY_SCHEME)));
             SessionState.SetString("Windward.S2.OrdinaryRegressionRun", "s2-ordinary-regression-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss"));
             SessionState.SetString("Windward.S2.OrdinaryRegressionOnly", only);
             SessionState.SetBool("Windward.S2.NoCapture", true);
@@ -36,7 +36,7 @@ namespace Game.WindwardPlayer.Editor
             float step = Time.fixedDeltaTime;
             int failures = 0, completed = 0;
             string only = SessionState.GetString("Windward.S2.OrdinaryRegressionOnly", "");
-            _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(ORDINARY_SCHEME);
+            _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ORDINARY_SCHEME));
             Evidence.Add("OBS candidate=" + ((only.StartsWith("s3-mushroom:", StringComparison.Ordinal)||only.StartsWith("s3-carrier:", StringComparison.Ordinal))
                 ? WAVE_TRAJECTORY_SCHEME : ORDINARY_SCHEME) + "; filter=" + only + "; fixedStep=" + step);
             async UniTask Case(string name, Func<UniTask> run)

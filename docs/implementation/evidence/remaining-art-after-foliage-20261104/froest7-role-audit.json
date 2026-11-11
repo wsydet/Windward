@@ -1,0 +1,74 @@
+{
+  "source": "Assets/GameResource/Levels/Mountain/Tile/froest7.png",
+  "sourceNumber": 14,
+  "nativeSize": [
+    60,
+    50
+  ],
+  "sliceSize": [
+    10,
+    10
+  ],
+  "ppu": 10,
+  "ranges": [
+    {
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "role": "foreground-manual-decoration-supplement",
+      "note": "Dark green fragments; same placement role as top6 but no exact RGBA matches. Keep own palette and source; not automatic terrain."
+    },
+    {
+      "indices": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "role": "standalone-wood-family",
+      "parts": {
+        "6-10": "Mossy or weathered upper edges",
+        "11-14": "End grain / cut wood faces",
+        "15-24": "Horizontal and vertical bark / wood blocks"
+      },
+      "note": "Keep as an independent wood family. No new body29 suite inferred; collision and complete-object bounds require later confirmation."
+    },
+    {
+      "indices": [
+        25,
+        26,
+        27
+      ],
+      "role": "existing-foliage-background-interior-alias",
+      "exactRgbaMatches": {
+        "froest7_25": "froest8 1_11",
+        "froest7_26": "froest8 1_18",
+        "froest7_27": "froest8 1_24"
+      },
+      "note": "Exact duplicates of existing foliage interior variation/main sprites, not new edge shapes or extra random weights. Retain original GUID/fileID aliases when integrated."
+    }
+  ],
+  "artModified": false,
+  "codeModified": false,
+  "roomsModified": false
+}

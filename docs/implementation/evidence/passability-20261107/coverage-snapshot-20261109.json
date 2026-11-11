@@ -1,0 +1,51 @@
+{
+  "total": 33,
+  "runtimeInputTested": 33,
+  "allPassed": false,
+  "notes": "33 source-room input histories remain. After user-approved Jump platform removal, its two directions require regression; unaffected local directions retain 64 passes. Internal failed routes and qualification limits remain.",
+  "stillPendingLegacy": [],
+  "originalSummitMainRoomsPassed": 10,
+  "originalSummitForwardConnectionsPassed": 9,
+  "separateSummitCandidateMainRoutePassed": 10,
+  "declaredGraphEdges": 33,
+  "declaredGraphDirectionsAttempted": 66,
+  "localDirectionsPassed": 64,
+  "localDirectionsFailed": 0,
+  "chapterTransitionsPassed": [
+    "PrologueExitLocal→ForestChapter",
+    "ForestExitLocal→SummitChapter"
+  ],
+  "endingPassed": true,
+  "deferredIssues": [
+    "P01 FlyingMantis default/right bank→Top3",
+    "P03 JumpMushroom Bottom0 reverse",
+    "P04 TravelWithMantis left plateau return attempt"
+  ],
+  "additionalLimits": [
+    "FollowCloud direct under-cloud reboard auxiliary path needs review",
+    "Formal Profile qualification not established by Legacy tests",
+    "Full new-game A→ending continuous acceptance not passed"
+  ],
+  "endingScope": "Original SummitChapter real-input physical exit→completion save→leave→latest completed-slot continue; no full new-game end-to-end acceptance",
+  "endingFixReport": "ending-levelid-fix-and-deferred-plans-20261109.md",
+  "localDirectionsPending": 2,
+  "historicalLocalDirectionsPassedBeforeRemoval": 65,
+  "historicalLocalDirectionsFailedBeforeRemoval": 1,
+  "latestDirectionLedger": "local-interface-direction-ledger-20261109-after-jump-removal.json",
+  "latestChangeReport": "closeout-20261109-user-prologue-c-pass.md",
+  "latestTargetedRetestReport": "closeout-20261109-user-prologue-c-pass.md",
+  "latestTargetedRetestAllPassed": false,
+  "latestTargetedRetestNote": "PrologueC user-manual pass with F; Flying user-manual verdict not passable; Travel manual in progress; Jump reserved for user.",
+  "prologueCUserManualPassed": true,
+  "flyingMantisUserManualVerdict": "不可通过",
+  "travelCameraCarrierFix": {
+    "fullRoutePassed": false,
+    "passed": true,
+    "portAliases": {
+      "Right/2": "travel-upper",
+      "Right/3": "travel-lower"
+    },
+    "report": "travel-single-screen-camera-carrier-fix-20261109.md",
+    "manualTest": "ready-running-FW"
+  }
+}

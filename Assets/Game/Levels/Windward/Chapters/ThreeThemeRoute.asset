@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 156af2d3af1157d48870e0bafbe7ad0e, type: 3}
+  m_Name: ThreeThemeRoute
+  m_EditorClassIdentifier: Assembly-CSharp::Game.WindwardFlow.WindwardChapterRoute
+  first: {fileID: 11400000, guid: 0415f282685e7e0468cfe63aa6d9b92e, type: 2}
+  startingProfile: {fileID: 11400000, guid: ade7bda609e681e42aabb56a13107173, type: 2}
+  links:
+  - id: prologue-forest
+    sourceRoom: wwr-prologue-51717eda4b6b2efa
+    source: {fileID: 11400000, guid: 0415f282685e7e0468cfe63aa6d9b92e, type: 2}
+    destination: {fileID: 11400000, guid: 224b839cab01f414c9f073a749c11f5a, type: 2}
+    localTestSources:
+    - {fileID: 11400000, guid: 732fb0c2ac0e3f54fabf46c4d04a098f, type: 2}
+    ending: 0
+  - id: forest-summit
+    sourceRoom: wwr-forest-fdaecf5e5fc11fc2
+    source: {fileID: 11400000, guid: 224b839cab01f414c9f073a749c11f5a, type: 2}
+    destination: {fileID: 11400000, guid: 622804b5c37023644bf8ee028bf302d5, type: 2}
+    localTestSources:
+    - {fileID: 11400000, guid: 994aa5d51597fca4795d783add99920a, type: 2}
+    ending: 0
+  - id: summit-ending
+    sourceRoom: wwr-summit-2b668dc9eac49684
+    source: {fileID: 11400000, guid: 622804b5c37023644bf8ee028bf302d5, type: 2}
+    destination: {fileID: 0}
+    localTestSources:
+    - {fileID: 11400000, guid: b9db2b49a7fe8f244b02b5f10864775a, type: 2}
+    ending: 1

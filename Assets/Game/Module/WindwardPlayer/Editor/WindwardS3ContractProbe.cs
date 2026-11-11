@@ -22,6 +22,8 @@ namespace Game.WindwardPlayer.Editor
 
         public static void PrepareS3ContractProbe()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardS3ContractProbe.PrepareS3ContractProbe");
+
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)
                 throw new InvalidOperationException("Saved edit scene required");
             string reason = Ember.Core.Editor.EmberProjectSetup.GetTemplateSkillExecutionBlockReason("ember-platformer-tune-feel");
@@ -41,13 +43,13 @@ namespace Game.WindwardPlayer.Editor
                 ground.transform.position = new Vector3(0, -.5f);
                 ground.AddComponent<BoxCollider2D>().size = new Vector2(100, 1);
                 var renderer = ground.AddComponent<SpriteRenderer>();
-                renderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/GameResource/Player/Windward/S2/WindWhite.png");
+                renderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/GameResource/Player/Windward/S2/WindWhite.png"));
                 renderer.drawMode = SpriteDrawMode.Sliced; renderer.size = new Vector2(100, 1);
                 if (!EditorSceneManager.SaveScene(scene)) throw new IOException("Scene save failed");
                 if (!AssetDatabase.CopyAsset(WindwardFlagPreparation.CONFIG, S3_PROBE_CONFIG))
                     throw new IOException("Config copy failed");
-                var config = AssetDatabase.LoadAssetAtPath<PlayerConfig>(S3_PROBE_CONFIG);
-                PlayerSchemeConversion.SelectScheme(config, AssetDatabase.LoadAssetAtPath<PlayerScheme>(WAVE_TRAJECTORY_SCHEME), false);
+                var config = AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(S3_PROBE_CONFIG));
+                PlayerSchemeConversion.SelectScheme(config, AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME)), false);
                 config.Configure(config.Graph, new Vector2(-8, 1));
                 using var so = new SerializedObject(config);
                 so.FindProperty("_scene").stringValue = "WindwardS3ContractProbe";
@@ -62,13 +64,15 @@ namespace Game.WindwardPlayer.Editor
 
         public static void LaunchS3ContractProbe(string filter = "")
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardS3ContractProbe.LaunchS3ContractProbe");
+
             LaunchOrdinaryRegression("s3-contract:" + filter);
             SessionState.SetString("Windward.S2.OrdinaryRegressionRun", "s3-t03-probe-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss"));
         }
 
         private static async UniTask VerifyS3ContractProbes(string filter)
         {
-            _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(WAVE_TRAJECTORY_SCHEME);
+            _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME));
             Application.targetFrameRate = 120; QualitySettings.vSyncCount = 0;
             Evidence.Add("DIAGNOSTIC approved scheme=" + WAVE_TRAJECTORY_SCHEME + "; fixedDt=" + Time.fixedDeltaTime);
             Evidence.Add("No production integration. REPRODUCED means a missing contract, not acceptance.");

@@ -1,0 +1,4537 @@
+{
+  "nodes": 18,
+  "edges": [
+    {
+      "index": 1,
+      "a": "FirstStep",
+      "ap": "Right/1",
+      "b": "BrokenRoad",
+      "bp": "Left/2",
+      "bidirectional": true
+    },
+    {
+      "index": 2,
+      "a": "BrokenRoad",
+      "ap": "Top/0",
+      "b": "JumpMushroom",
+      "bp": "Bottom/0",
+      "bidirectional": true
+    },
+    {
+      "index": 3,
+      "a": "JumpMushroom",
+      "ap": "Right/2",
+      "b": "MushroomForest",
+      "bp": "Left/3",
+      "bidirectional": true
+    },
+    {
+      "index": 4,
+      "a": "MushroomForest",
+      "ap": "Top/1",
+      "b": "StandOnMantis",
+      "bp": "Bottom/1",
+      "bidirectional": true
+    },
+    {
+      "index": 5,
+      "a": "StandOnMantis",
+      "ap": "Right/1",
+      "b": "BounceOtherWay",
+      "bp": "Left/1",
+      "bidirectional": true
+    },
+    {
+      "index": 6,
+      "a": "BounceOtherWay",
+      "ap": "Top/1",
+      "b": "StickerBehind",
+      "bp": "Bottom/1",
+      "bidirectional": true
+    },
+    {
+      "index": 7,
+      "a": "StickerBehind",
+      "ap": "Right/1",
+      "b": "FlyingMantis",
+      "bp": "Left/1",
+      "bidirectional": true
+    },
+    {
+      "index": 8,
+      "a": "FlyingMantis",
+      "ap": "Top/1",
+      "b": "LonelySticker",
+      "bp": "Bottom/1",
+      "bidirectional": true
+    },
+    {
+      "index": 9,
+      "a": "FlyingMantis",
+      "ap": "Right/1",
+      "b": "DandelionBounce",
+      "bp": "Left/1",
+      "bidirectional": true
+    },
+    {
+      "index": 10,
+      "a": "DandelionBounce",
+      "ap": "Top/1",
+      "b": "Rest",
+      "bp": "Bottom/1",
+      "bidirectional": true
+    },
+    {
+      "index": 11,
+      "a": "Rest",
+      "ap": "Top/1",
+      "b": "Crossroad",
+      "bp": "Bottom/1",
+      "bidirectional": true
+    },
+    {
+      "index": 12,
+      "a": "Crossroad",
+      "ap": "Right/6",
+      "b": "BetweenWallDandelion",
+      "bp": "Left/1",
+      "bidirectional": true
+    },
+    {
+      "index": 13,
+      "a": "Crossroad",
+      "ap": "Right/3",
+      "b": "PlatformlessJump",
+      "bp": "Left/1",
+      "bidirectional": true
+    },
+    {
+      "index": 14,
+      "a": "Crossroad",
+      "ap": "Left/6",
+      "b": "TravelWithMantis",
+      "bp": "Right/2",
+      "bidirectional": true
+    },
+    {
+      "index": 15,
+      "a": "Crossroad",
+      "ap": "Left/0",
+      "b": "FallingMantis",
+      "bp": "Right/1",
+      "bidirectional": true
+    },
+    {
+      "index": 16,
+      "a": "Crossroad",
+      "ap": "Left/4",
+      "b": "TravelWithMantis",
+      "bp": "Right/0",
+      "bidirectional": true
+    },
+    {
+      "index": 17,
+      "a": "Crossroad",
+      "ap": "Right/1",
+      "b": "WindAboveMantis",
+      "bp": "Left/2",
+      "bidirectional": true
+    },
+    {
+      "index": 18,
+      "a": "WindAboveMantis",
+      "ap": "opening-east-passage",
+      "b": "EndOfForest",
+      "bp": "opening-west-passage",
+      "bidirectional": true
+    },
+    {
+      "index": 19,
+      "a": "PlatformlessJump",
+      "ap": "Top/1",
+      "b": "WindAboveMantis",
+      "bp": "Bottom/1",
+      "bidirectional": true
+    }
+  ],
+  "allBidirectional": true,
+  "reachableIgnoringAbilities": [
+    "BetweenWallDandelion",
+    "BounceOtherWay",
+    "BrokenRoad",
+    "Crossroad",
+    "DandelionBounce",
+    "EndOfForest",
+    "FallingMantis",
+    "FirstStep",
+    "FlyingMantis",
+    "JumpMushroom",
+    "LonelySticker",
+    "MushroomForest",
+    "PlatformlessJump",
+    "Rest",
+    "StandOnMantis",
+    "StickerBehind",
+    "TravelWithMantis",
+    "WindAboveMantis"
+  ],
+  "independentCycles": 2,
+  "bridges": [
+    {
+      "edge": 1,
+      "startSide": [
+        "FirstStep"
+      ],
+      "otherSide": [
+        "BetweenWallDandelion",
+        "BounceOtherWay",
+        "BrokenRoad",
+        "Crossroad",
+        "DandelionBounce",
+        "EndOfForest",
+        "FallingMantis",
+        "FlyingMantis",
+        "JumpMushroom",
+        "LonelySticker",
+        "MushroomForest",
+        "PlatformlessJump",
+        "Rest",
+        "StandOnMantis",
+        "StickerBehind",
+        "TravelWithMantis",
+        "WindAboveMantis"
+      ]
+    },
+    {
+      "edge": 2,
+      "startSide": [
+        "BrokenRoad",
+        "FirstStep"
+      ],
+      "otherSide": [
+        "BetweenWallDandelion",
+        "BounceOtherWay",
+        "Crossroad",
+        "DandelionBounce",
+        "EndOfForest",
+        "FallingMantis",
+        "FlyingMantis",
+        "JumpMushroom",
+        "LonelySticker",
+        "MushroomForest",
+        "PlatformlessJump",
+        "Rest",
+        "StandOnMantis",
+        "StickerBehind",
+        "TravelWithMantis",
+        "WindAboveMantis"
+      ]
+    },
+    {
+      "edge": 3,
+      "startSide": [
+        "BrokenRoad",
+        "FirstStep",
+        "JumpMushroom"
+      ],
+      "otherSide": [
+        "BetweenWallDandelion",
+        "BounceOtherWay",
+        "Crossroad",
+        "DandelionBounce",
+        "EndOfForest",
+        "FallingMantis",
+        "FlyingMantis",
+        "LonelySticker",
+        "MushroomForest",
+        "PlatformlessJump",
+        "Rest",
+        "StandOnMantis",
+        "StickerBehind",
+        "TravelWithMantis",
+        "WindAboveMantis"
+      ]
+    },
+    {
+      "edge": 4,
+      "startSide": [
+        "BrokenRoad",
+        "FirstStep",
+        "JumpMushroom",
+        "MushroomForest"
+      ],
+      "otherSide": [
+        "BetweenWallDandelion",
+        "BounceOtherWay",
+        "Crossroad",
+        "DandelionBounce",
+        "EndOfForest",
+        "FallingMantis",
+        "FlyingMantis",
+        "LonelySticker",
+        "PlatformlessJump",
+        "Rest",
+        "StandOnMantis",
+        "StickerBehind",
+        "TravelWithMantis",
+        "WindAboveMantis"
+      ]
+    },
+    {
+      "edge": 5,
+      "startSide": [
+        "BrokenRoad",
+        "FirstStep",
+        "JumpMushroom",
+        "MushroomForest",
+        "StandOnMantis"
+      ],
+      "otherSide": [
+        "BetweenWallDandelion",
+        "BounceOtherWay",
+        "Crossroad",
+        "DandelionBounce",
+        "EndOfForest",
+        "FallingMantis",
+        "FlyingMantis",
+        "LonelySticker",
+        "PlatformlessJump",
+        "Rest",
+        "StickerBehind",
+        "TravelWithMantis",
+        "WindAboveMantis"
+      ]
+    },
+    {
+      "edge": 6,
+      "startSide": [
+        "BounceOtherWay",
+        "BrokenRoad",
+        "FirstStep",
+        "JumpMushroom",
+        "MushroomForest",
+        "StandOnMantis"
+      ],
+      "otherSide": [
+        "BetweenWallDandelion",
+        "Crossroad",
+        "DandelionBounce",
+        "EndOfForest",
+        "FallingMantis",
+        "FlyingMantis",
+        "LonelySticker",
+        "PlatformlessJump",
+        "Rest",
+        "StickerBehind",
+        "TravelWithMantis",
+        "WindAboveMantis"
+      ]
+    },
+    {
+      "edge": 7,
+      "startSide": [
+        "BounceOtherWay",
+        "BrokenRoad",
+        "FirstStep",
+        "JumpMushroom",
+        "MushroomForest",
+        "StandOnMantis",
+        "StickerBehind"
+      ],
+      "otherSide": [
+        "BetweenWallDandelion",
+        "Crossroad",
+        "DandelionBounce",
+        "EndOfForest",
+        "FallingMantis",
+        "FlyingMantis",
+        "LonelySticker",
+        "PlatformlessJump",
+        "Rest",
+        "TravelWithMantis",
+        "WindAboveMantis"
+      ]
+    },
+    {
+      "edge": 8,
+      "startSide": [
+        "BetweenWallDandelion",
+        "BounceOtherWay",
+        "BrokenRoad",
+        "Crossroad",
+        "DandelionBounce",
+        "EndOfForest",
+        "FallingMantis",
+        "FirstStep",
+        "FlyingMantis",
+        "JumpMushroom",
+        "MushroomForest",
+        "PlatformlessJump",
+        "Rest",
+        "StandOnMantis",
+        "StickerBehind",
+        "TravelWithMantis",
+        "WindAboveMantis"
+      ],
+      "otherSide": [
+        "LonelySticker"
+      ]
+    },
+    {
+      "edge": 9,
+      "startSide": [
+        "BounceOtherWay",
+        "BrokenRoad",
+        "FirstStep",
+        "FlyingMantis",
+        "JumpMushroom",
+        "LonelySticker",
+        "MushroomForest",
+        "StandOnMantis",
+        "StickerBehind"
+      ],
+      "otherSide": [
+        "BetweenWallDandelion",
+        "Crossroad",
+        "DandelionBounce",
+        "EndOfForest",
+        "FallingMantis",
+        "PlatformlessJump",
+        "Rest",
+        "TravelWithMantis",
+        "WindAboveMantis"
+      ]
+    },
+    {
+      "edge": 10,
+      "startSide": [
+        "BounceOtherWay",
+        "BrokenRoad",
+        "DandelionBounce",
+        "FirstStep",
+        "FlyingMantis",
+        "JumpMushroom",
+        "LonelySticker",
+        "MushroomForest",
+        "StandOnMantis",
+        "StickerBehind"
+      ],
+      "otherSide": [
+        "BetweenWallDandelion",
+        "Crossroad",
+        "EndOfForest",
+        "FallingMantis",
+        "PlatformlessJump",
+        "Rest",
+        "TravelWithMantis",
+        "WindAboveMantis"
+      ]
+    },
+    {
+      "edge": 11,
+      "startSide": [
+        "BounceOtherWay",
+        "BrokenRoad",
+        "DandelionBounce",
+        "FirstStep",
+        "FlyingMantis",
+        "JumpMushroom",
+        "LonelySticker",
+        "MushroomForest",
+        "Rest",
+        "StandOnMantis",
+        "StickerBehind"
+      ],
+      "otherSide": [
+        "BetweenWallDandelion",
+        "Crossroad",
+        "EndOfForest",
+        "FallingMantis",
+        "PlatformlessJump",
+        "TravelWithMantis",
+        "WindAboveMantis"
+      ]
+    },
+    {
+      "edge": 12,
+      "startSide": [
+        "BounceOtherWay",
+        "BrokenRoad",
+        "Crossroad",
+        "DandelionBounce",
+        "EndOfForest",
+        "FallingMantis",
+        "FirstStep",
+        "FlyingMantis",
+        "JumpMushroom",
+        "LonelySticker",
+        "MushroomForest",
+        "PlatformlessJump",
+        "Rest",
+        "StandOnMantis",
+        "StickerBehind",
+        "TravelWithMantis",
+        "WindAboveMantis"
+      ],
+      "otherSide": [
+        "BetweenWallDandelion"
+      ]
+    },
+    {
+      "edge": 15,
+      "startSide": [
+        "BetweenWallDandelion",
+        "BounceOtherWay",
+        "BrokenRoad",
+        "Crossroad",
+        "DandelionBounce",
+        "EndOfForest",
+        "FirstStep",
+        "FlyingMantis",
+        "JumpMushroom",
+        "LonelySticker",
+        "MushroomForest",
+        "PlatformlessJump",
+        "Rest",
+        "StandOnMantis",
+        "StickerBehind",
+        "TravelWithMantis",
+        "WindAboveMantis"
+      ],
+      "otherSide": [
+        "FallingMantis"
+      ]
+    },
+    {
+      "edge": 18,
+      "startSide": [
+        "BetweenWallDandelion",
+        "BounceOtherWay",
+        "BrokenRoad",
+        "Crossroad",
+        "DandelionBounce",
+        "FallingMantis",
+        "FirstStep",
+        "FlyingMantis",
+        "JumpMushroom",
+        "LonelySticker",
+        "MushroomForest",
+        "PlatformlessJump",
+        "Rest",
+        "StandOnMantis",
+        "StickerBehind",
+        "TravelWithMantis",
+        "WindAboveMantis"
+      ],
+      "otherSide": [
+        "EndOfForest"
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "name": "FirstStep",
+      "title": "森林入口 · First Step",
+      "roomId": "wwr-forest-0af5b60b7abb823f",
+      "sceneGuid": "c517315d981f4e68a26ffb4025f7c553",
+      "activeCounts": {
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 2,
+        "Entity2D": 3,
+        "EntityContactTrap": 3,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 1
+      },
+      "objects": [
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/1057989052/checkpoint-9025530827235013759",
+          "position": [
+            16.25,
+            2.66
+          ],
+          "globalId": "GlobalObjectId_V1-2-c517315d981f4e68a26ffb4025f7c553-1687183760-0",
+          "fields": {
+            "_checkpointId": "forest/1057989052/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 16.25,
+              "y": 2.6600000858306885
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/6271823672192556911/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            -16.5,
+            -5.0
+          ],
+          "globalId": "GlobalObjectId_V1-2-c517315d981f4e68a26ffb4025f7c553-967979966-0",
+          "fields": {
+            "_checkpointId": "forest/6271823672192556911/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": -16.5,
+              "y": -6.340000152587891
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/351540712/danger-9159914072777334422",
+          "position": [
+            13.2273,
+            -12.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-c517315d981f4e68a26ffb4025f7c553-18799659-0",
+          "fields": {
+            "_stableId": "forest/351540712/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1107830734/danger-9159914072777334422",
+          "position": [
+            -11.1459,
+            -10.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-c517315d981f4e68a26ffb4025f7c553-1962704447-0",
+          "fields": {
+            "_stableId": "forest/1107830734/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1607925380/danger-9159914072777334422",
+          "position": [
+            -4.6459,
+            -9.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-c517315d981f4e68a26ffb4025f7c553-1855126906-0",
+          "fields": {
+            "_stableId": "forest/1607925380/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "F",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "BrokenRoad",
+      "title": "断路 · Broken Road",
+      "roomId": "wwr-forest-c91a320f94ea770a",
+      "sceneGuid": "2a6319ed18d9476d9be63b37417ba648",
+      "activeCounts": {
+        "CollapsingPlatform2D": 3,
+        "WindwardCollapsePresentation": 8,
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 2,
+        "Entity2D": 1,
+        "EntityContactTrap": 1,
+        "WindwardStickerPickup": 1,
+        "WindwardStickerWorldPresentation": 1,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 2
+      },
+      "objects": [
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/427226069/checkpoint-9025530827235013759",
+          "position": [
+            26.0,
+            13.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-2a6319ed18d9476d9be63b37417ba648-967164785-0",
+          "fields": {
+            "_checkpointId": "forest/427226069/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 26.0,
+              "y": 12.65999984741211
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/518576824/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            22.5,
+            2.66
+          ],
+          "globalId": "GlobalObjectId_V1-2-2a6319ed18d9476d9be63b37417ba648-1849676232-0",
+          "fields": {
+            "_checkpointId": "forest/518576824/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 22.5,
+              "y": 2.6600000858306885
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1900450275/danger-9159914072777334422",
+          "position": [
+            43.9102,
+            -3.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-2a6319ed18d9476d9be63b37417ba648-1412985220-0",
+          "fields": {
+            "_stableId": "forest/1900450275/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "WindwardStickerPickup",
+          "path": "forest-sticker-4",
+          "position": [
+            52.5,
+            14.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-2a6319ed18d9476d9be63b37417ba648-1789945283-0",
+          "fields": {
+            "_catalog": {
+              "fileID": 11400000,
+              "guid": "12232f3c0f086bc458f248502be4d2fa",
+              "type": 2
+            },
+            "_pickupId": "forest-sticker-4",
+            "_visual": {
+              "instanceID": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "F",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "JumpMushroom",
+      "title": "蘑菇教学 · Jump using Mushroom",
+      "roomId": "wwr-forest-ddcf6fc698203d14",
+      "sceneGuid": "6a7df1304b7f40c29dc2b1d955083d7f",
+      "activeCounts": {
+        "WindwardSecretWall": 1,
+        "WindwardMushroom": 1,
+        "WindwardMushroomPresentation": 1,
+        "WindwardCheckpoint": 3,
+        "Entity2D": 2,
+        "EntityContactTrap": 2,
+        "WindwardStickerPickup": 1,
+        "WindwardStickerWorldPresentation": 1,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 2
+      },
+      "objects": [
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/1215955169/directional-mushroom-7376168520802427316",
+          "position": [
+            36.0,
+            27.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-6a7df1304b7f40c29dc2b1d955083d7f-2758147557789400431-2111317271",
+          "fields": {
+            "_sourceId": "forest/1215955169/directional-mushroom-7376168520802427316",
+            "_up": true,
+            "_direction": 0,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 0.0,
+            "_sideSpeedY": 0.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/75565365/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            29.5,
+            24.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-6a7df1304b7f40c29dc2b1d955083d7f-11070971-0",
+          "fields": {
+            "_checkpointId": "forest/75565365/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 29.5,
+              "y": 23.65999984741211
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/172335416/checkpoint-9025530827235013759",
+          "position": [
+            55.2500038,
+            22.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-6a7df1304b7f40c29dc2b1d955083d7f-1906554557-0",
+          "fields": {
+            "_checkpointId": "forest/172335416/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 55.250003814697266,
+              "y": 22.65999984741211
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/1486690034/checkpoint-9025530827235013759",
+          "position": [
+            56.2500038,
+            29.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-6a7df1304b7f40c29dc2b1d955083d7f-664523164-0",
+          "fields": {
+            "_checkpointId": "forest/1486690034/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 56.250003814697266,
+              "y": 28.65999984741211
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/519045362/danger-9159914072777334422",
+          "position": [
+            42.0,
+            22.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-6a7df1304b7f40c29dc2b1d955083d7f-2136543361-0",
+          "fields": {
+            "_stableId": "forest/519045362/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1803962457/danger-9159914072777334422",
+          "position": [
+            43.0,
+            26.375
+          ],
+          "globalId": "GlobalObjectId_V1-2-6a7df1304b7f40c29dc2b1d955083d7f-155861268-0",
+          "fields": {
+            "_stableId": "forest/1803962457/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "WindwardStickerPickup",
+          "path": "forest-sticker-10",
+          "position": [
+            24.25,
+            39.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-6a7df1304b7f40c29dc2b1d955083d7f-1081871047-0",
+          "fields": {
+            "_catalog": {
+              "fileID": 11400000,
+              "guid": "12232f3c0f086bc458f248502be4d2fa",
+              "type": 2
+            },
+            "_pickupId": "forest-sticker-10",
+            "_visual": {
+              "instanceID": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "F→FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "MushroomForest",
+      "title": "蘑菇森林 · Mushroom Forest",
+      "roomId": "wwr-forest-9ce2e49aa8757c03",
+      "sceneGuid": "270ae6e4d554448087b2a96f7dc7c9a6",
+      "activeCounts": {
+        "WindwardMushroom": 4,
+        "WindwardMushroomPresentation": 4,
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 2,
+        "Entity2D": 2,
+        "EntityContactTrap": 2,
+        "WindwardStickerPickup": 1,
+        "WindwardStickerWorldPresentation": 1,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "CinemachinePositionComposer": 1,
+        "CinemachineConfiner2D": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 2
+      },
+      "objects": [
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/56593674/directional-mushroom-7376168520802427316",
+          "position": [
+            76.0,
+            24.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-270ae6e4d554448087b2a96f7dc7c9a6-2758147557789400431-1795732826",
+          "fields": {
+            "_sourceId": "forest/56593674/directional-mushroom-7376168520802427316",
+            "_up": true,
+            "_direction": 0,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 0.0,
+            "_sideSpeedY": 0.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/334431509/directional-mushroom-7376168520802427316",
+          "position": [
+            82.0,
+            29.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-270ae6e4d554448087b2a96f7dc7c9a6-2758147557789400431-1982880757",
+          "fields": {
+            "_sourceId": "forest/334431509/directional-mushroom-7376168520802427316",
+            "_up": true,
+            "_direction": 0,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 0.0,
+            "_sideSpeedY": 0.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/812767135/directional-mushroom-7376168520802427316",
+          "position": [
+            86.0,
+            18.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-270ae6e4d554448087b2a96f7dc7c9a6-2758147557789400431-113474867",
+          "fields": {
+            "_sourceId": "forest/812767135/directional-mushroom-7376168520802427316",
+            "_up": true,
+            "_direction": 0,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 0.0,
+            "_sideSpeedY": 0.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/1951360969/directional-mushroom-7376168520802427316",
+          "position": [
+            78.0,
+            15.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-270ae6e4d554448087b2a96f7dc7c9a6-2758147557789400431-2058697227",
+          "fields": {
+            "_sourceId": "forest/1951360969/directional-mushroom-7376168520802427316",
+            "_up": true,
+            "_direction": 0,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 0.0,
+            "_sideSpeedY": 0.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/315962002/checkpoint-9025530827235013759",
+          "position": [
+            95.0,
+            34.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-270ae6e4d554448087b2a96f7dc7c9a6-1506275425-0",
+          "fields": {
+            "_checkpointId": "forest/315962002/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 95.0,
+              "y": 33.65999984741211
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/7665112017050687200/4419733978027437411/checkpoint-9025530827235013759",
+          "position": [
+            69.75,
+            15.0
+          ],
+          "globalId": "GlobalObjectId_V1-2-270ae6e4d554448087b2a96f7dc7c9a6-182991045-0",
+          "fields": {
+            "_checkpointId": "forest/7665112017050687200/4419733978027437411/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 69.75,
+              "y": 14.65999984741211
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/526585501/danger-9159914072777334422",
+          "position": [
+            70.375,
+            29.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-270ae6e4d554448087b2a96f7dc7c9a6-982863765-0",
+          "fields": {
+            "_stableId": "forest/526585501/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1879551495/danger-9159914072777334422",
+          "position": [
+            85.0,
+            12.0
+          ],
+          "globalId": "GlobalObjectId_V1-2-270ae6e4d554448087b2a96f7dc7c9a6-1055377928-0",
+          "fields": {
+            "_stableId": "forest/1879551495/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "WindwardStickerPickup",
+          "path": "forest-sticker-5",
+          "position": [
+            95.75,
+            34.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-270ae6e4d554448087b2a96f7dc7c9a6-568498650-0",
+          "fields": {
+            "_catalog": {
+              "fileID": 11400000,
+              "guid": "12232f3c0f086bc458f248502be4d2fa",
+              "type": 2
+            },
+            "_pickupId": "forest-sticker-5",
+            "_visual": {
+              "instanceID": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "StandOnMantis",
+      "title": "螳螂承载 · Stand on Mantis",
+      "roomId": "wwr-forest-7553d1e6c32e272b",
+      "sceneGuid": "cf7f865cad3b45c3b61796a5d597a363",
+      "activeCounts": {
+        "EntityTranslationSupport2D": 1,
+        "TranslationSupportLaunchTarget2D": 1,
+        "WindwardCarrierMotion": 1,
+        "WindwardCarrierPresentation": 1,
+        "CollapsingPlatform2D": 1,
+        "WindwardCollapsePresentation": 2,
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 1,
+        "Entity2D": 1,
+        "EntityContactTrap": 1,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 2
+      },
+      "objects": [
+        {
+          "type": "WindwardCarrierMotion",
+          "path": "forest/950470810/wind-machine-7338410049439587099",
+          "position": [
+            65.0,
+            53.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-cf7f865cad3b45c3b61796a5d597a363-1399376645881538447-307041559",
+          "fields": {
+            "_kind": 0,
+            "_normalAccX": 2.0,
+            "_normalAccY": 2.0,
+            "_normalSpeedY": -4.0,
+            "_windSpeedY": -1.5,
+            "_weakSpeed": 4.0,
+            "_strongSpeed": 8.0,
+            "_cloudSpeed": 4.0,
+            "_cloudAcc": 1.0,
+            "_bobSpeed": 10.0,
+            "_cloudFrames": 240
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/1820702166/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            59.96,
+            61.93
+          ],
+          "globalId": "GlobalObjectId_V1-2-cf7f865cad3b45c3b61796a5d597a363-1046504666-0",
+          "fields": {
+            "_checkpointId": "forest/1820702166/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 59.959999084472656,
+              "y": 61.65999984741211
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1434667926/danger-9159914072777334422",
+          "position": [
+            75.314,
+            51.0
+          ],
+          "globalId": "GlobalObjectId_V1-2-cf7f865cad3b45c3b61796a5d597a363-217957937-0",
+          "fields": {
+            "_stableId": "forest/1434667926/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "BounceOtherWay",
+      "title": "反向弹射 · Bounce the other way",
+      "roomId": "wwr-forest-2df1548254742f3d",
+      "sceneGuid": "7d0acf989bf040148a096e1b805e30c9",
+      "activeCounts": {
+        "CollapsingPlatform2D": 1,
+        "WindwardCollapsePresentation": 3,
+        "WindwardMushroom": 2,
+        "WindwardMushroomPresentation": 2,
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 1,
+        "Entity2D": 6,
+        "EntityContactTrap": 6,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 2
+      },
+      "objects": [
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/334394813/directional-mushroom-9037270167134032688",
+          "position": [
+            98.0,
+            63.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-7d0acf989bf040148a096e1b805e30c9-562316842898879152-818270637",
+          "fields": {
+            "_sourceId": "forest/334394813/directional-mushroom-9037270167134032688",
+            "_up": false,
+            "_direction": 1,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 20.0,
+            "_sideSpeedY": 10.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/449786399/directional-mushroom-4205716329157744143",
+          "position": [
+            126.0,
+            68.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-7d0acf989bf040148a096e1b805e30c9-5606458694590795387-919442180",
+          "fields": {
+            "_sourceId": "forest/449786399/directional-mushroom-4205716329157744143",
+            "_up": false,
+            "_direction": -1,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 20.0,
+            "_sideSpeedY": 10.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/828152402/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            94.75,
+            59.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-7d0acf989bf040148a096e1b805e30c9-185426164-0",
+          "fields": {
+            "_checkpointId": "forest/828152402/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 94.75,
+              "y": 58.65999984741211
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/97697300/danger-9159914072777334422",
+          "position": [
+            103.0,
+            61.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-7d0acf989bf040148a096e1b805e30c9-699620168-0",
+          "fields": {
+            "_stableId": "forest/97697300/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/300427867/danger-9159914072777334422",
+          "position": [
+            125.125,
+            57.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-7d0acf989bf040148a096e1b805e30c9-1214966575-0",
+          "fields": {
+            "_stableId": "forest/300427867/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/416021160/danger-9159914072777334422",
+          "position": [
+            126.5,
+            60.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-7d0acf989bf040148a096e1b805e30c9-163527626-0",
+          "fields": {
+            "_stableId": "forest/416021160/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/444947562/danger-9159914072777334422",
+          "position": [
+            103.5,
+            55.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-7d0acf989bf040148a096e1b805e30c9-1045819796-0",
+          "fields": {
+            "_stableId": "forest/444947562/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/863955857/danger-9159914072777334422",
+          "position": [
+            120.25,
+            56.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-7d0acf989bf040148a096e1b805e30c9-1420663206-0",
+          "fields": {
+            "_stableId": "forest/863955857/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1126994787/danger-9159914072777334422",
+          "position": [
+            115.5,
+            68.0
+          ],
+          "globalId": "GlobalObjectId_V1-2-7d0acf989bf040148a096e1b805e30c9-773452246-0",
+          "fields": {
+            "_stableId": "forest/1126994787/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "StickerBehind",
+      "title": "背后的贴纸 · Sticker behind",
+      "roomId": "wwr-forest-bec59908c3ed3e6f",
+      "sceneGuid": "a19ca4e4434f40e8b66e99887d4e99bf",
+      "activeCounts": {
+        "CollapsingPlatform2D": 2,
+        "WindwardCollapsePresentation": 6,
+        "WindwardMushroom": 2,
+        "WindwardMushroomPresentation": 2,
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 2,
+        "Entity2D": 5,
+        "EntityContactTrap": 5,
+        "WindwardStickerPickup": 1,
+        "WindwardStickerWorldPresentation": 1,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 2
+      },
+      "objects": [
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/329732681/directional-mushroom-7376168520802427316",
+          "position": [
+            116.0,
+            86.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-a19ca4e4434f40e8b66e99887d4e99bf-2758147557789400431-2116753013",
+          "fields": {
+            "_sourceId": "forest/329732681/directional-mushroom-7376168520802427316",
+            "_up": true,
+            "_direction": 0,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 0.0,
+            "_sideSpeedY": 0.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/1325978952/directional-mushroom-7376168520802427316",
+          "position": [
+            110.0,
+            83.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-a19ca4e4434f40e8b66e99887d4e99bf-2758147557789400431-1932149394",
+          "fields": {
+            "_sourceId": "forest/1325978952/directional-mushroom-7376168520802427316",
+            "_up": true,
+            "_direction": 0,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 0.0,
+            "_sideSpeedY": 0.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/149414978/checkpoint-9025530827235013759",
+          "position": [
+            128.0,
+            84.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-a19ca4e4434f40e8b66e99887d4e99bf-1720341948-0",
+          "fields": {
+            "_checkpointId": "forest/149414978/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 128.0,
+              "y": 84.66000366210938
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/754588450/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            97.5,
+            81.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-a19ca4e4434f40e8b66e99887d4e99bf-1702397661-0",
+          "fields": {
+            "_checkpointId": "forest/754588450/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 97.5,
+              "y": 81.66000366210938
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1418723937/danger-9159914072777334422",
+          "position": [
+            122.5,
+            81.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-a19ca4e4434f40e8b66e99887d4e99bf-1459768511-0",
+          "fields": {
+            "_stableId": "forest/1418723937/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1455500168/danger-9159914072777334422",
+          "position": [
+            94.5,
+            91.875
+          ],
+          "globalId": "GlobalObjectId_V1-2-a19ca4e4434f40e8b66e99887d4e99bf-1971160276-0",
+          "fields": {
+            "_stableId": "forest/1455500168/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1631207098/danger-9159914072777334422",
+          "position": [
+            114.75,
+            78.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-a19ca4e4434f40e8b66e99887d4e99bf-430093492-0",
+          "fields": {
+            "_stableId": "forest/1631207098/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1746667992/danger-9159914072777334422",
+          "position": [
+            100.5,
+            90.375
+          ],
+          "globalId": "GlobalObjectId_V1-2-a19ca4e4434f40e8b66e99887d4e99bf-129905612-0",
+          "fields": {
+            "_stableId": "forest/1746667992/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1933921395/danger-9159914072777334422",
+          "position": [
+            118.625,
+            82.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-a19ca4e4434f40e8b66e99887d4e99bf-449159707-0",
+          "fields": {
+            "_stableId": "forest/1933921395/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "WindwardStickerPickup",
+          "path": "forest-sticker-6",
+          "position": [
+            97.5,
+            88.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-a19ca4e4434f40e8b66e99887d4e99bf-201457370-0",
+          "fields": {
+            "_catalog": {
+              "fileID": 11400000,
+              "guid": "12232f3c0f086bc458f248502be4d2fa",
+              "type": 2
+            },
+            "_pickupId": "forest-sticker-6",
+            "_visual": {
+              "instanceID": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "FlyingMantis",
+      "title": "飞行螳螂 · Flying Mantis",
+      "roomId": "wwr-forest-11dbc64b059c3201",
+      "sceneGuid": "458f95ef41b24a209223bc721ad15f38",
+      "activeCounts": {
+        "CollapsingPlatform2D": 1,
+        "WindwardCollapsePresentation": 7,
+        "EntityTranslationSupport2D": 1,
+        "TranslationSupportLaunchTarget2D": 1,
+        "WindwardCarrierMotion": 1,
+        "WindwardCarrierPresentation": 1,
+        "WindwardSecretWall": 1,
+        "WindwardMushroom": 3,
+        "WindwardMushroomPresentation": 3,
+        "WindwardCheckpoint": 2,
+        "Entity2D": 5,
+        "EntityContactTrap": 5,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 3
+      },
+      "objects": [
+        {
+          "type": "WindwardCarrierMotion",
+          "path": "forest/282293835/wind-machine-7338410049439587099",
+          "position": [
+            144.5,
+            90.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-458f95ef41b24a209223bc721ad15f38-1399376645881538447-423914764",
+          "fields": {
+            "_kind": 0,
+            "_normalAccX": 2.0,
+            "_normalAccY": 2.0,
+            "_normalSpeedY": -4.0,
+            "_windSpeedY": -1.5,
+            "_weakSpeed": 4.0,
+            "_strongSpeed": 8.0,
+            "_cloudSpeed": 4.0,
+            "_cloudAcc": 1.0,
+            "_bobSpeed": 10.0,
+            "_cloudFrames": 240
+          }
+        },
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/279250985/directional-mushroom-4205716329157744143",
+          "position": [
+            161.0,
+            81.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-458f95ef41b24a209223bc721ad15f38-5606458694590795387-606400263",
+          "fields": {
+            "_sourceId": "forest/279250985/directional-mushroom-4205716329157744143",
+            "_up": false,
+            "_direction": -1,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 20.0,
+            "_sideSpeedY": 10.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/792353620/directional-mushroom-7376168520802427316",
+          "position": [
+            156.0,
+            74.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-458f95ef41b24a209223bc721ad15f38-2758147557789400431-849575487",
+          "fields": {
+            "_sourceId": "forest/792353620/directional-mushroom-7376168520802427316",
+            "_up": true,
+            "_direction": 0,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 0.0,
+            "_sideSpeedY": 0.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/948052429/directional-mushroom-9037270167134032688",
+          "position": [
+            143.0,
+            84.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-458f95ef41b24a209223bc721ad15f38-562316842898879152-1941125398",
+          "fields": {
+            "_sourceId": "forest/948052429/directional-mushroom-9037270167134032688",
+            "_up": false,
+            "_direction": 1,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 20.0,
+            "_sideSpeedY": 10.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/237546509/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            133.0,
+            88.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-458f95ef41b24a209223bc721ad15f38-1635967651-0",
+          "fields": {
+            "_checkpointId": "forest/237546509/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 133.0,
+              "y": 88.66000366210938
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/624774542/checkpoint-9025530827235013759",
+          "position": [
+            164.0,
+            85.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-458f95ef41b24a209223bc721ad15f38-33755110-0",
+          "fields": {
+            "_checkpointId": "forest/624774542/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 164.0,
+              "y": 85.66000366210938
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/781594088/danger-9159914072777334422",
+          "position": [
+            144.75,
+            82.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-458f95ef41b24a209223bc721ad15f38-1025876920-0",
+          "fields": {
+            "_stableId": "forest/781594088/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1656452803/danger-9159914072777334422",
+          "position": [
+            160.5,
+            73.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-458f95ef41b24a209223bc721ad15f38-1878323950-0",
+          "fields": {
+            "_stableId": "forest/1656452803/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1846579254/danger-9159914072777334422",
+          "position": [
+            149.375,
+            81.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-458f95ef41b24a209223bc721ad15f38-3266921-0",
+          "fields": {
+            "_stableId": "forest/1846579254/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1853423430/danger-9159914072777334422",
+          "position": [
+            151.5,
+            73.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-458f95ef41b24a209223bc721ad15f38-505849450-0",
+          "fields": {
+            "_stableId": "forest/1853423430/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1897817612/danger-9159914072777334422",
+          "position": [
+            138.5,
+            73.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-458f95ef41b24a209223bc721ad15f38-1025795489-0",
+          "fields": {
+            "_stableId": "forest/1897817612/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "LonelySticker",
+      "title": "孤独的贴纸 · Lonely Sticker",
+      "roomId": "wwr-forest-ec85df5390f4b76a",
+      "sceneGuid": "6b161a677dee41ef93973bbd61b7a8d2",
+      "activeCounts": {
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 1,
+        "WindwardStickerPickup": 1,
+        "WindwardStickerWorldPresentation": 1,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 1
+      },
+      "objects": [
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            154.64,
+            98.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-6b161a677dee41ef93973bbd61b7a8d2-1960416415-0",
+          "fields": {
+            "_checkpointId": "forest/521500712/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 154.63999938964844,
+              "y": 97.66000366210938
+            }
+          }
+        },
+        {
+          "type": "WindwardStickerPickup",
+          "path": "forest-sticker-7",
+          "position": [
+            171.0,
+            110.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-6b161a677dee41ef93973bbd61b7a8d2-747367349-0",
+          "fields": {
+            "_catalog": {
+              "fileID": 11400000,
+              "guid": "12232f3c0f086bc458f248502be4d2fa",
+              "type": 2
+            },
+            "_pickupId": "forest-sticker-7",
+            "_visual": {
+              "instanceID": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "DandelionBounce",
+      "title": "蒲公英接力 · Dandelion Bounce",
+      "roomId": "wwr-forest-9e2f1d664212f5a5",
+      "sceneGuid": "679b3988222540a09e941cc3bbb9737c",
+      "activeCounts": {
+        "WindwardDandelion": 6,
+        "WindwardDandelionPresentation": 6,
+        "CollapsingPlatform2D": 1,
+        "WindwardCollapsePresentation": 2,
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 1,
+        "Entity2D": 3,
+        "EntityContactTrap": 3,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 2
+      },
+      "objects": [
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/313498079/dandelion-5119023265160500952",
+          "position": [
+            204.5,
+            81.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-679b3988222540a09e941cc3bbb9737c-1014711210635629855-1909227028",
+          "fields": {
+            "_sourceId": "forest/313498079/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/584422933/dandelion-5119023265160500952",
+          "position": [
+            203.0,
+            80.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-679b3988222540a09e941cc3bbb9737c-1014711210635629855-1879181398",
+          "fields": {
+            "_sourceId": "forest/584422933/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/1070059494/dandelion-5119023265160500952",
+          "position": [
+            203.5,
+            78.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-679b3988222540a09e941cc3bbb9737c-1014711210635629855-863747136",
+          "fields": {
+            "_sourceId": "forest/1070059494/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/1202079908/dandelion-5119023265160500952",
+          "position": [
+            192.0,
+            77.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-679b3988222540a09e941cc3bbb9737c-1014711210635629855-1485421943",
+          "fields": {
+            "_sourceId": "forest/1202079908/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/1225952782/dandelion-5119023265160500952",
+          "position": [
+            178.75,
+            77.0
+          ],
+          "globalId": "GlobalObjectId_V1-2-679b3988222540a09e941cc3bbb9737c-1014711210635629855-2107190656",
+          "fields": {
+            "_sourceId": "forest/1225952782/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/1332977773/dandelion-5119023265160500952",
+          "position": [
+            205.0,
+            79.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-679b3988222540a09e941cc3bbb9737c-1014711210635629855-1877688874",
+          "fields": {
+            "_sourceId": "forest/1332977773/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/1547666139/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            172.99,
+            88.46
+          ],
+          "globalId": "GlobalObjectId_V1-2-679b3988222540a09e941cc3bbb9737c-547220673-0",
+          "fields": {
+            "_checkpointId": "forest/1547666139/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 172.99000549316406,
+              "y": 88.66000366210938
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/828393676/danger-9159914072777334422",
+          "position": [
+            173.125,
+            78.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-679b3988222540a09e941cc3bbb9737c-1136070785-0",
+          "fields": {
+            "_stableId": "forest/828393676/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1260924241/danger-9159914072777334422",
+          "position": [
+            178.5,
+            74.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-679b3988222540a09e941cc3bbb9737c-41539381-0",
+          "fields": {
+            "_stableId": "forest/1260924241/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/2007632137/danger-9159914072777334422",
+          "position": [
+            192.0,
+            74.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-679b3988222540a09e941cc3bbb9737c-440610924-0",
+          "fields": {
+            "_stableId": "forest/2007632137/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "Rest",
+      "title": "休息处 · Rest",
+      "roomId": "wwr-forest-d25d19083cfa2aee",
+      "sceneGuid": "fb320bb001214dd4a79aa43d91077eff",
+      "activeCounts": {
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 1,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 2
+      },
+      "objects": [
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/572031565/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            207.0,
+            100.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-fb320bb001214dd4a79aa43d91077eff-1429649027-0",
+          "fields": {
+            "_checkpointId": "forest/572031565/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 207.5,
+              "y": 96.66000366210938
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "Crossroad",
+      "title": "岔路长段 · Crossroad",
+      "roomId": "wwr-forest-ace469229fdc7fa9",
+      "sceneGuid": "ae47f4a5a1f24ec2a948efcea633c4fb",
+      "activeCounts": {
+        "CollapsingPlatform2D": 2,
+        "WindwardCollapsePresentation": 5,
+        "WindwardDandelion": 2,
+        "WindwardDandelionPresentation": 2,
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 1,
+        "WindwardStickerPickup": 1,
+        "WindwardStickerWorldPresentation": 1,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "CinemachinePositionComposer": 1,
+        "CinemachineConfiner2D": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 7
+      },
+      "objects": [
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/476195035/dandelion-5119023265160500952",
+          "position": [
+            210.25,
+            151.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-ae47f4a5a1f24ec2a948efcea633c4fb-1014711210635629855-1445777875",
+          "fields": {
+            "_sourceId": "forest/476195035/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/1861572191/dandelion-5119023265160500952",
+          "position": [
+            225.0,
+            143.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-ae47f4a5a1f24ec2a948efcea633c4fb-1014711210635629855-1583187146",
+          "fields": {
+            "_sourceId": "forest/1861572191/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/1658144489/4419733978027437411/checkpoint-9025530827235013759",
+          "position": [
+            226.0,
+            120.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-ae47f4a5a1f24ec2a948efcea633c4fb-135924134-0",
+          "fields": {
+            "_checkpointId": "forest/1658144489/4419733978027437411/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 226.0,
+              "y": 120.66000366210938
+            }
+          }
+        },
+        {
+          "type": "WindwardStickerPickup",
+          "path": "forest-sticker-12",
+          "position": [
+            237.0,
+            162.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-ae47f4a5a1f24ec2a948efcea633c4fb-1931121828-0",
+          "fields": {
+            "_catalog": {
+              "fileID": 11400000,
+              "guid": "12232f3c0f086bc458f248502be4d2fa",
+              "type": 2
+            },
+            "_pickupId": "forest-sticker-12",
+            "_visual": {
+              "instanceID": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "BetweenWallDandelion",
+      "title": "墙间蒲公英 · Between Wall and Dandelion",
+      "roomId": "wwr-forest-76b24395fccdde01",
+      "sceneGuid": "7c98d55d7f3c4f2695ed2ad370eca1b4",
+      "activeCounts": {
+        "WindwardDandelion": 4,
+        "WindwardDandelionPresentation": 4,
+        "CollapsingPlatform2D": 1,
+        "WindwardCollapsePresentation": 2,
+        "WindwardMushroom": 1,
+        "WindwardMushroomPresentation": 1,
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 1,
+        "Entity2D": 4,
+        "EntityContactTrap": 4,
+        "WindwardStickerPickup": 1,
+        "WindwardStickerWorldPresentation": 1,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 1
+      },
+      "objects": [
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/283921825/dandelion-5119023265160500952",
+          "position": [
+            260.0,
+            128.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-7c98d55d7f3c4f2695ed2ad370eca1b4-1014711210635629855-572643793",
+          "fields": {
+            "_sourceId": "forest/283921825/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/516585867/dandelion-5119023265160500952",
+          "position": [
+            276.0,
+            118.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-7c98d55d7f3c4f2695ed2ad370eca1b4-1014711210635629855-1515970393",
+          "fields": {
+            "_sourceId": "forest/516585867/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/555435747/dandelion-5119023265160500952",
+          "position": [
+            260.0,
+            125.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-7c98d55d7f3c4f2695ed2ad370eca1b4-1014711210635629855-1983556506",
+          "fields": {
+            "_sourceId": "forest/555435747/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/2032080436/dandelion-5119023265160500952",
+          "position": [
+            276.0,
+            120.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-7c98d55d7f3c4f2695ed2ad370eca1b4-1014711210635629855-1027172464",
+          "fields": {
+            "_sourceId": "forest/2032080436/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/548690551/directional-mushroom-9037270167134032688",
+          "position": [
+            251.0,
+            124.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-7c98d55d7f3c4f2695ed2ad370eca1b4-562316842898879152-1499671515",
+          "fields": {
+            "_sourceId": "forest/548690551/directional-mushroom-9037270167134032688",
+            "_up": false,
+            "_direction": 1,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 20.0,
+            "_sideSpeedY": 10.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/1399359012/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            246.75,
+            120.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-7c98d55d7f3c4f2695ed2ad370eca1b4-815840051-0",
+          "fields": {
+            "_checkpointId": "forest/1399359012/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 246.75,
+              "y": 120.66000366210938
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/627678824/danger-9159914072777334422",
+          "position": [
+            260.0,
+            119.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-7c98d55d7f3c4f2695ed2ad370eca1b4-1782970760-0",
+          "fields": {
+            "_stableId": "forest/627678824/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1285957919/danger-9159914072777334422",
+          "position": [
+            260.0,
+            131.0
+          ],
+          "globalId": "GlobalObjectId_V1-2-7c98d55d7f3c4f2695ed2ad370eca1b4-465277837-0",
+          "fields": {
+            "_stableId": "forest/1285957919/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1539804840/danger-9159914072777334422",
+          "position": [
+            276.0,
+            126.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-7c98d55d7f3c4f2695ed2ad370eca1b4-2037817443-0",
+          "fields": {
+            "_stableId": "forest/1539804840/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "WindwardStickerPickup",
+          "path": "forest-sticker-8",
+          "position": [
+            247.0,
+            133.0
+          ],
+          "globalId": "GlobalObjectId_V1-2-7c98d55d7f3c4f2695ed2ad370eca1b4-1897349591-0",
+          "fields": {
+            "_catalog": {
+              "fileID": 11400000,
+              "guid": "12232f3c0f086bc458f248502be4d2fa",
+              "type": 2
+            },
+            "_pickupId": "forest-sticker-8",
+            "_visual": {
+              "instanceID": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1837064306/danger-9159914072777334422",
+          "position": [
+            265.75,
+            113.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-7c98d55d7f3c4f2695ed2ad370eca1b4-339408272-0",
+          "fields": {
+            "_stableId": "forest/1837064306/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "PlatformlessJump",
+      "title": "无平台跳跃 · Platformless Jump",
+      "roomId": "wwr-forest-f832ece3672dc63f",
+      "sceneGuid": "5b812c806d9d4e7a9ca18fce276da900",
+      "activeCounts": {
+        "WindwardDandelion": 2,
+        "WindwardDandelionPresentation": 2,
+        "CollapsingPlatform2D": 2,
+        "WindwardCollapsePresentation": 6,
+        "WindwardMushroom": 2,
+        "WindwardMushroomPresentation": 2,
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 1,
+        "Entity2D": 4,
+        "EntityContactTrap": 4,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 2
+      },
+      "objects": [
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/24614580/dandelion-5119023265160500952",
+          "position": [
+            258.5,
+            153.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-5b812c806d9d4e7a9ca18fce276da900-1014711210635629855-1587946663",
+          "fields": {
+            "_sourceId": "forest/24614580/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/1706001060/dandelion-5119023265160500952",
+          "position": [
+            265.0,
+            153.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-5b812c806d9d4e7a9ca18fce276da900-1014711210635629855-1480776419",
+          "fields": {
+            "_sourceId": "forest/1706001060/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/1009842111/directional-mushroom-4205716329157744143",
+          "position": [
+            278.0,
+            158.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-5b812c806d9d4e7a9ca18fce276da900-5606458694590795387-1387056899",
+          "fields": {
+            "_sourceId": "forest/1009842111/directional-mushroom-4205716329157744143",
+            "_up": false,
+            "_direction": -1,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 20.0,
+            "_sideSpeedY": 10.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/1697807787/directional-mushroom-9037270167134032688",
+          "position": [
+            251.0,
+            152.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-5b812c806d9d4e7a9ca18fce276da900-562316842898879152-1822264649",
+          "fields": {
+            "_sourceId": "forest/1697807787/directional-mushroom-9037270167134032688",
+            "_up": false,
+            "_direction": 1,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 20.0,
+            "_sideSpeedY": 10.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/1778836078/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            245.5,
+            148.0
+          ],
+          "globalId": "GlobalObjectId_V1-2-5b812c806d9d4e7a9ca18fce276da900-1132406551-0",
+          "fields": {
+            "_checkpointId": "forest/1778836078/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 245.5,
+              "y": 147.66000366210938
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/738074555/danger-9159914072777334422",
+          "position": [
+            247.625,
+            154.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-5b812c806d9d4e7a9ca18fce276da900-1377641169-0",
+          "fields": {
+            "_stableId": "forest/738074555/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1157763275/danger-9159914072777334422",
+          "position": [
+            279.625,
+            154.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-5b812c806d9d4e7a9ca18fce276da900-1653955269-0",
+          "fields": {
+            "_stableId": "forest/1157763275/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1206357502/danger-9159914072777334422",
+          "position": [
+            272.5,
+            156.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-5b812c806d9d4e7a9ca18fce276da900-1624722702-0",
+          "fields": {
+            "_stableId": "forest/1206357502/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/2125452871/danger-9159914072777334422",
+          "position": [
+            265.375,
+            144.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-5b812c806d9d4e7a9ca18fce276da900-967762867-0",
+          "fields": {
+            "_stableId": "forest/2125452871/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "TravelWithMantis",
+      "title": "螳螂同行 · Travel with Mantis",
+      "roomId": "wwr-forest-dfbe1907e814fd54",
+      "sceneGuid": "1025b7ed508d49348c4b6e754bd1ef7c",
+      "activeCounts": {
+        "EntityTranslationSupport2D": 1,
+        "TranslationSupportLaunchTarget2D": 1,
+        "WindwardCarrierMotion": 1,
+        "WindwardCarrierPresentation": 1,
+        "WindwardMushroom": 1,
+        "WindwardMushroomPresentation": 1,
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 1,
+        "Entity2D": 3,
+        "EntityContactTrap": 3,
+        "WindwardStickerPickup": 2,
+        "WindwardStickerWorldPresentation": 2,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 2
+      },
+      "objects": [
+        {
+          "type": "WindwardCarrierMotion",
+          "path": "forest/1682250494/wind-machine-7338410049439587099",
+          "position": [
+            193.25,
+            135.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-1025b7ed508d49348c4b6e754bd1ef7c-1399376645881538447-785273715",
+          "fields": {
+            "_kind": 0,
+            "_normalAccX": 2.0,
+            "_normalAccY": 2.0,
+            "_normalSpeedY": -4.0,
+            "_windSpeedY": -1.5,
+            "_weakSpeed": 4.0,
+            "_strongSpeed": 8.0,
+            "_cloudSpeed": 4.0,
+            "_cloudAcc": 1.0,
+            "_bobSpeed": 10.0,
+            "_cloudFrames": 240
+          }
+        },
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/31322592/directional-mushroom-7376168520802427316",
+          "position": [
+            184.0,
+            132.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-1025b7ed508d49348c4b6e754bd1ef7c-2758147557789400431-1151657073",
+          "fields": {
+            "_sourceId": "forest/31322592/directional-mushroom-7376168520802427316",
+            "_up": true,
+            "_direction": 0,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 0.0,
+            "_sideSpeedY": 0.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/1128353692/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            201.0,
+            135.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-1025b7ed508d49348c4b6e754bd1ef7c-494824627-0",
+          "fields": {
+            "_checkpointId": "forest/1128353692/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 201.0,
+              "y": 134.66000366210938
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/84680227/danger-9159914072777334422",
+          "position": [
+            179.0,
+            133.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-1025b7ed508d49348c4b6e754bd1ef7c-1580940760-0",
+          "fields": {
+            "_stableId": "forest/84680227/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/955509248/danger-9159914072777334422",
+          "position": [
+            186.5,
+            131.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-1025b7ed508d49348c4b6e754bd1ef7c-895177091-0",
+          "fields": {
+            "_stableId": "forest/955509248/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1706781410/danger-9159914072777334422",
+          "position": [
+            171.5,
+            128.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-1025b7ed508d49348c4b6e754bd1ef7c-870880756-0",
+          "fields": {
+            "_stableId": "forest/1706781410/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "WindwardStickerPickup",
+          "path": "forest-sticker-1",
+          "position": [
+            198.0,
+            146.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-1025b7ed508d49348c4b6e754bd1ef7c-420865388-0",
+          "fields": {
+            "_catalog": {
+              "fileID": 11400000,
+              "guid": "12232f3c0f086bc458f248502be4d2fa",
+              "type": 2
+            },
+            "_pickupId": "forest-sticker-1",
+            "_visual": {
+              "instanceID": 0
+            }
+          }
+        },
+        {
+          "type": "WindwardStickerPickup",
+          "path": "forest-sticker-11",
+          "position": [
+            166.25,
+            146.0
+          ],
+          "globalId": "GlobalObjectId_V1-2-1025b7ed508d49348c4b6e754bd1ef7c-1068260790-0",
+          "fields": {
+            "_catalog": {
+              "fileID": 11400000,
+              "guid": "12232f3c0f086bc458f248502be4d2fa",
+              "type": 2
+            },
+            "_pickupId": "forest-sticker-11",
+            "_visual": {
+              "instanceID": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "FallingMantis",
+      "title": "下落螳螂 · Falling Mantis",
+      "roomId": "wwr-forest-27d45be2ec25626f",
+      "sceneGuid": "cf818fc84f3d4bf1b227b96b3bd26c7e",
+      "activeCounts": {
+        "WindwardDandelion": 3,
+        "WindwardDandelionPresentation": 3,
+        "EntityTranslationSupport2D": 1,
+        "TranslationSupportLaunchTarget2D": 1,
+        "WindwardCarrierMotion": 1,
+        "WindwardCarrierPresentation": 1,
+        "WindwardMushroom": 1,
+        "WindwardMushroomPresentation": 1,
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 1,
+        "Entity2D": 4,
+        "EntityContactTrap": 4,
+        "WindwardStickerPickup": 1,
+        "WindwardStickerWorldPresentation": 1,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 1
+      },
+      "objects": [
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/432494100/dandelion-5119023265160500952",
+          "position": [
+            177.25,
+            158.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-cf818fc84f3d4bf1b227b96b3bd26c7e-1014711210635629855-1969870583",
+          "fields": {
+            "_sourceId": "forest/432494100/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/645529785/dandelion-5119023265160500952",
+          "position": [
+            187.0,
+            156.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-cf818fc84f3d4bf1b227b96b3bd26c7e-1014711210635629855-229916451",
+          "fields": {
+            "_sourceId": "forest/645529785/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/916617620/dandelion-5119023265160500952",
+          "position": [
+            187.0,
+            159.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-cf818fc84f3d4bf1b227b96b3bd26c7e-1014711210635629855-1302732206",
+          "fields": {
+            "_sourceId": "forest/916617620/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardCarrierMotion",
+          "path": "forest/1851599756/wind-machine-7338410049439587099",
+          "position": [
+            180.5,
+            172.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-cf818fc84f3d4bf1b227b96b3bd26c7e-1399376645881538447-1721823211",
+          "fields": {
+            "_kind": 0,
+            "_normalAccX": 2.0,
+            "_normalAccY": 2.0,
+            "_normalSpeedY": -4.0,
+            "_windSpeedY": -1.5,
+            "_weakSpeed": 4.0,
+            "_strongSpeed": 8.0,
+            "_cloudSpeed": 4.0,
+            "_cloudAcc": 1.0,
+            "_bobSpeed": 10.0,
+            "_cloudFrames": 240
+          }
+        },
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/61974402/directional-mushroom-9037270167134032688",
+          "position": [
+            173.0,
+            163.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-cf818fc84f3d4bf1b227b96b3bd26c7e-562316842898879152-1758933904",
+          "fields": {
+            "_sourceId": "forest/61974402/directional-mushroom-9037270167134032688",
+            "_up": false,
+            "_direction": 1,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 20.0,
+            "_sideSpeedY": 10.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/608916339/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            193.0,
+            167.0
+          ],
+          "globalId": "GlobalObjectId_V1-2-cf818fc84f3d4bf1b227b96b3bd26c7e-895238691-0",
+          "fields": {
+            "_checkpointId": "forest/608916339/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 193.0,
+              "y": 166.66000366210938
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/154086438/danger-9159914072777334422",
+          "position": [
+            182.5,
+            173.125
+          ],
+          "globalId": "GlobalObjectId_V1-2-cf818fc84f3d4bf1b227b96b3bd26c7e-1495417562-0",
+          "fields": {
+            "_stableId": "forest/154086438/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/485134522/danger-9159914072777334422",
+          "position": [
+            179.5,
+            153.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-cf818fc84f3d4bf1b227b96b3bd26c7e-783086142-0",
+          "fields": {
+            "_stableId": "forest/485134522/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1090900452/danger-9159914072777334422",
+          "position": [
+            178.5,
+            173.375
+          ],
+          "globalId": "GlobalObjectId_V1-2-cf818fc84f3d4bf1b227b96b3bd26c7e-2102421399-0",
+          "fields": {
+            "_stableId": "forest/1090900452/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1817493789/danger-9159914072777334422",
+          "position": [
+            181.0,
+            162.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-cf818fc84f3d4bf1b227b96b3bd26c7e-586464971-0",
+          "fields": {
+            "_stableId": "forest/1817493789/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "WindwardStickerPickup",
+          "path": "forest-sticker-9",
+          "position": [
+            198.0,
+            158.25
+          ],
+          "globalId": "GlobalObjectId_V1-2-cf818fc84f3d4bf1b227b96b3bd26c7e-1443854393-0",
+          "fields": {
+            "_catalog": {
+              "fileID": 11400000,
+              "guid": "12232f3c0f086bc458f248502be4d2fa",
+              "type": 2
+            },
+            "_pickupId": "forest-sticker-9",
+            "_visual": {
+              "instanceID": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "WindAboveMantis",
+      "title": "螳螂上方的风 · Wind above Mantis",
+      "roomId": "wwr-forest-ed582e94a0975415",
+      "sceneGuid": "b1281aa96bc14b789d365062c472baa8",
+      "activeCounts": {
+        "EntityTranslationSupport2D": 1,
+        "TranslationSupportLaunchTarget2D": 1,
+        "WindwardCarrierMotion": 1,
+        "WindwardCarrierPresentation": 1,
+        "WindwardDandelion": 2,
+        "WindwardDandelionPresentation": 2,
+        "WindwardMushroom": 1,
+        "WindwardMushroomPresentation": 1,
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 2,
+        "Entity2D": 8,
+        "EntityContactTrap": 8,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 3
+      },
+      "objects": [
+        {
+          "type": "WindwardCarrierMotion",
+          "path": "forest/105719513/wind-machine-7338410049439587099",
+          "position": [
+            254.5,
+            180.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-b1281aa96bc14b789d365062c472baa8-1399376645881538447-739334220",
+          "fields": {
+            "_kind": 0,
+            "_normalAccX": 2.0,
+            "_normalAccY": 2.0,
+            "_normalSpeedY": -4.0,
+            "_windSpeedY": -1.5,
+            "_weakSpeed": 4.0,
+            "_strongSpeed": 8.0,
+            "_cloudSpeed": 4.0,
+            "_cloudAcc": 1.0,
+            "_bobSpeed": 10.0,
+            "_cloudFrames": 240
+          }
+        },
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/1286459600/dandelion-5119023265160500952",
+          "position": [
+            270.5,
+            180.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-b1281aa96bc14b789d365062c472baa8-1014711210635629855-1283611706",
+          "fields": {
+            "_sourceId": "forest/1286459600/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardDandelion",
+          "path": "forest/1342380493/dandelion-5119023265160500952",
+          "position": [
+            270.5,
+            183.0
+          ],
+          "globalId": "GlobalObjectId_V1-2-b1281aa96bc14b789d365062c472baa8-1014711210635629855-870505198",
+          "fields": {
+            "_sourceId": "forest/1342380493/dandelion-5119023265160500952",
+            "_launchShape": {
+              "instanceID": 0
+            },
+            "_windProbe": {
+              "instanceID": 0
+            },
+            "_sideX": 15.0,
+            "_sideY": 10.0,
+            "_partition": 0.6000000238418579,
+            "_holdFrames": 5,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardMushroom",
+          "path": "forest/1368918420/directional-mushroom-7376168520802427316",
+          "position": [
+            265.0,
+            172.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-b1281aa96bc14b789d365062c472baa8-2758147557789400431-1144374176",
+          "fields": {
+            "_sourceId": "forest/1368918420/directional-mushroom-7376168520802427316",
+            "_up": true,
+            "_direction": 0,
+            "_upSpeed": 20.0,
+            "_sideSpeedX": 0.0,
+            "_sideSpeedY": 0.0,
+            "_sourceHoldFrames": 12,
+            "_tail": {
+              "_enabled": true,
+              "_riseAcceleration": 120.0,
+              "_fallAcceleration": 120.0,
+              "_fallLimit": 20.0,
+              "_slowBand": true,
+              "_slowSpeed": 5.0,
+              "_slowAcceleration": 60.0,
+              "_latchSlowUntilDescending": true
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/994004380/checkpoint-9025530827235013759",
+          "position": [
+            281.25,
+            177.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-b1281aa96bc14b789d365062c472baa8-1052845363-0",
+          "fields": {
+            "_checkpointId": "forest/994004380/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 281.25,
+              "y": 177.66000366210938
+            }
+          }
+        },
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/1490415776/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            249.5,
+            178.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-b1281aa96bc14b789d365062c472baa8-501613223-0",
+          "fields": {
+            "_checkpointId": "forest/1490415776/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 249.5,
+              "y": 177.66000366210938
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/82673512/danger-9159914072777334422",
+          "position": [
+            269.0,
+            174.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-b1281aa96bc14b789d365062c472baa8-1100451494-0",
+          "fields": {
+            "_stableId": "forest/82673512/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/511670469/danger-9159914072777334422",
+          "position": [
+            257.25,
+            172.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-b1281aa96bc14b789d365062c472baa8-9508636-0",
+          "fields": {
+            "_stableId": "forest/511670469/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/560150249/danger-9159914072777334422",
+          "position": [
+            276.5,
+            170.875
+          ],
+          "globalId": "GlobalObjectId_V1-2-b1281aa96bc14b789d365062c472baa8-19261123-0",
+          "fields": {
+            "_stableId": "forest/560150249/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/624741312/danger-9159914072777334422",
+          "position": [
+            270.5,
+            172.375
+          ],
+          "globalId": "GlobalObjectId_V1-2-b1281aa96bc14b789d365062c472baa8-294508384-0",
+          "fields": {
+            "_stableId": "forest/624741312/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1204602622/danger-9159914072777334422",
+          "position": [
+            267.875,
+            175.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-b1281aa96bc14b789d365062c472baa8-628460054-0",
+          "fields": {
+            "_stableId": "forest/1204602622/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1673905961/danger-9159914072777334422",
+          "position": [
+            262.0,
+            171.5
+          ],
+          "globalId": "GlobalObjectId_V1-2-b1281aa96bc14b789d365062c472baa8-879591339-0",
+          "fields": {
+            "_stableId": "forest/1673905961/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1871275162/danger-9159914072777334422",
+          "position": [
+            273.375,
+            175.375
+          ],
+          "globalId": "GlobalObjectId_V1-2-b1281aa96bc14b789d365062c472baa8-159738548-0",
+          "fields": {
+            "_stableId": "forest/1871275162/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/2120250592/danger-9159914072777334422",
+          "position": [
+            272.0,
+            174.625
+          ],
+          "globalId": "GlobalObjectId_V1-2-b1281aa96bc14b789d365062c472baa8-300876640-0",
+          "fields": {
+            "_stableId": "forest/2120250592/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    },
+    {
+      "name": "EndOfForest",
+      "title": "森林尽头 · End of Forest",
+      "roomId": "wwr-forest-fdaecf5e5fc11fc2",
+      "sceneGuid": "c6e7c3ddda3c405e926eb8c6bfee761f",
+      "activeCounts": {
+        "WindwardSecretWall": 1,
+        "WindwardCheckpoint": 1,
+        "Entity2D": 1,
+        "EntityContactTrap": 1,
+        "WindwardChapterExit": 1,
+        "WindwardRoomContent": 1,
+        "CinemachineCamera": 1,
+        "EmberCameraRegistration": 1,
+        "CinemachineImpulseListener": 1,
+        "WindwardRoomCameraTrigger": 1,
+        "WindwardRoomPortal": 1
+      },
+      "objects": [
+        {
+          "type": "WindwardCheckpoint",
+          "path": "forest/1443000665/6271823670815076622/checkpoint-9025530827235013759",
+          "position": [
+            285.75,
+            178.0
+          ],
+          "globalId": "GlobalObjectId_V1-2-c6e7c3ddda3c405e926eb8c6bfee761f-2140447725-0",
+          "fields": {
+            "_checkpointId": "forest/1443000665/6271823670815076622/checkpoint-9025530827235013759",
+            "_recoveryPosition": {
+              "x": 285.75,
+              "y": 177.66000366210938
+            }
+          }
+        },
+        {
+          "type": "EntityContactTrap",
+          "path": "forest/1600178835/danger-9159914072777334422",
+          "position": [
+            306.0,
+            171.75
+          ],
+          "globalId": "GlobalObjectId_V1-2-c6e7c3ddda3c405e926eb8c6bfee761f-836587311-0",
+          "fields": {
+            "_stableId": "forest/1600178835/danger-9159914072777334422",
+            "_team": 2,
+            "_shape": {
+              "instanceID": 0
+            },
+            "_layers": {
+              "serializedVersion": "2",
+              "m_Bits": 4294967295
+            },
+            "_interval": 0.5,
+            "_payload": {
+              "_category": "physical",
+              "_damage": 10000.0,
+              "_knockbackVelocity": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "_braking": 30.0,
+              "_stunSeconds": 0.0,
+              "_priority": 0
+            }
+          }
+        },
+        {
+          "type": "WindwardChapterExit",
+          "path": "forest-exit",
+          "position": [
+            324.56,
+            190.14
+          ],
+          "globalId": "GlobalObjectId_V1-2-c6e7c3ddda3c405e926eb8c6bfee761f-2027144203-0",
+          "fields": {
+            "route": {
+              "fileID": 11400000,
+              "guid": "eca82783caa647d4691e213a5ec10d1a",
+              "type": 2
+            },
+            "content": {
+              "instanceID": 0
+            }
+          }
+        }
+      ],
+      "proposedProfile": "FW",
+      "status": "proposal only; minimal required powers unproven"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "result": "p4-lifecycle-20261031T0315480458006Z.json",
+  "passedChecks": 4,
+  "finding": "Actual unlock/memory vs disk divergence, rejected save and unchanged disk passed. Direct no-save exit did not complete; PlayerModule exit drains all unacknowledged operations and refuses unresolved rejected saves. First helper did not record exit enum; next probe will explicitly verify DrainFailed and preserve the expected injected ticket before acknowledging only that handled rejection.",
+  "productSourceChanges": [],
+  "cleanup": "p4-lifecycle-20261031T0315480458006Z.json.cleanup.json",
+  "consoleErrorsWarnings": 0
+}

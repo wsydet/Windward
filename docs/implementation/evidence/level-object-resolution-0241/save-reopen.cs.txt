@@ -1,0 +1,20 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();if(scene.isDirty)throw new InvalidOperationException("candidate must be saved");
+var adapter=Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance;var descriptor=adapter.Discover().Single(d=>d.ScenePath==scene.path);
+var level=(Game.WindwardFlow.WindwardLevel)descriptor.configuration;
+var source=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)).First();string original=source.CheckpointId;
+var copy=Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Duplicate(source.gameObject);copy.name="Authoring Resolved Checkpoint";
+var cp=copy.GetComponent<Game.WindwardFlow.WindwardCheckpoint>();string id=cp.CheckpointId;
+UnityEditor.Undo.RecordObject(copy.transform,"候选检查点测试位置");copy.transform.position=level.PlayerConfig.Spawn;
+UnityEditor.Undo.RecordObject(cp,"候选检查点恢复位置");using(var so=new UnityEditor.SerializedObject(cp)){so.FindProperty("_recoveryPosition").vector2Value=level.PlayerConfig.Spawn;so.ApplyModifiedProperties();}
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+var request=new Ember.LevelAuthoring.Editor.EmberLevelTrialRequest{mode=Ember.LevelAuthoring.Editor.EmberLevelStartMode.Checkpoint,checkpointId=id};
+var errors=adapter.Validate(descriptor,request).Where(d=>d.Severity==Ember.LevelAuthoring.Editor.EmberLevelSeverity.Error).Select(d=>d.Message).ToArray();
+if(errors.Length>0)throw new InvalidOperationException(string.Join(";",errors));
+UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);UnityEditor.AssetDatabase.SaveAssets();
+scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(scene.path);
+cp=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)).Single(c=>c.CheckpointId==id);
+bool same=ReferenceEquals(Ember.LevelAuthoring.Editor.EmberLevelAdapters.ResolveObject(cp.gameObject),Ember.LevelAuthoring.Editor.EmberLevelAdapters.GetObject("windward.mechanism"));
+if(!same||UnityEditor.PrefabUtility.IsPartOfAnyPrefab(cp))throw new InvalidOperationException("saved raw object resolver mismatch");
+UnityEditor.SessionState.SetString("Windward.Resolver.Checkpoint",id);
+UnityEditor.Selection.activeGameObject=cp.gameObject;
+return new{sourceId=original,newId=id,sceneGuid=descriptor.sceneGuid,recovery=cp.RecoveryPosition.ToString(),resolvedSame=same,raw=!UnityEditor.PrefabUtility.IsPartOfAnyPrefab(cp),errors,clean=!scene.isDirty};

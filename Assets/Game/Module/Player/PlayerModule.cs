@@ -190,6 +190,14 @@ namespace Game.Player
                 throw new InvalidOperationException("没有可重置的活动战斗场景。");
             _hits?.ResetActors();
         }
+        /// <summary>显式绑定独立内容场景到当前唯一命中结算；所有者必须在卸载场景前释放凭证。</summary>
+        public IDisposable RegisterHitContent(UnityEngine.SceneManagement.Scene scene)
+        {
+            if (_session == null || State is not (PlayerSessionState.Running or PlayerSessionState.Paused))
+                throw new InvalidOperationException("内容命中绑定需要已提交玩家会话。");
+            _hits ??= new PlayerHitScene(Controller.gameObject.scene, Controller.Context);
+            return _hits.RegisterContent(scene);
+        }
 
         void IEmberModule.OnInit() { LoadConfig(); IsActive = true; State = PlayerSessionState.Ready; LastError = null; }
         void IEmberModule.ResetModuleData() { StopSession(); IsActive = false; State = PlayerSessionState.Inactive; }

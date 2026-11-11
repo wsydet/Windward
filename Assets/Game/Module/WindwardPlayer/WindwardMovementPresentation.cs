@@ -143,7 +143,7 @@ namespace Game.WindwardPlayer
         public void Initialize(WindwardSpriteSequence sequence)
         {
             _sequence = sequence; _renderer = gameObject.AddComponent<SpriteRenderer>();
-            _renderer.sortingOrder = 5; _renderer.sprite = sequence.Sample(0);
+            WindwardVisualLayers.ActorEffect(_renderer); _renderer.sprite = sequence.Sample(0);
         }
         private void Update()
         {

@@ -1,4 +1,8 @@
 """Read-only Mountain source audit and pending player dandelion instance mapping."""
+
+if __name__ == "__main__":
+    raise SystemExit("Historical map inputs were archived by the approved 2026-11-10 cleanup. See docs/implementation/level-cleanup-execution-20261110/README.md; restore the matching backup before historical reproduction.")
+
 import hashlib
 import json
 import pathlib

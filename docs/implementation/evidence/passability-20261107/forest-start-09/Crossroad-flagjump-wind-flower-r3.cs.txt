@@ -1,0 +1,77 @@
+
+if(!UnityEditor.EditorApplication.isPlaying||!UnityEditor.EditorApplication.isPaused)throw new System.InvalidOperationException("Require existing paused Play.");
+var helper=typeof(Game.WindwardFlow.Editor.WindwardPassabilityProbe);var binding=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic;
+var keysField=helper.GetField("_keys",binding);var untilField=helper.GetField("_until",binding);var wallField=helper.GetField("_wallUntil",binding);
+var keyboard=(UnityEngine.InputSystem.Keyboard)helper.GetField("_keyboard",binding).GetValue(null);
+var player=UnityEngine.Object.FindAnyObjectByType<Game.Player.PlayerController>();
+var chapter=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomChapterParticipant>();
+var initial=Game.WindwardFlow.Editor.WindwardPassabilityProbe.Sample();
+double started=UnityEngine.Time.timeAsDouble,phaseAt=started,deadline=UnityEditor.EditorApplication.timeSinceStartup+60;
+string phase="start",failure=null,lastKeys=null;bool success=false,finishing=false,recorded=false;
+var inputs=new System.Collections.Generic.List<object>();
+var flag=player.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session;
+var flower=UnityEngine.Object.FindObjectsByType<Game.WindwardPlayer.WindwardDandelion>(UnityEngine.FindObjectsSortMode.None).Single(item=>item.name.StartsWith("forest/476195035/"));int mark=flag.GeneratedCount,jumps=flag.FlagJumpCount;
+
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{try{
+ if(UnityEditor.EditorApplication.isPaused||!UnityEditor.EditorApplication.isPlaying){
+  
+  System.IO.File.WriteAllText("docs/implementation/evidence/passability-20261107/forest-start-09/Crossroad-flagjump-wind-flower-r3.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{success,failure=failure??(success?null:"bounded input ended"),phase,elapsed=UnityEngine.Time.timeAsDouble-started,initial,inputs,state=Game.WindwardFlow.Editor.WindwardPassabilityProbe.Sample()},Newtonsoft.Json.Formatting.Indented));
+  recorded=true;return;
+ }
+ if(finishing)return;
+ player=UnityEngine.Object.FindAnyObjectByType<Game.Player.PlayerController>();if(player==null)return;
+ double now=UnityEngine.Time.timeAsDouble,t=now-phaseAt;var pos=player.Context.Motor.Position;float vx=player.Context.Motor.Velocity.x,vy=player.Context.Motor.Velocity.y;bool ground=player.Context.JumpWindow.HasGroundSupport;int wall=player.Context.ContactWall;
+ var keys=new System.Collections.Generic.List<UnityEngine.InputSystem.Key>();
+ if(player.Context.Health.Current<=0){failure="actual death";finishing=true;}
+ else if(now-started>5||UnityEditor.EditorApplication.timeSinceStartup>deadline){failure="bounded input deadline";finishing=true;}
+ else if(now-started<.08){}else{
+if(phase=="start"){phase="normal";phaseAt=now;}
+if(phase=="normal"){keys.Add(UnityEngine.InputSystem.Key.D);keys.Add(UnityEngine.InputSystem.Key.Space);if(wall==1&&pos.y>155.5f){phase="release";phaseAt=now;keys.Clear();keys.Add(UnityEngine.InputSystem.Key.D);}}
+else if(phase=="release"){keys.Add(UnityEngine.InputSystem.Key.D);if(t>.04){phase="vertical";phaseAt=now;keys.Add(UnityEngine.InputSystem.Key.Space);}}
+else if(phase=="vertical"){keys.Add(UnityEngine.InputSystem.Key.D);keys.Add(UnityEngine.InputSystem.Key.Space);if(pos.y>158.7f){phase="position";phaseAt=now;keys.Clear();}}
+else if(phase=="position"){
+ if(!ground&&pos.x<217.2f)keys.Add(UnityEngine.InputSystem.Key.D);
+ if(ground&&pos.y>158f&&pos.x>216.8f){phase="wave";phaseAt=now;mark=flag.GeneratedCount;jumps=flag.FlagJumpCount;keys.Clear();keys.Add(UnityEngine.InputSystem.Key.J);}
+}
+else if(phase=="wave"){
+ keys.Add(UnityEngine.InputSystem.Key.J);
+ if(flag.GeneratedCount>mark&&flag.InAction&&flag.ActionElapsed<.215f){phase="flag-jump";phaseAt=now;keys.Clear();keys.Add(UnityEngine.InputSystem.Key.D);keys.Add(UnityEngine.InputSystem.Key.Space);}
+}
+else if(phase=="flag-jump"){
+ keys.Add(UnityEngine.InputSystem.Key.D);keys.Add(UnityEngine.InputSystem.Key.Space);
+ if(flag.FlagJumpCount>jumps){phase="recover-column";phaseAt=now;keys.Clear();keys.Add(UnityEngine.InputSystem.Key.D);inputs.Add(new{time=now,flag.FlagJumpCount,flower.InWind,flower.LaunchEnabled,p=pos.ToString()});}
+ else if(t>.3)failure="ground flag jump not accepted";
+}
+else if(phase=="recover-column"){
+ keys.Add(UnityEngine.InputSystem.Key.D);
+ if(wall==1&&pos.y>154f){phase="reclimb-release";phaseAt=now;}
+}
+else if(phase=="reclimb-release"){keys.Add(UnityEngine.InputSystem.Key.D);if(t>.04){phase="reclimb";phaseAt=now;keys.Add(UnityEngine.InputSystem.Key.Space);}}
+else if(phase=="reclimb"){keys.Add(UnityEngine.InputSystem.Key.D);keys.Add(UnityEngine.InputSystem.Key.Space);if(pos.y>158.7f){phase="through";phaseAt=now;}}
+else if(phase=="through"){
+ keys.Add(UnityEngine.InputSystem.Key.D);keys.Add(UnityEngine.InputSystem.Key.Space);
+ if(wall==-1&&pos.x>218.9f&&pos.y>159.25f){phase="edge-release";phaseAt=now;keys.Clear();keys.Add(UnityEngine.InputSystem.Key.A);}
+}
+else if(phase=="edge-release"){keys.Add(UnityEngine.InputSystem.Key.A);if(t>.04){phase="edge-vertical";phaseAt=now;keys.Add(UnityEngine.InputSystem.Key.Space);}}
+else if(phase=="edge-vertical"){
+ keys.Add(UnityEngine.InputSystem.Key.A);keys.Add(UnityEngine.InputSystem.Key.Space);
+ if(pos.y>163.7f){phase="wood";phaseAt=now;keys.Clear();}
+}
+else if(phase=="wood"){
+ float stop=pos.x+vx*.12f;if(stop>219.75f+.1f)keys.Add(UnityEngine.InputSystem.Key.A);else if(stop<219.75f-.1f)keys.Add(UnityEngine.InputSystem.Key.D);
+ if(ground&&pos.y>163f&&pos.x>218.3f&&pos.x<221f)success=true;
+}
+}
+ if(success||failure!=null)finishing=true;
+ var array=finishing?new UnityEngine.InputSystem.Key[0]:keys.ToArray();string label=string.Join("+",array.Select(item=>item.ToString()).ToArray());
+ if(label!=lastKeys){inputs.Add(new{time=now,phase,keys=label,p=pos.ToString(),vx,vy,wall,ground,player.Context.Wall.VerticalBranch});lastKeys=label;}
+ keysField.SetValue(null,array);UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(array));
+ if(finishing)untilField.SetValue(null,now);
+ }catch(System.Exception ex){failure=ex.ToString();finishing=true;keysField.SetValue(null,new UnityEngine.InputSystem.Key[0]);untilField.SetValue(null,UnityEngine.Time.timeAsDouble);}};
+UnityEngine.InputSystem.InputSystem.Update();Game.WindwardFlow.Editor.WindwardPassabilityProbe.Step(5f,new string[0]);wallField.SetValue(null,deadline);UnityEditor.EditorApplication.CallbackFunction finish=null;
+finish=()=>{if(UnityEditor.EditorApplication.isPaused||!UnityEditor.EditorApplication.isPlaying){tick();UnityEditor.EditorApplication.update-=finish;}};
+UnityEditor.EditorApplication.update+=finish;
+System.Action drive=async()=>{while(!recorded&&UnityEditor.EditorApplication.isPlaying&&!UnityEditor.EditorApplication.isPaused){tick();await Cysharp.Threading.Tasks.UniTask.NextFrame(Cysharp.Threading.Tasks.PlayerLoopTiming.Update);}};
+drive();
+return new{started=true,continuous=true,name="Crossroad-flagjump-wind-flower-r3",maxGameSeconds=5,maxWallSeconds=60};

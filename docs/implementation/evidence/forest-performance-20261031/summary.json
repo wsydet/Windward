@@ -1,0 +1,231 @@
+{
+  "scope": "Two stationary Ready trials plus same-session Game maximized comparison; no input/gameplay acceptance",
+  "cases": [
+    {
+      "case": "adjacent-baseline-samples.json",
+      "recordedFrames": 244,
+      "sampledFrameIndices": [
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240
+      ],
+      "sampledFrames": 14,
+      "meanFrameMs": 127.81116264285714,
+      "medianFrameMs": 129.951898,
+      "meanGpuMs": 41.65921595428571,
+      "markers": {
+        "SceneView.Paint": {
+          "meanMs": 59.02786391122,
+          "meanCount": 1.0,
+          "observedFrames": 14
+        },
+        "EditorApplication.update: Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Tick": {
+          "meanMs": 32.82572855268206,
+          "meanCount": 1.0,
+          "observedFrames": 14
+        },
+        "PlayerLoop": {
+          "meanMs": 6.3295571002340045,
+          "meanCount": 3.0,
+          "observedFrames": 14
+        },
+        "OnGUI": {
+          "meanMs": 80.53456388635927,
+          "meanCount": 9.142857142857142,
+          "observedFrames": 14
+        },
+        "Physics2D.Simulate": {
+          "meanMs": 0.02657142830347376,
+          "meanCount": 6.285714285714286,
+          "observedFrames": 14
+        },
+        "Physics2D.PhysicsCore2DUpdate": {
+          "meanMs": 0,
+          "meanCount": 0,
+          "observedFrames": 0
+        },
+        "GC.Alloc": {
+          "meanMs": 1.6536142487228582,
+          "meanCount": 43673.21428571428,
+          "observedFrames": 14
+        },
+        "GC.Collect": {
+          "meanMs": 0,
+          "meanCount": 0,
+          "observedFrames": 0
+        }
+      }
+    },
+    {
+      "case": "adjacent-game-maximized-samples.json",
+      "recordedFrames": 249,
+      "sampledFrameIndices": [
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245
+      ],
+      "sampledFrames": 14,
+      "meanFrameMs": 53.91147102142857,
+      "medianFrameMs": 43.41545,
+      "meanGpuMs": 4.521785877142857,
+      "markers": {
+        "SceneView.Paint": {
+          "meanMs": 0,
+          "meanCount": 0,
+          "observedFrames": 0
+        },
+        "EditorApplication.update: Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Tick": {
+          "meanMs": 32.134042739868164,
+          "meanCount": 1.0,
+          "observedFrames": 14
+        },
+        "PlayerLoop": {
+          "meanMs": 4.72474284308763,
+          "meanCount": 3.0,
+          "observedFrames": 14
+        },
+        "OnGUI": {
+          "meanMs": 14.547350021345276,
+          "meanCount": 2.7142857142857144,
+          "observedFrames": 14
+        },
+        "Physics2D.Simulate": {
+          "meanMs": 0.015935714173662876,
+          "meanCount": 2.5714285714285716,
+          "observedFrames": 14
+        },
+        "Physics2D.PhysicsCore2DUpdate": {
+          "meanMs": 0,
+          "meanCount": 0,
+          "observedFrames": 0
+        },
+        "GC.Alloc": {
+          "meanMs": 0.6311714145283206,
+          "meanCount": 16567.35714285714,
+          "observedFrames": 14
+        },
+        "GC.Collect": {
+          "meanMs": 0,
+          "meanCount": 0,
+          "observedFrames": 0
+        }
+      }
+    },
+    {
+      "case": "single-baseline-samples.json",
+      "recordedFrames": 177,
+      "sampledFrameIndices": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173
+      ],
+      "sampledFrames": 14,
+      "meanFrameMs": 78.72124294285715,
+      "medianFrameMs": 78.90090559999999,
+      "meanGpuMs": 23.580143485714284,
+      "markers": {
+        "SceneView.Paint": {
+          "meanMs": 38.8886786869594,
+          "meanCount": 1.0,
+          "observedFrames": 14
+        },
+        "EditorApplication.update: Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Tick": {
+          "meanMs": 19.000643048967635,
+          "meanCount": 1.0,
+          "observedFrames": 14
+        },
+        "PlayerLoop": {
+          "meanMs": 5.299085690165937,
+          "meanCount": 3.0,
+          "observedFrames": 14
+        },
+        "OnGUI": {
+          "meanMs": 50.06576454904488,
+          "meanCount": 8.857142857142858,
+          "observedFrames": 14
+        },
+        "Physics2D.Simulate": {
+          "meanMs": 0.019164285539383336,
+          "meanCount": 4.0,
+          "observedFrames": 14
+        },
+        "Physics2D.PhysicsCore2DUpdate": {
+          "meanMs": 0,
+          "meanCount": 0,
+          "observedFrames": 0
+        },
+        "GC.Alloc": {
+          "meanMs": 1.4680642522803933,
+          "meanCount": 40344.42857142857,
+          "observedFrames": 14
+        },
+        "GC.Collect": {
+          "meanMs": 0,
+          "meanCount": 0,
+          "observedFrames": 0
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "14 trailing main-thread frames per recording, excluding latest two; not whole-session mean FPS.",
+    "Profiling enabled CPU/GPU and Editor capture, Deep Profile and allocation callstacks stayed off.",
+    "Counter/marker timings are inclusive and nested; do not add them as independent totals.",
+    "No standalone build, no live traversal, no product performance fix or 60 FPS acceptance.",
+    "Absent top marker is not proof of zero cost; selected physics/GC markers are also stored in raw extraction."
+  ],
+  "stores": [
+    "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\ffaea205a6754371b5836a5fa3f42fae",
+    "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\f9a86cf3c90c4b0cb60f2fd53979eb63"
+  ],
+  "rawFiles": [
+    {
+      "file": "adjacent-baseline.raw",
+      "length": 475006765,
+      "sha256": "c83a03a52b20b69049ee24056fcd9847f86ece0efe972c541d202a332281b866"
+    },
+    {
+      "file": "adjacent-game-maximized.raw",
+      "length": 206910545,
+      "sha256": "0dae256812a527fc36687c9962b7cce91bc48490802192dd4f9de2cd24cd6605"
+    },
+    {
+      "file": "single-baseline.raw",
+      "length": 319524322,
+      "sha256": "44b5defdc23bed7ebd9872fd5cd2df1b41f4b2edf59d93efe3f22fee5cc3b8f3"
+    }
+  ]
+}

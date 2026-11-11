@@ -1,0 +1,51 @@
+// Two explicitly incomplete storage preflight drafts. No generic runtime composition.
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode||UnityEditor.EditorApplication.isCompiling||UnityEditor.EditorApplication.isUpdating)throw new System.InvalidOperationException("Idle edit mode required.");
+var prior=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)if(UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)throw new System.InvalidOperationException("Unsaved author scene.");
+var folder="Assets/Game/Development/Windward/LevelAuthoring/CameraRoomPreflight20261028";
+if(UnityEditor.AssetDatabase.IsValidFolder(folder))throw new System.InvalidOperationException("Draft folder exists; do not overwrite.");
+UnityEditor.AssetDatabase.CreateFolder("Assets/Game/Development/Windward/LevelAuthoring","CameraRoomPreflight20261028");
+System.Func<UnityEngine.Tilemaps.Tilemap,string> fingerprint=m=>{
+ var cells=new System.Collections.Generic.List<object>();
+ foreach(var p in m.cellBounds.allPositionsWithin){var tile=m.GetTile(p);if(tile==null)continue;var col=m.GetColor(p);var mat=m.GetTransformMatrix(p);cells.Add(new{cell=new[]{p.x,p.y,p.z},tile=UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(tile).ToString(),color=new[]{col.r,col.g,col.b,col.a},matrix=Enumerable.Range(0,16).Select(i=>mat[i]).ToArray(),flags=(int)m.GetTileFlags(p)});}
+ var grid=m.layoutGrid;var r=m.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>();
+ var d=new{position=new[]{m.transform.position.x,m.transform.position.y,m.transform.position.z},localPosition=new[]{m.transform.localPosition.x,m.transform.localPosition.y,m.transform.localPosition.z},scale=new[]{m.transform.lossyScale.x,m.transform.lossyScale.y,m.transform.lossyScale.z},rotation=new[]{m.transform.rotation.x,m.transform.rotation.y,m.transform.rotation.z,m.transform.rotation.w},anchor=new[]{m.tileAnchor.x,m.tileAnchor.y,m.tileAnchor.z},grid=grid==null?null:new[]{grid.cellSize.x,grid.cellSize.y,grid.cellSize.z,grid.cellGap.x,grid.cellGap.y,grid.cellGap.z},sorting=r==null?null:new[]{r.sortingLayerID,r.sortingOrder},colliders=m.GetComponents<Collider2D>().Select(c=>new{type=c.GetType().FullName,c.enabled,c.isTrigger,offset=new[]{c.offset.x,c.offset.y},material=UnityEditor.AssetDatabase.GetAssetPath(c.sharedMaterial)}).ToArray(),cells};
+ using(var sha=System.Security.Cryptography.SHA256.Create())return System.BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(Newtonsoft.Json.JsonConvert.SerializeObject(d)))).Replace("-","").ToLowerInvariant();
+};
+var records=new System.Collections.Generic.List<object>();
+var sourcePath="Assets/Game/Levels/Windward/prologue.unity";
+var source=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(sourcePath,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+try {
+ foreach(var spec in new[]{new[]{"prologue/690271518/","PrologueA_ContentDraft"},new[]{"prologue/15945071/","PrologueB_ContentDraft"}}){
+  var retained=source.GetRootGameObjects().Where(g=>g.name.StartsWith(spec[0],System.StringComparison.Ordinal)).ToArray();
+  var expected=retained.SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).ToDictionary(m=>m.transform.root.name+"/"+m.name,m=>fingerprint(m));
+  var destination=folder+"/"+spec[1]+".unity";
+  if(!UnityEditor.AssetDatabase.CopyAsset(sourcePath,destination))throw new System.IO.IOException("CopyAsset failed: "+destination);
+  var draft=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(destination,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+  try{
+   foreach(var root in draft.GetRootGameObjects())if(!root.name.StartsWith(spec[0],System.StringComparison.Ordinal))UnityEngine.Object.DestroyImmediate(root);
+   UnityEditor.SceneManagement.EditorSceneManager.SaveScene(draft);
+  } finally {UnityEditor.SceneManagement.EditorSceneManager.CloseScene(draft,true);}
+  draft=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(destination,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+  try{
+   var roots=draft.GetRootGameObjects();var actual=roots.SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).ToDictionary(m=>m.transform.root.name+"/"+m.name,m=>fingerprint(m));
+   bool equal=expected.Count==actual.Count&&expected.All(k=>actual.TryGetValue(k.Key,out var h)&&h==k.Value);
+   if(!equal)throw new System.InvalidOperationException("Source map fingerprint mismatch after reopen.");
+   var original=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardLevel>("Assets/Game/Levels/Windward/prologueLevel.asset");
+   var level=UnityEngine.Object.Instantiate(original);var config=UnityEngine.Object.Instantiate(original.PlayerConfig);
+   object[] diagnostics;
+   try{
+    using(var so=new UnityEditor.SerializedObject(config)){so.FindProperty("_scene").stringValue=spec[1];so.ApplyModifiedPropertiesWithoutUndo();}
+    using(var so=new UnityEditor.SerializedObject(level)){so.FindProperty("_scenePath").stringValue=destination;so.FindProperty("_playerConfig").objectReferenceValue=config;so.ApplyModifiedPropertiesWithoutUndo();}
+    var descriptor=new Ember.LevelAuthoring.Editor.EmberLevelDescriptor{id="prologue",adapterId="windward.level",sceneGuid=UnityEditor.AssetDatabase.AssetPathToGUID(destination),configuration=level};
+    diagnostics=Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance.Validate(descriptor,null).Select(d=>(object)new{d.RuleId,d.Message,severity=d.Severity.ToString()}).ToArray();
+   } finally {UnityEngine.Object.DestroyImmediate(level);UnityEngine.Object.DestroyImmediate(config);}
+   records.Add(new{sourceBlock=spec[0],destination,sceneGuid=UnityEditor.AssetDatabase.AssetPathToGUID(destination),status="INCOMPLETE_CONTENT_STORAGE_PREFLIGHT",sourceRoots=retained.Select(g=>g.name).ToArray(),retainedRoots=roots.Select(g=>g.name).ToArray(),mapFingerprints=actual,sourceMapsMatchAfterReopen=equal,players=roots.Sum(g=>g.GetComponentsInChildren<Game.Player.PlayerController>(true).Length),scopes=roots.Sum(g=>g.GetComponentsInChildren<Game.SceneFlow.GameSceneScope>(true).Length),diagnostics,omitted="Chapter host, camera registration/trigger binding, hazards without source-block ownership, background, regions, exits, global progress. These drafts are not playable rooms and are not registered to the level catalog or builds."});
+  }finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(draft,true);}
+ }
+}finally{
+ UnityEditor.SceneManagement.EditorSceneManager.CloseScene(source,true);
+ UnityEngine.SceneManagement.SceneManager.SetActiveScene(prior);
+}
+System.IO.File.WriteAllText("docs/implementation/evidence/stage2-camera-rooms-20261028/content-drafts.json",Newtonsoft.Json.JsonConvert.SerializeObject(records,Newtonsoft.Json.Formatting.Indented));
+return records;

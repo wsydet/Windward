@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>森林第一类统一套件v2</title><style>body{background:#171c21;color:#eee;font:16px system-ui;max-width:1120px;margin:30px auto;padding:16px}img{max-width:100%;image-rendering:pixelated}a{color:#9de}p{line-height:1.7}td,th{padding:10px;border:1px solid #59636c}table{border-collapse:collapse}</style><h1>森林第一类一套主体地块与独立装饰</h1><p>按用户最新澄清，上方及下方地块合为一套主体；装饰独立保留。本轮只整理原切片与17项，不补绘，不导入Unity或网页，不替换关卡。v0和两套地块拆分v1均仅保留历史，以此v2为当前审阅入口。</p><p><a href="all-75-source-mapping.csv">75切片归属映射</a> · <a href="split-definition.json">分组定义</a> · <a href="forest1-unified-v2.zip">主体及装饰原生切片与定义打包</a></p><h2>原图分区位置</h2><img src="source-ownership-map.png">
+<h2>主体地块 · 统一套件：40切片</h2>
+<p>按用户最新澄清，上方与下方地块属于同一套；保留全部边角、过渡、窄条与变化。 原目录登记38项。</p>
+<img src="terrain-classification.png">
+<p>基础14/17项有明确本组来源，3项留空。<a href="terrain/manifest.json">逐项来源与缺项原因</a></p>
+<img src="terrain-17-board.png">
+<h2>装饰A · 绿叶与苔藓：30切片</h2>
+<p>绿色叶纹与零散苔藓保持独立，不烘焙进主体地块。 原目录登记18项。</p>
+<img src="decoration-a-classification.png">
+<h2>装饰B · 灰绿悬垂碎片：5切片</h2>
+<p>透明悬垂、短边与碎片保持独立。 原目录登记0项。</p>
+<img src="decoration-b-classification.png">
+<h2>当前缺项与限制</h2><p>主体合并40个原切片，基础14/17项有来源，竖条上端、独立块、cross留空；其余26个主体切片保留为局部过渡和变化。_6含2个透明像素，不当纯内部；_0为原实色黑色填充。mask15与255严格分开。</p><p>两组装饰共35个切片独立保留，不放入主体17格，不改变原alpha。旧目录的56个主体登记项中有18个叶纹切片，在本轮候选中归入装饰，但不修改原项目登记或已采用关卡。</p><h2>统一套件实际拼接诊断</h2><p>逐格贴出实际原生PNG；红框为缺少的3个基础形状，黄框为尚未登记的凹角／对角扩展。没有使用兜底图片。<a href="stitch-report.json">逐格诊断数据</a></p><img src="actual-stitch-tests.png">

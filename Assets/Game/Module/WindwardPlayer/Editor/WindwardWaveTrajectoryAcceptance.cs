@@ -24,7 +24,7 @@ namespace Game.WindwardPlayer.Editor
             string reason = Ember.Core.Editor.EmberProjectSetup.GetTemplateSkillExecutionBlockReason("ember-platformer-tune-feel");
             if (reason != null) throw new InvalidOperationException(reason);
             if (File.Exists(WAVE_TRAJECTORY_SCHEME)) throw new InvalidOperationException("Preserve existing candidate");
-            var source = AssetDatabase.LoadAssetAtPath<PlayerScheme>(FLIGHT_RESTORE_SCHEME);
+            var source = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(FLIGHT_RESTORE_SCHEME));
             var candidate = PlayerSchemeWorkflow.Copy(source, WAVE_TRAJECTORY_SCHEME);
             string stem = WAVE_TRAJECTORY_SCHEME.Replace(".asset", "");
             var graph = UnityEngine.Object.Instantiate(source.Graph); graph.name = "WindwardWaveTrajectoryGraph";
@@ -61,7 +61,7 @@ namespace Game.WindwardPlayer.Editor
         public static void LaunchWaveTrajectoryKeyboard()
         {
             if(EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Finish current trial first");
-            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(WAVE_TRAJECTORY_SCHEME));
+            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME)));
             SessionState.SetBool("Windward.S2.ManualWaveTrajectory",true); LaunchKeyboard();
         }
 
@@ -74,7 +74,7 @@ namespace Game.WindwardPlayer.Editor
             async UniTask Case(string name,string scheme,Func<UniTask> run)
             {
                 if(filter.Length>0 && !filter.Split(',').Any(name.StartsWith)) return;
-                _feelComparisonScheme=AssetDatabase.LoadAssetAtPath<PlayerScheme>(scheme);
+                _feelComparisonScheme=AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(scheme));
                 Evidence.Add("CASE BEGIN "+name+" scheme="+scheme);
                 try { await run(); passed++; Evidence.Add("CASE PASS "+name); }
                 catch(Exception e) { failed++; Evidence.Add("CASE FAIL "+name+"\n"+e); }

@@ -1,0 +1,16 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.InvalidOperationException("Edit-only isolated wind contact check");
+var previous=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var scene=UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene,UnityEditor.SceneManagement.NewSceneMode.Additive);
+try {
+ var prefab=UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Development/Windward/Carriers/WindwardMantisOriginalPresentation.prefab");
+ var instance=(GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab,scene);instance.transform.position=new Vector3(1000,1000,0);
+ var carrier=instance.GetComponent<Game.WindwardPlayer.WindwardCarrierMotion>();
+ var windObject=new GameObject("Isolated declared wind");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(windObject,scene);
+ var wind=windObject.AddComponent<Game.WindwardWind.WindwardWindField>();var shape=wind.GetComponent<BoxCollider2D>();shape.size=new Vector2(14,6);shape.isTrigger=true;wind.Initialize(1,1.5f);
+ Physics2D.SyncTransforms();float top=carrier.GetComponents<Collider2D>().Max(c=>c.bounds.max.y);
+ var read=carrier.GetType().GetMethod("ReadWind",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+ windObject.transform.position=new Vector3(1003,top+.015f+3,0);Physics2D.SyncTransforms();bool originalNear=carrier.GetComponents<BoxCollider2D>().Any(s=>Physics2D.OverlapBoxAll(s.bounds.center,s.bounds.size,0).Any(c=>c.GetComponentInParent<Game.WindwardWind.WindwardWindField>()==wind));read.Invoke(carrier,null);float near=carrier.WindTarget;
+ windObject.transform.position=new Vector3(1003,top+.075f+3,0);Physics2D.SyncTransforms();read.Invoke(carrier,null);float far=carrier.WindTarget;
+ var result=new{nearGap=.015f,originalNear,nearTarget=near,farGap=.075f,farTarget=far,Physics2D.queriesHitTriggers,defaultPhysics=scene.GetPhysicsScene2D()==Physics2D.defaultPhysicsScene,passed=originalNear&&near==8&&far==0,play=false};
+ System.IO.File.WriteAllText("docs/implementation/evidence/stage2-forest-main-routes-20261029/carrier-contact-skin-original-restored.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return result;
+}finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);UnityEngine.SceneManagement.SceneManager.SetActiveScene(previous);}

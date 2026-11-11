@@ -22,6 +22,15 @@ namespace Game.WindwardFlow
         private WindwardProgress _progress = new();
         private long _progressRevision;
         private bool _transitioning;
+        // Isolated storage belongs to this GameLifetime, including checkpoint re-entry.
+        private bool _isolatedAuthoringSession;
+        private PlayerPauseRequest _entryPause;
+        public bool EntryLoadingHeld => _entryPause != null;
+        private void ReleaseEntryPause()
+        {
+            var pause = _entryPause; _entryPause = null;
+            pause?.Dispose();
+        }
         private EmberLifetime _frameworkLifetime;
         private IDisposable _frameworkAbort;
         private bool OwnsSession(EmberLifetime lifetime) => lifetime != null && ReferenceEquals(lifetime, _frameworkLifetime) && lifetime.IsReady;
@@ -29,6 +38,7 @@ namespace Game.WindwardFlow
         private void AbortFrameworkSession()
         {
             _transitioning = true;
+            ReleaseEntryPause();
             if (Active != null)
             {
                 var editor = Active.GetComponent<Game.WindwardStickers.WindwardFlagEditor>();
@@ -36,7 +46,7 @@ namespace Game.WindwardFlow
                 Active.ReleaseSession();
             }
             DisposeEnding(); DisposeRunCommands();
-            Active = null; _pending.Clear();
+            Active = null; _pending.Clear(); _roomAbilityRun = null;
         }
         private readonly List<long> _failedSaveRequests = new();
         public string LastSaveFailure { get; private set; }
@@ -79,7 +89,8 @@ namespace Game.WindwardFlow
             try
             {
                 // Validate before publishing; caller statistics never replace the authoritative clock.
-                var next = new WindwardProgress { schemaVersion = snapshot.Progress.schemaVersion,
+                var next = new WindwardProgress { schemaVersion = _progress.schemaVersion,
+                    roomAbilities = _progress.roomAbilities,
                     collectedPickupIds = snapshot.Progress.collectedPickupIds,
                     bag = snapshot.Progress.bag, flag = snapshot.Progress.flag,
                     lastCompleted = _progress.lastCompleted, endingPrevious = _progress.endingPrevious,
@@ -119,10 +130,11 @@ namespace Game.WindwardFlow
             _frameworkLifetime = GameLauncher.CurrentLifetime;
             _frameworkAbort = _frameworkLifetime.RegisterAbort(AbortFrameworkSession);
             _quitApproved = false;
+            _applicationQuitScheduled = false;
             Application.wantsToQuit -= OnApplicationWantsToQuit;
             Application.wantsToQuit += OnApplicationWantsToQuit;
         }
-        void IEmberModule.ResetModuleData() { DisposeEnding(); DisposeRunCommands(); UserPaused = false; Active = null; Level = null; _writes = null; _pending.Clear(); _failedSaveRequests.Clear(); LastSaveFailure = null; Clock = new(); }
+        void IEmberModule.ResetModuleData() { ReleaseEntryPause(); DisposeEnding(); DisposeRunCommands(); UserPaused = false; Active = null; Level = null; _writes = null; _isolatedAuthoringSession = false; _roomAbilityRun = null; _pending.Clear(); _failedSaveRequests.Clear(); LastSaveFailure = null; Clock = new(); }
         void IEmberModule.OnDestroy() { Application.wantsToQuit -= OnApplicationWantsToQuit; AbortFrameworkSession(); _frameworkAbort?.Dispose(); _frameworkAbort = null; }
         void IEmberUpdate.Update()
         {
@@ -141,37 +153,61 @@ namespace Game.WindwardFlow
         {
             Active = actor; _progressRevision++; actor.Bind(this); actor.SetUserPaused(UserPaused);
             if (_restarting) _restartPause = PlayerModule.Instance.Pause();
+            else if (_transitioning) _entryPause = PlayerModule.Instance.Pause();
             if (actor.GetComponent<Game.WindwardStickers.WindwardFlagEditor>() == null)
                 actor.gameObject.AddComponent<Game.WindwardStickers.WindwardFlagEditor>();
         }
         public void Release(WindwardLife actor) { if (Active == actor) { actor.GetComponent<Game.WindwardStickers.WindwardFlagEditor>()?.Close(); Active = null; _progressRevision++; } }
         public async UniTask<bool> StartNewAsync(WindwardLevel first)
+            => await StartNewCore(first, null);
+
+#if UNITY_EDITOR
+        /// <summary>工作台专用；调用方须在 Init 前安装隔离存储，入口仍经过产品事务。</summary>
+        public UniTask<bool> StartAuthoringAsync(WindwardLevel level, PlayerEntryRequest frozenEntry)
+        {
+            if (frozenEntry == null) throw new ArgumentNullException(nameof(frozenEntry));
+            frozenEntry.DeclareIsolatedAuthoring();
+            _isolatedAuthoringSession = true;
+            return StartNewCore(level, frozenEntry);
+        }
+#endif
+
+        private async UniTask<bool> StartNewCore(WindwardLevel first, PlayerEntryRequest frozenEntry)
         {
             var lifetime = _frameworkLifetime;
             if (!OwnsSession(lifetime)) return false;
             if (_writes != null) throw new InvalidOperationException("当前轮次已存在；S6 重开入口负责覆盖确认。");
             if (first == null) throw new ArgumentNullException(nameof(first));
+            if(first.RoomTrial?.authoringReview==true&&frozenEntry?.IsIsolatedAuthoring!=true&&!_isolatedAuthoringSession)
+                throw new InvalidOperationException("效果查看入口仅用于隔离制作会话，不能创建正式存档或启动正式路线。");
             var existing = await PlayerDataModule.Instance.ReadAsync(0, _codec, lifetime.Cancellation).Completion;
             if (!OwnsSession(lifetime)) return false;
             if (existing.Status != ReadStatus.NotFound)
                 throw new InvalidOperationException("当前槽存在或无法确认空槽；请继续游戏或使用 S6 的独立重开事务。状态：" + existing.Status);
-            _progress = new(); Clock = new();
+            _progress = new(); _roomAbilityRun = null; Clock = new();
             _writes = new CheckpointSaveSession<WindwardProgress>(PlayerDataModule.Instance, _codec, Guid.NewGuid().ToString("N"));
-            return await EnterAsync(first);
+            return await EnterCore(first, null, frozenEntry);
         }
         public async UniTask<bool> EnterAsync(WindwardLevel target, CheckpointProgress<WindwardProgress> saved = null)
+            => await EnterCore(target, saved, null);
+
+        private async UniTask<bool> EnterCore(WindwardLevel target, CheckpointProgress<WindwardProgress> saved, PlayerEntryRequest frozenEntry)
         {
             var lifetime = _frameworkLifetime;
             if (!OwnsSession(lifetime)) return false;
             if (_transitioning || target == null || _writes == null) return false;
+            if (target.RoomTrial?.authoringReview == true && !_isolatedAuthoringSession && frozenEntry?.IsIsolatedAuthoring != true)
+                throw new InvalidOperationException("效果查看入口仅用于隔离制作会话，不能进入正式路线。");
             if (saved != null && (saved.RunId != RunId || saved.LevelId != target.LevelId))
                 throw new InvalidOperationException("续玩目标与保存记录不一致。");
             if (saved != null) saved.Project.Validate();
             var previousPhase = Clock.Phase;
+            var previousAbilities = _roomAbilityRun;
             _transitioning = true; Clock.SetPhase(WindwardRunPhase.Loading, Now);
             try
             {
-                using var entry = target.CreateEntry(saved?.Checkpoint.Player);
+                using var entry = frozenEntry ?? target.CreateEntry(saved?.Checkpoint.Player);
+                if (_isolatedAuthoringSession) entry.DeclareIsolatedAuthoring();
                 _pending.Add(entry, saved);
                 try
                 {
@@ -187,6 +223,7 @@ namespace Game.WindwardFlow
                     _progress = saved.Project.Copy();
                     Clock.Restore(_progress.challengeSeconds, _progress.deaths, Now);
                 }
+                SyncRoomAbilityProgress();
                 if (Active == null) throw new InvalidOperationException("目标场景未接入 Windward 参与者。");
                 Active.RefreshRegion();
                 Clock.SetPhase(_restarting ? WindwardRunPhase.Loading : WindwardRunPhase.Playing, Now);
@@ -197,10 +234,18 @@ namespace Game.WindwardFlow
             {
                 if (!OwnsSession(lifetime)) return false;
                 LastError = error.ToString();
+                _roomAbilityRun = previousAbilities;
                 Clock.SetPhase(Active != null ? previousPhase : WindwardRunPhase.Faulted, Now);
                 return false;
             }
-            finally { if (OwnsSession(lifetime)) _transitioning = false; }
+            finally
+            {
+                if (OwnsSession(lifetime))
+                {
+                    ReleaseEntryPause();
+                    _transitioning = false;
+                }
+            }
         }
         public async UniTask<bool> SaveAsync()
         {
@@ -251,8 +296,10 @@ namespace Game.WindwardFlow
             var saved = await ReadAsync();
             if (!OwnsSession(lifetime)) return false;
             if (saved.LevelId != target.LevelId) throw new InvalidOperationException("指定关卡不匹配存档，禁止回退新游戏。");
+            if (target.RoomTrial != null && target.RoomTrial.abilityMode != WindwardAbilityTrialMode.LegacyDiagnostic && saved.Project.AbilityMigrationPending)
+                throw new InvalidOperationException("此旧档的能力进度待迁移；保留原文件，不自动采用Profile路线。");
             _writes = new CheckpointSaveSession<WindwardProgress>(PlayerDataModule.Instance, _codec, saved.RunId);
-            if (!string.IsNullOrEmpty(saved.Project.completedRunId)) return RestoreEnding(saved);
+            if (!string.IsNullOrEmpty(saved.Project.completedRunId)) return RestoreEnding(saved, target);
             return await EnterAsync(target, saved);
         }
         public UniTask<bool> SaveAndReturnAsync() => RequestReturnAsync();

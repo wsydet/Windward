@@ -1,0 +1,1831 @@
+{
+  "scope": "32 original camera definitions + 1 new connector; no Play, no Unity edits",
+  "aspectAssumption": "16:9 as original project target; follow cameras show serialized initial view, not a claimed live runtime position",
+  "rooms": [
+    {
+      "name": "PrologueA",
+      "roomId": "wwr-prologue-e918f1e550fd598f",
+      "originalWorldCenter": [
+        0.0,
+        0.0
+      ],
+      "alignedOriginalWorldCenter": [
+        0.0,
+        0.375
+      ],
+      "originalViewport": {
+        "x": 2.0,
+        "y": -7.625,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        -1.0,
+        -7.8125
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "固定镜头相对原内容存在明显竖向偏移"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": -1.0,
+        "y": -8.1875
+      },
+      "desiredViewport": {
+        "x": 1.0,
+        "y": -8.1875,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 0,
+        "right": 1.0,
+        "top": 8.1875,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": 1.0,
+        "y": -8.1875,
+        "w": 42,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "PrologueB",
+      "roomId": "wwr-prologue-80db955d83d136f9",
+      "originalWorldCenter": [
+        40.0,
+        1.0
+      ],
+      "alignedOriginalWorldCenter": [
+        40.0,
+        1.375
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": 5.375,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        41.0,
+        1.375
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": 4.8125,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": 0,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "PrologueC",
+      "roomId": "wwr-prologue-4731e58e3d55a12c",
+      "originalWorldCenter": [
+        80.0,
+        6.0
+      ],
+      "alignedOriginalWorldCenter": [
+        82.0,
+        6.375
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": -6.625,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        83.0,
+        -0.8125
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "固定镜头相对原内容存在明显竖向偏移"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.0,
+        "y": -7.1875
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": -7.1875,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 7.1875,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": -7.1875,
+        "w": 42,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "PrologueD",
+      "roomId": "wwr-prologue-51717eda4b6b2efa",
+      "originalWorldCenter": [
+        120.0,
+        13.0
+      ],
+      "alignedOriginalWorldCenter": [
+        124.0,
+        13.375
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": -6.625,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        146.0,
+        6.1875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 22.0,
+        "y": -7.1875
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": -7.1875,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 7.1875,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": true,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": -7.1875,
+        "w": 84,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "FirstStep",
+      "roomId": "wwr-forest-0af5b60b7abb823f",
+      "originalWorldCenter": [
+        0.0,
+        0.0
+      ],
+      "alignedOriginalWorldCenter": [
+        0.0,
+        0.75
+      ],
+      "originalViewport": {
+        "x": 1.0,
+        "y": 3.0,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        0.0,
+        0.75
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": 0.0,
+        "y": 2.4375,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": 0,
+        "y": 0,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "BrokenRoad",
+      "roomId": "wwr-forest-c91a320f94ea770a",
+      "originalWorldCenter": [
+        40.0,
+        9.0
+      ],
+      "alignedOriginalWorldCenter": [
+        40.0,
+        9.75
+      ],
+      "originalViewport": {
+        "x": -1.0,
+        "y": 1.0,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        42.0,
+        9.75
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 2.0,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": -2.0,
+        "y": 0.4375,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 2.0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": -2.0,
+        "y": 0,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "JumpMushroom",
+      "roomId": "wwr-forest-ddcf6fc698203d14",
+      "originalWorldCenter": [
+        40.0,
+        32.0
+      ],
+      "alignedOriginalWorldCenter": [
+        40.0,
+        34.5
+      ],
+      "originalViewport": {
+        "x": -1.0,
+        "y": 0.25,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        42.0,
+        34.1875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 2.0,
+        "y": -0.3125
+      },
+      "desiredViewport": {
+        "x": -2.0,
+        "y": -0.3125,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 2.0,
+        "right": 0,
+        "top": 0.3125,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": -2.0,
+        "y": -0.3125,
+        "w": 42,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "MushroomForest",
+      "roomId": "wwr-forest-9ce2e49aa8757c03",
+      "originalWorldCenter": [
+        62.35,
+        27.215
+      ],
+      "alignedOriginalWorldCenter": [
+        66.35,
+        29.715
+      ],
+      "originalViewport": {
+        "x": -16.650000000000006,
+        "y": 5.035,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        84.0,
+        29.715
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 17.65,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": -17.650000000000006,
+        "y": 4.4725,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 17.65,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "originalFollow": true,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": -17.65,
+        "y": 0,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "StandOnMantis",
+      "roomId": "wwr-forest-7553d1e6c32e272b",
+      "originalWorldCenter": [
+        71.0,
+        55.0
+      ],
+      "alignedOriginalWorldCenter": [
+        75.0,
+        62.125
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": 20.625,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        76.0,
+        62.125
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": 20.0625,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": 0,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "BounceOtherWay",
+      "roomId": "wwr-forest-2df1548254742f3d",
+      "originalWorldCenter": [
+        111.0,
+        66.0
+      ],
+      "alignedOriginalWorldCenter": [
+        116.5,
+        72.75
+      ],
+      "originalViewport": {
+        "x": -0.5,
+        "y": 0.0,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        118.0,
+        72.1875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "固定镜头相对原内容存在明显竖向偏移"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.5,
+        "y": -0.5625
+      },
+      "desiredViewport": {
+        "x": -1.5,
+        "y": -0.5625,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.5,
+        "right": 0,
+        "top": 0.5625,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": -1.5,
+        "y": -0.5625,
+        "w": 42,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "StickerBehind",
+      "roomId": "wwr-forest-bec59908c3ed3e6f",
+      "originalWorldCenter": [
+        111.0,
+        89.0
+      ],
+      "alignedOriginalWorldCenter": [
+        116.5,
+        96.75
+      ],
+      "originalViewport": {
+        "x": -0.5,
+        "y": 0.0,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        118.0,
+        96.1875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "固定镜头相对原内容存在明显竖向偏移"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.5,
+        "y": -0.5625
+      },
+      "desiredViewport": {
+        "x": -1.5,
+        "y": -0.5625,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.5,
+        "right": 0,
+        "top": 0.5625,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": -1.5,
+        "y": -0.5625,
+        "w": 42,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "FlyingMantis",
+      "roomId": "wwr-forest-11dbc64b059c3201",
+      "originalWorldCenter": [
+        151.0,
+        83.0
+      ],
+      "alignedOriginalWorldCenter": [
+        160.0,
+        90.75
+      ],
+      "originalViewport": {
+        "x": 1.0,
+        "y": -1.0,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        160.0,
+        89.1875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "固定镜头相对原内容存在明显竖向偏移"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 0.0,
+        "y": -1.5625
+      },
+      "desiredViewport": {
+        "x": 0.0,
+        "y": -1.5625,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 0,
+        "right": 0,
+        "top": 1.5625,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": 0,
+        "y": -1.5625,
+        "w": 42,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "LonelySticker",
+      "roomId": "wwr-forest-ec85df5390f4b76a",
+      "originalWorldCenter": [
+        171.0,
+        106.0
+      ],
+      "alignedOriginalWorldCenter": [
+        180.0,
+        112.625
+      ],
+      "originalViewport": {
+        "x": 5.0,
+        "y": 1.125,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        176.0,
+        113.1875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "固定镜头相对原内容存在明显竖向偏移"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": -4.0,
+        "y": 0.5625
+      },
+      "desiredViewport": {
+        "x": 4.0,
+        "y": 0.5625,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 0,
+        "right": 4.0,
+        "top": 0,
+        "bottom": 0.1875
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": 4.0,
+        "y": 0.5625,
+        "w": 42,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "DandelionBounce",
+      "roomId": "wwr-forest-9e2f1d664212f5a5",
+      "originalWorldCenter": [
+        191.0,
+        83.0
+      ],
+      "alignedOriginalWorldCenter": [
+        202.0,
+        90.75
+      ],
+      "originalViewport": {
+        "x": 1.0,
+        "y": -1.0,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        202.0,
+        89.1875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "固定镜头相对原内容存在明显竖向偏移"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 0.0,
+        "y": -1.5625
+      },
+      "desiredViewport": {
+        "x": 0.0,
+        "y": -1.5625,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 0,
+        "right": 0,
+        "top": 1.5625,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": 0,
+        "y": -1.5625,
+        "w": 42,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "Rest",
+      "roomId": "wwr-forest-d25d19083cfa2aee",
+      "originalWorldCenter": [
+        223.0,
+        106.0
+      ],
+      "alignedOriginalWorldCenter": [
+        234.0,
+        113.25
+      ],
+      "originalViewport": {
+        "x": 1.0,
+        "y": 0.5,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        234.0,
+        113.1875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 0.0,
+        "y": -0.0625
+      },
+      "desiredViewport": {
+        "x": 0.0,
+        "y": -0.0625,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 0,
+        "right": 0,
+        "top": 0.0625,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": 0,
+        "y": -0.0625,
+        "w": 42,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "Crossroad",
+      "roomId": "wwr-forest-ace469229fdc7fa9",
+      "originalWorldCenter": [
+        223.0,
+        129.0
+      ],
+      "alignedOriginalWorldCenter": [
+        234.0,
+        137.25
+      ],
+      "originalViewport": {
+        "x": 1.0,
+        "y": 48.5,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        234.0,
+        137.25
+      ],
+      "hasOriginal": true,
+      "status": "geometry-compatible",
+      "issues": [],
+      "serializedCameraDeltaUnity": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": 0.0,
+        "y": 47.9375,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "originalFollow": true,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": 0,
+        "y": 0,
+        "w": 42,
+        "h": 72
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "BetweenWallDandelion",
+      "roomId": "wwr-forest-76b24395fccdde01",
+      "originalWorldCenter": [
+        263.0,
+        126.0
+      ],
+      "alignedOriginalWorldCenter": [
+        275.0,
+        133.5
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": 4.25,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        276.0,
+        133.5
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": 3.6875,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": 0,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "PlatformlessJump",
+      "roomId": "wwr-forest-f832ece3672dc63f",
+      "originalWorldCenter": [
+        263.0,
+        154.0
+      ],
+      "alignedOriginalWorldCenter": [
+        275.0,
+        161.875
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": -0.125,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        276.0,
+        161.1875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "固定镜头相对原内容存在明显竖向偏移"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.0,
+        "y": -0.6875
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": -0.6875,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 0.6875,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": -0.6875,
+        "w": 42,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "TravelWithMantis",
+      "roomId": "wwr-forest-dfbe1907e814fd54",
+      "originalWorldCenter": [
+        183.0,
+        141.0
+      ],
+      "alignedOriginalWorldCenter": [
+        193.0,
+        148.875
+      ],
+      "originalViewport": {
+        "x": 2.0,
+        "y": 12.875,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        192.0,
+        148.875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": -1.0,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": 1.0,
+        "y": 12.3125,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 0,
+        "right": 1.0,
+        "top": 0,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": 1.0,
+        "y": 0,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "WindAboveMantis",
+      "roomId": "wwr-forest-ed582e94a0975415",
+      "originalWorldCenter": [
+        263.0,
+        179.0
+      ],
+      "alignedOriginalWorldCenter": [
+        275.0,
+        187.625
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": 22.125,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        276.0,
+        187.625
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": 21.5625,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": 0,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "EndOfForest",
+      "roomId": "wwr-forest-fdaecf5e5fc11fc2",
+      "originalWorldCenter": [
+        303.0,
+        184.0
+      ],
+      "alignedOriginalWorldCenter": [
+        317.0,
+        192.25
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": -6.5,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        339.0,
+        185.1875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 22.0,
+        "y": -7.0625
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": -7.0625,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 7.0625,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": true,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": -7.0625,
+        "w": 84,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "FallingMantis",
+      "roomId": "wwr-forest-27d45be2ec25626f",
+      "originalWorldCenter": [
+        183.0,
+        164.0
+      ],
+      "alignedOriginalWorldCenter": [
+        151.0,
+        172.625
+      ],
+      "originalViewport": {
+        "x": 2.0,
+        "y": 23.125,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        150.0,
+        172.625
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": -1.0,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": 1.0,
+        "y": 22.5625,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 0,
+        "right": 1.0,
+        "top": 0,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": 1.0,
+        "y": 0,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "FallingMantisApproach",
+      "hasOriginal": false,
+      "issues": [],
+      "status": "new-room"
+    },
+    {
+      "name": "MoveWithCloud",
+      "roomId": "wwr-summit-395565921bbd0ba2",
+      "originalWorldCenter": [
+        0.0,
+        0.0
+      ],
+      "alignedOriginalWorldCenter": [
+        0.0,
+        -0.5
+      ],
+      "originalViewport": {
+        "x": 2.0,
+        "y": -2.75,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        -1.0,
+        -3.8125
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "固定镜头相对原内容存在明显竖向偏移"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": -1.0,
+        "y": -3.3125
+      },
+      "desiredViewport": {
+        "x": 1.0,
+        "y": -3.3125,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 0,
+        "right": 1.0,
+        "top": 3.3125,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": 1.0,
+        "y": -3.3125,
+        "w": 42,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "WallAndJump",
+      "roomId": "wwr-summit-b2effd177463261a",
+      "originalWorldCenter": [
+        40.0,
+        6.0
+      ],
+      "alignedOriginalWorldCenter": [
+        40.0,
+        5.5
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": 5.25,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        41.0,
+        5.5
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": 4.6875,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": 0,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "FromWallToCloud",
+      "roomId": "wwr-summit-99a838857297b1ad",
+      "originalWorldCenter": [
+        80.0,
+        12.0
+      ],
+      "alignedOriginalWorldCenter": [
+        82.0,
+        11.5
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": -0.75,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        83.0,
+        11.5
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": -1.3125,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 1.3125,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": -1.3125,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "TwoCloud",
+      "roomId": "wwr-summit-d9dd906c0be05107",
+      "originalWorldCenter": [
+        120.0,
+        25.0
+      ],
+      "alignedOriginalWorldCenter": [
+        124.0,
+        24.5
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": 0.25,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        125.0,
+        24.5
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": -0.3125,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 0.3125,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": -0.3125,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "FollowCloud",
+      "roomId": "wwr-summit-926e0f0c9931741e",
+      "originalWorldCenter": [
+        160.0,
+        37.0
+      ],
+      "alignedOriginalWorldCenter": [
+        166.0,
+        36.875
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": 11.875,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        167.0,
+        36.875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": 11.3125,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 0,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": 0,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "JumpToOtherSide",
+      "roomId": "wwr-summit-b2b87e53eee85c50",
+      "originalWorldCenter": [
+        200.0,
+        46.0
+      ],
+      "alignedOriginalWorldCenter": [
+        208.0,
+        45.875
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": -4.125,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        209.0,
+        41.1875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "固定镜头相对原内容存在明显竖向偏移"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.0,
+        "y": -4.6875
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": -4.6875,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 4.6875,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": -4.6875,
+        "w": 42,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "FollowCloudToOtherSide",
+      "roomId": "wwr-summit-b331ec1fdb078ccf",
+      "originalWorldCenter": [
+        240.0,
+        52.0
+      ],
+      "alignedOriginalWorldCenter": [
+        250.0,
+        51.875
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": -3.125,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        251.0,
+        51.875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.0,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": -3.6875,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 3.6875,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": -3.6875,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "NearTop",
+      "roomId": "wwr-summit-b1897687dc8b0c8f",
+      "originalWorldCenter": [
+        280.0,
+        59.0
+      ],
+      "alignedOriginalWorldCenter": [
+        295.5,
+        58.875
+      ],
+      "originalViewport": {
+        "x": 3.5,
+        "y": 3.875,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        293.0,
+        58.875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "原版固定镜头，新版因模块尺寸启用长轴跟随；需审查，不等同于原版表现"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": -2.5,
+        "y": 0.0
+      },
+      "desiredViewport": {
+        "x": 2.5,
+        "y": 3.3125,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 0,
+        "right": 2.5,
+        "top": 0,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": true
+      },
+      "candidateFrame": {
+        "x": 2.5,
+        "y": 0,
+        "w": 42,
+        "h": 48
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "VeryClose",
+      "roomId": "wwr-summit-acaa5d947858add3",
+      "originalWorldCenter": [
+        308.0,
+        82.0
+      ],
+      "alignedOriginalWorldCenter": [
+        323.5,
+        89.875
+      ],
+      "originalViewport": {
+        "x": -0.5,
+        "y": -3.125,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        325.0,
+        86.1875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "固定镜头相对原内容存在明显竖向偏移"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.5,
+        "y": -3.6875
+      },
+      "desiredViewport": {
+        "x": -1.5,
+        "y": -3.6875,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.5,
+        "right": 0,
+        "top": 3.6875,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": -1.5,
+        "y": -3.6875,
+        "w": 42,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    },
+    {
+      "name": "Top",
+      "roomId": "wwr-summit-2b668dc9eac49684",
+      "originalWorldCenter": [
+        348.0,
+        92.0
+      ],
+      "alignedOriginalWorldCenter": [
+        366.0,
+        99.875
+      ],
+      "originalViewport": {
+        "x": 0.0,
+        "y": -6.125,
+        "w": 40.0,
+        "h": 22.5
+      },
+      "currentWorldCenter": [
+        367.0,
+        93.1875
+      ],
+      "hasOriginal": true,
+      "status": "needs-framing-review",
+      "issues": [
+        "原镜头中心的42×23.625视界无法被当前房框完整容纳，需校准房框，不移动原地形补偿",
+        "固定镜头相对原内容存在明显竖向偏移"
+      ],
+      "serializedCameraDeltaUnity": {
+        "x": 1.0,
+        "y": -6.6875
+      },
+      "desiredViewport": {
+        "x": -1.0,
+        "y": -6.6875,
+        "w": 42,
+        "h": 23.625
+      },
+      "outsideCurrentFrame": {
+        "left": 1.0,
+        "right": 0,
+        "top": 6.6875,
+        "bottom": 0
+      },
+      "originalFollow": false,
+      "newFollowAxes": {
+        "x": false,
+        "y": false
+      },
+      "candidateFrame": {
+        "x": -1.0,
+        "y": -6.6875,
+        "w": 42,
+        "h": 24
+      },
+      "candidateStatus": "frame-only proposal; ports/paired graph, protection and original hazards must be revalidated before Unity application",
+      "contentMoved": false
+    }
+  ],
+  "originalRooms": 32,
+  "needsReview": 31
+}

@@ -1,0 +1,41 @@
+[
+  {
+    "label": "valid reciprocal dedicated pair",
+    "passed": true
+  },
+  {
+    "label": "nonstandard height",
+    "rejected": true,
+    "error": "TravelWithMantis(Clone)：travel-upper：专用口须为显式同组配对、单个7格侧向步行口，不能作为旧口豁免。"
+  },
+  {
+    "label": "wrong designated peer port",
+    "rejected": true,
+    "error": "专用口的指定房间/端口不匹配，不能作为通用积木替换。"
+  },
+  {
+    "label": "different group",
+    "rejected": true,
+    "error": "专用积木只能与同组且互相登记的专用口配对。"
+  },
+  {
+    "label": "missing peer identity",
+    "rejected": true,
+    "error": "TravelWithMantis(Clone)：专用口必须显式登记当前版本、配对组和对侧身份。"
+  },
+  {
+    "label": "legacy exemption cannot mark dedicated",
+    "rejected": true,
+    "error": "TravelWithMantis(Clone)：专用口必须显式登记当前版本、配对组和对侧身份。"
+  },
+  {
+    "label": "actual aperture overlap despite different slots",
+    "rejected": true,
+    "error": "TravelWithMantis(Clone)：travel-upper / travel-lower：专用口实际占用重叠或相接；连续宽口不能分成独立触发器。"
+  },
+  {
+    "label": "generic editor cannot discard paired metadata",
+    "rejected": true,
+    "error": "专用配对积木须通过成对事务修改；普通接口编辑不能丢弃指定口位/对侧身份。"
+  }
+]

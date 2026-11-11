@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {resizePatch,shapedRoom} from './web/shape.mjs';
+import {blank,materialize,validatePatch} from './web/core.mjs';
+import {editPort,portGroups} from './web/editing.mjs';
+import {enrichPlatformEditing,groupLayerIds,isEditableItem,layerGroup} from './web/layers.mjs';
+const d=enrichPlatformEditing(JSON.parse(fs.readFileSync(new URL('./web/rooms.json',import.meta.url),'utf8'))),r=d.rooms.find(r=>r.name==='PrologueB');
+test('shape roundtrip preserves source, world top, all content and native bindings',()=>{let before=JSON.stringify(r),p=resizePatch(blank(),[1,1]);validatePatch(r,JSON.parse(JSON.stringify(p)));let room=shapedRoom(r,p);assert.deepEqual(room.size,[1,1]);assert.deepEqual(room.frame,[20,-6,42,24]);assert.deepEqual(materialize(room,p),materialize(r,blank()));assert.equal(JSON.stringify(r),before);assert.deepEqual(shapedRoom(r,blank()).size,[1,2]);assert.throws(()=>resizePatch(p,[1,0]));assert.throws(()=>resizePatch(p,[1,1.5]));});
+test('shrunk out-of-range port edits survive another edit and expand without silent deletion',()=>{let p=editPort(r,blank(),{side:'Right',slot:5,count:1,style:'exit'});p=resizePatch(p,[1,1]);let small=shapedRoom(r,p);assert.ok(!portGroups(small,p).some(p=>p.slot===5));p=editPort(small,p,{side:'Left',slot:0,count:2,style:'entrance'});validatePatch(r,p);assert.ok(p.portEdits.some(p=>p.slot===5));let big=shapedRoom(r,resizePatch(p,[1,2]));assert.ok(portGroups(big,p).some(p=>p.slot===5));});
+test('background, body, decoration and platform selection remain isolated, including hidden filtering',()=>{for(let group of ['background','body','decoration','platform']){let ids=groupLayerIds(r,group,true);for(let i of r.current.items){if(isEditableItem(i,ids,new Set())){let layer=r.current.layers.find(l=>l.id===i.layer);assert.ok(layerGroup(layer)===group||group==='body'&&layer.role==='collision');assert.equal(isEditableItem(i,ids,new Set([i.layer])),false)}}}});
+test('resized white frame uses new boundary rather than old walls',()=>{let p={...resizePatch(blank(),[1,1]),whiteFrame:true},room=shapedRoom(r,p);for(let i of materialize(room,p).filter(i=>i.protectionKind===1)){assert.ok(i.y+i.h<=24);assert.ok(i.x+i.w<=42)}});

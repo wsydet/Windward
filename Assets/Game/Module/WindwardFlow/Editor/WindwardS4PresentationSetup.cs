@@ -62,9 +62,9 @@ namespace Game.WindwardFlow.Editor
                     }
                     Set(owner,"_rooms",rooms.ToArray());
                     var bg=level["background"];var renderer=new GameObject("OriginalBackground").AddComponent<SpriteRenderer>();renderer.transform.SetParent(root.transform);renderer.transform.localPosition=V3(bg["position"]);renderer.transform.localScale=V3(bg["scale"]);
-                    renderer.sprite=AssetDatabase.LoadAllAssetsAtPath((string)bg["path"]).OfType<Sprite>().Single(s=>{AssetDatabase.TryGetGUIDAndLocalFileIdentifier(s,out string guid,out long fid);return fid.ToString()==(string)bg["fileId"];});
+                    renderer.sprite=AssetDatabase.LoadAllAssetsAtPath(WindwardAuthoringAssets.ResolveResourcePath((string)bg["path"])).OfType<Sprite>().Single(s=>{AssetDatabase.TryGetGUIDAndLocalFileIdentifier(s,out string guid,out long fid);return fid.ToString()==(string)bg["fileId"];});
                     renderer.color=C(bg["color"]);renderer.sortingOrder=(int)bg["order"];renderer.drawMode=(SpriteDrawMode)(int)bg["drawMode"];renderer.size=V(bg["size"]);renderer.enabled=false;
-                    var music=new GameObject("OriginalBgm").AddComponent<AudioSource>();music.transform.SetParent(root.transform);music.clip=AssetDatabase.LoadAssetAtPath<AudioClip>((string)level["bgm"]["path"]);music.loop=(bool)level["bgm"]["loop"];music.playOnAwake=false;music.spatialBlend=0;music.volume=0;
+                    var music=new GameObject("OriginalBgm").AddComponent<AudioSource>();music.transform.SetParent(root.transform);music.clip=AssetDatabase.LoadAssetAtPath<AudioClip>(WindwardAuthoringAssets.ResolveResourcePath((string)level["bgm"]["path"]));music.loop=(bool)level["bgm"]["loop"];music.playOnAwake=false;music.spatialBlend=0;music.volume=0;
                     Set(owner,"_background",renderer);Set(owner,"_music",music);Set(owner,"_musicVolume",(float)level["bgm"]["volume"]);
                     using(var serialized=new SerializedObject(owner)){serialized.FindProperty("_clearColor").colorValue=C(level["clearColor"]);serialized.ApplyModifiedPropertiesWithoutUndo();}
                     using(var serialized=new SerializedObject(scope))
@@ -76,7 +76,7 @@ namespace Game.WindwardFlow.Editor
                     int repaired=0;
                     if(id=="summit")
                     {
-                        var sprite=AssetDatabase.LoadAssetAtPath<Sprite>((string)plan["embeddedSprite"]["path"]);if(sprite==null)throw new InvalidOperationException("Original embedded Sprite import failed.");
+                        var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(WindwardAuthoringAssets.ResolveResourcePath((string)plan["embeddedSprite"]["path"]));if(sprite==null)throw new InvalidOperationException("Original embedded Sprite import failed.");
                         foreach(var cell in plan["embeddedSprite"]["cells"])
                         {
                             var map=scene.GetRootGameObjects().Single(g=>g.name==(string)cell["map"]).GetComponentInChildren<Tilemap>(true);var xyz=cell["cell"];var tile=map.GetTile<Tile>(new Vector3Int((int)xyz[0],(int)xyz[1],(int)xyz[2]));

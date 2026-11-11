@@ -1,0 +1,28 @@
+﻿#if UNITY_EDITOR
+using System;
+using System.IO;
+using Game.Player.Editor;
+using UnityEditor;
+using UnityEngine;
+
+namespace Game.WindwardFlow.Editor
+{
+    // 本轮一次性故障夹具；验收后移除，不进入正式编辑器或构建。
+    internal static class E05IsolationFailureFixture
+    {
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterAssembliesLoaded)]
+        private static void Inject()
+        {
+            if (!SessionState.GetBool("Windward.E05.InjectIO", false)) return;
+            SessionState.EraseBool("Windward.E05.InjectIO");
+            string root = Path.GetFullPath(PlayerDevelopmentEnvironment.StorageRoot);
+            string parent = Path.GetFullPath("Library/PlayerFormalAcceptance") + Path.DirectorySeparatorChar;
+            if (!root.StartsWith(parent, StringComparison.OrdinalIgnoreCase) || Directory.Exists(root) || File.Exists(root))
+                throw new InvalidOperationException("E05 夹具只能占用本次新建的正式验收隔离根。");
+            Directory.CreateDirectory(Path.GetDirectoryName(root));
+            File.WriteAllText(root, "WINDWARD_E05_ISOLATION_FAILURE");
+            SessionState.SetString("Windward.E05.FailedIORoot", root);
+        }
+    }
+}
+#endif

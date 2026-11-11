@@ -1,0 +1,184 @@
+{
+  "name": "T06",
+  "passed": false,
+  "failure": "System.TimeoutException: 本次输入观察达到180秒边界。\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x0041b] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:224 ",
+  "phase": "manual",
+  "checks": [
+    {
+      "passed": true,
+      "label": "T06前序真实训练牌提交一次",
+      "elapsed": 63.287899999995716
+    },
+    {
+      "passed": true,
+      "label": "T04持续接触不重复提交",
+      "elapsed": 63.706045900005847
+    },
+    {
+      "passed": true,
+      "label": "T05同会话实际进入MushroomForest",
+      "elapsed": 65.154324100003578
+    }
+  ],
+  "initialUses": 1,
+  "_maxGenerated": 2,
+  "_minUses": 0,
+  "_wallContacts": 43,
+  "_wallRequests": 20,
+  "_wallStates": 29,
+  "_airWallPresses": 2,
+  "_wallSlideIntents": 16,
+  "_groundJump": true,
+  "_spentRejected": false,
+  "_refreshed": false,
+  "_sawUnlock": true,
+  "_sawMushroom": true,
+  "_sawEarlyF": false,
+  "_sawDeath": false,
+  "contacts": [],
+  "terminal": {
+    "elapsed": 238.0678295000107,
+    "frame": 5052,
+    "gameTime": 236.105133,
+    "gameDelta": 0.0513762049,
+    "fixedDelta": 0.0199999921,
+    "phase": "manual",
+    "keys": [],
+    "x": 47.49483,
+    "y": 25.6399956,
+    "vx": 0.0,
+    "vy": 0.0,
+    "ground": true,
+    "wall": 0,
+    "jumpRequested": false,
+    "freshJumpRequested": false,
+    "direction": 0.0,
+    "facesRight": false,
+    "state": "idle",
+    "IsRunning": true,
+    "CanStartWallJump": false,
+    "CanContinueWallSlide": false,
+    "player": "568105589204650062",
+    "run": "48458d49086949f78f2624bb8bea9d2e",
+    "flagSession": -2108505572,
+    "room": "wwr-forest-ddcf6fc698203d14",
+    "checkpointRoom": "wwr-forest-ddcf6fc698203d14",
+    "loaded": [
+      "wwr-forest-0af5b60b7abb823f",
+      "wwr-forest-9ce2e49aa8757c03",
+      "wwr-forest-c91a320f94ea770a",
+      "wwr-forest-ddcf6fc698203d14"
+    ],
+    "Crossings": 2,
+    "UnlockCommits": 1,
+    "expected": [
+      "ability/wall-jump",
+      "ability/wall-slide",
+      "windward/flag-wave"
+    ],
+    "actual": [
+      "ability/wall-jump",
+      "ability/wall-slide",
+      "windward/flag-wave"
+    ],
+    "owned": [
+      "ability/wall-jump",
+      "ability/wall-slide",
+      "windward/flag-wave"
+    ],
+    "events": [
+      "forest.unlock.wall-tech.v1"
+    ],
+    "RemainingUses": 1,
+    "CanWave": true,
+    "InAction": false,
+    "ActionElapsed": 0.45999974,
+    "GeneratedCount": 2,
+    "WaveUnlocked": true,
+    "wallPowers": [
+      {
+        "Id": "wall-slide",
+        "IsOpen": true
+      },
+      {
+        "Id": "wall-jump",
+        "IsOpen": true
+      }
+    ],
+    "health": 100.0,
+    "IsDying": false,
+    "IsRebirthing": false,
+    "CompletedRecoveries": 0,
+    "checkpoint": "forest/172335416/checkpoint-9025530827235013759",
+    "camera": "forest/75565365/6271823671405316777/camera-6001296953506686644",
+    "musicStarts": 1,
+    "players": 1,
+    "chapterOwner": "568105584921231260",
+    "mainCamera": "568105584921231030",
+    "presentationOwners": [
+      "568105584921231258"
+    ],
+    "presentationReleased": false,
+    "backgroundActive": true,
+    "signs": [
+      {
+        "name": "ForestWallTrainingSign",
+        "Available": true,
+        "Completed": true,
+        "root": true,
+        "pending": false,
+        "completed": true
+      }
+    ],
+    "gate": [
+      {
+        "name": "__RuntimeAbilityGate_Left_3",
+        "enabled": false,
+        "x": 60.0,
+        "y": 24.4166679
+      },
+      {
+        "name": "__RuntimeAbilityGate_Left_2",
+        "enabled": false,
+        "x": 20.0,
+        "y": 2.75
+      },
+      {
+        "name": "__RuntimeAbilityGate_Bottom_0",
+        "enabled": false,
+        "x": 26.666666,
+        "y": 20.75
+      },
+      {
+        "name": "__RuntimeAbilityGate_Top_0",
+        "enabled": false,
+        "x": 26.666666,
+        "y": 20.75
+      },
+      {
+        "name": "__RuntimeAbilityGate_Right_2",
+        "enabled": false,
+        "x": 60.0,
+        "y": 24.4166679
+      },
+      {
+        "name": "__RuntimeAbilityGate_Top_1",
+        "enabled": true,
+        "x": 80.0,
+        "y": 43.75
+      },
+      {
+        "name": "__RuntimeAbilityGate_Right_1",
+        "enabled": false,
+        "x": 20.0,
+        "y": 2.75
+      }
+    ],
+    "error": null,
+    "contacts": [],
+    "launches": [
+      "forest/1215955169/directional-mushroom-7376168520802427316"
+    ]
+  },
+  "note": "Only this named real-input case. Not full forest, build or human acceptance. Pass also requires separate successful formal cleanup."
+}

@@ -35,4 +35,4 @@ BuildReport 中警告为不可变包资源被修改，列出四个 `Packages/com
 
 ## S8收束时的最新状态
 
-07号Windows64包构建0错误／0警告，最终Editor Console为0错误／2条URP提示；上文首轮字体警告与重载时六条空Editor asmdef仍作为历史实际发生记录，不推断框架问题已修复。项目交付范围与证据见[S8正式收束](S8-delta-closeout-20261026.md)。本交接待框架维护，本对话未修改框架或包缓存。
+07号Windows64包构建0错误／0警告，最终Editor Console为0错误／2条URP提示；上文首轮字体警告与重载时六条空Editor asmdef仍作为历史实际发生记录，不推断框架问题已修复。项目交付范围与证据见[S8正式收束](../archive/stages/S8-delta-closeout-20261026.md)。本交接待框架维护，本对话未修改框架或包缓存。

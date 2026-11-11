@@ -14,7 +14,7 @@
 | 载具生命周期 | 自然回位暂停/停用；活跃弹射owner禁用/销毁/替换/新owner失效；当前damage-only/正式无保存退出/受控跨场景 | 不能替代S4致死、保存、复活链 |
 | Wind above Mantis | 延后出旗完整键盘链路通过：原起点/实际载具/花触发/双探头覆盖/右侧原地形稳定8步；65.983FPS | 相邻房间、人工表现与S4业务；8次历史完整失败保留 |
 | Falling Mantis | 实际载具/花区/接墙高处挥旗/原检查点台阶/右开口及Crossroad相邻落地同会话两次通过，80.014FPS及53.024FPS混合节奏 | 全程低帧率未验；人工表现、未覆盖机关专项与S4业务保留；详见[S3-falling-mantis-route](S3-falling-mantis-route.md) |
-| Flying Mantis | 原检查点/自然塌陷/实际挥旗/稳定登乘/原上弹/右检查点台阶/原出口及Bounce相邻落地同会话110427通过，78.171FPS；105821检查点链路通过 | 未覆盖机关分支、低帧率、人工表现/听感及S4业务；11次失败保留，见[S3-flying-mantis-route](S3-flying-mantis-route.md) |
+| Flying Mantis | 原检查点/自然塌陷/实际挥旗/稳定登乘/原上弹/右检查点台阶/原出口及Bounce相邻落地同会话110427通过，78.171FPS；105821检查点链路通过 | 未覆盖机关分支、低帧率、人工表现/听感及S4业务；11次失败保留，见[S3-flying-mantis-route](../archive/historical-entries/implementation/S3-flying-mantis-route.md) |
 | Move with Cloud | 原检查点/登云/挥旗旗跳/风驱承载/右岸墙跳/原出口及相邻落地114720通过，71.004FPS | 未覆盖低帧率、人工表现及S4业务 |
 | From Wall to Cloud | 原检查点/原墙跳通路/登云/风驱承载/原出口及Two Cloud相邻落地121523通过，65.113FPS | 未覆盖低帧率、人工表现及S4业务 |
 | Two Cloud | 原检查点/下层云实际风驱/右墙接力/上层云/原缺口挥旗墙跳/原出口及Follow Cloud相邻落地123928通过，75.327FPS；3次失败保留，见[S3-remaining-cloud-routes](S3-remaining-cloud-routes.md) | 未覆盖机关分支、低帧率、人工表现及S4业务 |

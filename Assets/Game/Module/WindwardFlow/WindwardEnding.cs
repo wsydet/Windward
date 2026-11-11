@@ -58,7 +58,7 @@ namespace Game.WindwardFlow
             var lifetime = _frameworkLifetime;
             if (!OwnsSession(lifetime)) return false;
             if (Active == null || !Active.CanActivateCheckpoint || _transitioning || EndingPending || ReturnPending ||
-                _restarting || Level?.LevelId != "summit" || _writes == null) return false;
+                _restarting || !IsEndingLevel(Level) || _writes == null) return false;
             Active.GetComponent<Game.WindwardStickers.WindwardFlagEditor>()?.Close();
             _beforeEnding = Clock.Phase;
             Clock.SetPhase(WindwardRunPhase.Finished, Now);
@@ -133,10 +133,17 @@ namespace Game.WindwardFlow
             catch (Exception e) { if (!OwnsSession(lifetime)) return false; LastError = e.ToString(); EndingMessage = "记录已保存，但返回菜单未完成。请重试返回。"; return false; }
             finally { if (OwnsSession(lifetime)) _endingBusy = false; }
         }
-        private bool RestoreEnding(CheckpointProgress<WindwardProgress> saved)
+        private static bool IsEndingLevel(WindwardLevel target)
         {
-            if (saved.LevelId != "summit" || saved.Project.completedRunId != saved.RunId)
+            target?.ChapterRoute?.Validate();
+            return target != null && (target.LevelId == "summit" ||
+                target.ChapterRoute != null && Array.Exists(target.ChapterRoute.links, link => link.ending && link.Accepts(target)));
+        }
+        private bool RestoreEnding(CheckpointProgress<WindwardProgress> saved, WindwardLevel target)
+        {
+            if (!IsEndingLevel(target) || saved.LevelId != target.LevelId || saved.Project.completedRunId != saved.RunId)
                 throw new InvalidOperationException("完成记录的轮次或关卡不匹配。");
+            Level = target;
             _progress = saved.Project.Copy(); _progressRevision++;
             Clock.Restore(_progress.challengeSeconds, _progress.deaths, Now);
             Clock.SetPhase(WindwardRunPhase.Finished, Now);

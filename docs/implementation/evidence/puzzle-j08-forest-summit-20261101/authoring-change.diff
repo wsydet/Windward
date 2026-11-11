@@ -1,0 +1,22 @@
+--- before/Assets\Game\Module\WindwardFlow\Editor\LevelAuthoring\WindwardRoomAuthoring.cs
++++ Assets\Game\Module\WindwardFlow\Editor\LevelAuthoring\WindwardRoomAuthoring.cs
+@@ -55,9 +55,17 @@
+                     }
+                     Undo.RecordObjects(new UnityEngine.Object[]{portal,portal.transform,portal.GetComponent<BoxCollider2D>()},"同步实际通道口参数");
+                     portal.content=content;portal.portKey=endpoint.Key;portal.side=endpoint.side;portal.anchor=room.Anchor(endpoint);portal.transform.position=portal.anchor;
+-                    portal.constrainAperture=endpoint.IsOpening;
++                    bool standard=WindwardRoomPuzzleStandard.VersionFor(room,endpoint)==WindwardRoomPuzzleStandard.Version;
++                    portal.constrainAperture=endpoint.IsOpening||standard;
+                     portal.requireWholeBodyCrossing=room.WholeBodyVerticalCrossing&&endpoint.side is (WindwardRoomSide.Top or WindwardRoomSide.Bottom);
+-                    if(endpoint.IsOpening){var opening=room.Openings.Single(o=>o.id==endpoint.Key);portal.apertureMin=opening.min;portal.apertureMax=opening.max;}
++                    if(standard)
++                    {
++                        var aperture=WindwardRoomPuzzleStandard.Aperture(room,endpoint);
++                        bool horizontal=endpoint.side is WindwardRoomSide.Top or WindwardRoomSide.Bottom;
++                        portal.apertureMin=horizontal?aperture.xMin:aperture.yMin;
++                        portal.apertureMax=horizontal?aperture.xMax:aperture.yMax;
++                    }
++                    else if(endpoint.IsOpening){var opening=room.Openings.Single(o=>o.id==endpoint.Key);portal.apertureMin=opening.min;portal.apertureMax=opening.max;}
+                     var shape=portal.GetComponent<BoxCollider2D>();shape.isTrigger=true;shape.offset=Vector2.zero;shape.size=endpoint.triggerSize;
+                 }
+                 Undo.CollapseUndoOperations(undo);EditorSceneManager.MarkSceneDirty(scene);

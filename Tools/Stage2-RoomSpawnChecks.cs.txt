@@ -1,0 +1,60 @@
+if(Application.dataPath!="C:/Users/wuyu/My/Windward/Assets"||EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating||EditorUtility.scriptCompilationFailed)throw new System.InvalidOperationException("Compiled idle Windward required.");
+string root=Game.WindwardFlow.Editor.WindwardForestOpeningBuilder.Root;
+string output=Game.WindwardFlow.Editor.WindwardForestOpeningBuilder.Evidence+"/spawn-authoring-r1.json";
+if(System.IO.File.Exists(output))throw new System.InvalidOperationException("Preserve evidence.");
+var rows=new System.Collections.Generic.List<object>();
+var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+foreach(string name in new[]{"WindAboveMantis","EndOfForest"})
+{
+    var room=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomDefinition>(root+"/"+name+".asset");
+    var scene=UnityEngine.SceneManagement.SceneManager.GetSceneByPath(room.ContentScenePath);bool opened=!scene.IsValid()||!scene.isLoaded;
+    if(opened)scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(room.ContentScenePath,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+    try
+    {
+        var point=name=="WindAboveMantis"?new Vector2(249,171.66f):new Vector2(285.75f,177.66f);
+        var check=Game.WindwardFlow.Editor.WindwardRoomPlacement.CheckPoint(new[]{scene},point,room.AuthoringFootprint,Vector2.zero);
+        if(!check.Safe)throw new System.InvalidOperationException(name+" default candidate is unsafe: "+check.Message);
+        var old=room.DefaultSpawn;bool oldDefined=room.HasDefaultSpawn;string guid=AssetDatabase.AssetPathToGUID(room.ContentScenePath),id=room.RoomId;
+        Game.WindwardFlow.Editor.WindwardRoomSceneGuides.SetPoint(room,"default",point);AssetDatabase.SaveAssetIfDirty(room);
+        var clone=UnityEngine.Object.Instantiate(room);clone.hideFlags=HideFlags.DontSave;
+        var entry=clone.ActiveEndpoints.First(p=>p.entrance);var entryBefore=entry.spawn;
+        try
+        {
+            Undo.IncrementCurrentGroup();int undoGroup=Undo.GetCurrentGroup();
+            Game.WindwardFlow.Editor.WindwardRoomSceneGuides.SetPoint(clone,"default",point+Vector2.up*3);Undo.FlushUndoRecordObjects();
+            bool changed=clone.DefaultSpawn==point+Vector2.up*3;Undo.RevertAllDownToGroup(undoGroup);
+            if(!changed||clone.DefaultSpawn!=point||clone.Port(entry.Key).spawn!=entryBefore)throw new System.InvalidOperationException("Default placement/Undo or entrance independence failed.");
+            Undo.IncrementCurrentGroup();undoGroup=Undo.GetCurrentGroup();
+            Game.WindwardFlow.Editor.WindwardRoomSceneGuides.SetPoint(clone,entry.Key,entryBefore+Vector2.right);Undo.FlushUndoRecordObjects();
+            bool entryChanged=clone.Port(entry.Key).spawn==entryBefore+Vector2.right;
+            Undo.RevertAllDownToGroup(undoGroup);
+            if(!entryChanged||clone.Port(entry.Key).spawn!=entryBefore||clone.DefaultSpawn!=point)throw new System.InvalidOperationException("Entrance placement/Undo or default independence failed.");
+            bool nonfiniteRejected=false;try{Game.WindwardFlow.Editor.WindwardRoomSceneGuides.SetPoint(clone,"default",new Vector2(float.NaN,0));}catch(System.InvalidOperationException){nonfiniteRejected=true;}
+            if(!nonfiniteRejected)throw new System.InvalidOperationException("Nonfinite spawn accepted.");
+            var graph=ScriptableObject.CreateInstance<Game.WindwardFlow.WindwardRoomGraph>();var trial=ScriptableObject.CreateInstance<Game.WindwardFlow.WindwardRoomTrial>();
+            try
+            {
+                graph.nodes=new[]{new Game.WindwardFlow.WindwardRoomNode{room=clone}};graph.connections=new Game.WindwardFlow.WindwardRoomConnection[0];
+                trial.graph=graph;trial.startRoom=clone.RoomId;trial.startPort="";
+                using(var plan=trial.Capture())
+                {
+                    Game.WindwardFlow.Editor.WindwardRoomSceneGuides.SetPoint(clone,"default",point+Vector2.up*2);
+                    if(plan.StartSpawn!=point||trial.StartSpawn==point)throw new System.InvalidOperationException("Frozen default spawn was edited by source changes.");
+                }
+            }
+            finally{UnityEngine.Object.DestroyImmediate(trial);UnityEngine.Object.DestroyImmediate(graph);}
+        }
+        finally{UnityEngine.Object.DestroyImmediate(clone);}
+        var missing=Game.WindwardFlow.Editor.WindwardRoomPlacement.CheckPoint(new[]{scene},point+Vector2.up*8,room.AuthoringFootprint,Vector2.zero);
+        var blocked=Game.WindwardFlow.Editor.WindwardRoomPlacement.CheckPoint(new[]{scene},point-Vector2.up,room.AuthoringFootprint,Vector2.zero);
+        var trap=Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Components<Game.Entity.EntityContactTrap>(scene).First(t=>t.isActiveAndEnabled&&t.Shape!=null&&t.Shape.enabled);
+        var hazard=Game.WindwardFlow.Editor.WindwardRoomPlacement.CheckPoint(new[]{scene},trap.Shape.bounds.center,room.AuthoringFootprint,Vector2.zero);
+        if(missing.supported||blocked.blocked.Length==0||hazard.hazards.Length==0)throw new System.InvalidOperationException("Missing-support, collision or hazard negative check was not rejected.");
+        if(room.RoomId!=id||AssetDatabase.AssetPathToGUID(room.ContentScenePath)!=guid)throw new System.InvalidOperationException("Identity changed.");
+        rows.Add(new{name,previousDefined=oldDefined,previous=new[]{old.x,old.y},@default=new[]{point.x,point.y},sceneGuid=guid,roomId=id,check=check.Message,defaultUndo=true,entranceUndo=true,entranceIndependent=true,frozenSnapshot=true,nonfiniteRejected=true,unsupportedRejected=!missing.supported,overlapRejected=blocked.blocked.Length>0,hazardRejected=hazard.hazards.Length>0});
+    }
+    finally{if(opened)UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);}
+}
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);
+var result=new{passed=true,scope="Two new multislot room defaults, scene placement command/Undo, independent entrance data, frozen plan and real geometry negatives; no source candidates modified",editorMvid=typeof(Game.WindwardFlow.Editor.WindwardRoomSceneGuides).Assembly.ManifestModule.ModuleVersionId.ToString(),runtimeMvid=typeof(Game.WindwardFlow.WindwardRoomDefinition).Assembly.ManifestModule.ModuleVersionId.ToString(),rows};
+System.IO.File.WriteAllText(output,Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return result;

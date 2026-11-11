@@ -1,0 +1,66 @@
+{
+  "version": "r2",
+  "status": "candidate-await-review",
+  "roomId": "wwr-forest-76b24395fccdde01",
+  "legacyRoomId": "forest/1399359012",
+  "reviewFrame": [
+    242,
+    93.75,
+    42,
+    48
+  ],
+  "targetFrame": [
+    255,
+    103.5,
+    42,
+    48
+  ],
+  "gameplayReviewFrame": [
+    242,
+    112.75,
+    42,
+    26
+  ],
+  "gameplayTargetFrame": [
+    255,
+    122.5,
+    42,
+    26
+  ],
+  "rigidTransformFromMountain": [
+    13,
+    9.75
+  ],
+  "ports": [
+    {
+      "key": "Left/2",
+      "anchor": [
+        255,
+        133
+      ],
+      "range": [
+        131,
+        135
+      ],
+      "physicalWidth": 4,
+      "neighbor": "Crossroad",
+      "neighborPort": "Right/8",
+      "neighborCandidate": "../crossroad-mouth-polish-20261107/candidate-native.json"
+    }
+  ],
+  "bodyDecorSeparated": 8,
+  "fallHazard": "original y112.75..113.75 becomes122.5..123.5; preserved, not replaced by a floor",
+  "frameReason": "Original terrain plus below-camera fall hazard exceeds the 21-high single-screen core; retain two-screen footprint",
+  "unityWritten": false,
+  "webWritten": false,
+  "parentCandidate": "../between-wall-dandelion-preview-20261107/candidate-native.json",
+  "bottomContinuation": {
+    "yRange": [
+      122.5,
+      123.5
+    ],
+    "cells": 11,
+    "visualOnly": true,
+    "reason": "Complete the missing bottom row under existing ground; original fall hazard and collision remain unchanged"
+  }
+}

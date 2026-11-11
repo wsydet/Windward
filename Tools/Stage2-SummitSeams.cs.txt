@@ -1,0 +1,18 @@
+var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Game/Levels/Windward/summit.unity",UnityEditor.SceneManagement.OpenSceneMode.Additive);
+try
+{
+    var rows=new System.Collections.Generic.List<object>();Physics2D.SyncTransforms();
+    foreach(float x in new[]{18f,19.5f,20f,20.5f,22f,58f,59.5f,60f,60.5f,62f,98f,99.5f,100f,100.5f,102f,138f,139.5f,140f,140.5f,142f,178f,179.5f,180f,180.5f,182f,218f,219.5f,220f,220.5f,222f,258f,259.5f,260f,260.5f,262f,291f,292f,293f,294f,295f,296f,297f,298f,299f,300f,301f,326f,327.5f,328f,328.5f,330f})
+    {
+        var surfaces=Physics2D.RaycastAll(new Vector2(x,110),Vector2.down,135).Where(h=>h.collider!=null&&!h.collider.isTrigger&&h.collider.gameObject.scene==scene&&h.collider.GetComponentInParent<Game.Player.PlayerController>()==null).Select(h=>new{y=h.point.y,root=h.collider.transform.root.name,type=h.collider.GetType().Name}).ToArray();
+        var valid=new System.Collections.Generic.List<float>();
+        foreach(var hit in surfaces)
+        {
+            var at=new Vector2(x,hit.y+.91f);var check=Game.WindwardFlow.Editor.WindwardRoomPlacement.CheckPoint(new[]{scene},at,new Vector2(1,1.75f),Vector2.zero);
+            if(check.Safe)valid.Add(at.y);
+        }
+        rows.Add(new{x,surfaces,safeCenters=valid.ToArray()});
+    }
+    string path="docs/implementation/evidence/stage2-all-theme-migration-20261030/summit-seam-support-survey.json";if(System.IO.File.Exists(path))throw new System.Exception("Preserve receipt");System.IO.File.WriteAllText(path,Newtonsoft.Json.JsonConvert.SerializeObject(rows,Newtonsoft.Json.Formatting.Indented));return rows;
+}
+finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);}

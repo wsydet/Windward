@@ -1,0 +1,4194 @@
+{
+  "id": "Wide-WindToEnd-Upper",
+  "kind": "Wide",
+  "passed": false,
+  "error": "System.InvalidOperationException: Canonical crossing did not satisfy the selected reachable height and whole physical aperture.\r\n  at Game.WindwardFlow.Editor.WindwardAllThemeAcceptance.Wide (Game.WindwardFlow.Editor.WindwardAllThemeAcceptance+Case c, Game.Player.PlayerController player, Game.WindwardFlow.WindwardLife life, Game.WindwardFlow.WindwardRoomChapterParticipant chapter) [0x00409] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardAllThemeAcceptanceExtras.cs:78 \r\n  at Game.WindwardFlow.Editor.WindwardAllThemeAcceptance.Route (Game.WindwardFlow.Editor.WindwardAllThemeAcceptance+Case c, Game.Player.PlayerController player, Game.WindwardFlow.WindwardLife life, Game.WindwardFlow.WindwardRoomChapterParticipant chapter) [0x0028b] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardAllThemeAcceptanceCases.cs:66 \r\n  at Game.WindwardFlow.Editor.WindwardAllThemeAcceptance.Tick () [0x004e1] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardAllThemeAcceptance.cs:142 ",
+  "phase": "wide-cross",
+  "run": "558e273da5ce409cb9e36c8dfc56fba3",
+  "player": "568105589205919392",
+  "initial": [
+    281.0,
+    177.66
+  ],
+  "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\5656af3bb29a4681b73c5d340a4c5ba6",
+  "maxPlayers": 1,
+  "cameraMismatch": 0,
+  "deathContacts": [],
+  "events": [
+    {
+      "kind": "canonical-crossing",
+      "FromRoom": "wwr-forest-ed582e94a0975415",
+      "ToRoom": "wwr-forest-fdaecf5e5fc11fc2",
+      "Port": "opening-east-passage",
+      "Ordinal": 1,
+      "position": [
+        283.059875,
+        180.467377
+      ],
+      "body": [
+        282.559875,
+        179.592377,
+        283.559875,
+        181.342377
+      ],
+      "Grounded": false,
+      "FixedTime": 5.8799979166666665
+    }
+  ],
+  "terminal": {
+    "phase": "wide-cross",
+    "elapsed": 2.5661359999940032,
+    "game": 5.89306037414966,
+    "p": [
+      283.059875,
+      180.467377
+    ],
+    "v": [
+      10.0,
+      -20.0
+    ],
+    "body": [
+      282.559875,
+      179.592377,
+      283.559875,
+      181.342377
+    ],
+    "ground": false,
+    "wall": 0,
+    "state": "fall",
+    "motion": {
+      "command": [
+        10.0,
+        -20.0
+      ],
+      "self": [
+        10.0,
+        -20.0
+      ],
+      "IsFrozen": false,
+      "IsActive": false,
+      "landing": false,
+      "rolling": false,
+      "dash": false,
+      "ledge": false,
+      "OverrideReason": "自身速度 + 附加来源",
+      "contacts": []
+    },
+    "scenes": [
+      "Assets/Game/Scenes/FrameworkScene.unity",
+      "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+      "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+      "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+      "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+    ],
+    "input": {
+      "Horizontal": 1.0,
+      "Vertical": 0.0,
+      "keyboardEnabled": true,
+      "a": false,
+      "d": true,
+      "space": false,
+      "j": false,
+      "background": "IgnoreFocus",
+      "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+      "devices": [
+        "All theme acceptance input"
+      ]
+    },
+    "player": "568105589205919392",
+    "run": "558e273da5ce409cb9e36c8dfc56fba3",
+    "health": 100.0,
+    "IsDying": false,
+    "IsRebirthing": false,
+    "DeathImpulses": 0,
+    "CompletedRecoveries": 0,
+    "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+    "CurrentRoom": "wwr-forest-fdaecf5e5fc11fc2",
+    "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+    "Crossings": 1,
+    "LoadCount": 3,
+    "UnloadCount": 0,
+    "loaded": [
+      "wwr-forest-ace469229fdc7fa9",
+      "wwr-forest-ed582e94a0975415",
+      "wwr-forest-fdaecf5e5fc11fc2"
+    ],
+    "expected": [
+      "wwr-forest-ace469229fdc7fa9",
+      "wwr-forest-ed582e94a0975415",
+      "wwr-forest-fdaecf5e5fc11fc2"
+    ],
+    "LastError": null,
+    "camera": "forest/1443000665/6271823671405316777/camera-6001296953506686644",
+    "MusicStarts": 1,
+    "WaveUnlocked": true,
+    "RemainingUses": 0,
+    "GeneratedCount": 1,
+    "CanWave": false,
+    "carriers": [
+      {
+        "name": "forest/105719513/wind-machine-7338410049439587099",
+        "HasRider": false,
+        "CloudStarted": false,
+        "Returning": false,
+        "StrongBits": 0,
+        "WeakBits": 0,
+        "p": [
+          254.5,
+          180.405
+        ]
+      }
+    ]
+  },
+  "frames": [
+    {
+      "phase": "warmup",
+      "elapsed": 0.015134399989619851,
+      "game": 3.7389374291383217,
+      "p": [
+        281.0,
+        177.66
+      ],
+      "v": [
+        0.0,
+        0.0
+      ],
+      "body": [
+        280.5,
+        176.785,
+        281.5,
+        178.535
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "fall",
+      "motion": {
+        "command": [
+          0.0,
+          0.0
+        ],
+        "self": [
+          0.0,
+          0.0
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "无外部来源",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/entry",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": null,
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "warmup",
+      "elapsed": 0.060539799989783205,
+      "game": 3.7741704294217686,
+      "p": [
+        280.9973,
+        177.669708
+      ],
+      "v": [
+        -0.0470871553,
+        -0.003767036
+      ],
+      "body": [
+        280.4973,
+        176.794708,
+        281.4973,
+        178.544708
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.0037432313
+        ],
+        "self": [
+          -0.0470871553,
+          -0.003767036
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.00514226267,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "warmup",
+      "elapsed": 0.12536289999843575,
+      "game": 3.8613902281746029,
+      "p": [
+        280.992584,
+        177.669418
+      ],
+      "v": [
+        -0.04708906,
+        -0.00376719236
+      ],
+      "body": [
+        280.492584,
+        176.794418,
+        281.492584,
+        178.544418
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.00376719236
+        ],
+        "self": [
+          -0.04708906,
+          -0.00376719236
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.00505100144,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "warmup",
+      "elapsed": 0.16740299999946728,
+      "game": 3.9036535289115646,
+      "p": [
+        280.9907,
+        177.669266
+      ],
+      "v": [
+        -0.04708906,
+        -0.00376719236
+      ],
+      "body": [
+        280.4907,
+        176.794266,
+        281.4907,
+        178.544266
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.00376719236
+        ],
+        "self": [
+          -0.04708906,
+          -0.00376719236
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.005035791,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "warmup",
+      "elapsed": 0.21677529999578837,
+      "game": 3.9534943310657593,
+      "p": [
+        280.9888,
+        177.669113
+      ],
+      "v": [
+        -0.04708906,
+        -0.00376719236
+      ],
+      "body": [
+        280.4888,
+        176.794113,
+        281.4888,
+        178.544113
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.00376719236
+        ],
+        "self": [
+          -0.04708906,
+          -0.00376719236
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.005035791,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "warmup",
+      "elapsed": 0.27937289999681525,
+      "game": 4.01374912840136,
+      "p": [
+        280.985962,
+        177.6689
+      ],
+      "v": [
+        -0.04708906,
+        -0.00376719236
+      ],
+      "body": [
+        280.485962,
+        176.7939,
+        281.485962,
+        178.5439
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.00376719236
+        ],
+        "self": [
+          -0.04708906,
+          -0.00376719236
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.00502058072,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "warmup",
+      "elapsed": 0.32761529998970218,
+      "game": 4.0642665320294782,
+      "p": [
+        280.983124,
+        177.668671
+      ],
+      "v": [
+        -0.04708906,
+        -0.00376719236
+      ],
+      "body": [
+        280.483124,
+        176.793671,
+        281.483124,
+        178.543671
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.00376719236
+        ],
+        "self": [
+          -0.04708906,
+          -0.00376719236
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.00502058072,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "warmup",
+      "elapsed": 0.37850739998975769,
+      "game": 4.1149427295918368,
+      "p": [
+        280.981232,
+        177.668518
+      ],
+      "v": [
+        -0.04708906,
+        -0.00376719236
+      ],
+      "body": [
+        280.481232,
+        176.793518,
+        281.481232,
+        178.543518
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.00376719236
+        ],
+        "self": [
+          -0.04708906,
+          -0.00376719236
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.00502058072,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "warmup",
+      "elapsed": 0.43217709999589715,
+      "game": 4.1682909297052149,
+      "p": [
+        280.9784,
+        177.668289
+      ],
+      "v": [
+        -0.04708906,
+        -0.00376719236
+      ],
+      "body": [
+        280.4784,
+        176.793289,
+        281.4784,
+        178.543289
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.00376719236
+        ],
+        "self": [
+          -0.04708906,
+          -0.00376719236
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.00502058072,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "warmup",
+      "elapsed": 0.47501009999541566,
+      "game": 4.2114669288548754,
+      "p": [
+        280.9765,
+        177.668137
+      ],
+      "v": [
+        -0.04708906,
+        -0.00376719236
+      ],
+      "body": [
+        280.4765,
+        176.793137,
+        281.4765,
+        178.543137
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.00376719236
+        ],
+        "self": [
+          -0.04708906,
+          -0.00376719236
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.00502058072,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "warmup",
+      "elapsed": 0.52493609998782631,
+      "game": 4.2613709325396822,
+      "p": [
+        280.973663,
+        177.667908
+      ],
+      "v": [
+        -0.04708906,
+        -0.00376719236
+      ],
+      "body": [
+        280.473663,
+        176.792908,
+        281.473663,
+        178.542908
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.00376719236
+        ],
+        "self": [
+          -0.04708906,
+          -0.00376719236
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.00502058072,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "warmup",
+      "elapsed": 0.59135709999827668,
+      "game": 4.3266223285147394,
+      "p": [
+        280.970825,
+        177.667679
+      ],
+      "v": [
+        -0.04708906,
+        -0.00376719236
+      ],
+      "body": [
+        280.470825,
+        176.792679,
+        281.470825,
+        178.542679
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.00376719236
+        ],
+        "self": [
+          -0.04708906,
+          -0.00376719236
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.005035791,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "warmup",
+      "elapsed": 0.641541299992241,
+      "game": 4.3780861323696145,
+      "p": [
+        280.968933,
+        177.667526
+      ],
+      "v": [
+        -0.04708906,
+        -0.00376719236
+      ],
+      "body": [
+        280.468933,
+        176.792526,
+        281.468933,
+        178.542526
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.00376719236
+        ],
+        "self": [
+          -0.04708906,
+          -0.00376719236
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.005035791,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "warmup",
+      "elapsed": 0.69132499999250285,
+      "game": 4.4276978316326527,
+      "p": [
+        280.9661,
+        177.6673
+      ],
+      "v": [
+        -0.04708906,
+        -0.00376719236
+      ],
+      "body": [
+        280.4661,
+        176.7923,
+        281.4661,
+        178.5423
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.00376719236
+        ],
+        "self": [
+          -0.04708906,
+          -0.00376719236
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.005035791,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "warmup",
+      "elapsed": 0.74293829999805894,
+      "game": 4.4787294288548747,
+      "p": [
+        280.9642,
+        177.667145
+      ],
+      "v": [
+        -0.04708906,
+        -0.00376719236
+      ],
+      "body": [
+        280.4642,
+        176.792145,
+        281.4642,
+        178.542145
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.00376719236
+        ],
+        "self": [
+          -0.04708906,
+          -0.00376719236
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.005035791,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-face",
+      "elapsed": 0.80078739998862147,
+      "game": 4.5325214285714281,
+      "p": [
+        280.961365,
+        177.666931
+      ],
+      "v": [
+        -0.04708906,
+        -0.00376719236
+      ],
+      "body": [
+        280.461365,
+        176.791931,
+        281.461365,
+        178.541931
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          0.0,
+          -0.00376719236
+        ],
+        "self": [
+          -0.04708906,
+          -0.00376719236
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.00502058072,
+            "normal": [
+              -0.0797470361,
+              0.996815145
+            ],
+            "collider": "__WindwardPortSeam_Wind_End_R4",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": true,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-face",
+      "elapsed": 1.5421549000020605,
+      "game": 4.8658547689909293,
+      "p": [
+        277.8718,
+        177.643356
+      ],
+      "v": [
+        -10.0,
+        0.0
+      ],
+      "body": [
+        277.3718,
+        176.768356,
+        278.3718,
+        178.518356
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "move",
+      "motion": {
+        "command": [
+          -10.0,
+          0.0
+        ],
+        "self": [
+          -10.0,
+          0.0
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.00163269043,
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "collider": "forest/1490415776/tilemap-6271823671007955331/spawn-15,-3,0",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          },
+          {
+            "enabled": true,
+            "separation": -0.00163269043,
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "collider": "forest/1490415776/tilemap-6271823671007955331/spawn-15,-3,0",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          },
+          {
+            "enabled": true,
+            "separation": -0.00163269043,
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "collider": "forest/1490415776/tilemap-6271823671007955331/spawn-14,-3,0",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          },
+          {
+            "enabled": true,
+            "separation": -0.00163269043,
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "collider": "forest/1490415776/tilemap-6271823671007955331/spawn-14,-3,0",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": true,
+        "d": false,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-jump",
+      "elapsed": 1.5929256999952486,
+      "game": 4.9249709750566888,
+      "p": [
+        277.30777,
+        177.643356
+      ],
+      "v": [
+        -8.200001,
+        0.0
+      ],
+      "body": [
+        276.80777,
+        176.768356,
+        277.80777,
+        178.518356
+      ],
+      "ground": true,
+      "wall": 0,
+      "state": "decelerate",
+      "motion": {
+        "command": [
+          -8.200001,
+          0.0
+        ],
+        "self": [
+          -8.200001,
+          0.0
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": [
+          {
+            "enabled": true,
+            "separation": -0.00163269043,
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "collider": "forest/1490415776/tilemap-6271823671007955331/spawn-14,-3,0",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          },
+          {
+            "enabled": true,
+            "separation": -0.00163269043,
+            "normal": [
+              0.0,
+              1.0
+            ],
+            "collider": "forest/1490415776/tilemap-6271823671007955331/spawn-14,-3,0",
+            "other": "WindwardPlayer",
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+            "otherScene": "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity"
+          }
+        ]
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": true,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-jump",
+      "elapsed": 1.6448156999977073,
+      "game": 4.9760109693877546,
+      "p": [
+        277.075775,
+        178.203354
+      ],
+      "v": [
+        -5.20000172,
+        14.0
+      ],
+      "body": [
+        276.575775,
+        177.328354,
+        277.575775,
+        179.078354
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "jump",
+      "motion": {
+        "command": [
+          -5.20000172,
+          14.0
+        ],
+        "self": [
+          -5.20000172,
+          14.0
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": true,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-jump",
+      "elapsed": 1.7183439999935217,
+      "game": 5.0499904691043085,
+      "p": [
+        276.89978,
+        179.323349
+      ],
+      "v": [
+        -0.4000032,
+        14.0
+      ],
+      "body": [
+        276.39978,
+        178.448349,
+        277.39978,
+        180.198349
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "jump",
+      "motion": {
+        "command": [
+          -0.4000032,
+          14.0
+        ],
+        "self": [
+          -0.4000032,
+          14.0
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": true,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-jump",
+      "elapsed": 1.7722967000008794,
+      "game": 5.1045279691043079,
+      "p": [
+        276.89978,
+        180.163345
+      ],
+      "v": [
+        0.0,
+        14.0
+      ],
+      "body": [
+        276.39978,
+        179.288345,
+        277.39978,
+        181.038345
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "jump",
+      "motion": {
+        "command": [
+          0.0,
+          14.0
+        ],
+        "self": [
+          0.0,
+          14.0
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": true,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-jump",
+      "elapsed": 1.8221803999913391,
+      "game": 5.1545510700113377,
+      "p": [
+        276.89978,
+        180.723343
+      ],
+      "v": [
+        0.0,
+        14.0
+      ],
+      "body": [
+        276.39978,
+        179.848343,
+        277.39978,
+        181.598343
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "jump",
+      "motion": {
+        "command": [
+          0.0,
+          14.0
+        ],
+        "self": [
+          0.0,
+          14.0
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": true,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-jump",
+      "elapsed": 1.86547759998939,
+      "game": 5.1974664753401356,
+      "p": [
+        276.89978,
+        181.203354
+      ],
+      "v": [
+        0.0,
+        10.8000088
+      ],
+      "body": [
+        276.39978,
+        180.328354,
+        277.39978,
+        182.078354
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "jump",
+      "motion": {
+        "command": [
+          0.0,
+          13.2000084
+        ],
+        "self": [
+          0.0,
+          10.8000088
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 0.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": false,
+        "space": true,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 1,
+      "GeneratedCount": 0,
+      "CanWave": true,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-wave",
+      "elapsed": 1.9172886000014842,
+      "game": 5.2483203727324259,
+      "p": [
+        276.89978,
+        181.563354
+      ],
+      "v": [
+        0.0,
+        3.60001087
+      ],
+      "body": [
+        276.39978,
+        180.688354,
+        277.39978,
+        182.438354
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "windward-flag-air",
+      "motion": {
+        "command": [
+          0.0,
+          3.60001087
+        ],
+        "self": [
+          0.0,
+          3.60001087
+        ],
+        "IsFrozen": false,
+        "IsActive": true,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源 · 项目动作按轴优先",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": true,
+        "d": false,
+        "space": false,
+        "j": true,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 0,
+      "GeneratedCount": 0,
+      "CanWave": false,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-wave",
+      "elapsed": 1.9668556999968132,
+      "game": 5.2994729733560089,
+      "p": [
+        276.89978,
+        181.587357
+      ],
+      "v": [
+        0.0,
+        0.0
+      ],
+      "body": [
+        276.39978,
+        180.712357,
+        277.39978,
+        182.462357
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "windward-flag-air",
+      "motion": {
+        "command": [
+          0.0,
+          0.0
+        ],
+        "self": [
+          0.0,
+          0.0
+        ],
+        "IsFrozen": false,
+        "IsActive": true,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源 · 项目动作按轴优先",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": true,
+        "d": false,
+        "space": false,
+        "j": true,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 0,
+      "GeneratedCount": 0,
+      "CanWave": false,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-wave",
+      "elapsed": 2.0250163999880897,
+      "game": 5.3570108701814059,
+      "p": [
+        276.89978,
+        181.587357
+      ],
+      "v": [
+        0.0,
+        0.0
+      ],
+      "body": [
+        276.39978,
+        180.712357,
+        277.39978,
+        182.462357
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "windward-flag-air",
+      "motion": {
+        "command": [
+          0.0,
+          0.0
+        ],
+        "self": [
+          0.0,
+          0.0
+        ],
+        "IsFrozen": false,
+        "IsActive": true,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源 · 项目动作按轴优先",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": -1.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": true,
+        "d": false,
+        "space": false,
+        "j": true,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 0,
+      "GeneratedCount": 0,
+      "CanWave": false,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-cross",
+      "elapsed": 2.0894848999887472,
+      "game": 5.4195870748299315,
+      "p": [
+        277.499756,
+        181.587357
+      ],
+      "v": [
+        15.0,
+        0.0
+      ],
+      "body": [
+        276.999756,
+        180.712357,
+        277.999756,
+        182.462357
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "windward-flag-air",
+      "motion": {
+        "command": [
+          15.0,
+          0.0
+        ],
+        "self": [
+          15.0,
+          0.0
+        ],
+        "IsFrozen": false,
+        "IsActive": true,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源 · 项目动作按轴优先",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": true,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 0,
+      "GeneratedCount": 1,
+      "CanWave": false,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-cross",
+      "elapsed": 2.1311648999981117,
+      "game": 5.4634801729024938,
+      "p": [
+        278.399719,
+        182.147354
+      ],
+      "v": [
+        15.0,
+        14.0
+      ],
+      "body": [
+        277.899719,
+        181.272354,
+        278.899719,
+        183.022354
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "windward-flag-air",
+      "motion": {
+        "command": [
+          15.0,
+          14.0
+        ],
+        "self": [
+          15.0,
+          14.0
+        ],
+        "IsFrozen": false,
+        "IsActive": true,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源 · 项目动作按轴优先",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": true,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 0,
+      "GeneratedCount": 1,
+      "CanWave": false,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-cross",
+      "elapsed": 2.17587769999227,
+      "game": 5.5080189696712019,
+      "p": [
+        278.9997,
+        182.707352
+      ],
+      "v": [
+        15.0,
+        14.0
+      ],
+      "body": [
+        278.4997,
+        181.832352,
+        279.4997,
+        183.582352
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "windward-flag-air",
+      "motion": {
+        "command": [
+          15.0,
+          14.0
+        ],
+        "self": [
+          15.0,
+          14.0
+        ],
+        "IsFrozen": false,
+        "IsActive": true,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源 · 项目动作按轴优先",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": true,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 0,
+      "GeneratedCount": 1,
+      "CanWave": false,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-cross",
+      "elapsed": 2.2263849000009941,
+      "game": 5.559395075113378,
+      "p": [
+        279.575684,
+        183.123352
+      ],
+      "v": [
+        13.8,
+        9.200001
+      ],
+      "body": [
+        279.075684,
+        182.248352,
+        280.075684,
+        183.998352
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "windward-flag-air",
+      "motion": {
+        "command": [
+          13.8,
+          11.6
+        ],
+        "self": [
+          13.8,
+          9.200001
+        ],
+        "IsFrozen": false,
+        "IsActive": true,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源 · 项目动作按轴优先",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": true,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 0,
+      "GeneratedCount": 1,
+      "CanWave": false,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-cross",
+      "elapsed": 2.2775887999887345,
+      "game": 5.6100957695578231,
+      "p": [
+        280.2597,
+        183.411346
+      ],
+      "v": [
+        10.2000008,
+        3.200003
+      ],
+      "body": [
+        279.7597,
+        182.536346,
+        280.7597,
+        184.286346
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "windward-flag-air",
+      "motion": {
+        "command": [
+          10.2000008,
+          4.40000248
+        ],
+        "self": [
+          10.2000008,
+          3.200003
+        ],
+        "IsFrozen": false,
+        "IsActive": true,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源 · 项目动作按轴优先",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": true,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 0,
+      "GeneratedCount": 1,
+      "CanWave": false,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-cross",
+      "elapsed": 2.33194609999191,
+      "game": 5.6637253755668935,
+      "p": [
+        280.859741,
+        183.459351
+      ],
+      "v": [
+        10.0,
+        -0.3999958
+      ],
+      "body": [
+        280.359741,
+        182.584351,
+        281.359741,
+        184.334351
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "windward-flag-air",
+      "motion": {
+        "command": [
+          10.0,
+          0.800003767
+        ],
+        "self": [
+          10.0,
+          -0.3999958
+        ],
+        "IsFrozen": false,
+        "IsActive": true,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源 · 项目动作按轴优先",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": true,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 0,
+      "GeneratedCount": 1,
+      "CanWave": false,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-cross",
+      "elapsed": 2.3831923999969149,
+      "game": 5.7146494756235828,
+      "p": [
+        281.259766,
+        183.299347
+      ],
+      "v": [
+        10.0,
+        -5.199994
+      ],
+      "body": [
+        280.759766,
+        182.424347,
+        281.759766,
+        184.174347
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "fall",
+      "motion": {
+        "command": [
+          10.0,
+          -2.799995
+        ],
+        "self": [
+          10.0,
+          -5.199994
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": true,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 0,
+      "GeneratedCount": 1,
+      "CanWave": false,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-cross",
+      "elapsed": 2.4313535999972373,
+      "game": 5.7634549744897958,
+      "p": [
+        281.8598,
+        182.699356
+      ],
+      "v": [
+        10.0,
+        -12.399992
+      ],
+      "body": [
+        281.3598,
+        181.824356,
+        282.3598,
+        183.574356
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "fall",
+      "motion": {
+        "command": [
+          10.0,
+          -9.999992
+        ],
+        "self": [
+          10.0,
+          -12.399992
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": true,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 0,
+      "GeneratedCount": 1,
+      "CanWave": false,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-cross",
+      "elapsed": 2.4775462999969022,
+      "game": 5.8082590702947847,
+      "p": [
+        282.259827,
+        182.059357
+      ],
+      "v": [
+        10.0,
+        -17.1999912
+      ],
+      "body": [
+        281.759827,
+        181.184357,
+        282.759827,
+        182.934357
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "fall",
+      "motion": {
+        "command": [
+          10.0,
+          -14.7999916
+        ],
+        "self": [
+          10.0,
+          -17.1999912
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": true,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 0,
+      "GeneratedCount": 1,
+      "CanWave": false,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    },
+    {
+      "phase": "wide-cross",
+      "elapsed": 2.5294242999952985,
+      "game": 5.8617285714285714,
+      "p": [
+        282.859863,
+        180.867371
+      ],
+      "v": [
+        10.0,
+        -20.0
+      ],
+      "body": [
+        282.359863,
+        179.992371,
+        283.359863,
+        181.742371
+      ],
+      "ground": false,
+      "wall": 0,
+      "state": "fall",
+      "motion": {
+        "command": [
+          10.0,
+          -20.0
+        ],
+        "self": [
+          10.0,
+          -20.0
+        ],
+        "IsFrozen": false,
+        "IsActive": false,
+        "landing": false,
+        "rolling": false,
+        "dash": false,
+        "ledge": false,
+        "OverrideReason": "自身速度 + 附加来源",
+        "contacts": []
+      },
+      "scenes": [
+        "Assets/Game/Scenes/FrameworkScene.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/ForestHost.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/WindAboveMantis_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/Crossroad_Content.unity",
+        "Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/EndOfForest_Content.unity"
+      ],
+      "input": {
+        "Horizontal": 1.0,
+        "Vertical": 0.0,
+        "keyboardEnabled": true,
+        "a": false,
+        "d": true,
+        "space": false,
+        "j": false,
+        "background": "IgnoreFocus",
+        "editorInput": "AllDeviceInputAlwaysGoesToGameView",
+        "devices": [
+          "All theme acceptance input"
+        ]
+      },
+      "player": "568105589205919392",
+      "run": "558e273da5ce409cb9e36c8dfc56fba3",
+      "health": 100.0,
+      "IsDying": false,
+      "IsRebirthing": false,
+      "DeathImpulses": 0,
+      "CompletedRecoveries": 0,
+      "checkpoint": "forest/994004380/checkpoint-9025530827235013759",
+      "CurrentRoom": "wwr-forest-ed582e94a0975415",
+      "CheckpointRoom": "wwr-forest-ed582e94a0975415",
+      "Crossings": 0,
+      "LoadCount": 3,
+      "UnloadCount": 0,
+      "loaded": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "expected": [
+        "wwr-forest-ace469229fdc7fa9",
+        "wwr-forest-ed582e94a0975415",
+        "wwr-forest-fdaecf5e5fc11fc2"
+      ],
+      "LastError": null,
+      "camera": "forest/1490415776/6271823671405316777/camera-6001296953506686644",
+      "MusicStarts": 1,
+      "WaveUnlocked": true,
+      "RemainingUses": 0,
+      "GeneratedCount": 1,
+      "CanWave": false,
+      "carriers": [
+        {
+          "name": "forest/105719513/wind-machine-7338410049439587099",
+          "HasRider": false,
+          "CloudStarted": false,
+          "Returning": false,
+          "StrongBits": 0,
+          "WeakBits": 0,
+          "p": [
+            254.5,
+            180.405
+          ]
+        }
+      ]
+    }
+  ]
+}

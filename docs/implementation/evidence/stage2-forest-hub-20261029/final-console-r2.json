@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "message": "Retrieved 2 log entries.",
+  "data": [
+    {
+      "type": "Warning",
+      "message": "<b><color=#cc7a00>MCP-FOR-UNITY</color></b>: [WebSocket] Keep-alive failed: The remote party closed the WebSocket connection without completing the close handshake.",
+      "file": "./LocalPackages/com.coplaydev.unity-mcp/Editor/Helpers/McpLog.cs",
+      "line": 45,
+      "stackTrace": "UnityEngine.Debug:LogWarning (object)\nMCPForUnity.Editor.Helpers.McpLog:Warn (string) (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Helpers/McpLog.cs:45)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<KeepAliveLoopAsync>d__49:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:686)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<SendJsonAsync>d__52:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:741)\nSystem.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()\n"
+    },
+    {
+      "type": "Warning",
+      "message": "<b><color=#cc7a00>MCP-FOR-UNITY</color></b>: [WebSocket] Connection closed: The remote party closed the WebSocket connection without completing the close handshake.",
+      "file": "./LocalPackages/com.coplaydev.unity-mcp/Editor/Helpers/McpLog.cs",
+      "line": 45,
+      "stackTrace": "UnityEngine.Debug:LogWarning (object)\nMCPForUnity.Editor.Helpers.McpLog:Warn (string) (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Helpers/McpLog.cs:45)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleSocketClosureAsync>d__53:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:763)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:Start<MCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleSocketClosureAsync>d__53> (MCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<HandleSocketClosureAsync>d__53&)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient:HandleSocketClosureAsync (string)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<KeepAliveLoopAsync>d__49:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:687)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder:SetException (System.Exception)\nMCPForUnity.Editor.Services.Transport.Transports.WebSocketTransportClient/<SendJsonAsync>d__52:MoveNext () (at ./LocalPackages/com.coplaydev.unity-mcp/Editor/Services/Transport/Transports/WebSocketTransportClient.cs:741)\nSystem.Threading._ThreadPoolWaitCallback:PerformWaitCallback ()\n"
+    }
+  ]
+}

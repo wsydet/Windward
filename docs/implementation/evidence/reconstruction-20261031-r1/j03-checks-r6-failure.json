@@ -1,0 +1,162 @@
+{
+  "passed": false,
+  "failure": "System.InvalidOperationException: drag callback keeps graph coordinates at zoom 0.25\r\n  at MCPDynamicCode+<Execute>c__AnonStorey0.<>m__1 (System.Boolean ok, System.String label) [0x00018] in <c4621c7aa8ff417f9e8aece6ed7db244>:0 \r\n  at MCPDynamicCode+<Execute>c__AnonStorey0.<>m__3 () [0x008f0] in <c4621c7aa8ff417f9e8aece6ed7db244>:0 ",
+  "checks": [
+    {
+      "passed": true,
+      "label": "Board attached and laid out"
+    },
+    {
+      "passed": true,
+      "label": "zoom preserves cursor content focus"
+    },
+    {
+      "passed": true,
+      "label": "pooled wheel event reaches ContentZoomer"
+    },
+    {
+      "passed": true,
+      "label": "scaled port centers/hit areas 0.25"
+    },
+    {
+      "passed": true,
+      "label": "1x3 room remains proportional 0.25"
+    },
+    {
+      "passed": true,
+      "label": "scaled port centers/hit areas 1"
+    },
+    {
+      "passed": true,
+      "label": "1x3 room remains proportional 1"
+    },
+    {
+      "passed": true,
+      "label": "scaled port centers/hit areas 2"
+    },
+    {
+      "passed": true,
+      "label": "1x3 room remains proportional 2"
+    },
+    {
+      "passed": true,
+      "label": "locate selected preserves zoom"
+    },
+    {
+      "passed": true,
+      "label": "100% reset"
+    },
+    {
+      "passed": true,
+      "label": "fit-all uses bounded uniform zoom"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 森林入口 · First Step"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 断路 · Broken Road"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 蘑菇教学 · Jump using Mushroom"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 蘑菇森林 · Mushroom Forest"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 螳螂承载 · Stand on Mantis"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 反向弹射 · Bounce the other way"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 背后的贴纸 · Sticker behind"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 飞行螳螂 · Flying Mantis"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 孤独的贴纸 · Lonely Sticker"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 蒲公英接力 · Dandelion Bounce"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 休息处 · Rest"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 岔路长段 · Crossroad"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 墙间蒲公英 · Between Wall and Dandelion"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 无平台跳跃 · Platformless Jump"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 螳螂同行 · Travel with Mantis"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 下落螳螂 · Falling Mantis"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 螳螂上方的风 · Wind above Mantis"
+    },
+    {
+      "passed": true,
+      "label": "fit-all contains 森林尽头 · End of Forest"
+    },
+    {
+      "passed": true,
+      "label": "all view actions preserve graph/world/edges"
+    },
+    {
+      "passed": false,
+      "label": "drag callback keeps graph coordinates at zoom 0.25"
+    }
+  ],
+  "measurements": [
+    {
+      "beforeFocus": "(124.2510, 663.6135)",
+      "afterFocus": "(124.0000, 664.0000)",
+      "scale": 0.5,
+      "error": 0.460888475
+    },
+    {
+      "scale": 0.25,
+      "maxError": 6.10351563E-05,
+      "count": 84,
+      "hit": 84
+    },
+    {
+      "scale": 1.0,
+      "maxError": 0.000172633489,
+      "count": 84,
+      "hit": 84
+    },
+    {
+      "scale": 2.0,
+      "maxError": 0.00048828125,
+      "count": 84,
+      "hit": 84
+    }
+  ],
+  "unchangedGraph": true,
+  "scope": "Attached GraphView transform, pooled wheel, port picking and drag callback checks; no Play/human acceptance."
+}

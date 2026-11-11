@@ -1,0 +1,26 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode) throw new System.InvalidOperationException("Edit-only isolated clearance check");
+var scene = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+try {
+ var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Development/Windward/CollapseSources/forest_578296993_collapsing-platform-2576857570966069325.prefab");
+ var instance = (GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab, scene);
+ instance.transform.position = new Vector3(10000,10000,0);
+ var platform = instance.GetComponent<Game.Entity.CollapsingPlatform2D>();
+ var type=platform.GetType(); var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+ type.GetMethod("OnEnable",flags).Invoke(platform,null);
+ var empty=platform.Phase.ToString();
+ var probe=(Collider2D)type.GetField("_clearanceProbe",flags).GetValue(platform);
+ var blocker=new GameObject("Isolated clearance occupant");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(blocker,scene);
+ var mask=(LayerMask)type.GetField("_occupants",flags).GetValue(platform);int layer=0;while(layer<31&&(mask.value&(1<<layer))==0)layer++;blocker.layer=layer;
+ blocker.transform.position=probe.bounds.center;
+ var shape=blocker.AddComponent<BoxCollider2D>();shape.size=probe.bounds.size;
+ Physics2D.SyncTransforms();
+ type.GetMethod("OnEnable",flags).Invoke(platform,null);
+ var occupied=platform.Phase.ToString();
+ var solid=(Collider2D)type.GetField("_solid",flags).GetValue(platform);bool occupiedSolid=solid.enabled;
+ UnityEngine.Object.DestroyImmediate(blocker);Physics2D.SyncTransforms();
+ type.GetMethod("FixedUpdate",flags).Invoke(platform,null);
+ var cleared=platform.Phase.ToString();
+ var result=new{empty,occupied,occupiedSolid,cleared,mask=mask.value,layer,passed=empty=="Ready"&&occupied=="WaitingForClearance"&&!occupiedSolid&&cleared=="Ready",play=false,source=UnityEditor.AssetDatabase.GetAssetPath(prefab)};
+ System.IO.File.WriteAllText("docs/implementation/evidence/stage2-forest-startup-20261029/clearance-isolated-r2.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+ return result;
+} finally { UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene); }

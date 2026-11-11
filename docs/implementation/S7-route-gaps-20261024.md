@@ -1,6 +1,6 @@
 # S7 装配核对与路线缺口（2026-10-24）
 
-> **当前（2026-10-26）：[S7 收束与 S8 接续](S7-closeout-and-S8-handoff-20261026.md)。最后一条 Flying Mantis → Lonely Sticker 已通过连续物理连接、自然检查点与落盘验证；S7当前接续清单已闭合。S8尚未执行，留待其他对话。下方保留历史阶段状态。**
+> **当前（2026-10-26）：[S7 收束与 S8 接续](../archive/stages/S7-closeout-and-S8-handoff-20261026.md)。最后一条 Flying Mantis → Lonely Sticker 已通过连续物理连接、自然检查点与落盘验证；S7当前接续清单已闭合。S8尚未执行，留待其他对话。下方保留历史阶段状态。**
 
 > 当前接续：[S7 本轮收束与唯一剩余连接](S7-completion-status-and-handoff-20261025.md)。山顶十房至自然结尾、森林剩余主线／回环与40个检查点死亡后继续输入证据已补齐；11个贴纸点沿用已过证据。**Flying Mantis→Lonely Sticker上方连接仍未通过，S7尚未整体签收。** S8留待其他对话。以下旧条目仅代表各自执行时状态。
 

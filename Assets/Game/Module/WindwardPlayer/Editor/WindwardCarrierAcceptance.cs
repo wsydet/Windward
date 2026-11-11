@@ -15,7 +15,7 @@ namespace Game.WindwardPlayer.Editor
     {
         private static async UniTask VerifyCarrierAcceptance(string filter)
         {
-            _feelComparisonScheme=UnityEditor.AssetDatabase.LoadAssetAtPath<PlayerScheme>(WAVE_TRAJECTORY_SCHEME);
+            _feelComparisonScheme=UnityEditor.AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME));
             Application.targetFrameRate=120;QualitySettings.vSyncCount=0;
             Evidence.Add("BEHAVIOR ACCEPTANCE Ember0.21.1 / platformer-2d0.11.0; sole PlayerModule; synthetic keyboard; no manual physics; no S3 signoff");
             int passed=0,failed=0;

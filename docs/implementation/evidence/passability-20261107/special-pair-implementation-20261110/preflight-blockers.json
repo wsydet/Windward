@@ -1,0 +1,136 @@
+[
+  {
+    "name": "TravelWithMantis",
+    "foot": "(1.00, 1.75)",
+    "checks": [
+      {
+        "key": "default",
+        "point": "(210.50, 141.41)",
+        "safe": false,
+        "blocking": [
+          {
+            "name": "DedicatedLanding_travel-lower",
+            "center": "(211.25, 141.41, 0.00)",
+            "size": "(2.50, 0.18, 0.00)",
+            "oneway": true
+          }
+        ]
+      },
+      {
+        "key": "travel-upper",
+        "point": "(211.00, 152.41)",
+        "safe": true,
+        "blocking": []
+      },
+      {
+        "key": "travel-lower",
+        "point": "(211.00, 142.41)",
+        "safe": true,
+        "blocking": []
+      }
+    ]
+  },
+  {
+    "name": "Crossroad",
+    "foot": "(1.00, 1.75)",
+    "checks": [
+      {
+        "key": "default",
+        "point": "(235.50, 128.41)",
+        "safe": true,
+        "blocking": []
+      },
+      {
+        "key": "Bottom/3",
+        "point": "(240.00, 128.41)",
+        "safe": true,
+        "blocking": []
+      },
+      {
+        "key": "Left/2",
+        "point": "(214.00, 176.41)",
+        "safe": true,
+        "blocking": []
+      },
+      {
+        "key": "Right/2",
+        "point": "(253.00, 176.41)",
+        "safe": true,
+        "blocking": []
+      },
+      {
+        "key": "Right/3",
+        "point": "(253.00, 166.41)",
+        "safe": false,
+        "blocking": [
+          {
+            "name": "__BatchSolidGeometry_20261107",
+            "center": "(250.00, 166.00, 0.00)",
+            "size": "(5.00, 1.00, 0.00)",
+            "oneway": false
+          }
+        ]
+      },
+      {
+        "key": "Right/5",
+        "point": "(253.00, 152.41)",
+        "safe": true,
+        "blocking": []
+      },
+      {
+        "key": "Left/5",
+        "point": "(214.00, 152.41)",
+        "safe": true,
+        "blocking": []
+      },
+      {
+        "key": "Left/6",
+        "point": "(214.00, 142.41)",
+        "safe": true,
+        "blocking": []
+      },
+      {
+        "key": "Right/8",
+        "point": "(253.00, 133.41)",
+        "safe": true,
+        "blocking": []
+      }
+    ]
+  },
+  {
+    "name": "FallingMantis",
+    "foot": "(1.00, 1.75)",
+    "checks": [
+      {
+        "key": "default",
+        "point": "(202.50, 174.41)",
+        "safe": true,
+        "blocking": []
+      },
+      {
+        "key": "Right/0",
+        "point": "(211.00, 176.41)",
+        "safe": true,
+        "blocking": []
+      }
+    ]
+  },
+  {
+    "name": "BetweenWallDandelion",
+    "foot": "(1.00, 1.75)",
+    "checks": [
+      {
+        "key": "default",
+        "point": "(259.25, 132.41)",
+        "safe": true,
+        "blocking": []
+      },
+      {
+        "key": "Left/2",
+        "point": "(257.00, 133.41)",
+        "safe": true,
+        "blocking": []
+      }
+    ]
+  }
+]

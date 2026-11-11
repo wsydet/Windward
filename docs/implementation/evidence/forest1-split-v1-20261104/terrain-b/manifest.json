@@ -1,0 +1,315 @@
+{
+  "schema": "windward-terrain-split-review/v1",
+  "suiteId": "windward.forest1.terrain-b.review-v1",
+  "status": "superseded-by-user-unified-terrain-v2",
+  "sourcePixelSize": [
+    10,
+    10
+  ],
+  "ppu": 10,
+  "allowCrossGroupBorrowing": false,
+  "allowTransforms": false,
+  "sourceGroup": {
+    "id": "terrain-b",
+    "name": "地块B · 下方描边地块",
+    "nums": [
+      45,
+      46,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74
+    ],
+    "note": "原图下方的侧壁、底边、窄条及复合转折；不借用上方地块的顶角或填充。",
+    "registeredCount": 26,
+    "status": "source-split-for-user-review",
+    "baseAvailable": 8,
+    "baseMissing": 9,
+    "baseSelectedSprites": [
+      "forest2_53",
+      "forest2_52",
+      "forest2_59",
+      "forest2_66",
+      "forest2_62",
+      "forest2_68",
+      "forest2_69",
+      "forest2_74"
+    ]
+  },
+  "slots": [
+    {
+      "shapeId": "outer-top-left",
+      "label": "左上角",
+      "mask": 137,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "_68带底边收口，是横条左端，不作普通左上角。",
+      "atlasRectBottomLeft": {
+        "x": 0,
+        "y": 30,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "edge-top",
+      "label": "上边",
+      "mask": 205,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "_69至73带下边收口，属于横条，不能冒充普通上边。",
+      "atlasRectBottomLeft": {
+        "x": 10,
+        "y": 30,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "outer-top-right",
+      "label": "右上角",
+      "mask": 76,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "_74带底边收口，是横条右端，不作普通右上角。",
+      "atlasRectBottomLeft": {
+        "x": 20,
+        "y": 30,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "vertical-top",
+      "label": "竖条上端",
+      "mask": 8,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "本组未确认匹配该连接形状的独立切片；按用户要求留空。",
+      "atlasRectBottomLeft": {
+        "x": 30,
+        "y": 30,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "edge-left",
+      "label": "左边",
+      "mask": 155,
+      "available": true,
+      "sourceSprite": "forest2_53",
+      "sourceFile": "slices/forest2_53.png",
+      "missingReason": null,
+      "atlasRectBottomLeft": {
+        "x": 0,
+        "y": 20,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "interior",
+      "label": "内部填充",
+      "mask": 255,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "本组未确认专属内部填充；不借A组_0，_45有边缘纹理也不是纯填充。",
+      "atlasRectBottomLeft": {
+        "x": 10,
+        "y": 20,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "edge-right",
+      "label": "右边",
+      "mask": 110,
+      "available": true,
+      "sourceSprite": "forest2_52",
+      "sourceFile": "slices/forest2_52.png",
+      "missingReason": null,
+      "atlasRectBottomLeft": {
+        "x": 20,
+        "y": 20,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "vertical-middle",
+      "label": "竖条中段",
+      "mask": 10,
+      "available": true,
+      "sourceSprite": "forest2_59",
+      "sourceFile": "slices/forest2_59.png",
+      "missingReason": null,
+      "atlasRectBottomLeft": {
+        "x": 30,
+        "y": 20,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "outer-bottom-left",
+      "label": "左下角",
+      "mask": 19,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "本组未确认匹配该连接形状的独立切片；按用户要求留空。",
+      "atlasRectBottomLeft": {
+        "x": 0,
+        "y": 10,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "edge-bottom",
+      "label": "下边",
+      "mask": 55,
+      "available": true,
+      "sourceSprite": "forest2_66",
+      "sourceFile": "slices/forest2_66.png",
+      "missingReason": null,
+      "atlasRectBottomLeft": {
+        "x": 10,
+        "y": 10,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "outer-bottom-right",
+      "label": "右下角",
+      "mask": 38,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "本组未确认匹配该连接形状的独立切片；按用户要求留空。",
+      "atlasRectBottomLeft": {
+        "x": 20,
+        "y": 10,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "vertical-bottom",
+      "label": "竖条下端",
+      "mask": 2,
+      "available": true,
+      "sourceSprite": "forest2_62",
+      "sourceFile": "slices/forest2_62.png",
+      "missingReason": null,
+      "atlasRectBottomLeft": {
+        "x": 30,
+        "y": 10,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "horizontal-left",
+      "label": "横条左端",
+      "mask": 1,
+      "available": true,
+      "sourceSprite": "forest2_68",
+      "sourceFile": "slices/forest2_68.png",
+      "missingReason": null,
+      "atlasRectBottomLeft": {
+        "x": 0,
+        "y": 0,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "horizontal-middle",
+      "label": "横条中段",
+      "mask": 5,
+      "available": true,
+      "sourceSprite": "forest2_69",
+      "sourceFile": "slices/forest2_69.png",
+      "missingReason": null,
+      "atlasRectBottomLeft": {
+        "x": 10,
+        "y": 0,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "horizontal-right",
+      "label": "横条右端",
+      "mask": 4,
+      "available": true,
+      "sourceSprite": "forest2_74",
+      "sourceFile": "slices/forest2_74.png",
+      "missingReason": null,
+      "atlasRectBottomLeft": {
+        "x": 20,
+        "y": 0,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "isolated",
+      "label": "独立块",
+      "mask": 0,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "本组未确认匹配该连接形状的独立切片；按用户要求留空。",
+      "atlasRectBottomLeft": {
+        "x": 30,
+        "y": 0,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "cross",
+      "label": "十字连接",
+      "mask": 15,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "本组未确认匹配该连接形状的独立切片；按用户要求留空。",
+      "atlasRectBottomLeft": null
+    }
+  ],
+  "importedIntoUnity": false,
+  "connectedToWeb": false,
+  "currentReview": "../../forest1-unified-v2-20261104/terrain/manifest.json"
+}

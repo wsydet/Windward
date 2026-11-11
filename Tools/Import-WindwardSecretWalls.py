@@ -33,7 +33,7 @@ for w in catalog['items']:
         if relative in assets: continue
         original = old/relative; meta = pathlib.Path(str(original)+'.meta')
         guid = re.search(r'^guid: (\w+)',meta.read_text(encoding='utf-8-sig'),re.M)[1]
-        target = dst.get(guid,root/'Assets/GameResource/Mechanisms/Windward/Secret'/original.name)
+        target = dst.get(guid,root/'Assets/GameResource/Windward/Art/Mechanisms/Secret'/original.name)
         if target.exists():
             assert target.read_bytes()==original.read_bytes(),str(target)
             assert re.search(r'^guid: (\w+)',pathlib.Path(str(target)+'.meta').read_text(encoding='utf-8-sig'),re.M)[1]==guid

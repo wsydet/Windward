@@ -19,6 +19,8 @@ namespace Game.WindwardPlayer.Editor
         }
         public static string PrepareSecretCollection()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardSecretCollection.PrepareSecretCollection");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("Edit mode required");
             const string folder="Assets/Game/Development/Windward/SecretWalls";
             Directory.CreateDirectory(folder);
@@ -38,7 +40,7 @@ namespace Game.WindwardPlayer.Editor
                     go.AddComponent<TilemapRenderer>().sortingOrder=item.sortingOrder;
                     foreach(var cell in item.cells)
                     {
-                        var tile=AssetDatabase.LoadAssetAtPath<Tile>(cell.tile);
+                        var tile=AssetDatabase.LoadAssetAtPath<Tile>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(cell.tile));
                         if(tile==null || tile.sprite==null)throw new InvalidOperationException("Missing original Tile "+cell.tile);
                         map.SetTile(new Vector3Int(cell.x,cell.y,0),tile);
                     }

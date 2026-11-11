@@ -1,0 +1,41 @@
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode||UnityEditor.EditorApplication.isCompiling||UnityEditor.EditorApplication.isUpdating)throw new System.InvalidOperationException("Idle edit mode required.");
+var folder="Assets/Game/Development/Windward/LevelAuthoring/CameraRoomPreflight20261028";
+var aPath=folder+"/PrologueA_RoomDraft.asset";var bPath=folder+"/PrologueB_RoomDraft.asset";
+var movedPath=folder+"/PrologueA_RoomDraft_MoveProbe.asset";
+var a=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.Editor.WindwardCameraRoomDraft>(aPath);
+var b=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.Editor.WindwardCameraRoomDraft>(bPath);
+var guid=UnityEditor.AssetDatabase.AssetPathToGUID(aPath);var id=a.RoomId;
+var before=JsonUtility.ToJson(a);var bBytes=System.IO.File.ReadAllBytes(bPath);
+string moveError=null;bool targetRetained=false;
+try{
+ if(UnityEditor.AssetDatabase.LoadMainAssetAtPath(movedPath)!=null)throw new System.InvalidOperationException("Move probe path exists.");
+ moveError=UnityEditor.AssetDatabase.MoveAsset(aPath,movedPath);if(!string.IsNullOrEmpty(moveError))throw new System.InvalidOperationException(moveError);
+ a=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.Editor.WindwardCameraRoomDraft>(movedPath);
+ targetRetained=UnityEditor.AssetDatabase.AssetPathToGUID(movedPath)==guid&&a.RoomId==id&&b.ObservedSourceConnections.Single().Target==a;
+ if(!targetRetained)throw new System.InvalidOperationException("GUID/roomId/connection changed when moving draft asset.");
+}finally{
+ if(UnityEditor.AssetDatabase.AssetPathToGUID(movedPath)==guid){var restoreError=UnityEditor.AssetDatabase.MoveAsset(movedPath,aPath);if(!string.IsNullOrEmpty(restoreError))throw new System.InvalidOperationException(restoreError);}
+}
+UnityEditor.AssetDatabase.ImportAsset(aPath,UnityEditor.ImportAssetOptions.ForceUpdate);
+UnityEditor.AssetDatabase.ImportAsset(bPath,UnityEditor.ImportAssetOptions.ForceUpdate);
+a=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.Editor.WindwardCameraRoomDraft>(aPath);b=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.Editor.WindwardCameraRoomDraft>(bPath);
+bool sourceIdChangeRejected=false;
+var transient=UnityEngine.Object.Instantiate(a);
+try{try{transient.SetSource("changed-id",a.SourceScene,a.ContentScene,a.LegacyLevelId,a.SourceBlockId,a.SourceTriggerId,a.SourceCameraKey,a.RetainedSourceRoots.ToArray());}catch(System.InvalidOperationException){sourceIdChangeRejected=true;}}
+finally{UnityEngine.Object.DestroyImmediate(transient);}
+var results=new System.Collections.Generic.List<object>();
+foreach(var definition in new[]{a,b}){
+ var scenePath=UnityEditor.AssetDatabase.GetAssetPath(definition.ContentScene);
+ var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(scenePath,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+ try{
+  var roots=scene.GetRootGameObjects();var declared=definition.RetainedSourceRoots.OrderBy(n=>n).ToArray();var actual=roots.Select(g=>g.name).OrderBy(n=>n).ToArray();
+  var traps=roots.SelectMany(g=>g.GetComponentsInChildren<Game.Entity.EntityContactTrap>(true)).ToArray();
+  var checkpoints=roots.SelectMany(g=>g.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)).ToArray();
+  var schemaErrors=definition.ValidateSourceMapping();
+  if(schemaErrors.Length!=0||!declared.SequenceEqual(actual)||traps.Length!=1||checkpoints.Length!=1)throw new System.InvalidOperationException("Descriptor/content mapping did not survive import and reopen.");
+  results.Add(new{definition=UnityEditor.AssetDatabase.GetAssetPath(definition),definitionGuid=UnityEditor.AssetDatabase.AssetPathToGUID(UnityEditor.AssetDatabase.GetAssetPath(definition)),definition.RoomId,scenePath,sceneGuid=UnityEditor.AssetDatabase.AssetPathToGUID(scenePath),roots=roots.Length,declaredRootsMatch=true,hazardStableId=traps[0].StableId,hazardShapeOwnedBySameRoot=traps[0].Shape.transform.root==traps[0].transform.root,checkpointId=checkpoints[0].CheckpointId,definition.ChallengeEvidence,definition.FailureCostReview,observedTargets=definition.ObservedSourceConnections.Select(c=>c.Target.RoomId).ToArray(),schemaErrors});
+ }finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);}
+}
+var result=new{movePreservedGuidRoomIdAndIncomingConnection=targetRetained,sourceIdChangeRejected,sourceDescriptionUnchanged=before==JsonUtility.ToJson(a),bAssetBytesUnchanged=bBytes.SequenceEqual(System.IO.File.ReadAllBytes(bPath)),results,scope="Draft metadata and reopened content only. No formal gameplay/combined scene acceptance."};
+System.IO.File.WriteAllText("docs/implementation/evidence/stage2-camera-rooms-r2-20261028/descriptor-reopen-move-check.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+return result;

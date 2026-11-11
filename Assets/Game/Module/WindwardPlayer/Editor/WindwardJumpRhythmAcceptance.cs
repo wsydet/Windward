@@ -23,8 +23,8 @@ namespace Game.WindwardPlayer.Editor
             foreach (bool diagnostic in new[] { false, true })
             {
                 string label = diagnostic ? "rhythm-diagnostic" : "rhythm-retained";
-                _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(diagnostic
-                    ? "Assets/GameResource/Resources/Config/WindwardPlayer/WindwardJumpRhythmDiagnostic.asset" : RESTORE_SCHEME);
+                _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(diagnostic
+                    ? "Assets/GameResource/Resources/Config/WindwardPlayer/WindwardJumpRhythmDiagnostic.asset" : RESTORE_SCHEME));
                 Check(_feelComparisonScheme != null, label + " explicit scheme");
                 foreach (int hold in new[] { 40, 600, -1 })
                 {

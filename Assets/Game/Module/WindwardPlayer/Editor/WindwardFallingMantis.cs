@@ -15,18 +15,20 @@ namespace Game.WindwardPlayer.Editor
   const string FALLING_SCENE=CARRIER_FOLDER+"/WindwardFallingMantis.unity",FALLING_CONFIG=CARRIER_FOLDER+"/WindwardFallingMantisConfig.asset";
   public static string PrepareFallingMantis()
   {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardFallingMantis.PrepareFallingMantis");
+
    if(EditorApplication.isPlayingOrWillChangePlaymode||EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit required");
    string old=EditorSceneManager.GetActiveScene().path;
    try{
     if(!File.Exists(FALLING_SCENE)){
      if(!AssetDatabase.CopyAsset(FlowerScene("608916339"),FALLING_SCENE))throw new IOException("copy");
      var scene=EditorSceneManager.OpenScene(FALLING_SCENE);
-     var c=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(CARRIER_FOLDER+"/WindwardMantisOriginalPresentation.prefab"),scene);c.name="forest/1851599756/wind-machine-7338410049439587099";c.transform.position=new Vector3(180.5f,172.5f);
-     var m=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Development/Windward/Mushrooms/WindwardMushroomRight.prefab"),scene);m.name="forest/61974402/directional-mushroom-9037270167134032688";m.transform.position=new Vector3(173,163.75000048f);
+     var c=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(CARRIER_FOLDER+"/WindwardMantisOriginalPresentation.prefab")),scene);c.name="forest/1851599756/wind-machine-7338410049439587099";c.transform.position=new Vector3(180.5f,172.5f);
+     var m=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/Game/Development/Windward/Mushrooms/WindwardMushroomRight.prefab")),scene);m.name="forest/61974402/directional-mushroom-9037270167134032688";m.transform.position=new Vector3(173,163.75000048f);
      foreach(float x in new[]{196.5f,197.5f,198.5f,199.5f,179.5f,180.5f,181.5f}){var g=new GameObject("SourceFallingOneWay");g.transform.position=new Vector3(x,x>190?167.25f:171.25f);var b=g.AddComponent<BoxCollider2D>();b.size=new Vector2(1,.3f);b.offset=new Vector2(0,.35f);b.usedByEffector=true;var e=g.AddComponent<PlatformEffector2D>();e.useOneWay=true;e.surfaceArc=179.5f;e.sideArc=1;e.useSideFriction=false;e.useSideBounce=false;}
      EditorSceneManager.SaveScene(scene);
     }
-    if(!File.Exists(FALLING_CONFIG)){AssetDatabase.CopyAsset(FlowerConfig("608916339"),FALLING_CONFIG);var cfg=AssetDatabase.LoadAssetAtPath<PlayerConfig>(FALLING_CONFIG);using(var so=new SerializedObject(cfg)){so.FindProperty("_scene").stringValue="WindwardFallingMantis";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(cfg);}
+    if(!File.Exists(FALLING_CONFIG)){AssetDatabase.CopyAsset(FlowerConfig("608916339"),FALLING_CONFIG);var cfg=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(FALLING_CONFIG));using(var so=new SerializedObject(cfg)){so.FindProperty("_scene").stringValue="WindwardFallingMantis";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(cfg);}
     return "New original-room carrier/three flowers/right mushroom/seven one-way candidate; no source changes";
    }finally{EditorSceneManager.OpenScene(old);}
   }

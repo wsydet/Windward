@@ -16,19 +16,21 @@ namespace Game.WindwardPlayer.Editor
   private static Vector2 CarrierOriginalPosition(WindwardCarrierKind k)=>k==WindwardCarrierKind.Mantis?new Vector2(65,53.5f):new Vector2(151.5f,32.25f);
   public static string PrepareProductCarrierRooms()
   {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardProductCarrierRooms.PrepareProductCarrierRooms");
+
    if(EditorApplication.isPlayingOrWillChangePlaymode||EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit required");
    string previous=EditorSceneManager.GetActiveScene().path;
    try{foreach(var kind in new[]{WindwardCarrierKind.Mantis,WindwardCarrierKind.Cloud})
    {
     string source="Assets/Game/Development/Windward/WindwardCollapseRoom"+(kind==WindwardCarrierKind.Mantis?"forest_1820702166":"summit_519855983")+".unity";
     string dest=CarrierRoomPath(kind);
-    string cfg=CARRIER_FOLDER+"/"+CarrierRoomName(kind)+"Config.asset";if(!File.Exists(cfg)){if(!AssetDatabase.CopyAsset(source.Replace(".unity","Config.asset"),cfg))throw new IOException(cfg);var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(cfg);using(var so=new SerializedObject(config)){so.FindProperty("_scene").stringValue=CarrierRoomName(kind);so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(config);}
+    string cfg=CARRIER_FOLDER+"/"+CarrierRoomName(kind)+"Config.asset";if(!File.Exists(cfg)){if(!AssetDatabase.CopyAsset(source.Replace(".unity","Config.asset"),cfg))throw new IOException(cfg);var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(cfg));using(var so=new SerializedObject(config)){so.FindProperty("_scene").stringValue=CarrierRoomName(kind);so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(config);}
     if(File.Exists(dest))continue;
     if(!AssetDatabase.CopyAsset(source,dest))throw new IOException(source);
-    var scene=EditorSceneManager.OpenScene(dest);var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(CARRIER_FOLDER+"/Windward"+kind+"Candidate.prefab");
+    var scene=EditorSceneManager.OpenScene(dest);var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(CARRIER_FOLDER+"/Windward"+kind+"Candidate.prefab"));
     var g=(GameObject)PrefabUtility.InstantiatePrefab(prefab,scene);g.transform.position=CarrierOriginalPosition(kind);g.layer=0;
     g.name=kind==WindwardCarrierKind.Mantis?"forest/950470810/wind-machine-7338410049439587099":"summit/76595666/cloud-6456879110428914513";
-    var view=g.GetComponentInChildren<SpriteRenderer>();view.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/GameResource/Player/Windward/S2/WindWhite.png");
+    var view=g.GetComponentInChildren<SpriteRenderer>();view.sprite=AssetDatabase.LoadAssetAtPath<Sprite>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/GameResource/Player/Windward/S2/WindWhite.png"));
     EditorSceneManager.SaveScene(scene);
    }}finally{EditorSceneManager.OpenScene(previous);}
    return "Two independent original-room candidates; existing collision, generated one-way supports and collapse instances preserved; original carrier position; visual placeholder; not complete route acceptance";

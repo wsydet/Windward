@@ -1,0 +1,40 @@
+
+if(!UnityEditor.EditorApplication.isPlaying||!UnityEditor.EditorApplication.isPaused)throw new System.InvalidOperationException("Require existing paused Play.");
+var helper=typeof(Game.WindwardFlow.Editor.WindwardPassabilityProbe);var binding=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic;
+var keysField=helper.GetField("_keys",binding);var untilField=helper.GetField("_until",binding);var wallField=helper.GetField("_wallUntil",binding);
+var keyboard=(UnityEngine.InputSystem.Keyboard)helper.GetField("_keyboard",binding).GetValue(null);
+var player=UnityEngine.Object.FindAnyObjectByType<Game.Player.PlayerController>();
+var chapter=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomChapterParticipant>();
+var initial=Game.WindwardFlow.Editor.WindwardPassabilityProbe.Sample();
+double started=UnityEngine.Time.timeAsDouble,phaseAt=started,deadline=UnityEditor.EditorApplication.timeSinceStartup+60;
+string phase="start",failure=null,lastKeys=null;bool success=false,finishing=false,recorded=false;
+var inputs=new System.Collections.Generic.List<object>();
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{try{
+ if(UnityEditor.EditorApplication.isPaused||!UnityEditor.EditorApplication.isPlaying){
+  
+  System.IO.File.WriteAllText("docs/implementation/evidence/passability-20261107/forest-start-11/FallingMantis-checkpoint-jump-over-confirmed-seam.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{success,failure=failure??(success?null:"bounded input ended"),phase,elapsed=UnityEngine.Time.timeAsDouble-started,initial,inputs,state=Game.WindwardFlow.Editor.WindwardPassabilityProbe.Sample()},Newtonsoft.Json.Formatting.Indented));
+  recorded=true;return;
+ }
+ if(finishing)return;
+ player=UnityEngine.Object.FindAnyObjectByType<Game.Player.PlayerController>();if(player==null)return;
+ double now=UnityEngine.Time.timeAsDouble,t=now-phaseAt;var pos=player.Context.Motor.Position;float vx=player.Context.Motor.Velocity.x,vy=player.Context.Motor.Velocity.y;bool ground=player.Context.JumpWindow.HasGroundSupport;int wall=player.Context.ContactWall;
+ var keys=new System.Collections.Generic.List<UnityEngine.InputSystem.Key>();
+ if(player.Context.Health.Current<=0){failure="actual death";finishing=true;}
+ else if(now-started>3||UnityEditor.EditorApplication.timeSinceStartup>deadline){failure="bounded input deadline";finishing=true;}
+ else if(now-started<.08){}else{
+if(phase=="start"){phase="jump";phaseAt=now;keys.Add(UnityEngine.InputSystem.Key.A);keys.Add(UnityEngine.InputSystem.Key.Space);}
+else if(phase=="jump"){keys.Add(UnityEngine.InputSystem.Key.A);if(t<.28)keys.Add(UnityEngine.InputSystem.Key.Space);if(pos.x<160.7){phase="land";phaseAt=now;keys.Clear();}}
+else if(phase=="land"){float stop=pos.x+vx*.12f;if(stop>160.5f+.1)keys.Add(UnityEngine.InputSystem.Key.A);else if(stop<160.5f-.1)keys.Add(UnityEngine.InputSystem.Key.D);if(ground&&pos.y>174&&Game.WindwardFlow.WindwardFlowModule.Instance.Active.Recovery.Checkpoint.CheckpointId.StartsWith("forest/608916339/"))success=true;}}
+ if(success||failure!=null)finishing=true;
+ var array=finishing?new UnityEngine.InputSystem.Key[0]:keys.ToArray();string label=string.Join("+",array.Select(item=>item.ToString()).ToArray());
+ if(label!=lastKeys){inputs.Add(new{time=now,phase,keys=label,p=pos.ToString(),vx,vy,wall,ground,player.Context.Wall.VerticalBranch});lastKeys=label;}
+ keysField.SetValue(null,array);UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(array));
+ if(finishing)untilField.SetValue(null,now);
+ }catch(System.Exception ex){failure=ex.ToString();finishing=true;keysField.SetValue(null,new UnityEngine.InputSystem.Key[0]);untilField.SetValue(null,UnityEngine.Time.timeAsDouble);}};
+UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState());UnityEngine.InputSystem.InputSystem.Update();Game.WindwardFlow.Editor.WindwardPassabilityProbe.Step(3f,new string[0]);wallField.SetValue(null,deadline);UnityEditor.EditorApplication.CallbackFunction finish=null;
+finish=()=>{if(UnityEditor.EditorApplication.isPaused||!UnityEditor.EditorApplication.isPlaying){tick();UnityEditor.EditorApplication.update-=finish;}};
+UnityEditor.EditorApplication.update+=finish;
+System.Action drive=async()=>{while(!recorded&&UnityEditor.EditorApplication.isPlaying&&!UnityEditor.EditorApplication.isPaused){tick();await Cysharp.Threading.Tasks.UniTask.NextFrame(Cysharp.Threading.Tasks.PlayerLoopTiming.Update);}};
+drive();
+return new{started=true,continuous=true,name="FallingMantis-checkpoint-jump-over-confirmed-seam",maxGameSeconds=3,maxWallSeconds=60};

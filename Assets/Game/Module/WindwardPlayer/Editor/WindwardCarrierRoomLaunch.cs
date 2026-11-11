@@ -16,18 +16,20 @@ namespace Game.WindwardPlayer.Editor
   private const string TRAVEL_CONFIG=CARRIER_FOLDER+"/WindwardTravelMantisLaunchConfig.asset";
   public static string PrepareTravelMantisLaunch()
   {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardCarrierRoomLaunch.PrepareTravelMantisLaunch");
+
    if(EditorApplication.isPlayingOrWillChangePlaymode||EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit required");
    if(File.Exists(TRAVEL_SCENE))return "Existing travel candidate preserved";
    string previous=EditorSceneManager.GetActiveScene().path;
    try
    {
-    if(!File.Exists(TRAVEL_CONFIG)){if(!AssetDatabase.CopyAsset(MantisSecretConfig("1128353692"),TRAVEL_CONFIG))throw new IOException(TRAVEL_CONFIG);var cfg=AssetDatabase.LoadAssetAtPath<PlayerConfig>(TRAVEL_CONFIG);using(var so=new SerializedObject(cfg)){so.FindProperty("_scene").stringValue="WindwardTravelMantisLaunch";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(cfg);}
+    if(!File.Exists(TRAVEL_CONFIG)){if(!AssetDatabase.CopyAsset(MantisSecretConfig("1128353692"),TRAVEL_CONFIG))throw new IOException(TRAVEL_CONFIG);var cfg=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(TRAVEL_CONFIG));using(var so=new SerializedObject(cfg)){so.FindProperty("_scene").stringValue="WindwardTravelMantisLaunch";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(cfg);}
     // Copy the actual original-art carrier, not the old Mountain controller.
     var presentation=EditorSceneManager.OpenScene(PresentationScene(WindwardCarrierKind.Mantis));var source=presentation.GetRootGameObjects().Single(g=>g.GetComponent<WindwardCarrierMotion>()!=null);
     string prefab=CARRIER_FOLDER+"/WindwardMantisOriginalPresentation.prefab";if(!File.Exists(prefab))PrefabUtility.SaveAsPrefabAsset(source,prefab);
     if(!AssetDatabase.CopyAsset(MantisSecretScene("1128353692"),TRAVEL_SCENE))throw new IOException(TRAVEL_SCENE);
-    var scene=EditorSceneManager.OpenScene(TRAVEL_SCENE);var carrier=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(prefab),scene);carrier.name="forest/1682250494/wind-machine-7338410049439587099";carrier.transform.position=new Vector3(193.25f,135.5f,0);
-    var mushroom=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Development/Windward/Mushrooms/WindwardMushroomUp.prefab"),scene);mushroom.name="forest/31322592/directional-mushroom-7376168520802427316";mushroom.transform.position=new Vector3(184,132.75f,0);
+    var scene=EditorSceneManager.OpenScene(TRAVEL_SCENE);var carrier=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(prefab)),scene);carrier.name="forest/1682250494/wind-machine-7338410049439587099";carrier.transform.position=new Vector3(193.25f,135.5f,0);
+    var mushroom=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/Game/Development/Windward/Mushrooms/WindwardMushroomUp.prefab")),scene);mushroom.name="forest/31322592/directional-mushroom-7376168520802427316";mushroom.transform.position=new Vector3(184,132.75f,0);
     EditorSceneManager.SaveScene(scene);return "Independent Travel with Mantis original terrain/wall/carrier and original-size Up mushroom candidate";
    }
    finally{EditorSceneManager.OpenScene(previous);}
@@ -36,13 +38,15 @@ namespace Game.WindwardPlayer.Editor
   private const string TRAVEL_EXIT_CONFIG=CARRIER_FOLDER+"/WindwardTravelMantisExitConfig.asset";
   public static string PrepareTravelMantisExit()
   {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardCarrierRoomLaunch.PrepareTravelMantisExit");
+
    if(EditorApplication.isPlayingOrWillChangePlaymode||EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit required");
    if(File.Exists(TRAVEL_EXIT_SCENE))return "Existing exit candidate preserved";
    string previous=EditorSceneManager.GetActiveScene().path;
    try
    {
     if(!AssetDatabase.CopyAsset(TRAVEL_CONFIG,TRAVEL_EXIT_CONFIG))throw new IOException(TRAVEL_EXIT_CONFIG);
-    var cfg=AssetDatabase.LoadAssetAtPath<PlayerConfig>(TRAVEL_EXIT_CONFIG);using(var so=new SerializedObject(cfg)){so.FindProperty("_scene").stringValue="WindwardTravelMantisExit";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(cfg);
+    var cfg=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(TRAVEL_EXIT_CONFIG));using(var so=new SerializedObject(cfg)){so.FindProperty("_scene").stringValue="WindwardTravelMantisExit";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(cfg);
     if(!AssetDatabase.CopyAsset(TRAVEL_SCENE,TRAVEL_EXIT_SCENE))throw new IOException(TRAVEL_EXIT_SCENE);
     var scene=EditorSceneManager.OpenScene(TRAVEL_EXIT_SCENE);var input=JsonUtility.FromJson<DandelionRoomData>(File.ReadAllText("Migration/Mountain/s3-travel-mantis-exit-extension.json"));
     int layer=scene.GetRootGameObjects().First(g=>g.name=="SourceMantisSecretGrid").layer;

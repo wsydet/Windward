@@ -1,0 +1,94 @@
+{
+  "status": "candidate; bounded actual-input evidence; manual acceptance and repeat automation stability pending",
+  "attempts": [
+    {
+      "file": "forest-input-20261031T0512448351597Z.json",
+      "passed": false,
+      "checks": 2,
+      "frames": 75,
+      "captureOnly": false,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\cd75b502f7d646429d2d898b9344d290",
+      "note": "Visual Tilemap collider blocked first walk; disabled duplicate visual collider after saved/reopened audit."
+    },
+    {
+      "file": "forest-input-20261031T0517539990164Z.json",
+      "passed": false,
+      "checks": 0,
+      "frames": 0,
+      "captureOnly": false,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\70bfbaed423f4b7294aedb757b1a604c",
+      "note": "Startup rejected missing Tilemap-only gate terrain; static Box floor support fixed in project code. No input executed."
+    },
+    {
+      "file": "forest-input-20261031T0526311767263Z.json",
+      "passed": false,
+      "checks": 3,
+      "frames": 25,
+      "captureOnly": false,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\599e60ef8e9d40f8ad970ba52af18f19",
+      "note": "Input timing overshot second landing; genuine trap hit recorded, recovery not asserted."
+    },
+    {
+      "file": "forest-input-20261031T0538008556308Z.json",
+      "passed": false,
+      "checks": 14,
+      "frames": 173,
+      "captureOnly": false,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\83904ee832144f4eb507236c4938bb47",
+      "note": "14 checks: main route, high exit, return and real trap recovery passed; shortcut undershot original landing."
+    },
+    {
+      "file": "forest-input-20261031T0543478351702Z.json",
+      "passed": true,
+      "checks": 15,
+      "frames": 136,
+      "captureOnly": false,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\f50a59079b524b93b2ee101219048297",
+      "note": "15 checks passed after extending only new upper landing. Final shortcut image raced Stop cleanup; retained."
+    },
+    {
+      "file": "forest-input-20261031T0552043742286Z.json",
+      "passed": false,
+      "checks": 14,
+      "frames": 193,
+      "captureOnly": false,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\e201520a85d24a998a4a4cdfbffb0831",
+      "note": "14 checks: main route and recovery passed again; shortcut failed due to excessive left aim hold. High image valid."
+    },
+    {
+      "file": "forest-input-20261031T0602225954097Z.json",
+      "passed": false,
+      "checks": 2,
+      "frames": 9,
+      "captureOnly": false,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\a97f0c8793024d3e9aa321da23f16f83",
+      "note": "First-walk overshoot at slow frame rate, failed before first jump. Repeated automation stability remains pending."
+    },
+    {
+      "file": "forest-input-20261031T0614420704778Z.json",
+      "passed": true,
+      "checks": 3,
+      "frames": 33,
+      "captureOnly": true,
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\d5912eaf9ae645498a2f3c95b7e90288",
+      "note": "Capture-only: 3 checks passed, actual fall/trap/default recovery plus rendered entry and after-death images; not full route rerun."
+    }
+  ],
+  "fullRoutePositive": "forest-input-20261031T0543478351702Z.json",
+  "captureOnlyPositive": "forest-input-20261031T0614420704778Z.json",
+  "latestRuntimeMvid": "2e61de39-7d9a-4184-ae48-f0e0435e9580",
+  "latestEditorMvid": "cac1a35b-9db6-4345-8b87-d715caabe7b6",
+  "compileEvidence": "compile-r8.json",
+  "limits": [
+    "Full route positive predates reserved left-entry closure; closure is outside tested path. Latest full route repeat did not pass.",
+    "All sampled windContacts/windVelocity were zero: air-flag rebound and field creation observed, field translation assistance not demonstrated.",
+    "Ready adjacent was exercised; other seven preset combinations were preflight only.",
+    "No formal route adoption, save migration, business template Apply, upgrade, build, commit or old 25-case suite."
+  ],
+  "screenshots": {
+    "main": "forest-input-20261031T0614420704778Z-after-death.png",
+    "rest": "forest-input-20261031T0552043742286Z-high.png",
+    "retainedCleanupRace": "forest-input-20261031T0543478351702Z-shortcut.png"
+  },
+  "manualFeedback": "manual-feedback-20261031.md"
+}

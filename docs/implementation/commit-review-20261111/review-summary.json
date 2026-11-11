@@ -1,0 +1,85 @@
+{
+  "branch": "main",
+  "initialEntries": 35169,
+  "initialStagedEntries": 0,
+  "stagedBeforeReviewReceipt": 37551,
+  "counts": {
+    "M": 251,
+    "A": 34169,
+    "D": 3131
+  },
+  "groups": {
+    "template-dependencies-and-project-settings": {
+      "M": 51,
+      "A": 515,
+      "D": 35
+    },
+    "gameplay-flow-editor-and-ui-source": {
+      "A": 378,
+      "M": 155,
+      "D": 3
+    },
+    "levels-art-and-guid-preserving-cleanup": {
+      "A": 14179,
+      "D": 3091,
+      "M": 7
+    },
+    "diagnostics-and-maintenance-tools": {
+      "A": 280,
+      "M": 9
+    },
+    "documents-evidence-and-archives": {
+      "A": 16429,
+      "M": 29,
+      "D": 2
+    },
+    "web-source-snapshots-and-history": {
+      "A": 2388
+    }
+  },
+  "singleCommitRequested": true,
+  "mainRepositoryOnly": true,
+  "pushOrPublishAuthorized": false,
+  "nestedRepositories": [
+    {
+      "repository": "docs/Tools/RoomTerrainLabMiaoda",
+      "headUnchanged": "61c190d20550ad28a43fcf5a90d45ef8e0105418",
+      "sourceFilesStaged": 319,
+      "nestedIndexChanged": false,
+      "nestedCommitCreated": false
+    },
+    {
+      "repository": "docs/archive/web-sources/RoomTerrainLab",
+      "headUnchanged": "96c865075e7f20aaf9f5e33a138375511e727cac",
+      "sourceFilesStaged": 2062,
+      "nestedIndexChanged": false,
+      "nestedCommitCreated": false
+    }
+  ],
+  "storage": {
+    "indexEntries": 46001,
+    "gitlinks": [],
+    "oversizedGitBlobs": []
+  },
+  "assets": {
+    "guidCount": 8947,
+    "duplicateGuids": {},
+    "orphanMeta": [],
+    "filesWithoutMeta": []
+  },
+  "credentialScan": {
+    "filesScanned": 11527,
+    "maxBytesPerText": 2000000,
+    "matches": []
+  },
+  "pythonSyntaxFailures": [],
+  "reviewLimitations": [
+    "Review emphasizes executable current flow, changed source, stable identities and submission completeness; not mathematical proof of all code paths.",
+    "No Play, Trial, build, end-to-end run, deferred room retest, test-suite execution or online web validation.",
+    "Existing frozen evidence and source history are retained; historical passing counts do not accept the current full map."
+  ],
+  "nonBlockingFindings": [
+    "WindwardPassabilityProbe.cs:162 uses Debug.LogException; current framework reports two related warning entries, no compiler errors.",
+    "git diff --cached --check returns 2 for generated/historical whitespace; zero conflict-marker findings. No bulk normalization performed."
+  ]
+}

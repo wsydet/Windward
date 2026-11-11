@@ -1,0 +1,37 @@
+var w=EditorWindow.GetWindow<Game.WindwardFlow.Editor.WindwardRoomGraphWindow>();
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var rows=new System.Collections.Generic.List<object>();float maxPoint=0,maxGlyph=0,maxWire=0;int slots=0,hubs=0;
+foreach(var node in w.Board.nodes)
+{
+    var data=(Game.WindwardFlow.WindwardRoomNode)node.GetType().GetField("Data",flags).GetValue(node);var room=data.room;
+    var frame=node.mainContainer.worldBound;var size=Game.WindwardFlow.Editor.WindwardRoomBoard.Size(room);var seen=new System.Collections.Generic.HashSet<string>();
+    foreach(var button in UnityEngine.UIElements.UQueryExtensions.Query<UnityEngine.UIElements.Button>(node,null,"ww-slot").ToList())
+    {
+        string key=button.tooltip.Split(new[]{" · "},System.StringSplitOptions.None)[0];seen.Add(key);
+        var port=room.Ports.Single(p=>p.Key==key);var at=Game.WindwardFlow.Editor.WindwardRoomBoard.LocalAnchor(room,port);
+        var expected=frame.min+new Vector2(at.x/size.x*frame.width,at.y/size.y*frame.height);
+        if(port.side==Game.WindwardFlow.WindwardRoomSide.Left)expected.x+=.5f;else if(port.side==Game.WindwardFlow.WindwardRoomSide.Right)expected.x-=.5f;else if(port.side==Game.WindwardFlow.WindwardRoomSide.Top)expected.y+=.5f;else expected.y-=.5f;
+        maxPoint=Mathf.Max(maxPoint,Vector2.Distance(expected,button.worldBound.center));
+    }
+    foreach(var view in UnityEngine.UIElements.UQueryExtensions.Query<UnityEditor.Experimental.GraphView.Port>(node).ToList())
+    {
+        var t=view.userData.GetType();string key=(string)t.GetField("Key",flags).GetValue(view.userData);string slot=(string)t.GetField("SlotKey",flags).GetValue(view.userData);bool hub=(bool)t.GetField("Hub",flags).GetValue(view.userData);
+        var port=hub?room.Port(key):room.Ports.Single(p=>p.Key==slot);if(!hub)seen.Add(slot);else hubs++;
+        var at=Game.WindwardFlow.Editor.WindwardRoomBoard.LocalAnchor(room,port);var expected=frame.min+new Vector2(at.x/size.x*frame.width,at.y/size.y*frame.height);
+        if(port.side==Game.WindwardFlow.WindwardRoomSide.Left)expected.x+=.5f;else if(port.side==Game.WindwardFlow.WindwardRoomSide.Right)expected.x-=.5f;else if(port.side==Game.WindwardFlow.WindwardRoomSide.Top)expected.y+=.5f;else expected.y-=.5f;
+        var actual=(Vector2)view.GetGlobalCenter();maxPoint=Mathf.Max(maxPoint,Vector2.Distance(expected,actual));
+        var glyph=(UnityEngine.UIElements.VisualElement)typeof(UnityEditor.Experimental.GraphView.Port).GetField("m_ConnectorBoxCap",flags).GetValue(view);maxGlyph=Mathf.Max(maxGlyph,Vector2.Distance(actual,glyph.worldBound.center));
+    }
+    if(seen.Count!=room.ExpectedPortCount)throw new System.Exception("Missing perimeter slot: "+room.name);slots+=seen.Count;
+    int bands=UnityEngine.UIElements.UQueryExtensions.Query<UnityEngine.UIElements.VisualElement>(node,null,"ww-opening-band").ToList().Count;
+    if(bands!=room.Openings.Length)throw new System.Exception("Opening group band missing.");
+    rows.Add(new{room.RoomId,slots=seen.Count,bands,openings=room.Openings.Select(o=>new{o.id,o.firstSlot,o.slotCount,o.min,o.max}).ToArray()});
+}
+foreach(var edge in w.Board.edges)
+{
+    maxWire=Mathf.Max(maxWire,Vector2.Distance(UnityEngine.UIElements.VisualElementExtensions.LocalToWorld(edge.parent,edge.edgeControl.from),edge.output.GetGlobalCenter()));
+    maxWire=Mathf.Max(maxWire,Vector2.Distance(UnityEngine.UIElements.VisualElementExtensions.LocalToWorld(edge.parent,edge.edgeControl.to),edge.input.GetGlobalCenter()));
+}
+int edges=w.Board.edges.ToList().Count;float scale=w.Board.contentViewContainer.resolvedStyle.scale.value.x;
+var result=new{rows,slots,hubs,edges,maxPoint,maxGlyph,maxWire,scale,passed=slots==234&&hubs==4&&edges==18&&maxPoint<.05f&&maxGlyph<.05f&&maxWire<.05f&&Mathf.Abs(scale-1)<.001f};
+string path="docs/implementation/evidence/stage2-forest-openings-20261030/ui-geometry-r1.json";if(System.IO.File.Exists(path))throw new System.Exception("Keep old receipt");System.IO.File.WriteAllText(path,Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return result;

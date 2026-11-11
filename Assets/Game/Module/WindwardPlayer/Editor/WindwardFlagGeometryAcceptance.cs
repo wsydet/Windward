@@ -200,6 +200,8 @@ namespace Game.WindwardPlayer.Editor
 
         public static void LaunchGeometry(bool extra = false)
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardFlagGeometryAcceptance.LaunchGeometry");
+
             SessionState.SetBool("Windward.S2.GeometryExtra", extra);
             SessionState.SetBool("Windward.S2.GeometryExtraReport", extra);
             SessionState.SetBool("Windward.S2.Geometry", true);
@@ -208,6 +210,8 @@ namespace Game.WindwardPlayer.Editor
         }
         public static void LaunchRouteRates()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardFlagGeometryAcceptance.LaunchRouteRates");
+
             SessionState.SetBool("Windward.S2.RouteOnly", true);
             SessionState.SetBool("Windward.S2.RouteOnlyReport", true);
             LaunchGeometry(true);

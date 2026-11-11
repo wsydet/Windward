@@ -1,0 +1,32 @@
+var a=ScriptableObject.CreateInstance<Game.WindwardFlow.WindwardRoomDefinition>();var b=ScriptableObject.CreateInstance<Game.WindwardFlow.WindwardRoomDefinition>();
+var g=ScriptableObject.CreateInstance<Game.WindwardFlow.WindwardRoomGraph>();g.name="J04 memory UI fixture";
+Action<Game.WindwardFlow.WindwardRoomDefinition,string,float,Game.WindwardFlow.WindwardRoomSide> configure=(room,id,x,side)=>{
+ room.name=id;var so=new SerializedObject(room);so.FindProperty("_roomId").stringValue=id;so.FindProperty("_contentScenePath").stringValue="Assets/__J04Memory/"+id+".unity";so.FindProperty("_sourceCameraKey").stringValue=id+".camera";so.ApplyModifiedPropertiesWithoutUndo();
+ var draft=new Game.WindwardFlow.Editor.WindwardRoomInterfaceDraft{origin=new Vector2(x,0)};
+ draft.entries.Add(new Game.WindwardFlow.Editor.WindwardRoomInterfaceDraft.Entry{id=id+"-opening",side=side,firstSlot=1,spawn=new Vector2(x+2,11.5f)});draft.Configure(room);room.Validate();
+};
+configure(a,"J04-A",0,Game.WindwardFlow.WindwardRoomSide.Right);configure(b,"J04-B",40,Game.WindwardFlow.WindwardRoomSide.Left);
+g.nodes=new[]{new Game.WindwardFlow.WindwardRoomNode{room=a,graphPosition=new Vector2(60,60)},new Game.WindwardFlow.WindwardRoomNode{room=b,graphPosition=new Vector2(344,60)}};
+var window=ScriptableObject.CreateInstance<Game.WindwardFlow.Editor.WindwardRoomGraphWindow>();window.titleContent=new GUIContent("J04 attached UI check");window.ShowUtility();window.SelectGraph(g);
+int undo=Undo.GetCurrentGroup();Undo.IncrementCurrentGroup();undo=Undo.GetCurrentGroup();
+window.rootVisualElement.schedule.Execute(()=>{
+ try{
+  var board=window.Board;board.UpdateViewTransform(Vector3.zero,Vector3.one);var node=board.nodes.Single(n=>n.viewDataKey=="J04-B");
+  var title=node.titleContainer;Vector2 start=title.worldBound.center;
+  var before=EditorJsonUtility.ToJson(g);
+  using(var down=UnityEngine.UIElements.MouseDownEvent.GetPooled(new Event{type=EventType.MouseDown,button=0,mousePosition=start})){down.target=title;title.SendEvent(down);}
+  using(var move=UnityEngine.UIElements.MouseMoveEvent.GetPooled(new Event{type=EventType.MouseDrag,button=0,mousePosition=start+Vector2.left*14,delta=Vector2.left*14})){move.target=title;title.SendEvent(move);}
+  bool shadow=false;int unused=0;Action<UnityEngine.UIElements.VisualElement> visit=null;visit=v=>{if(v.ClassListContains("ww-puzzle-shadow"))shadow=true;if(v.ClassListContains("ww-slot"))unused++;for(int i=0;i<v.hierarchy.childCount;i++)visit(v.hierarchy[i]);};visit(board);
+  bool unmodified=EditorJsonUtility.ToJson(g)==before;
+  using(var up=UnityEngine.UIElements.MouseUpEvent.GetPooled(new Event{type=EventType.MouseUp,button=0,mousePosition=start+Vector2.left*14})){up.target=title;title.SendEvent(up);}
+  window.rootVisualElement.schedule.Execute(()=>{
+   try{
+    var result=new{utc=DateTime.UtcNow.ToString("O"),scope="attached UI Toolkit synthetic mouse events, not native/manual input",shadow,unmodifiedDuringPreview=unmodified,connections=g.connections.Length,position=g.nodes[1].graphPosition.ToString(),passed=shadow&&unmodified&&g.connections.Length==1&&Vector2.Distance(g.nodes[1].graphPosition,new Vector2(330,60))<.1f,
+      visibleUnusedSlots=unused,
+      ports=board.ports.Count(),panelAttached=board.panel!=null};
+    System.IO.File.WriteAllText("docs/implementation/evidence/puzzle-j04-implementation-20261101/attached-ui-check.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+   }finally{Undo.RevertAllDownToGroup(undo);window.Close();UnityEngine.Object.DestroyImmediate(g);UnityEngine.Object.DestroyImmediate(b);UnityEngine.Object.DestroyImmediate(a);}
+  }).ExecuteLater(400);
+ }catch(Exception error){System.IO.File.WriteAllText("docs/implementation/evidence/puzzle-j04-implementation-20261101/attached-ui-check.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{passed=false,error=error.ToString()}));Undo.RevertAllDownToGroup(undo);window.Close();UnityEngine.Object.DestroyImmediate(g);UnityEngine.Object.DestroyImmediate(b);UnityEngine.Object.DestroyImmediate(a);}
+}).ExecuteLater(500);
+return "Scheduled one attached UI drag check; no Play or persistent assets";

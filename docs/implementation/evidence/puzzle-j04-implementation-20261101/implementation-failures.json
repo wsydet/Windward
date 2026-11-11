@@ -1,0 +1,20 @@
+[
+  {
+    "stage": "initial Unity compile",
+    "error": "CS1061 MouseDownEvent.alt at WindwardRoomBoard.cs:66",
+    "resolution": "Changed to altKey, explicitly compiled and reloaded successfully"
+  },
+  {
+    "stage": "read-only native window helper memory compile",
+    "error": "GetInstanceID obsolete",
+    "resolution": "Used GetEntityId, no product source change"
+  },
+  {
+    "stage": "memory fixture",
+    "evidence": "editor-checks-r2-failed.json"
+  },
+  {
+    "stage": "read-only mapping exporter",
+    "evidence": "j05-mapping-failed.json"
+  }
+]

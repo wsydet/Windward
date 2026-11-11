@@ -1,0 +1,124 @@
+{
+  "status": "local-awaiting-review",
+  "parent": "../forest-red-ports-r1-20261107/candidate.json",
+  "parentSHA256": "d29f88043e5f02f53c41a369f8008c81e07742eebac54fa9af49a38f89551786",
+  "inheritedTileDeltaSHA256": "7571b96bb2ba947ab8fe3a72981d0702b45f35a6017d324b9964f1661d09299b",
+  "room12Parent": "dandelionbounce-left-seam-preview-20261106\\FlyingMantis-candidate-native.json",
+  "room12ParentSHA256": "852b852398d1e6bfba8bfcdb3dd064a94a081f7e4f01c7986979652ce6eee850",
+  "delta": "art-and-terrain-delta.json",
+  "deltaSHA256": "78b75e65710327f1c99e9d69995a5fdff6ea06713df5aa13989dcbeb8816b382",
+  "apply": "Replay r1 in parent coordinates first, then r2 by stable map and cell address, then apply r1 whole-room placement once.",
+  "inheritedPorts": {
+    "A": {
+      "rooms": [
+        11,
+        12
+      ],
+      "ports": [
+        "Right/1",
+        "Left/0"
+      ],
+      "x": 138.5,
+      "yOpen": [
+        93.5,
+        100.5
+      ],
+      "anchor": [
+        138.5,
+        97.0
+      ],
+      "headroom": 7,
+      "flatDepthPerSide": 2
+    },
+    "B": {
+      "rooms": [
+        16,
+        18
+      ],
+      "ports": [
+        "Right/5",
+        "Left/2"
+      ],
+      "x": 254.5,
+      "yOpen": [
+        151.5,
+        158.5
+      ],
+      "anchor": [
+        254.5,
+        155.0
+      ],
+      "headroom": 7,
+      "flatDepthPerSide": 2
+    },
+    "C": {
+      "rooms": [
+        16,
+        18
+      ],
+      "ports": [
+        "Right/3",
+        "Left/0"
+      ],
+      "x": 254.5,
+      "yOpen": [
+        165.5,
+        172.5
+      ],
+      "anchor": [
+        254.5,
+        169.0
+      ],
+      "headroom": 7,
+      "flatDepthPerSide": 2
+    },
+    "D": {
+      "rooms": [
+        16,
+        19
+      ],
+      "ports": [
+        "Right/2",
+        "Left/2"
+      ],
+      "x": 254.5,
+      "yOpen": [
+        175.5,
+        182.5
+      ],
+      "anchor": [
+        254.5,
+        179.0
+      ],
+      "headroom": 7,
+      "flatDepthPerSide": 2
+    },
+    "E": {
+      "rooms": [
+        18,
+        19
+      ],
+      "horizontalBoundaryY": 173.5,
+      "closedCellsPerSide": 42,
+      "verticalConnection": false
+    }
+  },
+  "checkedRoofs": {
+    "A": {
+      "savedY": 102.5,
+      "flatColumns": [
+        139,
+        151
+      ],
+      "topExit": [
+        166,
+        170
+      ]
+    },
+    "E": "unchanged"
+  },
+  "spritesAndGameplayComponentsUnmoved": true,
+  "unityWritten": false,
+  "webWritten": false,
+  "playTested": false
+}

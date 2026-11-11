@@ -1,0 +1,6 @@
+let catalog={rooms:{}};
+export function configureFallDeath(value){if(value?.schema!=='windward-fall-death/v1')throw Error('坠落死亡区目录版本无效');catalog=value;}
+export function fallDeathBinding(room){let b=catalog.rooms[room.id];if(b&&b.sourceFingerprint!==room.current.fingerprint)throw Error('死亡区来源指纹不一致');return b;}
+export function validateFallDeath(room,patch){if(patch.fallDeath===undefined)return;let p=patch.fallDeath;if(!fallDeathBinding(room)||p?.mode!=='bottom-row'||!Number.isInteger(p.height)||p.height<1||p.height>room.frame[3])throw Error('死亡区须为房框最底部的整数行，且保留原生来源');}
+export function fallDeathZone(room,patch){let binding=fallDeathBinding(room);if(!binding)return null;validateFallDeath(room,patch);let h=patch.fallDeath?.height??1;return{x:0,y:room.frame[3]-h,w:room.frame[2],h,role:'fall-death',binding};}
+export function drawFallDeath(c,zone,scale){if(!zone)return;c.save();c.fillStyle='#ee6d6933';c.fillRect(zone.x,zone.y,zone.w,zone.h);c.strokeStyle='#ee8d84';c.lineWidth=1/scale;c.setLineDash([5/scale,4/scale]);c.strokeRect(zone.x,zone.y,zone.w,zone.h);c.setLineDash([]);c.fillStyle='#ffb6ac';c.font=`${11/scale}px sans-serif`;c.fillText(`坠落死亡区 · 底部 ${zone.h} 行`,zone.x+5/scale,zone.y-5/scale);c.restore();}

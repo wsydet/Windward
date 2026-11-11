@@ -1,0 +1,17 @@
+"""Close the folder-only cleanup after file, Unity and document comparisons pass."""
+import pathlib,json,collections,hashlib,gzip,subprocess,runpy,urllib.parse,os,datetime
+R=pathlib.Path.cwd().resolve();O=R/'docs/implementation/empty-folder-cleanup-20261111';D=R/'.utmp/ember-doc-maintenance'
+def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+before=read(D/'empty-folder-before.json');after=read(D/'empty-folder-after.json');k=lambda x:(x['path'],x['target'],x['kind']);a=collections.Counter(k(x) for x in before['issues']);b=collections.Counter(k(x) for x in after['issues']);new=list((b-a).elements());resolved=list((a-b).elements());report={'beforeIssues':len(before['issues']),'afterIssues':len(after['issues']),'newIssues':new,'resolvedIssues':resolved,'strictExitCode':1 if after['issues'] else 0,'mode':'consumer','limitations':'Local destinations only; existing unrelated issues retained.'};(O/'document-verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8');assert not new,repr(new)
+p=O/'README.md';t=p.read_text(encoding='utf-8');t+='\n## 最终文档核查\n\nconsumer前后本地链接检查：'+str(len(before['issues']))+' → '+str(len(after['issues']))+'，新增0；strict因既有历史问题非零，未扩张修复。详见[文档比较](document-verification.json)。清理后重新扫描Assets，空目录恰为保留表中的20项，没有其他未列空壳。[剩余目录核对](after-empty-folders.json)\n';p.write_text(t,encoding='utf-8')
+helper=runpy.run_path(str(R/'.agents/skills/ember-doc-maintenance/scripts/audit_docs.py'));missing=[];links=0
+for p in O.glob('*.md'):
+ for line,target in helper['local_links'](p.read_text(encoding='utf-8')):
+  if target.startswith('#') or urllib.parse.urlsplit(target).scheme:continue
+  q=pathlib.Path(os.path.abspath(p.parent/urllib.parse.unquote(target.split('#')[0]).replace('\\','/')));links+=1
+  if not q.exists():missing.append({'path':p.name,'line':line,'target':target})
+report.update(finalLocalLinksChecked=links,finalMissingTargets=missing);(O/'document-verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8');assert not missing,repr(missing)
+v=read(O/'verification.json');assert not(v['unexpectedMissing'] or v['unexpectedChanged'] or v['approvedTargetsStillPresent'] or v['changedAssetsOrDependencies']);assert all(v[x] for x in ['roomGuidsEqual','levelGuidsEqual','buildScenesEqual','uiTemplateEqual','editorAssemblyMvidUnchanged']);j=read(O/'deletion-journal.json');assert len(j)==28 and all(x['result']=='deleted-empty-folder-and-meta' for x in j)
+for x in read(O/'document-edits.json'):
+ assert hashlib.sha256((R/x['backup']).read_bytes()).hexdigest()==x['beforeSHA256'];assert hashlib.sha256((R/x['path']).read_bytes()).hexdigest()==x['afterSHA256']
+s=read(O/'state.json');s.update(status='complete',deletedEmptyFolders=28,deletedFolderMetas=28,actualNonFolderAssetsDeleted=0,retainedEmptyFolders=20,retainedFilesByteUnchanged=v['retainedFilesUnchanged'],unityResourceAndDependencyValidation=True,codeModified=False,compilationRequested=False,playStarted=False,newDocumentIssues=0,finishedLocal=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat());(O/'state.json').write_text(json.dumps(s,ensure_ascii=False,indent=2),encoding='utf-8');(O/'git-status-after.txt.gz').write_bytes(gzip.compress(subprocess.run(['git','status','--short','--untracked-files=all'],capture_output=True,check=True).stdout));print(json.dumps(s,ensure_ascii=False,indent=2))

@@ -1,0 +1,75 @@
+from pathlib import Path
+import json,numpy as np
+from scipy.optimize import milp,Bounds,LinearConstraint
+from scipy.sparse import lil_matrix
+out=Path('docs/implementation/evidence/puzzle-j08-forest-summit-20261101');j=json.loads((out/'current-map.json').read_text(encoding='utf-8-sig'));rooms={r['id']:r for r in j['rooms']};plans=[];critical={r['id']:r for r in json.loads((out/'critical-content-points.json').read_text(encoding='utf-8-sig'))}; measured={r['id']:r for r in json.loads((out/'scene-measurements.json').read_text(encoding='utf-8-sig'))}
+for graph in j['graphs']:
+ ids=[n['id'] for n in graph['nodes']];c=[];lo=[];hi=[];integer=[];rows=[];lower=[];upper=[];orig={};slot={};devs={}
+ def var(cost=0,l=-np.inf,u=np.inf,intg=0):
+  k=len(c);c.append(cost);lo.append(l);hi.append(u);integer.append(intg);return k
+ def constraint(d,l=-np.inf,u=np.inf):rows.append(d);lower.append(l);upper.append(u)
+ def absolute(d,constant,cost):
+  t=var(cost,0);constraint({**d,t:-1},u=-constant);constraint({**{k:-v for k,v in d.items()},t:-1},u=constant);return t
+ def anchor(r,p,axis):
+  o=orig[(r['id'],axis)];s=slot[(r['id'],p['key'])];w,h=np.array(r['size'])*[40,23];n=p['count']/2;side=p['side']
+  if axis==0:
+   if side in ['Top','Bottom']:return {o:1,s:40/3},n*40/3
+   return {o:1},w if side=='Right' else 0
+  if side in ['Left','Right']:return {o:1,s:-23/3},h-n*23/3
+  return {o:1},h if side=='Top' else 0
+ for id in ids:
+  r=rooms[id];size=np.array(r['size'])*[40,23]
+  fixed=any(p['version']==1 for p in r['ports'])
+  for axis in range(2):
+   old=r['boundary'][axis];l=r['boundary'][axis]+r['boundary'][axis+2]-8-size[axis];u=old+8
+   hard=[]
+   for index,point in enumerate(critical[id]['points']):
+    recovery=index<=len(measured[id]['checkpoints'])
+    far=min(np.linalg.norm(np.array(point)-p['anchor']) for p in r['ports'])>8.5
+    core=all(r['boundary'][k]+8<=point[k]<=r['boundary'][k]+r['boundary'][k+2]-8 for k in range(2))
+    if recovery and far or not recovery and core:hard.append(point)
+   if not fixed and hard:
+    half=critical[id]['footprint'][axis]/2+.04
+    l=max(l,max(p[axis]+half-size[axis] for p in hard))
+    u=min(u,min(p[axis]-half for p in hard))
+   orig[(id,axis)]=var(l=old if fixed else l,u=old if fixed else u)
+   absolute({orig[(id,axis)]:1},-old,.3)
+  for p in r['ports']:
+   count=r['size'][0 if p['side'] in ['Top','Bottom'] else 1]*3
+   s=slot[(id,p['key'])]=var(l=p['slot'] if p['version']==1 else 0,u=p['slot'] if p['version']==1 else count-p['count'],intg=1)
+   absolute({s:1},-p['slot'],2)
+  for side in ['Left','Right','Top','Bottom']:
+   ports=sorted([p for p in r['ports'] if p['side']==side],key=lambda p:p['slot'])
+   for a,b in zip(ports,ports[1:]):constraint({slot[(id,a['key'])]:1,slot[(id,b['key'])]:-1},u=-a['count'])
+ for id in ids:
+  r=rooms[id]
+  for p in r['ports']:
+   ts=[]
+   for axis in range(2):
+    d,offset=anchor(r,p,axis);ts.append(absolute(d,offset-p['anchor'][axis],1))
+   constraint({t:1 for t in ts},u=10)
+ for e in graph['connections']:
+  a,b=rooms[e['fromRoom']],rooms[e['toRoom']];ap=next(p for p in a['ports'] if p['key']==e['fromPort']);bp=next(p for p in b['ports'] if p['key']==e['toPort'])
+  for axis in range(2):
+   ad,ac=anchor(a,ap,axis);bd,bc=anchor(b,bp,axis);d=ad.copy()
+   for k,v in bd.items():d[k]=d.get(k,0)-v
+   constraint(d,l=bc-ac,u=bc-ac)
+ A=lil_matrix((len(rows),len(c)))
+ for i,d in enumerate(rows):
+  for k,v in d.items():A[i,k]=v
+ result=milp(np.array(c),integrality=np.array(integer),bounds=Bounds(lo,hi),constraints=LinearConstraint(A.tocsr(),lower,upper),options={'time_limit':20,'mip_rel_gap':.001})
+ if result.x is None:raise RuntimeError(result.message)
+ x=result.x;entries=[]
+ for id in ids:
+  r=rooms[id];origin=[float(x[orig[(id,k)]]) for k in range(2)];ports=[]
+  for p in r['ports']:
+   newslot=int(round(x[slot[(id,p['key'])]]));loc=[]
+   for axis in range(2):
+    d,b=anchor(r,p,axis);loc.append(float(sum(x[k]*v for k,v in d.items())+b))
+   ports.append(dict(oldKey=p['key'],newKey=p['key'] if p['count']>1 else p['side']+'/'+str(newslot),oldSlot=p['slot'],slot=newslot,count=p['count'],side=p['side'],oldAnchor=p['anchor'],anchor=loc,shift=float(np.linalg.norm(np.array(loc)-p['anchor'])),oldVersion=p['version']))
+  entries.append(dict(name=r['name'],id=id,path=r['path'],scene=r['scene'],guid=r['guid'],oldBoundary=r['boundary'],boundary=origin+[r['size'][0]*40,r['size'][1]*23],size=r['size'],ports=ports))
+ plan=dict(graph=graph['path'],objective=float(result.fun),solver=result.message,coreProtectionInset=8,maxManhattanPortShift=10,rooms=entries)
+ plans.append(plan)
+ print(Path(graph['path']).stem,result.message,'objective',round(result.fun,2))
+ for r in entries:print(r['name'],[round(v,3) for v in r['boundary']],[(p['oldKey']+'->'+p['newKey'],round(p['shift'],2)) for p in r['ports']])
+(out/'selected-layout-plan.json').write_text(json.dumps(plans,indent=2),encoding='utf-8')

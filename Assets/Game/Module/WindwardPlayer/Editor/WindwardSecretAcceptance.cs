@@ -19,6 +19,8 @@ namespace Game.WindwardPlayer.Editor
         [Serializable] private sealed class SecretCell {public int x,y;public string tile;}
         public static string PrepareSecretRoom()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardSecretAcceptance.PrepareSecretRoom");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit scene required");
             if(!File.Exists(SECRET_ROOM))
             {
@@ -33,7 +35,7 @@ namespace Game.WindwardPlayer.Editor
                     var input=JsonUtility.FromJson<SecretData>(File.ReadAllText("Migration/Mountain/s3-secret-crossroad.json"));
                     foreach(var c in input.cells)
                     {
-                        var tile=AssetDatabase.LoadAssetAtPath<Tile>(c.tile);if(tile==null||tile.sprite==null)throw new InvalidOperationException("Missing original tile/sprite "+c.tile);
+                        var tile=AssetDatabase.LoadAssetAtPath<Tile>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(c.tile));if(tile==null||tile.sprite==null)throw new InvalidOperationException("Missing original tile/sprite "+c.tile);
                         map.SetTile(new Vector3Int(c.x,c.y,0),tile);
                     }
                     go.AddComponent<Rigidbody2D>().bodyType=RigidbodyType2D.Static;
@@ -47,7 +49,7 @@ namespace Game.WindwardPlayer.Editor
             if(!File.Exists(SECRET_CONFIG))
             {
                 if(!AssetDatabase.CopyAsset(ASCENT_CONFIG,SECRET_CONFIG))throw new IOException("Config copy failed");
-                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(SECRET_CONFIG);config.Configure(config.Graph,new Vector2(210,144));
+                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(SECRET_CONFIG));config.Configure(config.Graph,new Vector2(210,144));
                 using(var so=new SerializedObject(config)){so.FindProperty("_scene").stringValue="WindwardSecretCrossroad";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(config);
             }
             return "Original 19 Tile cells, 13 Tile assets/2 textures; original fade1s and generated outline trigger; original solid terrain retained";

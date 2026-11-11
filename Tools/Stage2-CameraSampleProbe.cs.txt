@@ -1,0 +1,34 @@
+if(!UnityEditor.EditorApplication.isPlaying||!Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance.TrialReady)throw new System.InvalidOperationException("Official trial is not ready.");
+var index=UnityEditor.SessionState.GetInt("Windward.CameraRooms.R3.Case",-1);
+var cases=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("docs/implementation/evidence/stage2-camera-rooms-r3-20261028/planned-camera-cases.json"))["cases"];
+if(index<0||index>=cases.Count())throw new System.InvalidOperationException("Unknown case index.");
+var spec=cases[index];var caseId=(string)spec["id"];
+var flow=Game.WindwardFlow.WindwardFlowModule.Instance;var actor=flow.Active;
+var presentation=UnityEngine.Object.FindFirstObjectByType<Game.WindwardFlow.WindwardRoomPresentation>();
+var expected=presentation.Rooms.Single(r=>r.SourceId==(string)spec["expectedSourceCamera"]);
+var actions=Game.Input.GameInputModule.Instance.Service.GetChannel("gameplay").GetAction("Direction").actionMap.asset;
+var previousDevices=actions.devices;var keyboard=UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>("CameraSegmentSample");
+actions.devices=new UnityEngine.InputSystem.InputDevice[]{keyboard};
+var previousBackground=Application.runInBackground;Application.runInBackground=true;
+var frames=new System.Collections.Generic.List<object>();var began=UnityEditor.EditorApplication.timeSinceStartup;
+var initialPlayer=actor.GetComponent<Game.Player.PlayerController>().GetEntityId().ToString();
+string failure=null;UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{
+ try{
+  double elapsed=UnityEditor.EditorApplication.timeSinceStartup-began;
+  if(!UnityEditor.EditorApplication.isPlaying||actor==null)throw new System.InvalidOperationException("Play or actor ended unexpectedly.");
+  var player=Game.Player.PlayerModule.Instance.Controller;var position=player.transform.position;
+  var camera=Ember.Camera.EmberCameraManager.Instance.MainCamera;var view=camera.transform.position;
+  frames.Add(new{elapsed,frame=Time.frameCount,x=position.x,y=position.y,vx=player.Context.Motor.Velocity.x,vy=player.Context.Motor.Velocity.y,current=presentation.Current?.SourceId,currentKey=presentation.Current?.Registration.CameraKey,viewX=view.x,viewY=view.y,blending=Ember.Camera.EmberCameraManager.Instance.Brain.IsBlending,followBound=expected.Camera.Follow==player.transform,switches=presentation.Switches,musicStarts=presentation.MusicStarts,player=player.GetEntityId().ToString(),players=UnityEngine.Object.FindObjectsByType<Game.Player.PlayerController>(FindObjectsSortMode.None).Length,checkpoint=actor.Recovery.Checkpoint?.CheckpointId,dying=actor.IsDying,rebirth=actor.IsRebirthing});
+  if(elapsed<(double)spec["probeSeconds"]){
+   var keys=elapsed<.4?new UnityEngine.InputSystem.Key[0]:elapsed<.7?new[]{UnityEngine.InputSystem.Key.D}:elapsed<1.0?new[]{UnityEngine.InputSystem.Key.A}:elapsed<1.15?new[]{UnityEngine.InputSystem.Key.Space}:new UnityEngine.InputSystem.Key[0];
+   UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(keys));return;
+  }
+ }catch(System.Exception e){failure=e.ToString();}
+ UnityEditor.EditorApplication.update-=tick;
+ UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState());actions.devices=previousDevices;UnityEngine.InputSystem.InputSystem.RemoveDevice(keyboard);Application.runInBackground=previousBackground;
+ var result=new{caseId,expectedSourceCamera=(string)spec["expectedSourceCamera"],expectedCameraKey=(string)spec["expectedCameraKey"],followExpected=(bool)spec["follow"],scope=(string)spec["sampleScope"],initialPlayer,failure,storageRoot=Game.Player.Editor.PlayerDevelopmentEnvironment.StorageRoot,requestId=Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Request?.requestId,frames};
+ System.IO.File.WriteAllText("docs/implementation/evidence/stage2-camera-rooms-r3-20261028/"+caseId+".json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+};
+UnityEditor.EditorApplication.update+=tick;
+return new{started=caseId};

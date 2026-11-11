@@ -18,6 +18,8 @@ namespace Game.WindwardPlayer.Editor
         [Serializable] private sealed class RestPlatform {public string id;public Vector3 worldOrigin;}
         public static string PrepareSecretRest()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardSecretRest.PrepareSecretRest");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit required");
             if(File.Exists(REST_SCENE))return "Protected existing Rest candidate";
             PrepareDandelionRoom(REST_DATA,REST_SCENE,REST_CONFIG);
@@ -33,7 +35,7 @@ namespace Game.WindwardPlayer.Editor
                     var box=g.AddComponent<BoxCollider2D>();box.offset=new Vector2(0,.35f);box.size=new Vector2(1,.3f);box.usedByEffector=true;
                     var e=g.AddComponent<PlatformEffector2D>();e.useColliderMask=true;e.colliderMask=~0;e.useOneWay=true;e.useOneWayGrouping=false;e.surfaceArc=179.5f;e.useSideFriction=false;e.useSideBounce=false;e.sideArc=1;
                 }
-                var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Development/Windward/SecretWalls/forest_572031565_secret-wall-6758363641896236044.prefab");
+                var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/Game/Development/Windward/SecretWalls/forest_572031565_secret-wall-6758363641896236044.prefab"));
                 if(prefab==null)throw new InvalidOperationException("Original Rest wall prefab missing");
                 PrefabUtility.InstantiatePrefab(prefab,scene);
                 if(!EditorSceneManager.SaveScene(scene))throw new IOException("Rest scene save failed");

@@ -1,0 +1,103 @@
+using System;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace Game.WindwardFlow.Editor
+{
+    [InitializeOnLoad]
+    public static class WindwardRoomSceneGuides
+    {
+        private const string EnabledKey="Windward.RoomGuides.Enabled",RoomKey="Windward.RoomGuides.Room",PointKey="Windward.RoomGuides.Point",PlaceKey="Windward.RoomGuides.Place";
+        private static WindwardRoomDefinition[] _rooms=Array.Empty<WindwardRoomDefinition>();
+        private static bool _dirty=true;
+        public static bool Enabled{get=>SessionState.GetBool(EnabledKey,true);set{SessionState.SetBool(EnabledKey,value);SceneView.RepaintAll();}}
+        static WindwardRoomSceneGuides(){SceneView.duringSceneGui+=Draw;EditorApplication.projectChanged+=Invalidate;Undo.undoRedoPerformed+=SceneView.RepaintAll;}
+        public static void Invalidate()=>_dirty=true;
+        public static void Focus(WindwardRoomDefinition room,string key,bool place)
+        {
+            Enabled=true;Selection.activeObject=room;SessionState.SetString(RoomKey,AssetDatabase.GetAssetPath(room));SessionState.SetString(PointKey,key);SessionState.SetBool(PlaceKey,place);
+            var view=SceneView.lastActiveSceneView??EditorWindow.GetWindow<SceneView>();view.in2DMode=true;
+            var point=key=="default"?(room.HasDefaultSpawn?room.DefaultSpawn:room.ConnectionBoundary.center):room.Port(key).spawn;
+            view.Frame(new Bounds(point,new Vector3(18,12,1)),false);view.Focus();view.Repaint();
+        }
+        public static void SetPoint(WindwardRoomDefinition room,string key,Vector2 point)
+        {
+            if(EditorApplication.isPlayingOrWillChangePlaymode||!float.IsFinite(point.x)||!float.IsFinite(point.y))throw new InvalidOperationException("仅可在编辑模式设置有限出生坐标。");
+            Undo.RecordObject(room,"设置小关出生点");var so=new SerializedObject(room);
+            if(key=="default"){so.FindProperty("_hasDefaultSpawn").boolValue=true;so.FindProperty("_defaultSpawn").vector2Value=point;}
+            else
+            {
+                bool opening=room.Openings.Any(o=>o.id==key);var list=so.FindProperty(opening?"_openings":"_ports");int index=opening?Array.FindIndex(room.Openings,o=>o.id==key):Array.FindIndex(room.Ports,p=>p.Key==key&&p.enabled);
+                if(index<0)throw new InvalidOperationException("请选择已配置的入口或连续通道口。");
+                list.GetArrayElementAtIndex(index).FindPropertyRelative("spawn").vector2Value=point;
+            }
+            so.ApplyModifiedProperties();EditorUtility.SetDirty(room);SceneView.RepaintAll();
+        }
+        private static void Draw(SceneView view)
+        {
+            if(!Enabled||EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating)return;
+            if(_dirty){_rooms=AssetDatabase.FindAssets("t:WindwardRoomDefinition",new[]{"Assets/Game/Development/Windward"}).Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<WindwardRoomDefinition>).Where(r=>r!=null).ToArray();_dirty=false;}
+            var scene=SceneManager.GetActiveScene();string guid=AssetDatabase.AssetPathToGUID(scene.path);
+            var room=_rooms.SingleOrDefault(r=>r.HasContentScene&&r.ContentSceneGuid==guid);
+            if(room==null&&Selection.activeObject is WindwardRoomDefinition selected&&!selected.HasContentScene)room=selected;
+            if(room==null)return;
+            try{DrawRoom(view,room,room.HasContentScene?scene:default);}
+            catch(Exception error){Handles.Label(room.ConnectionBoundary.center,"接口提示："+error.Message);}
+        }
+        private static void Rectangle(Rect rect,Color color)
+        {
+            var points=new[]{new Vector3(rect.xMin,rect.yMin),new Vector3(rect.xMax,rect.yMin),new Vector3(rect.xMax,rect.yMax),new Vector3(rect.xMin,rect.yMax)};
+            Handles.DrawSolidRectangleWithOutline(points,new Color(color.r,color.g,color.b,.08f),color);
+        }
+        private static void DrawRoom(SceneView view,WindwardRoomDefinition room,Scene scene)
+        {
+            var old=Handles.color;try
+            {
+                Rectangle(room.ConnectionBoundary,new Color(.4f,.7f,.8f));
+                Handles.Label(new Vector3(room.ConnectionBoundary.xMin,room.ConnectionBoundary.yMax+.5f),room.AuthoringTitle+(room.HasContentScene?" · 接口预留提示":" · 接口方案预览，场景尚未生成"));
+                foreach(var opening in room.Openings.Where(o=>o!=null&&!string.IsNullOrEmpty(o.id)&&o.slotCount>0))
+                {
+                    var p=room.Port(opening.id);var at=room.Anchor(p);var rect=new Rect(at-p.triggerSize/2,p.triggerSize);Rectangle(rect,new Color(.2f,.85f,.8f));
+                    Handles.Label(at,$"{opening.slotCount}槽{(opening.entrance&&opening.exit?"双向口":opening.entrance?"入口":"出口")} · 预留净空 {opening.min:0.##}—{opening.max:0.##}");
+                }
+                foreach(var slot in room.Ports)
+                {
+                    var opening=room.Openings.FirstOrDefault(o=>o!=null&&o.Contains(slot));var at=opening!=null?room.NominalSlotAnchor(slot):room.Anchor(slot);
+                    Handles.color=opening!=null||slot.enabled?new Color(.25f,.85f,.75f):new Color(.5f,.55f,.6f,.5f);
+                    Handles.DrawWireDisc(at,Vector3.forward,.15f);
+                }
+                if(room.HasDefaultSpawn)DrawPoint(room,"default",room.DefaultSpawn,"小关默认出生",scene);
+                foreach(var entry in room.ActiveEndpoints.Where(p=>p.entrance))DrawPoint(room,entry.Key,entry.spawn,"入口到达 · "+entry.Key,scene);
+                if(scene.IsValid())foreach(var checkpoint in WindwardLevelAuthoringAdapter.Components<WindwardCheckpoint>(scene))
+                {Handles.color=new Color(1,.8f,.25f);Handles.DrawWireDisc(checkpoint.RecoveryPosition,Vector3.forward,.25f);Handles.Label(checkpoint.RecoveryPosition+Vector2.up*.4f,"检查点恢复（独立）");}
+                if(SessionState.GetBool(PlaceKey,false)&&SessionState.GetString(RoomKey,"")==AssetDatabase.GetAssetPath(room))
+                {
+                    var ev=Event.current;if(ev.type==EventType.KeyDown&&ev.keyCode==KeyCode.Escape){SessionState.SetBool(PlaceKey,false);ev.Use();return;}
+                    var ray=HandleUtility.GUIPointToWorldRay(ev.mousePosition);var plane=new Plane(Vector3.forward,Vector3.zero);
+                    if(plane.Raycast(ray,out float distance))
+                    {
+                        var point=ray.GetPoint(distance);Handles.color=Color.cyan;Handles.DrawWireCube(point,room.AuthoringFootprint);Handles.Label(point,"单击放置出生点 · Esc取消");
+                        HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
+                        if(ev.type==EventType.MouseDown&&ev.button==0&&!ev.alt){SetPoint(room,SessionState.GetString(PointKey,"default"),point);SessionState.SetBool(PlaceKey,false);ev.Use();}
+                        view.Repaint();
+                    }
+                }
+            }finally{Handles.color=old;}
+        }
+        private static void DrawPoint(WindwardRoomDefinition room,string key,Vector2 point,string label,Scene scene)
+        {
+            if(!float.IsFinite(point.x)||!float.IsFinite(point.y))return;
+            var check=scene.IsValid()?WindwardRoomPlacement.CheckPoint(new[]{scene},point,room.AuthoringFootprint,Vector2.zero):null;
+            Handles.color=check?.Safe==true?new Color(.4f,1,.5f):new Color(1,.65f,.3f);
+            Handles.DrawWireCube(point,room.AuthoringFootprint);Handles.Label(point+Vector2.up*(room.AuthoringFootprint.y/2+.3f),label+" · "+(check?.Message??"待生成/待验证"));
+            if(Handles.Button(point,Quaternion.identity,.18f,.25f,Handles.DotHandleCap))Focus(room,key,false);
+            if(SessionState.GetString(RoomKey,"")==AssetDatabase.GetAssetPath(room)&&SessionState.GetString(PointKey,"")==key&&!SessionState.GetBool(PlaceKey,false))
+            {
+                EditorGUI.BeginChangeCheck();Vector3 changed=Handles.PositionHandle(point,Quaternion.identity);
+                if(EditorGUI.EndChangeCheck())SetPoint(room,key,changed);
+            }
+        }
+    }
+}

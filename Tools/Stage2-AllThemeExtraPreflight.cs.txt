@@ -1,0 +1,11 @@
+if(Application.dataPath!="C:/Users/wuyu/My/Windward/Assets"||EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating||EditorUtility.scriptCompilationFailed)throw new System.Exception("Compiled idle Windward required");
+string root=Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Root,evidence=Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Evidence;
+var cases=new[]{new{chapter="Forest",name="WindAboveMantis",x=281f,y=177.66f,label="Wide-Wind-Middle"},new{chapter="Forest",name="WindAboveMantis",x=279.25f,y=177.66f,label="Wide-Wind-Upper"},new{chapter="Forest",name="EndOfForest",x=285.75f,y=177.66f,label="Wide-End-Middle"},new{chapter="Forest",name="EndOfForest",x=286.25f,y=177.66f,label="Wide-End-Upper"},new{chapter="Summit",name="MoveWithCloud",x=-12.25f,y=-6.339982f,label="Cloud-Move"},new{chapter="Summit",name="FollowCloud",x=145f,y=30.66f,label="Cloud-Follow"}};
+var adapter=Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance;var descriptors=adapter.Discover().ToArray();var rows=new System.Collections.Generic.List<object>();
+foreach(var item in cases)
+{
+    string path=root+"/"+item.chapter+"/Trials/"+item.name+"/Adjacent_Ready_Level.asset";var descriptor=descriptors.Single(d=>AssetDatabase.GetAssetPath(d.configuration)==path);
+    var request=new Ember.LevelAuthoring.Editor.EmberLevelTrialRequest{mode=Ember.LevelAuthoring.Editor.EmberLevelStartMode.Position,position=new Vector2(item.x,item.y)};
+    var errors=adapter.Validate(descriptor,request).Where(d=>d.Severity==Ember.LevelAuthoring.Editor.EmberLevelSeverity.Error).Select(d=>d.Message).ToArray();rows.Add(new{item.label,path,point=new[]{item.x,item.y},errors});
+}
+string destination=evidence+"/extra-points-preflight-r1.json";if(System.IO.File.Exists(destination))throw new System.Exception("Preserve original receipt");System.IO.File.WriteAllText(destination,Newtonsoft.Json.JsonConvert.SerializeObject(new{scope="Six specific wide-aperture takeoffs and original-cloud boarding starts; formal adapter static preflight, no Play signoff",rows},Newtonsoft.Json.Formatting.Indented));return rows;

@@ -1,0 +1,30 @@
+
+var evidence=Game.WindwardFlow.Editor.WindwardForestHubBuilder.Evidence;
+var mapping=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(evidence+"/content-created.json"));
+System.Func<object,string> Json=v=>Newtonsoft.Json.JsonConvert.SerializeObject(v);
+System.Func<string,string> Hash=s=>System.BitConverter.ToString(System.Security.Cryptography.SHA256.Create().ComputeHash(System.Text.Encoding.UTF8.GetBytes(s))).Replace("-","").ToLowerInvariant();
+System.Func<Vector3,float[]> V=v=>new[]{v.x,v.y,v.z};
+System.Func<Matrix4x4,float[]> M=m=>Enumerable.Range(0,16).Select(i=>m[i]).ToArray();
+System.Func<UnityEngine.Object,string> Asset=o=>o==null?null:AssetDatabase.GetAssetPath(o);
+System.Func<Collider2D,object> Shape=c=>{var b=c as BoxCollider2D;var co=c as CompositeCollider2D;return new {type=c.GetType().FullName,c.enabled,c.isTrigger,offset=new[]{c.offset.x,c.offset.y},transform=M(c.transform.localToWorldMatrix),box=b!=null ? (object)new{size=new[]{b.size.x,b.size.y},b.edgeRadius,b.usedByEffector}:null,composite=co!=null ? (object)new {geometry=co.geometryType.ToString(),offset=new[]{co.offset.x,co.offset.y},paths=Enumerable.Range(0,co.pathCount).Select(i=>{var p=new Vector2[co.GetPathPointCount(i)];co.GetPath(i,p);return p.Select(v=>new[]{v.x,v.y}).ToArray();}).ToArray()}:null};};
+System.Func<UnityEngine.Tilemaps.Tilemap,string> Map=map=>{
+ var tiles=new List<object>(); foreach(var p in map.cellBounds.allPositionsWithin) {var t=map.GetTile(p);if(t==null)continue;string guid;long local;AssetDatabase.TryGetGUIDAndLocalFileIdentifier(t,out guid,out local);var c=map.GetColor(p);tiles.Add(new {p=new[]{p.x,p.y,p.z},guid,local,color=new[]{c.r,c.g,c.b,c.a},matrix=M(map.GetTransformMatrix(p)),flags=(int)map.GetTileFlags(p)});}
+ var grid=map.layoutGrid;var renderer=map.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>();
+ return Hash(Json(new {transform=M(map.transform.localToWorldMatrix),anchor=V(map.tileAnchor),grid=grid==null?null:new{size=V(grid.cellSize),gap=V(grid.cellGap),layout=grid.cellLayout.ToString(),swizzle=grid.cellSwizzle.ToString()},orientation=map.orientation.ToString(),matrix=M(map.orientationMatrix),renderer=renderer==null?null:new {renderer.sortingLayerID,renderer.sortingOrder,material=Asset(renderer.sharedMaterial)},tiles}));
+};
+System.Func<GameObject,object> Root=r=>new {r.name,position=V(r.transform.position),rotation=new[]{r.transform.rotation.x,r.transform.rotation.y,r.transform.rotation.z,r.transform.rotation.w},scale=V(r.transform.lossyScale),prefab=PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(r),components=r.GetComponentsInChildren<Component>(true).Where(c=>c!=null).Select(c=>c.GetType().FullName).ToArray(),shapes=r.GetComponentsInChildren<Collider2D>(true).Select(Shape).ToArray()};
+
+var errors=new List<string>();var rows=new List<object>();var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+foreach(var name in new[]{"FirstStep","BrokenRoad","JumpMushroom","MushroomForest","StandOnMantis","BounceOtherWay","StickerBehind","FlyingMantis","LonelySticker","DandelionBounce"}) {
+ var source=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(Game.WindwardFlow.Editor.WindwardForestForkBuilder.Root+"/"+name+"_Content.unity",UnityEditor.SceneManagement.OpenSceneMode.Additive);
+ var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(Game.WindwardFlow.Editor.WindwardForestHubBuilder.Root+"/"+name+"_Content.unity",UnityEditor.SceneManagement.OpenSceneMode.Additive);
+ try {
+  Physics2D.SyncTransforms();var a=source.GetRootGameObjects().Where(r=>r.GetComponent<Game.WindwardFlow.WindwardRoomContent>()==null).ToDictionary(r=>r.name);var b=scene.GetRootGameObjects().Where(r=>r.GetComponent<Game.WindwardFlow.WindwardRoomContent>()==null).ToDictionary(r=>r.name);
+  if(!a.Keys.ToHashSet().SetEquals(b.Keys))errors.Add("Root set changed: "+name);
+  foreach(var r in b.Values){if(a[r.name].activeSelf!=r.activeSelf)errors.Add("Active state changed: "+r.name);if(Hash(Json(Root(a[r.name])))!=Hash(Json(Root(r))))errors.Add("Geometry changed: "+r.name);foreach(var m in r.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)){var old=a[r.name].GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true).Single();if(old.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>().enabled!=m.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>().enabled||Map(old)!=Map(m))errors.Add("Map changed: "+r.name);}}
+  var ac=Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Components<Game.WindwardFlow.WindwardCheckpoint>(source).OrderBy(c=>c.CheckpointId).Select(c=>new{c.CheckpointId,position=new[]{c.RecoveryPosition.x,c.RecoveryPosition.y}}).ToArray();var bc=Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Components<Game.WindwardFlow.WindwardCheckpoint>(scene).OrderBy(c=>c.CheckpointId).Select(c=>new{c.CheckpointId,position=new[]{c.RecoveryPosition.x,c.RecoveryPosition.y}}).ToArray();if(Json(ac)!=Json(bc))errors.Add("Checkpoint changed: "+name);
+  rows.Add(new{name,roots=b.Count,maps=b.Values.SelectMany(r=>r.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).Count(),checkpointPositionsUnchanged=Json(ac)==Json(bc)});
+ } finally {UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);UnityEditor.SceneManagement.EditorSceneManager.CloseScene(source,true);}
+}
+if(active.IsValid()&&active.isLoaded)UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);
+System.IO.File.WriteAllText(evidence+"/old-ten-content-copy-proof.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{errors,rows},Newtonsoft.Json.Formatting.Indented));return new{errors=errors.ToArray(),rooms=rows.Count};

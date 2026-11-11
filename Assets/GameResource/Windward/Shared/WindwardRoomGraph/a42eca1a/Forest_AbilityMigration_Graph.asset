@@ -1,0 +1,166 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0abf85eb41b75fd489ab590e555d6745, type: 3}
+  m_Name: Forest_AbilityMigration_Graph
+  m_EditorClassIdentifier: Assembly-CSharp::Game.WindwardFlow.WindwardRoomGraph
+  nodes:
+  - room: {fileID: 11400000, guid: afb22b33e2ae4c7eb53c28d186d9077b, type: 2}
+    graphPosition: {x: 60, y: 2390}
+    authoredWorldOrigin: {x: -21, y: -33}
+  - room: {fileID: 11400000, guid: f41b94b814a24055925b6c8c69ec6282, type: 2}
+    graphPosition: {x: 540, y: 2310}
+    authoredWorldOrigin: {x: 21, y: -26}
+  - room: {fileID: 11400000, guid: 426755d93e804eccbfef5c0f8cdd686f, type: 2}
+    graphPosition: {x: 540, y: 2040}
+    authoredWorldOrigin: {x: 21, y: 22}
+  - room: {fileID: 11400000, guid: be9cf7c6ac8144c0be5dd953f0ac4a22, type: 2}
+    graphPosition: {x: 1020, y: 2040}
+    authoredWorldOrigin: {x: 63, y: -2}
+  - room: {fileID: 11400000, guid: 1e503b0f33d943918f221ff2db803bce, type: 2}
+    graphPosition: {x: 928.5714, y: 1500}
+    authoredWorldOrigin: {x: 55, y: 46}
+  - room: {fileID: 11400000, guid: 2664429a3788499583ac83d4bcead0bf, type: 2}
+    graphPosition: {x: 1408.5714, y: 1610}
+    authoredWorldOrigin: {x: 97, y: 60}
+  - room: {fileID: 11400000, guid: 6d01152265454d839adbabef0fb0eb07, type: 2}
+    graphPosition: {x: 1408.5714, y: 1340}
+    authoredWorldOrigin: {x: 97, y: 84}
+  - room: {fileID: 11400000, guid: d07e4be5d0284e0fa05ad9d65d06ca02, type: 2}
+    graphPosition: {x: 1888.5714, y: 1420}
+    authoredWorldOrigin: {x: 139, y: 77}
+  - room: {fileID: 11400000, guid: a5c9e87fb3cc49aa9f4b3bbad734f654, type: 2}
+    graphPosition: {x: 2071.4285, y: 1150}
+    authoredWorldOrigin: {x: 155, y: 101}
+  - room: {fileID: 11400000, guid: e25b7bbcb49c4ab2b90168fc4810a249, type: 2}
+    graphPosition: {x: 2368.5713, y: 1420}
+    authoredWorldOrigin: {x: 181, y: 77}
+  - room: {fileID: 11400000, guid: baff2847487744eabc9f842171ce1909, type: 2}
+    graphPosition: {x: 2734.2856, y: 1150}
+    authoredWorldOrigin: {x: 213, y: 101}
+  - room: {fileID: 11400000, guid: fafe31d76837477d809cde39a3a65194, type: 2}
+    graphPosition: {x: 2734.2856, y: 340}
+    authoredWorldOrigin: {x: 212.5, y: 125.5}
+  - room: {fileID: 11400000, guid: 57c0d566e8604a758d661a4e4fc49529, type: 2}
+    graphPosition: {x: 3214.2856, y: 880}
+    authoredWorldOrigin: {x: 254.5, y: 125.5}
+  - room: {fileID: 11400000, guid: 56667e1048b7433d984f7e0985022ff1, type: 2}
+    graphPosition: {x: 3214.2856, y: 610}
+    authoredWorldOrigin: {x: 255, y: 149}
+  - room: {fileID: 11400000, guid: 7589d88e7da045f584cab8a5e730d3fe, type: 2}
+    graphPosition: {x: 2254.2856, y: 610}
+    authoredWorldOrigin: {x: 170.5, y: 135.5}
+  - room: {fileID: 11400000, guid: a3f465fb6cb84f6687029550c3ed6cf5, type: 2}
+    graphPosition: {x: 1774.2856, y: 230}
+    authoredWorldOrigin: {x: 170.5, y: 159.5}
+  - room: {fileID: 11400000, guid: 7444f47cb02e4dfb8a8153a92f68ed7d, type: 2}
+    graphPosition: {x: 3214.2856, y: 70}
+    authoredWorldOrigin: {x: 255, y: 173}
+  - room: {fileID: 11400000, guid: f903e37195cf402a98109ed3d4c26964, type: 2}
+    graphPosition: {x: 3694.2856, y: 340}
+    authoredWorldOrigin: {x: 297, y: 173}
+  connections:
+  - fromRoom: wwr-forest-0af5b60b7abb823f
+    fromPort: Right/1
+    toRoom: wwr-forest-c91a320f94ea770a
+    toPort: Left/2
+    bidirectional: 1
+  - fromRoom: wwr-forest-c91a320f94ea770a
+    fromPort: Top/0
+    toRoom: wwr-forest-ddcf6fc698203d14
+    toPort: Bottom/0
+    bidirectional: 1
+  - fromRoom: wwr-forest-ddcf6fc698203d14
+    fromPort: Right/2
+    toRoom: wwr-forest-9ce2e49aa8757c03
+    toPort: Left/2
+    bidirectional: 1
+  - fromRoom: wwr-forest-9ce2e49aa8757c03
+    fromPort: Top/2
+    toRoom: wwr-forest-7553d1e6c32e272b
+    toPort: Bottom/3
+    bidirectional: 1
+  - fromRoom: wwr-forest-7553d1e6c32e272b
+    fromPort: Right/3
+    toRoom: wwr-forest-2df1548254742f3d
+    toPort: Left/2
+    bidirectional: 1
+  - fromRoom: wwr-forest-2df1548254742f3d
+    fromPort: Top/0
+    toRoom: wwr-forest-bec59908c3ed3e6f
+    toPort: Bottom/0
+    bidirectional: 1
+  - fromRoom: wwr-forest-bec59908c3ed3e6f
+    fromPort: Right/1
+    toRoom: wwr-forest-11dbc64b059c3201
+    toPort: Left/0
+    bidirectional: 1
+  - fromRoom: wwr-forest-11dbc64b059c3201
+    fromPort: Top/3
+    toRoom: wwr-forest-ec85df5390f4b76a
+    toPort: Bottom/1
+    bidirectional: 1
+  - fromRoom: wwr-forest-11dbc64b059c3201
+    fromPort: Right/0
+    toRoom: wwr-forest-9e2f1d664212f5a5
+    toPort: Left/0
+    bidirectional: 1
+  - fromRoom: wwr-forest-9e2f1d664212f5a5
+    fromPort: Top/4
+    toRoom: wwr-forest-d25d19083cfa2aee
+    toPort: Bottom/0
+    bidirectional: 1
+  - fromRoom: wwr-forest-d25d19083cfa2aee
+    fromPort: Top/3
+    toRoom: wwr-forest-ace469229fdc7fa9
+    toPort: Bottom/3
+    bidirectional: 1
+  - fromRoom: wwr-forest-ace469229fdc7fa9
+    fromPort: Right/8
+    toRoom: wwr-forest-76b24395fccdde01
+    toPort: Left/2
+    bidirectional: 1
+  - fromRoom: wwr-forest-ace469229fdc7fa9
+    fromPort: Right/5
+    toRoom: wwr-forest-f832ece3672dc63f
+    toPort: Left/2
+    bidirectional: 1
+  - fromRoom: wwr-forest-ace469229fdc7fa9
+    fromPort: Left/6
+    toRoom: wwr-forest-dfbe1907e814fd54
+    toPort: travel-lower
+    bidirectional: 1
+  - fromRoom: wwr-forest-ace469229fdc7fa9
+    fromPort: Left/5
+    toRoom: wwr-forest-dfbe1907e814fd54
+    toPort: travel-upper
+    bidirectional: 1
+  - fromRoom: wwr-forest-ace469229fdc7fa9
+    fromPort: Right/2
+    toRoom: wwr-forest-ed582e94a0975415
+    toPort: Left/5
+    bidirectional: 1
+  - fromRoom: wwr-forest-ed582e94a0975415
+    fromPort: opening-east-passage
+    toRoom: wwr-forest-fdaecf5e5fc11fc2
+    toPort: opening-west-passage
+    bidirectional: 1
+  - fromRoom: wwr-forest-f832ece3672dc63f
+    fromPort: Top/2
+    toRoom: wwr-forest-ed582e94a0975415
+    toPort: Bottom/2
+    bidirectional: 1
+  - fromRoom: wwr-forest-27d45be2ec25626f
+    fromPort: Right/0
+    toRoom: wwr-forest-ace469229fdc7fa9
+    toPort: Left/2
+    bidirectional: 1
+  abilityEntrances: []

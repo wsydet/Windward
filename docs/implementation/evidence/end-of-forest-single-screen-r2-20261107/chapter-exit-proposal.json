@@ -1,0 +1,34 @@
+{
+  "gameObjectId": "2027144199",
+  "transformId": "2027144202",
+  "colliderId": "2027144201",
+  "chapterExitComponentId": "2027144203",
+  "oldDisabledExitComponentId": "2027144200",
+  "sourcePosition": [
+    338.56,
+    198.39
+  ],
+  "sourceTriggerSize": [
+    1,
+    15.5
+  ],
+  "candidatePosition": [
+    338.5,
+    198.5
+  ],
+  "candidateTriggerSize": [
+    1,
+    4
+  ],
+  "candidateBounds": [
+    338,
+    196.5,
+    339,
+    200.5
+  ],
+  "routeGuid": "eca82783caa647d4691e213a5ec10d1a",
+  "contentFileId": "1494855716",
+  "sourceYaml": "!u!1 &2027144199\nGameObject:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  serializedVersion: 6\n  m_Component:\n  - component: {fileID: 2027144202}\n  - component: {fileID: 2027144201}\n  - component: {fileID: 2027144200}\n  - component: {fileID: 2027144203}\n  m_Layer: 0\n  m_Name: forest-exit\n  m_TagString: Untagged\n  m_Icon: {fileID: 0}\n  m_NavMeshLayer: 0\n  m_StaticEditorFlags: 0\n  m_IsActive: 1\n!u!4 &2027144202\nTransform:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2027144199}\n  serializedVersion: 2\n  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}\n  m_LocalPosition: {x: 338.56, y: 198.39, z: 0}\n  m_LocalScale: {x: 1, y: 1, z: 1}\n  m_ConstrainProportionsScale: 0\n  m_Children: []\n  m_Father: {fileID: 0}\n  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}\n\n!u!61 &2027144201\nBoxCollider2D:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2027144199}\n  m_Enabled: 1\n  serializedVersion: 3\n  m_Density: 1\n  m_Material: {fileID: 0}\n  m_IncludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_ExcludeLayers:\n    serializedVersion: 2\n    m_Bits: 0\n  m_LayerOverridePriority: 0\n  m_ForceSendLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ForceReceiveLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_ContactCaptureLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_CallbackLayers:\n    serializedVersion: 2\n    m_Bits: 4294967295\n  m_IsTrigger: 1\n  m_UsedByEffector: 0\n  m_CompositeOperation: 0\n  m_CompositeOrder: 0\n  m_Offset: {x: 0, y: 0}\n  m_SpriteTilingProperty:\n    border: {x: 0, y: 0, z: 0, w: 0}\n    pivot: {x: 0, y: 0}\n    oldSize: {x: 0, y: 0}\n    newSize: {x: 0, y: 0}\n    adaptiveTilingThreshold: 0\n    drawMode: 0\n    adaptiveTiling: 0\n  m_AutoTiling: 0\n  m_Size: {x: 1, y: 15.5}\n  m_EdgeRadius: 0\n\n!u!114 &2027144200\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2027144199}\n  m_Enabled: 0\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 3fe8a44fa6c824b4fb5ed1dd89b13b8b, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: Assembly-CSharp::Game.WindwardFlow.WindwardExit\n  _sourceLevelId: forest\n  _destinationId: summit\n\n!u!114 &2027144203\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 2027144199}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: a2a5e07de2b4bd242bdb1b321dea38fd, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: Assembly-CSharp::Game.WindwardFlow.WindwardChapterExit\n  route: {fileID: 11400000, guid: eca82783caa647d4691e213a5ec10d1a, type: 2}\n  content: {fileID: 1494855716}\n",
+  "sourceSceneSha256": "164de21ce806667a3b80495e519405f8551180c2854e055307ce8104f2828702",
+  "status": "proposal only; preserve existing identity, route/content references, enabled/disabled component states"
+}

@@ -1,0 +1,11 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Active)throw new System.Exception("Trial still active");
+string root=Game.WindwardFlow.Editor.WindwardForestCrownBuilder.Root;
+foreach(string name in new[]{"WindAboveMantis","EndOfForest","Crossroad"})
+{
+    var room=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomDefinition>(root+"/"+name+".asset");var so=new SerializedObject(room);
+    so.FindProperty("_validationStatus").stringValue=name=="Crossroad"?"Crown新增右口三态、双向通行与邻居增卸载已验；旧分支证据保留，自身死亡恢复仍未覆盖，未评级。":"本组入口三态、原危险区检查点死亡恢复/保存继续、原机关、完整连续路线及停止清理已有通过回执；独立构建/Player以工作文档实际回执为准，未评级。";
+    if(name!="Crossroad")so.FindProperty("_challengeEvidence").stringValue=name=="WindAboveMantis"?"正式左口经原螳螂真实承载/风位移、原上弹蘑菇、原蒲公英弹射及双株风门至右检查点，再连续接End通过；双蒲公英分别实际触发，原危险区/2检查点保留并实测恢复。按当前已实现能力，不据名称自动评级。":"正式左口经原两台阶、两间隙至原右上支撑连续通过；原危险区/检查点恢复及保存继续通过。原章节出口保留，本隔离候选未采用森林到山顶转换；未评级。";
+    so.ApplyModifiedPropertiesWithoutUndo();AssetDatabase.SaveAssetIfDirty(room);
+}
+var w=EditorWindow.GetWindow<Game.WindwardFlow.Editor.WindwardRoomGraphWindow>("Windward 小关编排");w.SelectGraph(AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomGraph>(Game.WindwardFlow.Editor.WindwardForestCrownBuilder.GraphPath));w.SelectRoom("wwr-forest-ed582e94a0975415");w.Show();
+return new{nodes=w.Graph.nodes.Length,connections=w.Graph.connections.Length,scope="Only three new Crown room descriptors updated; fifteen accepted shared rooms read-only"};

@@ -1,0 +1,51 @@
+
+if(!UnityEditor.EditorApplication.isPlaying||!UnityEditor.EditorApplication.isPaused)throw new System.InvalidOperationException("Require existing paused Play.");
+var helper=typeof(Game.WindwardFlow.Editor.WindwardPassabilityProbe);var binding=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic;
+var keysField=helper.GetField("_keys",binding);var untilField=helper.GetField("_until",binding);var wallField=helper.GetField("_wallUntil",binding);
+var keyboard=(UnityEngine.InputSystem.Keyboard)helper.GetField("_keyboard",binding).GetValue(null);
+var player=UnityEngine.Object.FindAnyObjectByType<Game.Player.PlayerController>();
+var chapter=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomChapterParticipant>();
+var initial=Game.WindwardFlow.Editor.WindwardPassabilityProbe.Sample();
+double started=UnityEngine.Time.timeAsDouble,phaseAt=started,deadline=UnityEditor.EditorApplication.timeSinceStartup+60;
+string phase="start",failure=null,lastKeys=null;bool success=false,finishing=false,recorded=false;
+var inputs=new System.Collections.Generic.List<object>();
+var flag=player.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session;
+var c=UnityEngine.Object.FindObjectsByType<Game.WindwardPlayer.WindwardCarrierMotion>(UnityEngine.FindObjectsSortMode.None).Single(item=>item.name.StartsWith("forest/105719513/"));float origin=c.transform.position.x;bool wind=false,rode=false,actualCarrierMush=false;
+var m=UnityEngine.Object.FindObjectsByType<Game.WindwardPlayer.WindwardMushroom>(UnityEngine.FindObjectsSortMode.None).Single(item=>item.name.StartsWith("forest/1368918420/"));
+System.Action<Game.WindwardPlayer.WindwardCarrierMotion> cb=carrier=>{if(carrier==c){actualCarrierMush=true;inputs.Add(new{milestone="native-carrier-mushroom",time=UnityEngine.Time.timeAsDouble,c.HasRider,c.LaunchCount,source=c.LastLaunch.SourceId,p=player.transform.position.ToString(),carrier=c.transform.position.ToString()});}};m.CarrierLaunched+=cb;
+
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{try{
+ if(UnityEditor.EditorApplication.isPaused||!UnityEditor.EditorApplication.isPlaying){
+  if(m!=null)m.CarrierLaunched-=cb;
+  System.IO.File.WriteAllText("docs/implementation/evidence/passability-20261107/forest-start-10/WindAboveMantis-wind-board-mushroom.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{success,failure=failure??(success?null:"bounded input ended"),phase,elapsed=UnityEngine.Time.timeAsDouble-started,initial,inputs,state=Game.WindwardFlow.Editor.WindwardPassabilityProbe.Sample()},Newtonsoft.Json.Formatting.Indented));
+  recorded=true;return;
+ }
+ if(finishing)return;
+ player=UnityEngine.Object.FindAnyObjectByType<Game.Player.PlayerController>();if(player==null)return;
+ double now=UnityEngine.Time.timeAsDouble,t=now-phaseAt;var pos=player.Context.Motor.Position;float vx=player.Context.Motor.Velocity.x,vy=player.Context.Motor.Velocity.y;bool ground=player.Context.JumpWindow.HasGroundSupport;int wall=player.Context.ContactWall;
+ var keys=new System.Collections.Generic.List<UnityEngine.InputSystem.Key>();
+ if(player.Context.Health.Current<=0){failure="actual death";finishing=true;}
+ else if(now-started>5||UnityEditor.EditorApplication.timeSinceStartup>deadline){failure="bounded input deadline";finishing=true;}
+ else if(now-started<.08){}else{
+bool riding=c.HasRider&&player.Context.Support.Source==c.Support;
+if(!wind&&(c.StrongBits!=0||c.WeakBits!=0)){wind=true;inputs.Add(new{milestone="carrier-wind",time=now,c.StrongBits,c.WeakBits,carrier=c.transform.position.ToString()});}
+if(riding&&!rode){rode=true;inputs.Add(new{milestone="actual-rider",time=now,p=pos.ToString(),carrier=c.transform.position.ToString()});}
+if(phase=="start"){float stop=pos.x+vx*.12f;if(stop<264.2f-.2f)keys.Add(UnityEngine.InputSystem.Key.D);else if(stop>264.2f+.2f)keys.Add(UnityEngine.InputSystem.Key.A);if(ground&&pos.x>263.9f&&pos.x<264.6f&&UnityEngine.Mathf.Abs(vx)<1&&!riding){phase="wave";phaseAt=now;keys.Clear();keys.Add(UnityEngine.InputSystem.Key.D);keys.Add(UnityEngine.InputSystem.Key.J);inputs.Add(new{milestone="static-casting-support",p=pos.ToString(),support=player.Context.Support.Source==null?"static":player.Context.Support.Source.name});}}
+else if(phase=="wave"){keys.Add(UnityEngine.InputSystem.Key.D);if(t<.08)keys.Add(UnityEngine.InputSystem.Key.J);if(t>.5&&!flag.InAction){phase="board";phaseAt=now;}}
+else if(phase=="board"){float target=c.transform.position.x;float stop=pos.x+vx*.12f;if(stop<target-.2f)keys.Add(UnityEngine.InputSystem.Key.D);else if(stop>target+.2f)keys.Add(UnityEngine.InputSystem.Key.A);if((now-started)%.44<.32&&(pos.x<target-2||vy>=0))keys.Add(UnityEngine.InputSystem.Key.Space);if(riding){phase="ride";phaseAt=now;keys.Clear();}}
+else if(phase=="ride"){float target=c.transform.position.x;float relative=vx-c.Support.Velocity.x;float stop=pos.x+relative*.12f;if(stop<target-.2f)keys.Add(UnityEngine.InputSystem.Key.D);else if(stop>target+.2f)keys.Add(UnityEngine.InputSystem.Key.A);}
+if(actualCarrierMush&&riding&&wind&&UnityEngine.Mathf.Abs(c.transform.position.x-origin)>3)success=true;
+}
+ if(success||failure!=null)finishing=true;
+ var array=finishing?new UnityEngine.InputSystem.Key[0]:keys.ToArray();string label=string.Join("+",array.Select(item=>item.ToString()).ToArray());
+ if(label!=lastKeys){inputs.Add(new{time=now,phase,keys=label,p=pos.ToString(),vx,vy,wall,ground,player.Context.Wall.VerticalBranch});lastKeys=label;}
+ keysField.SetValue(null,array);UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(array));
+ if(finishing)untilField.SetValue(null,now);
+ }catch(System.Exception ex){failure=ex.ToString();finishing=true;keysField.SetValue(null,new UnityEngine.InputSystem.Key[0]);untilField.SetValue(null,UnityEngine.Time.timeAsDouble);}};
+UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState());UnityEngine.InputSystem.InputSystem.Update();Game.WindwardFlow.Editor.WindwardPassabilityProbe.Step(5f,new string[0]);wallField.SetValue(null,deadline);UnityEditor.EditorApplication.CallbackFunction finish=null;
+finish=()=>{if(UnityEditor.EditorApplication.isPaused||!UnityEditor.EditorApplication.isPlaying){tick();UnityEditor.EditorApplication.update-=finish;}};
+UnityEditor.EditorApplication.update+=finish;
+System.Action drive=async()=>{while(!recorded&&UnityEditor.EditorApplication.isPlaying&&!UnityEditor.EditorApplication.isPaused){tick();await Cysharp.Threading.Tasks.UniTask.NextFrame(Cysharp.Threading.Tasks.PlayerLoopTiming.Update);}};
+drive();
+return new{started=true,continuous=true,name="WindAboveMantis-wind-board-mushroom",maxGameSeconds=5,maxWallSeconds=60};

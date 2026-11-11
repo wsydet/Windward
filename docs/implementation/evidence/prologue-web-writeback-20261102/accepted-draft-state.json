@@ -1,0 +1,38 @@
+{
+  "roomId": "wwr-prologue-e918f1e550fd598f",
+  "acceptedExportedAt": "2026-11-02T06:40:31.145Z",
+  "acceptedPatchCanonicalSha256": "818ce41226a2d8aef1010cbc53f3ae6e710150556900973c46df075a0b46d609",
+  "canonicalization": "Python json.dumps(patch, ensure_ascii=False, sort_keys=True, separators=(comma,colon)), UTF-8",
+  "sourceFingerprintBefore": "21861fa02e3f987a955adaf0e72abc669ee4ee7e4afedbac94d73034883f72bc",
+  "sceneSha256After": "499ef6fa968128797dab321da97a84b5f600a453603f1c44cba0bfb2d47e9fee",
+  "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Prologue/PrologueA_Content.unity",
+  "adoptOtherRooms": false,
+  "runtimeAcceptance": "user reports C traversable; previous automated failures affected by old high death zone; final unified acceptance pending",
+  "pendingPair": "PrologueA wide Right slots0-1 -> PrologueB receiving opening pending",
+  "sceneSha256Current": "8a2475bff53ffd3fe8f735deff19f51d2ef7a5dcd12b60ea144c467b6f062ac8",
+  "terrainRuleMigration": {
+    "receipt": "docs/implementation/terrain-rules-20261102.md",
+    "previousSceneSha256": "499ef6fa968128797dab321da97a84b5f600a453603f1c44cba0bfb2d47e9fee",
+    "preservedVisualsAndPhysics": true
+  },
+  "runtimeFixHistory": [
+    {
+      "evidence": "docs/implementation/prologue-abc-play-20261102.md",
+      "beforeSceneSha256": "84f50a557239d8c54e5366660a3e9c20e25c49574886068bc3a9cb6ca69d817b",
+      "afterSceneSha256": "9752b613662b1ebb3af60234ed8f38fa16f96fb4d3b1738afc5c1e4559024632",
+      "scope": "stale generated helper collision deactivation only; authored cell occupancy/style/matrix/color and object IDs unchanged"
+    },
+    {
+      "evidence": "docs/implementation/prologue-abc-manual-20261102.md",
+      "beforeSceneSha256": "9752b613662b1ebb3af60234ed8f38fa16f96fb4d3b1738afc5c1e4559024632",
+      "afterSceneSha256": "0ff3cdf98ae9ba8051625889b82f7ff35a5d6110e48e4d47412357044b3b0e31",
+      "scope": "User authorized deletion of 5 inactive obsolete helpers; no external references; terrain and mechanisms unchanged"
+    },
+    {
+      "beforeSceneSha256": "0ff3cdf98ae9ba8051625889b82f7ff35a5d6110e48e4d47412357044b3b0e31",
+      "afterSceneSha256": "8a2475bff53ffd3fe8f735deff19f51d2ef7a5dcd12b60ea144c467b6f062ac8",
+      "scope": "2026-11-03 user feedback: bottom-row death zone; B plank collider alignment; bidirectional doors; D original sticker pose",
+      "evidence": "docs/implementation/prologue-feedback-20261103.md"
+    }
+  ]
+}

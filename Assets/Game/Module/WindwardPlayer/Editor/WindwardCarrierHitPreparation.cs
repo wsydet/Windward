@@ -28,7 +28,7 @@ namespace Game.WindwardPlayer.Editor
     if(!File.Exists(CARRIER_HIT_CONFIG))
     {
      if(!AssetDatabase.CopyAsset(TRAVEL_CONFIG,CARRIER_HIT_CONFIG))throw new IOException("config copy");
-     var cfg=AssetDatabase.LoadAssetAtPath<PlayerConfig>(CARRIER_HIT_CONFIG);using(var so=new SerializedObject(cfg)){so.FindProperty("_scene").stringValue="WindwardTravelMantisHit";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(cfg);
+     var cfg=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(CARRIER_HIT_CONFIG));using(var so=new SerializedObject(cfg)){so.FindProperty("_scene").stringValue="WindwardTravelMantisHit";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(cfg);
     }
     return "Independent original-room hit candidate; approved scheme unchanged";
    }

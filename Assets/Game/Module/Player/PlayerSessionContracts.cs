@@ -15,6 +15,24 @@ namespace Game.Player
         public string LevelId { get; private set; }
         public string ScenePath { get; private set; }
         public bool IsDisposed { get; private set; }
+        public bool IsIsolatedAuthoring { get; private set; }
+        public void DeclareIsolatedAuthoring()
+        {
+            if (IsDisposed) throw new ObjectDisposedException(nameof(PlayerEntryRequest));
+            IsIsolatedAuthoring = true;
+        }
+        private IDisposable _scenePreparation;
+        /// <summary>产品可附加本次准备的冻结数据；未消费请求负责释放，场景取走后由场景结果负责。</summary>
+        public void OwnScenePreparation(IDisposable preparation)
+        {
+            if (IsDisposed || _scenePreparation != null || preparation == null) throw new InvalidOperationException("场景准备数据已存在或请求失效。");
+            _scenePreparation = preparation;
+        }
+        public T TakeScenePreparation<T>() where T : class, IDisposable
+        {
+            if (IsDisposed || _scenePreparation is not T value) throw new InvalidOperationException("请求缺少所需的场景准备数据。");
+            _scenePreparation = null; return value;
+        }
         public int? Slot { get; }
         internal PlatformerSnapshot Snapshot { get; }
         public PlayerTrialStart Trial { get; }
@@ -38,7 +56,16 @@ namespace Game.Player
             result.LevelCapture = new PlayerSchemeCapture(config);
             return result;
         }
-        public void Dispose() { LevelCapture?.Dispose(); LevelCapture = null; IsDisposed = true; }
+        public void Dispose() { _scenePreparation?.Dispose(); _scenePreparation = null; LevelCapture?.Dispose(); LevelCapture = null; IsDisposed = true; }
+        /// <summary>合法关卡测试位置，使用冻结的完整方案和零初速，不修改正式出生配置。</summary>
+        [HasGC] public static PlayerEntryRequest ForLevelTrial(string levelId, string scenePath, PlayerConfig config, UnityEngine.Vector2 position)
+        {
+            if (string.IsNullOrWhiteSpace(levelId) || config == null || System.IO.Path.GetFileNameWithoutExtension(scenePath) != config.Scene)
+                throw new ArgumentException("测试关卡身份与配置场景必须一致。");
+            var result = new PlayerEntryRequest(new PlayerTrialStart(config.Scene, position, UnityEngine.Vector2.zero, config.Feel));
+            result.LevelId = levelId; result.ScenePath = scenePath; result.LevelCapture = new PlayerSchemeCapture(config);
+            return result;
+        }
     }
 
     /// <summary>转场拥有的候选，独立于模块运行字段，Reset 不清除它。成功交接后由模块接管。</summary>

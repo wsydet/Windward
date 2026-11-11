@@ -21,7 +21,7 @@ namespace Game.WindwardPlayer.Editor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Candidate preparation requires edit mode.");
             if (File.Exists(FLIGHT_RESTORE_SCHEME)) throw new InvalidOperationException("Preserve existing candidate; do not overwrite.");
-            var source = AssetDatabase.LoadAssetAtPath<PlayerScheme>(WALL_RESTORE_SCHEME);
+            var source = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WALL_RESTORE_SCHEME));
             var candidate = PlayerSchemeWorkflow.Copy(source, FLIGHT_RESTORE_SCHEME);
             PlayerSchemeOwnership.RequireWritable(candidate.Feel.Jump);
             Undo.RecordObject(candidate.Feel.Jump, "Windward W01 independent wall policy");
@@ -64,7 +64,7 @@ namespace Game.WindwardPlayer.Editor
 
         public static void LaunchFlightRestore(string only = "")
         {
-            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(FLIGHT_RESTORE_SCHEME));
+            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(FLIGHT_RESTORE_SCHEME)));
             LaunchOrdinaryRegression("flight-restore:" + only);
             SessionState.SetString("Windward.S2.OrdinaryRun", SessionState.GetString("Windward.S2.OrdinaryRegressionRun", "flight"));
         }
@@ -73,7 +73,7 @@ namespace Game.WindwardPlayer.Editor
         public static void LaunchFlightRestoreKeyboard()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Finish current trial first.");
-            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(FLIGHT_RESTORE_SCHEME));
+            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(FLIGHT_RESTORE_SCHEME)));
             SessionState.SetBool("Windward.S2.ManualFlightRestore", true);
             LaunchKeyboard();
         }
@@ -87,7 +87,7 @@ namespace Game.WindwardPlayer.Editor
             async UniTask Case(string name, string scheme, Func<UniTask> run)
             {
                 if (filter.Length > 0 && !filter.Split(',').Any(name.StartsWith)) return;
-                _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(scheme);
+                _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(scheme));
                 Evidence.Add("CASE BEGIN " + name + " scheme=" + scheme);
                 try { await run(); passed++; Evidence.Add("CASE PASS " + name); }
                 catch (Exception e) { failed++; Evidence.Add("CASE FAIL " + name + "\n" + e); }

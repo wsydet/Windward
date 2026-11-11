@@ -1,0 +1,16 @@
+{
+  "scope": ["M1.06 / T06", "M1.08 / T08-low"],
+  "authorization": "用户明确继续这两项，本批M1授权仍有效，不重复询问；完成后按原编号依赖继续。",
+  "baseline": "R2所有通过、失败、运行帧和回执保持不变；Runtime MVID 58d1f6b2-b60b-4ef4-be30-f21df26c1bc3；本批只修输入驱动。",
+  "T06": {
+    "entry": "原JumpMushroom_Bottom_Ready正式入口，before F/零完成事件，新隔离库",
+    "route": "原Bottom实际F路线到训练牌→真实接触成功提交forest.unlock.wall-tech.v1→MushroomForest往返→原台阶及高平台→原Bottom下落接口→BrokenRoad→FirstStep",
+    "proof": "同一run/玩家，真实解锁事件提交1次；真实跨界；Broken/First当地F实际屏蔽W而owned和事件保留；结束正式Stop、恢复原场景和输入。T03/T07沿用各自未变依赖有效证据，不要求新T06伪装整组合。"
+  },
+  "T08-low": {
+    "entry": "原FirstStep_Default_Ready正式检查点入口 forest/6271823672192556911/6271823670815076622/checkpoint-9025530827235013759",
+    "proof": "实际原低点出发，始终F，真实地跳与原挥旗合法资源刷新，依次到达原落脚段及出口侧；不得死亡拼接或以默认点短路代替；正式清理。"
+  },
+  "driver": "UniTask游戏帧Update提交真实InputSystem键盘事件；依据实际朝向/支撑/速度/动作状态反馈。只在应用级临时开启后台更新并限60fps，记录并恢复；不改物理步长/速度/碰撞/能力/CD。",
+  "bounds": "每入口Ready等待300秒、Ready后显式开始、输入观察180秒、单步骤45秒；超时/伤害等失败保留。新范围不扩展M3、不构建或正式采用。"
+}

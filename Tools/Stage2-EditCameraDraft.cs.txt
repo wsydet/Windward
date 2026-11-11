@@ -1,0 +1,40 @@
+var reason=Ember.Core.Editor.EmberProjectSetup.GetTemplateSkillExecutionBlockReason("ember-level-add-terrain");
+if(!string.IsNullOrEmpty(reason))throw new System.InvalidOperationException(reason);
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.InvalidOperationException("Edit mode only.");
+var prior=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var aPath="Assets/Game/Development/Windward/LevelAuthoring/CameraRoomPreflight20261028/PrologueA_ContentDraft.unity";
+var bPath="Assets/Game/Development/Windward/LevelAuthoring/CameraRoomPreflight20261028/PrologueB_ContentDraft.unity";
+System.Func<string,string> hash=p=>{using(var sha=System.Security.Cryptography.SHA256.Create())return System.BitConverter.ToString(sha.ComputeHash(System.IO.File.ReadAllBytes(p)));};
+var bBefore=hash(bPath);var formalBefore=hash("Assets/Game/Levels/Windward/prologue.unity");
+var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(aPath,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+System.Func<UnityEngine.SceneManagement.Scene,UnityEngine.Tilemaps.Tilemap> find=s=>s.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).Single(m=>m.transform.root.name=="prologue/690271518/tilemap-6271823670962273789");
+var map=find(scene);var cell=Vector3Int.zero;bool found=false;
+foreach(var position in map.cellBounds.allPositionsWithin)if(map.HasTile(position)){cell=position;found=true;break;}
+if(!found)throw new System.InvalidOperationException("Source map has no cells.");
+var tile=map.GetTile(cell);var color=map.GetColor(cell);var matrix=map.GetTransformMatrix(cell);var flags=map.GetTileFlags(cell);
+bool erased=false,undo=false,redo=false,reopened=false,restored=false;string failure=null;
+try {
+ var style=UnityEditor.AssetDatabase.LoadAssetAtPath<Ember.LevelAuthoring.EmberTerrainTile>("Assets/Game/Development/Windward/LevelAuthoring/Walls21.asset");
+ Ember.LevelAuthoring.Editor.EmberTerrainEditing.Paint(map,new BoundsInt(cell,Vector3Int.one),style,true);
+ erased=!map.HasTile(cell);UnityEditor.Undo.PerformUndo();undo=map.GetTile(cell)==tile;
+ UnityEditor.Undo.PerformRedo();redo=!map.HasTile(cell);
+ if(!erased||!undo||!redo)throw new System.InvalidOperationException("Terrain transaction/Undo/Redo mismatch.");
+ UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);
+ scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(aPath,UnityEditor.SceneManagement.OpenSceneMode.Additive);map=find(scene);reopened=!map.HasTile(cell);
+ if(!reopened)throw new System.InvalidOperationException("Erased cell was not persisted.");
+}catch(System.Exception e){failure=e.ToString();}
+finally {
+ if(!scene.IsValid()||!scene.isLoaded)scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(aPath,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+ map=find(scene);
+ // Restore the exact original native Tile, not a conversion to a rule tile.
+ UnityEditor.Undo.RegisterCompleteObjectUndo(map,"Restore source tile after isolated edit preflight");
+ map.SetTile(cell,tile);map.SetTileFlags(cell,UnityEngine.Tilemaps.TileFlags.None);map.SetColor(cell,color);map.SetTransformMatrix(cell,matrix);map.SetTileFlags(cell,flags);
+ Ember.LevelAuthoring.Editor.EmberTerrainEditing.Refresh(map,new BoundsInt(cell,Vector3Int.one));
+ UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);
+ scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(aPath,UnityEditor.SceneManagement.OpenSceneMode.Additive);map=find(scene);
+ restored=map.GetTile(cell)==tile&&map.GetColor(cell)==color&&map.GetTransformMatrix(cell)==matrix&&map.GetTileFlags(cell)==flags;
+ UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);UnityEngine.SceneManagement.SceneManager.SetActiveScene(prior);
+}
+var result=new{scope="One native source tile in incomplete A content draft only; not a playable room acceptance",cell=new[]{cell.x,cell.y,cell.z},erased,undo,redo,savedReopen=reopened,restored,failure,bBytesUnchanged=bBefore==hash(bPath),formalBytesUnchanged=formalBefore==hash("Assets/Game/Levels/Windward/prologue.unity")};
+System.IO.File.WriteAllText("docs/implementation/evidence/stage2-camera-rooms-20261028/content-edit-isolation.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+return result;

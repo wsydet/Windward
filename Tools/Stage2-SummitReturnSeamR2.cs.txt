@@ -1,0 +1,49 @@
+if(Application.dataPath!="C:/Users/wuyu/My/Windward/Assets"||EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating||EditorUtility.scriptCompilationFailed)throw new System.Exception("Compiled idle target required");
+for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)if(UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)throw new System.Exception("Preserve unsaved scene");
+string root=Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Root;
+string evidence=Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Evidence;
+string output=evidence+"/summit-return-seam-r2.json";
+string folder=root+"/Summit/ReturnSeamR2",scenePath=folder+"/VeryClose_Content.unity";
+if(System.IO.File.Exists(output)||System.IO.File.Exists(scenePath))throw new System.Exception("Preserve existing seam candidate/request");
+var powers=AssetDatabase.LoadAllAssetsAtPath("Assets/Game/Development/Windward/S4/Life/Scheme.asset").OfType<Game.Player.PlayerPowerConfig>().Single();
+var powerSo=new SerializedObject(powers);var slots=powerSo.FindProperty("_abilities");bool disabledDrop=false;
+for(int i=0;i<slots.arraySize;i++){var slot=slots.GetArrayElementAtIndex(i);var definition=slot.FindPropertyRelative("_definition").objectReferenceValue;if(definition==null)continue;var id=new SerializedObject(definition).FindProperty("_id");if(id!=null&&id.stringValue=="drop-through"){if(slot.FindPropertyRelative("_enabled").boolValue)throw new System.Exception("Unexpected enabled drop-through slot");disabledDrop=true;}}
+if(!disabledDrop)throw new System.Exception("Expected disabled drop-through slot not found");
+var room=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomDefinition>(root+"/Summit/VeryClose.asset");
+string previous=room.ContentScenePath,previousGuid=room.ContentSceneGuid;
+if(previous!=root+"/Summit/VeryClose_Content.unity")throw new System.Exception("Unexpected candidate generation");
+string backup=".utmp/stage2-all-theme-batch-20261030/summit-return-r2-before";
+if(System.IO.Directory.Exists(backup))throw new System.Exception("Preserve backup/request");
+System.IO.Directory.CreateDirectory(backup);
+System.IO.File.Copy(AssetDatabase.GetAssetPath(room),backup+"/VeryClose.asset");
+System.IO.File.Copy(AssetDatabase.GetAssetPath(room)+".meta",backup+"/VeryClose.asset.meta");
+Game.WindwardFlow.Editor.WindwardAuthoringAssets.EnsureFolder(folder);
+if(!AssetDatabase.CopyAsset(previous,scenePath))throw new System.Exception("Content copy failed");
+var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(scenePath,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+var changes=new System.Collections.Generic.List<object>();
+try
+{
+    string mapRoot="summit/1570297514/tilemap-6271823671007955331";
+    var map=scene.GetRootGameObjects().Single(r=>r.name==mapRoot).GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true).Single();
+    foreach(var cell in new[]{new Vector3Int(-16,-11,0),new Vector3Int(-15,-11,0)})
+    {
+        var support=scene.GetRootGameObjects().Single(r=>r.name==mapRoot+"/spawn-"+cell.x+","+cell.y+",0");
+        var tile=map.GetTile(cell);if(tile==null||!support.activeSelf)throw new System.Exception("Unexpected one-way seam cell");
+        Physics2D.SyncTransforms();var shape=support.GetComponent<BoxCollider2D>();
+        changes.Add(new{cell=new[]{cell.x,cell.y,cell.z},root=support.name,tile=AssetDatabase.GetAssetPath(tile),tileGuid=AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(tile)),beforeActive=true,afterActive=false,worldBounds=new[]{shape.bounds.min.x,shape.bounds.min.y,shape.bounds.max.x,shape.bounds.max.y}});
+        map.SetTile(cell,null);support.SetActive(false);
+    }
+    UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+}
+finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);}
+var port=room.Port("Bottom/0");var beforeSpawn=port.spawn;
+using(var so=new SerializedObject(room))
+{
+    so.FindProperty("_contentScenePath").stringValue=scenePath;so.FindProperty("_contentSceneGuid").stringValue=AssetDatabase.AssetPathToGUID(scenePath);so.FindProperty("_contentScene").objectReferenceValue=AssetDatabase.LoadAssetAtPath<SceneAsset>(scenePath);
+    var ports=so.FindProperty("_ports");bool found=false;for(int i=0;i<ports.arraySize;i++){var p=ports.GetArrayElementAtIndex(i);if(p.FindPropertyRelative("side").enumValueIndex==(int)Game.WindwardFlow.WindwardRoomSide.Bottom&&p.FindPropertyRelative("slot").intValue==0){p.FindPropertyRelative("spawn").vector2Value=new Vector2(295,72.66f);found=true;}}
+    if(!found)throw new System.Exception("Bottom/0 missing");so.ApplyModifiedPropertiesWithoutUndo();
+}
+room.Validate();AssetDatabase.SaveAssetIfDirty(room);Game.WindwardFlow.Editor.WindwardRoomAuthoring.SyncEndpoints(room);
+var result=new{reason="Original one-way tiles seal the reciprocal vertical mouth; current Scheme drop-through slot is disabled and remains disabled. Reserve only two existing cells in a fresh content copy, matching previously accepted forest seam workflow. No runtime actor movement or ability grant.",room.RoomId,previous,previousGuid,newScene=scenePath,newGuid=room.ContentSceneGuid,port="Bottom/0",beforeSpawn=new[]{beforeSpawn.x,beforeSpawn.y},afterSpawn=new[]{room.Port("Bottom/0").spawn.x,room.Port("Bottom/0").spawn.y},anchor=new[]{room.Anchor(room.Port("Bottom/0")).x,room.Anchor(room.Port("Bottom/0")).y},gapX=new[]{292,294},changes,sourceRootIdentitiesRetained=true,defaultCheckpointUnchanged=true,scope="New AllThemes candidate only; old scene and prior candidates/evidence preserved. Actual passage/default/adjacent/hazard verification pending."};
+System.IO.File.WriteAllText(output,Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return result;

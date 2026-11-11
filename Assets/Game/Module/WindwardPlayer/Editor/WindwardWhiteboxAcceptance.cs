@@ -102,7 +102,7 @@ namespace Game.WindwardPlayer.Editor
                     GameLauncher.Instance.Fsm.Is<MainState>() && !GameLauncher.Instance.Fsm.IsTransitioning, "Main readiness");
                 var flow = GameLauncher.Instance.Fsm;
                 string sceneName = route ? "WindwardPrologueRoute" : "WindwardWhitebox";
-                var config = AssetDatabase.LoadAssetAtPath<PlayerConfig>("Assets/Game/Development/Windward/" + sceneName + "Config.asset");
+                var config = AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/Game/Development/Windward/" + sceneName + "Config.asset"));
                 entry = PlayerEntryRequest.ForLevel("windward-whitebox", "Assets/Game/Development/Windward/" + sceneName + ".unity", config);
                 var gameplay = flow.GetState<GameplayState>();
                 // GameGameplayState is in the consumer Assembly-CSharp; invoke its verified public entry.
@@ -336,6 +336,8 @@ namespace Game.WindwardPlayer.Editor
         #region 外部方法
         public static void Launch(bool route = false, bool motionProbe = false)
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardWhiteboxAcceptance.Launch");
+
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Stop Play first.");
             if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().path != "Assets/Game/Scenes/FrameworkScene.unity")
                 throw new InvalidOperationException("Open FrameworkScene first.");

@@ -1,0 +1,73 @@
+Windward/
+├─ Assets/                                  Unity导入内容（源代码、场景、资源）
+│  ├─ Game/
+│  │  ├─ Module/                            玩家、流程、关卡、存档、风、贴纸模块
+│  │  ├─ State/                             主菜单/游戏/设置等流程状态
+│  │  ├─ Scenes/                            4个基础流程场景，FrameworkScene为入口
+│  │  ├─ UI/                                EUI界面、Prefab、生成与用户脚本
+│  │  ├─ Config/                            项目扩展默认配置
+│  │  ├─ Generated/                         当前生成的字体皮肤ID
+│  │  ├─ Table/                             配置表类型/定义/绑定
+│  │  ├─ Documentation/                     已部署模板说明与TemplateSkills
+│  │  ├─ Levels/                            当前为空；原Legacy已清理
+│  │  └─ Development/
+│  │     ├─ LevelAcceptance/、LevelAuthoring/ 通用加载/制作工作台验收样本
+│  │     ├─ Scenes/、Config/                 手感实验及玩家测试配置
+│  │     └─ Windward/
+│  │        ├─ LevelAuthoring/
+│  │        │  ├─ ConnectionClosure20261031/ 当前正式32房＋单独Approach
+│  │        │  │  ├─ Chapters/              三章正式Level/Trial/路线
+│  │        │  │  ├─ Prologue/              4房与Graph、Host、内容
+│  │        │  │  ├─ Forest/                18房、Approach及当前森林Graph
+│  │        │  │  └─ Summit/                10房；VeryClose实际用ReturnSeamR2
+│  │        │  ├─ IntegerGridV6_20261102/    当前效果查看预设＋Approach独立ReviewGraph
+│  │        │  ├─ Passability20261107/      当前严格/专用配对/邻房等检查入口
+│  │        │  └─ 其他残留目录               部分仅为空子目录/meta，不再含旧可玩关
+│  │        ├─ CanonicalArt20261104/         现用图集登记、素材、规则和连接策略
+│  │        ├─ AdoptedArt20261105/           当前已采用瓦片、规则和局部片段
+│  │        ├─ Forest29等多个主题目录/       现用画笔库及来源catalog
+│  │        ├─ OriginalRoomReferences20261109/ Mountain参考97图与来源
+│  │        └─ TerrainRules/NewTileScenes等/ 源登记、少量残留目录；活资源已拆出
+│  ├─ GameResource/
+│  │  ├─ Windward/
+│  │  │  ├─ ArtAtlases/                     新版图集/碰撞兼容切片
+│  │  │  ├─ Art/                           机关美术及SourcePreserved来源资源
+│  │  │  ├─ Tiles/SharedSource/             1,229份共享原生Tile
+│  │  │  ├─ Shared/                         本轮222份共享Profile/Scheme/Prefab等
+│  │  │  └─ Stickers/                       贴纸相关资源
+│  │  ├─ Resources/                        动态加载的配置、UI、字体、音频
+│  │  ├─ Player/                           玩家Prefab/表现
+│  │  ├─ Art/、Mechanisms/                  其他源图/载具Prefab，需查引用再归类
+│  │  ├─ TableSources/                     配置表原始CSV/TSV
+│  │  └─ Levels/                           当前为空
+│  ├─ Ember/、Editor/                      Ember项目编辑器配置与部署登记
+│  ├─ Packages/、Plugins/                  Odin等项目配置，不等于UPM缓存
+│  ├─ Resources/、Settings/                全局动态配置与URP/构建设置
+│  ├─ TextMesh Pro/                        第三方核心资源与示例
+│  └─ Scenes/、TutorialInfo/、Readme.asset  模板示例/说明，尚待独立依赖核查
+├─ Packages/                               manifest.json＋packages-lock.json
+├─ LocalPackages/                          实际依赖的本地Unity MCP包
+├─ ProjectSettings/                        项目设置＋EmberTemplateBaseline~比较基线
+├─ UserSettings/                           本机编辑器设置
+├─ Migration/Mountain/                     老项目迁移来源/原始提取数据
+├─ Tools/                                  项目脚本＋历史验收/补丁片段混放
+├─ docs/
+│  ├─ design/                             设计、规划、设计侧技术方案
+│  ├─ implementation/                     实施接续、制作回执与清理记录
+│  │  └─ evidence/                        成功/失败原件、截图、采用/测试证据
+│  └─ Tools/
+│     ├─ RoomTerrainLabMiaoda/              现行网页工作台本地源码
+│     ├─ RoomTerrainLab/                    老Sites源码与冻结基线，保留来源
+│     └─ RoomOverlapLab/                    几何讨论工具
+├─ Builds/Windows64/                        历史专项构建/测试包，非最新版本入口
+├─ .utmp/                                  回退原件、冻结快照、失败草稿与审计
+├─ Library/                                Unity缓存＋项目测试存档/证据/备份混放
+├─ Logs/                                   Unity日志
+├─ Temp/                                   Unity会话临时文件
+├─ .git/                                   主工程版本历史
+├─ .agents/skills/                         项目Skills维护源
+├─ AGENTS.md、CLAUDE.md                     项目执行规则
+├─ .gitignore、.gitattributes               忽略、换行、合并与LFS规则
+├─ .vsconfig                               IDE工具链配置
+├─ *.csproj                                Unity生成的IDE项目文件
+└─ Windward.slnx                           IDE解决方案入口（当前被Git跟踪）

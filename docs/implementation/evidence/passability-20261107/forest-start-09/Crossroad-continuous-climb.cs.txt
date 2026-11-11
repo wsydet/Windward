@@ -1,0 +1,56 @@
+
+if(!UnityEditor.EditorApplication.isPlaying||!UnityEditor.EditorApplication.isPaused)throw new System.InvalidOperationException("Require paused original session.");
+var helper=typeof(Game.WindwardFlow.Editor.WindwardPassabilityProbe);
+var flags=System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic;
+var keysField=helper.GetField("_keys",flags);var untilField=helper.GetField("_until",flags);var wallField=helper.GetField("_wallUntil",flags);
+var keyboard=(UnityEngine.InputSystem.Keyboard)helper.GetField("_keyboard",flags).GetValue(null);
+var player=UnityEngine.Object.FindAnyObjectByType<Game.Player.PlayerController>();
+var events=new System.Collections.Generic.List<object>();var phase="position";var started=UnityEngine.Time.timeAsDouble;var phaseAt=started;
+bool success=false,finishing=false;string failure=null;double deadline=UnityEditor.EditorApplication.timeSinceStartup+60;
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{
+try{
+ if(UnityEditor.EditorApplication.isPaused||!UnityEditor.EditorApplication.isPlaying){
+  var result=new{success,failure=failure??(success?null:"bounded input stopped before success"),phase,elapsed=UnityEngine.Time.timeAsDouble-started,events,state=Game.WindwardFlow.Editor.WindwardPassabilityProbe.Sample()};
+  System.IO.File.WriteAllText("docs/implementation/evidence/passability-20261107/forest-start-09/Crossroad-continuous-climb.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+  UnityEditor.EditorApplication.update-=tick;return;
+ }
+ if(finishing)return;
+ var pos=player.Context.Motor.Position;var vx=player.Context.Motor.Velocity.x;double now=UnityEngine.Time.timeAsDouble;
+ var keys=new System.Collections.Generic.List<UnityEngine.InputSystem.Key>();string previous=phase;
+ if(player.Context.Health.Current<=0){failure="actual death";finishing=true;}
+ else if(now-started>4||UnityEditor.EditorApplication.timeSinceStartup>deadline){failure="bounded input deadline";finishing=true;}
+ else if(phase=="position"){
+  float stop=pos.x+vx*UnityEngine.Mathf.Abs(vx)/120f;
+  if(stop>229.70f+.04f)keys.Add(UnityEngine.InputSystem.Key.A);else if(stop<229.70f-.04f)keys.Add(UnityEngine.InputSystem.Key.D);
+  if(player.Context.JumpWindow.HasGroundSupport&&UnityEngine.Mathf.Abs(pos.x-229.70f)<.12f&&UnityEngine.Mathf.Abs(vx)<.5f){phase="jump";phaseAt=now;}
+ }
+ else if(phase=="jump"){
+  float stop=pos.x+vx*UnityEngine.Mathf.Abs(vx)/120f;
+  if(stop>230.03f+.025f)keys.Add(UnityEngine.InputSystem.Key.A);else if(stop<230.03f-.025f)keys.Add(UnityEngine.InputSystem.Key.D);
+  keys.Add(UnityEngine.InputSystem.Key.Space);
+  if(player.Context.ContactWall==-1&&pos.y>138.55f){phase="release";phaseAt=now;keys.Clear();keys.Add(UnityEngine.InputSystem.Key.A);}
+  else if(now-phaseAt>.8){failure="upper wall contact not reached";finishing=true;}
+ }
+ else if(phase=="release"){
+  keys.Add(UnityEngine.InputSystem.Key.A);
+  if(now-phaseAt>.04){phase="vertical-wall";phaseAt=now;keys.Add(UnityEngine.InputSystem.Key.Space);}
+ }
+ else if(phase=="vertical-wall"){
+  keys.Add(UnityEngine.InputSystem.Key.A);keys.Add(UnityEngine.InputSystem.Key.Space);
+  if(pos.y>142.65f){phase="land";phaseAt=now;keys.Clear();keys.Add(UnityEngine.InputSystem.Key.A);}
+  else if(now-phaseAt>.65){failure="vertical wall climb not reached";finishing=true;}
+ }
+ else if(phase=="land"){
+  float stop=pos.x+vx*UnityEngine.Mathf.Abs(vx)/120f;
+  if(stop>228.5f+.05f)keys.Add(UnityEngine.InputSystem.Key.A);else if(stop<228.5f-.05f)keys.Add(UnityEngine.InputSystem.Key.D);
+  if(player.Context.JumpWindow.HasGroundSupport&&pos.y>142.2f&&pos.x<229.4f){success=true;finishing=true;}
+ }
+ if(previous!=phase)events.Add(new{time=now,previous,phase,p=pos.ToString(),wall=player.Context.ContactWall,player.Context.Wall.VerticalBranch});
+ var array=finishing?new UnityEngine.InputSystem.Key[0]:keys.ToArray();
+ keysField.SetValue(null,array);UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(array));
+ if(finishing)untilField.SetValue(null,now);
+}catch(System.Exception ex){failure=ex.ToString();finishing=true;keysField.SetValue(null,new UnityEngine.InputSystem.Key[0]);untilField.SetValue(null,UnityEngine.Time.timeAsDouble);}
+};
+Game.WindwardFlow.Editor.WindwardPassabilityProbe.Step(4f,new string[0]);wallField.SetValue(null,deadline);UnityEditor.EditorApplication.update+=tick;
+return new{started=true,continuous=true,deadlineSeconds=60};

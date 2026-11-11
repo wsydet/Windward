@@ -1,0 +1,34 @@
+{
+  "rule": "RGBA-identical slices with reordered atlas positions use one canonical resource; duplicate source positions are audit records only, not selectable entries, extra random weights or registration references.",
+  "families": [
+    {
+      "canonical": "bg2-Sheet.png",
+      "excluded": "bg2-Sheet-2.png",
+      "duplicateSlices": 34
+    },
+    {
+      "canonical": "froest8 1.png",
+      "excluded": "froest8.png",
+      "duplicateSlices": 27
+    },
+    {
+      "canonicalCandidate": [
+        "forest-foliage-29.variant.11",
+        "forest-foliage-29.variant.18",
+        "forest-foliage-29.interior"
+      ],
+      "excluded": [
+        "froest7_25",
+        "froest7_26",
+        "froest7_27"
+      ],
+      "duplicateSlices": 3
+    }
+  ],
+  "notDeduplicated": [
+    "top3.png vs top5.png: colors differ"
+  ],
+  "existingSourceAssetsDeleted": false,
+  "existingRoomReferencesChanged": false,
+  "publishedCatalogChanged": false
+}

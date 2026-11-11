@@ -1,0 +1,51 @@
+var checks=new List<string>();Action<bool,string> check=(ok,label)=>{if(!ok)throw new InvalidOperationException(label);checks.Add(label);};
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var a=Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance;
+var selection=UnityEditor.Selection.objects;
+UnityEditor.Undo.IncrementCurrentGroup();int initial=UnityEditor.Undo.GetCurrentGroup();
+try{
+    var player=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Game.Player.PlayerController>(true)).Single();
+    check(Ember.LevelAuthoring.Editor.EmberLevelAdapters.ResolveObject(player.gameObject)==null,"player not claimed");
+    var map=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).First(m=>m.GetComponent<Game.WindwardPlayer.WindwardSecretWall>()==null);
+    check(Ember.LevelAuthoring.Editor.EmberLevelAdapters.ResolveObject(map.gameObject)==null,"ordinary Tilemap not claimed");
+    var cameraNode=new UnityEngine.GameObject("Resolver camera fixture");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cameraNode,scene);UnityEditor.Undo.RegisterCreatedObjectUndo(cameraNode,"resolver camera fixture");
+    var camera=UnityEditor.Undo.AddComponent<UnityEngine.Camera>(cameraNode);
+    check(Ember.LevelAuthoring.Editor.EmberLevelAdapters.ResolveObject(camera.gameObject)==null,"camera not claimed");
+    var plain=new UnityEngine.GameObject("Resolver ordinary object");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(plain,scene);UnityEditor.Undo.RegisterCreatedObjectUndo(plain,"resolver fixture");
+    check(Ember.LevelAuthoring.Editor.EmberLevelAdapters.ResolveObject(plain)==null,"plain object not claimed");
+    var plainCopy=Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Duplicate(plain,null);check(plainCopy!=null,"ordinary no-adapter copy remains usable");Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Delete(plainCopy);
+    var otherScene=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+    try{var other=new UnityEngine.GameObject("Outside Windward");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(other,otherScene);other.AddComponent<Game.WindwardFlow.WindwardCheckpoint>();check(Ember.LevelAuthoring.Editor.EmberLevelAdapters.ResolveObject(other)==null,"preview/outside scene not claimed");}finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(otherScene);}
+    var materialResults=new List<object>();
+    foreach(var material in Ember.LevelAuthoring.Editor.EmberLevelAssetService.Find<Ember.LevelAuthoring.Editor.EmberLevelMaterial>().Where(m=>m.Id.StartsWith("windward.mechanism.")||(m.Id.StartsWith("windward.")&&(m.Kind==Ember.LevelAuthoring.Editor.EmberLevelMaterialKind.Background||m.Kind==Ember.LevelAuthoring.Editor.EmberLevelMaterialKind.Decoration))).ToArray()){
+        var node=Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Place(material,scene,new UnityEngine.Vector3(-100,20,0),UnityEngine.Quaternion.identity,UnityEngine.Vector3.one);
+        var copy=Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Duplicate(node,null);
+        check(UnityEditor.PrefabUtility.GetCorrespondingObjectFromOriginalSource(copy)==material.Prefab,"Prefab source retained "+material.Id);
+        var worlds=node.GetComponentsInChildren<Game.Entity.WorldResetParticipant2D>(true);var copyWorlds=copy.GetComponentsInChildren<Game.Entity.WorldResetParticipant2D>(true);
+        check(!worlds.Select(w=>w.StableId).Intersect(copyWorlds.Select(w=>w.StableId)).Any(),"world identities distinct "+material.Id);
+        var scope=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Game.Entity.WorldResetScope2D>(true)).Single();
+        using(var so=new UnityEditor.SerializedObject(scope)){var list=so.FindProperty("_participants");var refs=Enumerable.Range(0,list.arraySize).Select(i=>list.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();check(copyWorlds.All(w=>refs.Contains(w)),"world participant associations "+material.Id);}
+        string guid=UnityEditor.AssetDatabase.AssetPathToGUID(UnityEditor.AssetDatabase.GetAssetPath(material.Prefab));
+        materialResults.Add(new{material.Id,prefabGuid=guid,worlds=copyWorlds.Length});
+        Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Delete(copy);UnityEditor.Undo.PerformUndo();UnityEditor.Undo.PerformRedo();Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Delete(node);
+    }
+    var cp=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)).First();
+    int roots=scene.rootCount;
+    var conflicting=new Game.WindwardFlow.Editor.WindwardObjectAdapter();Ember.LevelAuthoring.Editor.EmberLevelAdapters.RegisterObjectResolver("windward.acceptance.conflict",go=>go==cp.gameObject?conflicting:null);
+    string conflict=null;try{Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Duplicate(cp.gameObject);}catch(InvalidOperationException e){conflict=e.Message;}finally{Ember.LevelAuthoring.Editor.EmberLevelAdapters.UnregisterObjectResolver("windward.acceptance.conflict");}
+    check(conflict!=null&&scene.rootCount==roots,"unregistered resolver return blocks before mutation");
+    var room=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Game.WindwardFlow.WindwardRoomCameraTrigger>(true)).First(r=>!UnityEditor.PrefabUtility.IsPartOfAnyPrefab(r));
+    string roomId=room.SourceId;string roomError=null;roots=scene.rootCount;
+    try{Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Duplicate(room.gameObject);}catch(InvalidOperationException e){roomError=e.Message;}
+    check(roomError!=null&&scene.rootCount==roots&&room.SourceId==roomId,"raw room without owned camera fails and rolls back");
+    var pickupMaterial=Ember.LevelAuthoring.Editor.EmberLevelAssetService.Find<Ember.LevelAuthoring.Editor.EmberLevelMaterial>().Single(m=>m.Prefab!=null&&UnityEditor.AssetDatabase.GetAssetPath(m.Prefab).EndsWith("/LevelAuthoring/Pickup.prefab"));
+    var pickupNode=Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Place(pickupMaterial,scene,new UnityEngine.Vector3(-100,20,0),UnityEngine.Quaternion.identity,UnityEngine.Vector3.one);
+    var pickup=pickupNode.GetComponentInChildren<Game.WindwardStickers.WindwardStickerPickup>(true);
+    var pickupCopy=Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Duplicate(pickupNode);var cpick=pickupCopy.GetComponentInChildren<Game.WindwardStickers.WindwardStickerPickup>(true);
+    check(cpick.PickupId!=pickup.PickupId,"candidate pickup copy new catalog identity");
+    Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Delete(pickupCopy);UnityEditor.Undo.PerformUndo();UnityEditor.Undo.PerformRedo();
+    UnityEditor.Undo.RecordObject(pickup,"missing catalog failure fixture");using(var so=new UnityEditor.SerializedObject(pickup)){so.FindProperty("_catalog").objectReferenceValue=null;so.ApplyModifiedProperties();}
+    string deleteError=null;try{Ember.LevelAuthoring.Editor.EmberLevelObjectEditing.Delete(pickupNode);}catch(InvalidOperationException e){deleteError=e.Message;}
+    check(deleteError!=null&&pickupNode!=null,"pickup delete failure retains object");
+    return new{checks,materialResults,conflict,roomError,deleteError};
+}finally{UnityEditor.Undo.RevertAllDownToGroup(initial);UnityEditor.Selection.objects=selection;}

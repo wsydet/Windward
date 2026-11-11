@@ -1,0 +1,1219 @@
+[
+  {
+    "attempt": "M2.02-162935-427dc7cca21a4f259535bdbd10513bcf",
+    "request": {
+      "utc": "2026-10-31T16:29:35.4916793Z",
+      "scope": "M2.02",
+      "checkpoint": "forest/6271823672192556911/6271823670815076622/checkpoint-9025530827235013759",
+      "level": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Trials/FirstStep_Adjacent_Ready_M20220261101/Level.asset",
+      "graphHash": "d3676f07202984d3f923b7c3dc4553ee",
+      "editor": "46c3c6d4-7907-41e2-a01b-368138898b32",
+      "runtime": "58d1f6b2-b60b-4ef4-be30-f21df26c1bc3",
+      "backgroundBefore": true,
+      "fpsBefore": 60,
+      "scenes": [
+        {
+          "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+          "isDirty": false
+        }
+      ],
+      "qualification": "isolated F only; formal flag grant not wired",
+      "authorization": {
+        "scope": "M2.02",
+        "approved": true,
+        "userText": "可以，你继续吧",
+        "utc": "2026-11-01T00:29:04.073624+08:00",
+        "limits": {
+          "maxAttempts": 3,
+          "batchMinutes": 90
+        },
+        "route": [
+          "F01",
+          "F02",
+          "F03",
+          "F04",
+          "F05",
+          "F06",
+          "F07",
+          "F09",
+          "F10"
+        ],
+        "exclusions": "M3/build/deploy/adoption/formal-save-migration/git-publish remain unauthorized"
+      }
+    },
+    "entry": {
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\0f7cc2c2b0004d888e6a80f75fac4227",
+      "state": {
+        "utc": "2026-10-31T16:34:01.7700974Z",
+        "frame": 66,
+        "gameTime": 4.373674,
+        "delta": 0.0593617968,
+        "x": -16.5,
+        "y": -6.359989,
+        "vx": 3.48028152e-06,
+        "vy": 0.0,
+        "ground": true,
+        "wall": 0,
+        "state": "idle",
+        "input": {
+          "Horizontal": 0.0,
+          "FreshJumpRequested": false
+        },
+        "keys": [],
+        "player": "568105589204459290",
+        "run": "c3f1d3e2619249d3bb15c03fd50e162e",
+        "flagSession": -2030795264,
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "loaded": [
+          "wwr-forest-0af5b60b7abb823f",
+          "wwr-forest-c91a320f94ea770a"
+        ],
+        "checkpointRoom": "wwr-forest-0af5b60b7abb823f",
+        "Crossings": 0,
+        "UnlockCommits": 0,
+        "actual": [
+          "windward/flag-wave"
+        ],
+        "expected": [
+          "windward/flag-wave"
+        ],
+        "Owned": [
+          "windward/flag-wave"
+        ],
+        "Events": [],
+        "RemainingUses": 1,
+        "GeneratedCount": 0,
+        "CanWave": true,
+        "InAction": false,
+        "health": 100.0,
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "checkpoint": "forest/6271823672192556911/6271823670815076622/checkpoint-9025530827235013759",
+        "camera": "forest/6271823672192556911/6271823671405316777/camera-6001296953506686644",
+        "expectedCamera": "forest/6271823672192556911/6271823671405316777/camera-6001296953506686644",
+        "cameraX": 0.0,
+        "cameraY": 0.0,
+        "MusicStarts": 1,
+        "Released": false,
+        "players": 1,
+        "presentations": 1,
+        "background": true,
+        "mainCamera": "568105584921275040",
+        "carriers": [],
+        "pickups": [
+          {
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad_Content.unity",
+            "PickupId": "forest-sticker-4",
+            "Collected": false,
+            "Ready": true,
+            "Commits": 0,
+            "LastSaveSucceeded": false,
+            "LastError": null
+          }
+        ],
+        "launches": [],
+        "landings": [],
+        "error": null
+      }
+    },
+    "result": {
+      "routePassed": false,
+      "parentCompleted": false,
+      "failure": "System.InvalidOperationException: 主路死亡/恢复，保留失败，不拼接复生路线。\r\n  at Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Tick () [0x001a0] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMainRouteAcceptance.cs:202 ",
+      "edgeCount": 1,
+      "terminal": {
+        "utc": "2026-10-31T16:35:30.2861182Z",
+        "frame": 1840,
+        "gameTime": 88.1210861,
+        "delta": 0.1281119,
+        "x": 35.2749939,
+        "y": -2.57145262,
+        "vx": 0.0,
+        "vy": 0.0,
+        "ground": false,
+        "wall": 0,
+        "state": "life.dead",
+        "input": {
+          "Horizontal": 0.0,
+          "FreshJumpRequested": false
+        },
+        "keys": [
+          "Space"
+        ],
+        "player": "568105589204459290",
+        "run": "c3f1d3e2619249d3bb15c03fd50e162e",
+        "flagSession": -2030795264,
+        "room": "wwr-forest-c91a320f94ea770a",
+        "loaded": [
+          "wwr-forest-0af5b60b7abb823f",
+          "wwr-forest-c91a320f94ea770a",
+          "wwr-forest-ddcf6fc698203d14"
+        ],
+        "checkpointRoom": "wwr-forest-c91a320f94ea770a",
+        "Crossings": 1,
+        "UnlockCommits": 0,
+        "actual": [
+          "windward/flag-wave"
+        ],
+        "expected": [
+          "windward/flag-wave"
+        ],
+        "Owned": [
+          "windward/flag-wave"
+        ],
+        "Events": [],
+        "RemainingUses": 1,
+        "GeneratedCount": 5,
+        "CanWave": false,
+        "InAction": false,
+        "health": 0.0,
+        "IsDying": true,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "checkpoint": "forest/518576824/6271823670815076622/checkpoint-9025530827235013759",
+        "camera": "forest/518576824/6271823671405316777/camera-6001296953506686644",
+        "expectedCamera": "forest/518576824/6271823671405316777/camera-6001296953506686644",
+        "cameraX": 40.0,
+        "cameraY": 9.0,
+        "MusicStarts": 1,
+        "Released": false,
+        "players": 1,
+        "presentations": 1,
+        "background": true,
+        "mainCamera": "568105584921275040",
+        "carriers": [],
+        "pickups": [
+          {
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad_Content.unity",
+            "PickupId": "forest-sticker-4",
+            "Collected": false,
+            "Ready": true,
+            "Commits": 0,
+            "LastSaveSucceeded": false,
+            "LastError": null
+          },
+          {
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom_Content.unity",
+            "PickupId": "forest-sticker-10",
+            "Collected": false,
+            "Ready": true,
+            "Commits": 0,
+            "LastSaveSucceeded": false,
+            "LastError": null
+          }
+        ],
+        "launches": [],
+        "landings": [
+          "wwr-forest-0af5b60b7abb823f",
+          "wwr-forest-c91a320f94ea770a"
+        ],
+        "error": null
+      },
+      "pending": "逐分段机关实际使用、原拾取身份/去重、镜头/加载依赖审计及cleanup对账后，另行评定M2.02；跨口/到Rest不自动签收父项。"
+    },
+    "cleanup": {
+      "playing": false,
+      "trial": false,
+      "cleaning": false,
+      "scenes": [
+        {
+          "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+          "isDirty": false
+        }
+      ],
+      "LastError": null,
+      "players": 1,
+      "testKeyboards": 0,
+      "background": true,
+      "fps": 60,
+      "restoredAgainst": "request.json",
+      "originalDevices": [
+        1,
+        441,
+        443,
+        445
+      ]
+    },
+    "sampleCount": 1004,
+    "crossings": [
+      {
+        "FromRoom": "wwr-forest-0af5b60b7abb823f",
+        "ToRoom": "wwr-forest-c91a320f94ea770a",
+        "Port": "Right/1",
+        "Ordinal": 1,
+        "FixedTime": 27.19999036281179,
+        "Grounded": false,
+        "x": 20.0608158,
+        "y": 2.88690925,
+        "bodyMinX": 19.5608158,
+        "bodyMinY": 2.01190925,
+        "bodyMaxX": 20.5608158,
+        "bodyMaxY": 3.76190925,
+        "expectedEdge": "F01",
+        "state": {
+          "utc": "2026-10-31T16:34:26.7174117Z",
+          "frame": 535,
+          "gameTime": 27.1999912,
+          "delta": 0.0199999921,
+          "x": 20.0608158,
+          "y": 2.88690925,
+          "vx": 7.76448727,
+          "vy": 0.5860807,
+          "ground": false,
+          "wall": 0,
+          "state": "jump",
+          "input": {
+            "Horizontal": 1.0,
+            "FreshJumpRequested": false
+          },
+          "keys": [
+            "D"
+          ],
+          "player": "568105589204459290",
+          "run": "c3f1d3e2619249d3bb15c03fd50e162e",
+          "flagSession": -2030795264,
+          "room": "wwr-forest-c91a320f94ea770a",
+          "loaded": [
+            "wwr-forest-0af5b60b7abb823f",
+            "wwr-forest-c91a320f94ea770a"
+          ],
+          "checkpointRoom": "wwr-forest-0af5b60b7abb823f",
+          "Crossings": 1,
+          "UnlockCommits": 0,
+          "actual": [
+            "windward/flag-wave"
+          ],
+          "expected": [
+            "windward/flag-wave"
+          ],
+          "Owned": [
+            "windward/flag-wave"
+          ],
+          "Events": [],
+          "RemainingUses": 1,
+          "GeneratedCount": 4,
+          "CanWave": true,
+          "InAction": false,
+          "health": 100.0,
+          "IsDying": false,
+          "IsRebirthing": false,
+          "CompletedRecoveries": 0,
+          "checkpoint": "forest/1057989052/checkpoint-9025530827235013759",
+          "camera": "forest/518576824/6271823671405316777/camera-6001296953506686644",
+          "expectedCamera": "forest/518576824/6271823671405316777/camera-6001296953506686644",
+          "cameraX": 0.0,
+          "cameraY": 0.0,
+          "MusicStarts": 1,
+          "Released": false,
+          "players": 1,
+          "presentations": 1,
+          "background": true,
+          "mainCamera": "568105584921275040",
+          "carriers": [],
+          "pickups": [
+            {
+              "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad_Content.unity",
+              "PickupId": "forest-sticker-4",
+              "Collected": false,
+              "Ready": true,
+              "Commits": 0,
+              "LastSaveSucceeded": false,
+              "LastError": null
+            }
+          ],
+          "launches": [],
+          "landings": [
+            "wwr-forest-0af5b60b7abb823f"
+          ],
+          "error": null
+        }
+      }
+    ],
+    "landings": [
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": -16.5,
+        "y": -6.359989,
+        "frame": 66,
+        "gameTime": 4.373674
+      },
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": -7.64000225,
+        "y": -4.360015,
+        "frame": 366,
+        "gameTime": 19.89402
+      },
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": -0.5149727,
+        "y": -4.36,
+        "frame": 433,
+        "gameTime": 22.80577
+      },
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": 1.240994,
+        "y": 0.639976144,
+        "frame": 464,
+        "gameTime": 24.1202869
+      },
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": 13.9490633,
+        "y": 2.63995934,
+        "frame": 513,
+        "gameTime": 26.2439346
+      },
+      {
+        "room": "wwr-forest-c91a320f94ea770a",
+        "x": 22.34411,
+        "y": 2.63991427,
+        "frame": 539,
+        "gameTime": 27.45181
+      },
+      {
+        "room": "wwr-forest-c91a320f94ea770a",
+        "x": 36.53213,
+        "y": 3.63238788,
+        "frame": 1821,
+        "gameTime": 87.38035
+      }
+    ],
+    "observedPlayers": [
+      1
+    ],
+    "runs": [
+      "c3f1d3e2619249d3bb15c03fd50e162e"
+    ],
+    "players": [
+      "568105589204459290"
+    ],
+    "flags": [
+      -2030795264
+    ],
+    "cameraMismatch": 0,
+    "musicStarts": [
+      1
+    ],
+    "healthMin": 100.0,
+    "pacingRestored": true
+  },
+  {
+    "attempt": "M2.02-163640-1a898dca131046b3ab9ae26f0d26bcd7",
+    "request": {
+      "utc": "2026-10-31T16:36:40.1444432Z",
+      "scope": "M2.02",
+      "checkpoint": "forest/6271823672192556911/6271823670815076622/checkpoint-9025530827235013759",
+      "level": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Trials/FirstStep_Adjacent_Ready_M20220261101/Level.asset",
+      "graphHash": "d3676f07202984d3f923b7c3dc4553ee",
+      "editor": "46c3c6d4-7907-41e2-a01b-368138898b32",
+      "runtime": "58d1f6b2-b60b-4ef4-be30-f21df26c1bc3",
+      "backgroundBefore": true,
+      "fpsBefore": 60,
+      "scenes": [
+        {
+          "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+          "isDirty": false
+        }
+      ],
+      "qualification": "isolated F only; formal flag grant not wired",
+      "authorization": {
+        "scope": "M2.02",
+        "approved": true,
+        "userText": "可以，你继续吧",
+        "utc": "2026-11-01T00:29:04.073624+08:00",
+        "limits": {
+          "maxAttempts": 3,
+          "batchMinutes": 90
+        },
+        "route": [
+          "F01",
+          "F02",
+          "F03",
+          "F04",
+          "F05",
+          "F06",
+          "F07",
+          "F09",
+          "F10"
+        ],
+        "exclusions": "M3/build/deploy/adoption/formal-save-migration/git-publish remain unauthorized"
+      }
+    },
+    "entry": {
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\209e14c684434ce49acf9e5245a51510",
+      "state": {
+        "utc": "2026-10-31T16:40:49.0257886Z",
+        "frame": 66,
+        "gameTime": 4.085759,
+        "delta": 0.0573141,
+        "x": -16.5,
+        "y": -6.359989,
+        "vx": 3.48028152e-06,
+        "vy": 0.0,
+        "ground": true,
+        "wall": 0,
+        "state": "idle",
+        "input": {
+          "Horizontal": 0.0,
+          "FreshJumpRequested": false
+        },
+        "keys": [],
+        "player": "568105589204441996",
+        "run": "fdd13ea1fb5c46948161a9798f65a961",
+        "flagSession": 1907019408,
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "loaded": [
+          "wwr-forest-0af5b60b7abb823f",
+          "wwr-forest-c91a320f94ea770a"
+        ],
+        "checkpointRoom": "wwr-forest-0af5b60b7abb823f",
+        "Crossings": 0,
+        "UnlockCommits": 0,
+        "actual": [
+          "windward/flag-wave"
+        ],
+        "expected": [
+          "windward/flag-wave"
+        ],
+        "Owned": [
+          "windward/flag-wave"
+        ],
+        "Events": [],
+        "RemainingUses": 1,
+        "GeneratedCount": 0,
+        "CanWave": true,
+        "InAction": false,
+        "health": 100.0,
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "checkpoint": "forest/6271823672192556911/6271823670815076622/checkpoint-9025530827235013759",
+        "camera": "forest/6271823672192556911/6271823671405316777/camera-6001296953506686644",
+        "expectedCamera": "forest/6271823672192556911/6271823671405316777/camera-6001296953506686644",
+        "cameraX": 0.0,
+        "cameraY": 0.0,
+        "MusicStarts": 1,
+        "Released": false,
+        "players": 1,
+        "presentations": 1,
+        "background": true,
+        "mainCamera": "568105584921278370",
+        "carriers": [],
+        "pickups": [
+          {
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad_Content.unity",
+            "PickupId": "forest-sticker-4",
+            "Collected": false,
+            "Ready": true,
+            "Commits": 0,
+            "LastSaveSucceeded": false,
+            "LastError": null
+          }
+        ],
+        "launches": [],
+        "landings": [],
+        "error": null
+      }
+    },
+    "result": {
+      "routePassed": false,
+      "parentCompleted": false,
+      "failure": "System.InvalidOperationException: 主路死亡/恢复，保留失败，不拼接复生路线。\r\n  at Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Tick () [0x001a0] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMainRouteAcceptance.cs:202 ",
+      "edgeCount": 1,
+      "terminal": {
+        "utc": "2026-10-31T16:41:22.7957206Z",
+        "frame": 650,
+        "gameTime": 34.7359848,
+        "delta": 0.0454317965,
+        "x": 35.4509926,
+        "y": -2.85599661,
+        "vx": 0.0,
+        "vy": 0.0,
+        "ground": false,
+        "wall": 0,
+        "state": "life.dead",
+        "input": {
+          "Horizontal": 0.0,
+          "FreshJumpRequested": false
+        },
+        "keys": [
+          "Space"
+        ],
+        "player": "568105589204441996",
+        "run": "fdd13ea1fb5c46948161a9798f65a961",
+        "flagSession": 1907019408,
+        "room": "wwr-forest-c91a320f94ea770a",
+        "loaded": [
+          "wwr-forest-0af5b60b7abb823f",
+          "wwr-forest-c91a320f94ea770a",
+          "wwr-forest-ddcf6fc698203d14"
+        ],
+        "checkpointRoom": "wwr-forest-c91a320f94ea770a",
+        "Crossings": 1,
+        "UnlockCommits": 0,
+        "actual": [
+          "windward/flag-wave"
+        ],
+        "expected": [
+          "windward/flag-wave"
+        ],
+        "Owned": [
+          "windward/flag-wave"
+        ],
+        "Events": [],
+        "RemainingUses": 0,
+        "GeneratedCount": 5,
+        "CanWave": false,
+        "InAction": false,
+        "health": 0.0,
+        "IsDying": true,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "checkpoint": "forest/518576824/6271823670815076622/checkpoint-9025530827235013759",
+        "camera": "forest/518576824/6271823671405316777/camera-6001296953506686644",
+        "expectedCamera": "forest/518576824/6271823671405316777/camera-6001296953506686644",
+        "cameraX": 40.0,
+        "cameraY": 9.0,
+        "MusicStarts": 1,
+        "Released": false,
+        "players": 1,
+        "presentations": 1,
+        "background": true,
+        "mainCamera": "568105584921278370",
+        "carriers": [],
+        "pickups": [
+          {
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad_Content.unity",
+            "PickupId": "forest-sticker-4",
+            "Collected": false,
+            "Ready": true,
+            "Commits": 0,
+            "LastSaveSucceeded": false,
+            "LastError": null
+          },
+          {
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom_Content.unity",
+            "PickupId": "forest-sticker-10",
+            "Collected": false,
+            "Ready": true,
+            "Commits": 0,
+            "LastSaveSucceeded": false,
+            "LastError": null
+          }
+        ],
+        "launches": [],
+        "landings": [
+          "wwr-forest-0af5b60b7abb823f",
+          "wwr-forest-c91a320f94ea770a"
+        ],
+        "error": null
+      },
+      "pending": "逐分段机关实际使用、原拾取身份/去重、镜头/加载依赖审计及cleanup对账后，另行评定M2.02；跨口/到Rest不自动签收父项。"
+    },
+    "cleanup": {
+      "playing": false,
+      "trial": false,
+      "cleaning": false,
+      "scenes": [
+        {
+          "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+          "isDirty": false
+        }
+      ],
+      "LastError": null,
+      "players": 1,
+      "testKeyboards": 0,
+      "background": true,
+      "fps": 60,
+      "restoredAgainst": "request.json",
+      "originalDevices": [
+        1,
+        441,
+        443,
+        445
+      ]
+    },
+    "sampleCount": 335,
+    "crossings": [
+      {
+        "FromRoom": "wwr-forest-0af5b60b7abb823f",
+        "ToRoom": "wwr-forest-c91a320f94ea770a",
+        "Port": "Right/1",
+        "Ordinal": 1,
+        "FixedTime": 17.619993757086167,
+        "Grounded": false,
+        "x": 20.0608234,
+        "y": 2.88690925,
+        "bodyMinX": 19.5608234,
+        "bodyMinY": 2.01190925,
+        "bodyMaxX": 20.5608234,
+        "bodyMaxY": 3.76190925,
+        "expectedEdge": "F01",
+        "state": {
+          "utc": "2026-10-31T16:41:04.7456749Z",
+          "frame": 320,
+          "gameTime": 17.6199932,
+          "delta": 0.0199999921,
+          "x": 20.0608234,
+          "y": 2.88690925,
+          "vx": 7.76448727,
+          "vy": 0.5860807,
+          "ground": false,
+          "wall": 0,
+          "state": "jump",
+          "input": {
+            "Horizontal": 1.0,
+            "FreshJumpRequested": false
+          },
+          "keys": [
+            "D"
+          ],
+          "player": "568105589204441996",
+          "run": "fdd13ea1fb5c46948161a9798f65a961",
+          "flagSession": 1907019408,
+          "room": "wwr-forest-c91a320f94ea770a",
+          "loaded": [
+            "wwr-forest-0af5b60b7abb823f",
+            "wwr-forest-c91a320f94ea770a"
+          ],
+          "checkpointRoom": "wwr-forest-0af5b60b7abb823f",
+          "Crossings": 1,
+          "UnlockCommits": 0,
+          "actual": [
+            "windward/flag-wave"
+          ],
+          "expected": [
+            "windward/flag-wave"
+          ],
+          "Owned": [
+            "windward/flag-wave"
+          ],
+          "Events": [],
+          "RemainingUses": 1,
+          "GeneratedCount": 4,
+          "CanWave": true,
+          "InAction": false,
+          "health": 100.0,
+          "IsDying": false,
+          "IsRebirthing": false,
+          "CompletedRecoveries": 0,
+          "checkpoint": "forest/1057989052/checkpoint-9025530827235013759",
+          "camera": "forest/518576824/6271823671405316777/camera-6001296953506686644",
+          "expectedCamera": "forest/518576824/6271823671405316777/camera-6001296953506686644",
+          "cameraX": 0.0,
+          "cameraY": 0.0,
+          "MusicStarts": 1,
+          "Released": false,
+          "players": 1,
+          "presentations": 1,
+          "background": true,
+          "mainCamera": "568105584921278370",
+          "carriers": [],
+          "pickups": [
+            {
+              "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad_Content.unity",
+              "PickupId": "forest-sticker-4",
+              "Collected": false,
+              "Ready": true,
+              "Commits": 0,
+              "LastSaveSucceeded": false,
+              "LastError": null
+            }
+          ],
+          "launches": [],
+          "landings": [
+            "wwr-forest-0af5b60b7abb823f"
+          ],
+          "error": null
+        }
+      }
+    ],
+    "landings": [
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": -16.5,
+        "y": -6.359989,
+        "frame": 66,
+        "gameTime": 4.085759
+      },
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": -7.940002,
+        "y": -4.3600235,
+        "frame": 170,
+        "gameTime": 9.818993
+      },
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": -1.14804828,
+        "y": -4.360007,
+        "frame": 225,
+        "gameTime": 12.5449715
+      },
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": 0.83594346,
+        "y": 0.6399732,
+        "frame": 251,
+        "gameTime": 14.1127405
+      },
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": 14.1490717,
+        "y": 2.639965,
+        "frame": 302,
+        "gameTime": 16.7364826
+      },
+      {
+        "room": "wwr-forest-c91a320f94ea770a",
+        "x": 23.3441219,
+        "y": 2.63997984,
+        "frame": 323,
+        "gameTime": 17.96144
+      },
+      {
+        "room": "wwr-forest-c91a320f94ea770a",
+        "x": 29.9841366,
+        "y": 1.63999677,
+        "frame": 620,
+        "gameTime": 33.1642532
+      }
+    ],
+    "observedPlayers": [
+      1
+    ],
+    "runs": [
+      "fdd13ea1fb5c46948161a9798f65a961"
+    ],
+    "players": [
+      "568105589204441996"
+    ],
+    "flags": [
+      1907019408
+    ],
+    "cameraMismatch": 0,
+    "musicStarts": [
+      1
+    ],
+    "healthMin": 100.0,
+    "pacingRestored": true
+  },
+  {
+    "attempt": "M2.02-164314-de8d03a30af0450ba73dbaea8fa0711e",
+    "request": {
+      "utc": "2026-10-31T16:43:14.7457195Z",
+      "scope": "M2.02",
+      "checkpoint": "forest/6271823672192556911/6271823670815076622/checkpoint-9025530827235013759",
+      "level": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Trials/FirstStep_Adjacent_Ready_M20220261101/Level.asset",
+      "graphHash": "d3676f07202984d3f923b7c3dc4553ee",
+      "editor": "46c3c6d4-7907-41e2-a01b-368138898b32",
+      "runtime": "58d1f6b2-b60b-4ef4-be30-f21df26c1bc3",
+      "backgroundBefore": true,
+      "fpsBefore": 60,
+      "scenes": [
+        {
+          "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+          "isDirty": false
+        }
+      ],
+      "qualification": "isolated F only; formal flag grant not wired",
+      "authorization": {
+        "scope": "M2.02",
+        "approved": true,
+        "userText": "可以，你继续吧",
+        "utc": "2026-11-01T00:29:04.073624+08:00",
+        "limits": {
+          "maxAttempts": 3,
+          "batchMinutes": 90
+        },
+        "route": [
+          "F01",
+          "F02",
+          "F03",
+          "F04",
+          "F05",
+          "F06",
+          "F07",
+          "F09",
+          "F10"
+        ],
+        "exclusions": "M3/build/deploy/adoption/formal-save-migration/git-publish remain unauthorized"
+      }
+    },
+    "entry": {
+      "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\2472ebbd1fdc443995d01b085db2c5c9",
+      "state": {
+        "utc": "2026-10-31T16:47:07.1834949Z",
+        "frame": 70,
+        "gameTime": 4.14491,
+        "delta": 0.0644499,
+        "x": -16.5,
+        "y": -6.35998774,
+        "vx": 3.48028152e-06,
+        "vy": 0.0,
+        "ground": true,
+        "wall": 0,
+        "state": "idle",
+        "input": {
+          "Horizontal": 0.0,
+          "FreshJumpRequested": false
+        },
+        "keys": [],
+        "player": "568105589204424878",
+        "run": "0d81c37f6a7b4b239342b696d2ce94c9",
+        "flagSession": 46386788,
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "loaded": [
+          "wwr-forest-0af5b60b7abb823f",
+          "wwr-forest-c91a320f94ea770a"
+        ],
+        "checkpointRoom": "wwr-forest-0af5b60b7abb823f",
+        "Crossings": 0,
+        "UnlockCommits": 0,
+        "actual": [
+          "windward/flag-wave"
+        ],
+        "expected": [
+          "windward/flag-wave"
+        ],
+        "Owned": [
+          "windward/flag-wave"
+        ],
+        "Events": [],
+        "RemainingUses": 1,
+        "GeneratedCount": 0,
+        "CanWave": true,
+        "InAction": false,
+        "health": 100.0,
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "checkpoint": "forest/6271823672192556911/6271823670815076622/checkpoint-9025530827235013759",
+        "camera": "forest/6271823672192556911/6271823671405316777/camera-6001296953506686644",
+        "expectedCamera": "forest/6271823672192556911/6271823671405316777/camera-6001296953506686644",
+        "cameraX": 0.0,
+        "cameraY": 0.0,
+        "MusicStarts": 1,
+        "Released": false,
+        "players": 1,
+        "presentations": 1,
+        "background": true,
+        "mainCamera": "568105584921281700",
+        "carriers": [],
+        "pickups": [
+          {
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad_Content.unity",
+            "PickupId": "forest-sticker-4",
+            "Collected": false,
+            "Ready": true,
+            "Commits": 0,
+            "LastSaveSucceeded": false,
+            "LastError": null
+          }
+        ],
+        "launches": [],
+        "landings": [],
+        "error": null
+      }
+    },
+    "result": {
+      "routePassed": false,
+      "parentCompleted": false,
+      "failure": "System.InvalidOperationException: 主路死亡/恢复，保留失败，不拼接复生路线。\r\n  at Game.WindwardFlow.Editor.WindwardForestMainRouteAcceptance.Tick () [0x001a0] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMainRouteAcceptance.cs:202 ",
+      "edgeCount": 1,
+      "terminal": {
+        "utc": "2026-10-31T16:48:12.7632122Z",
+        "frame": 1151,
+        "gameTime": 61.26452,
+        "delta": 0.0372297,
+        "x": 34.99097,
+        "y": -2.57561278,
+        "vx": 0.0,
+        "vy": 0.0,
+        "ground": false,
+        "wall": 0,
+        "state": "life.dead",
+        "input": {
+          "Horizontal": 0.0,
+          "FreshJumpRequested": false
+        },
+        "keys": [
+          "Space"
+        ],
+        "player": "568105589204424878",
+        "run": "0d81c37f6a7b4b239342b696d2ce94c9",
+        "flagSession": 46386788,
+        "room": "wwr-forest-c91a320f94ea770a",
+        "loaded": [
+          "wwr-forest-0af5b60b7abb823f",
+          "wwr-forest-c91a320f94ea770a",
+          "wwr-forest-ddcf6fc698203d14"
+        ],
+        "checkpointRoom": "wwr-forest-c91a320f94ea770a",
+        "Crossings": 1,
+        "UnlockCommits": 0,
+        "actual": [
+          "windward/flag-wave"
+        ],
+        "expected": [
+          "windward/flag-wave"
+        ],
+        "Owned": [
+          "windward/flag-wave"
+        ],
+        "Events": [],
+        "RemainingUses": 1,
+        "GeneratedCount": 5,
+        "CanWave": false,
+        "InAction": false,
+        "health": 0.0,
+        "IsDying": true,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "checkpoint": "forest/518576824/6271823670815076622/checkpoint-9025530827235013759",
+        "camera": "forest/518576824/6271823671405316777/camera-6001296953506686644",
+        "expectedCamera": "forest/518576824/6271823671405316777/camera-6001296953506686644",
+        "cameraX": 40.0,
+        "cameraY": 9.0,
+        "MusicStarts": 1,
+        "Released": false,
+        "players": 1,
+        "presentations": 1,
+        "background": true,
+        "mainCamera": "568105584921281700",
+        "carriers": [],
+        "pickups": [
+          {
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad_Content.unity",
+            "PickupId": "forest-sticker-4",
+            "Collected": false,
+            "Ready": true,
+            "Commits": 0,
+            "LastSaveSucceeded": false,
+            "LastError": null
+          },
+          {
+            "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom_Content.unity",
+            "PickupId": "forest-sticker-10",
+            "Collected": false,
+            "Ready": true,
+            "Commits": 0,
+            "LastSaveSucceeded": false,
+            "LastError": null
+          }
+        ],
+        "launches": [],
+        "landings": [
+          "wwr-forest-0af5b60b7abb823f",
+          "wwr-forest-c91a320f94ea770a"
+        ],
+        "error": null
+      },
+      "pending": "逐分段机关实际使用、原拾取身份/去重、镜头/加载依赖审计及cleanup对账后，另行评定M2.02；跨口/到Rest不自动签收父项。"
+    },
+    "cleanup": {
+      "playing": false,
+      "trial": false,
+      "cleaning": false,
+      "scenes": [
+        {
+          "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+          "isDirty": false
+        }
+      ],
+      "LastError": null,
+      "players": 1,
+      "testKeyboards": 0,
+      "background": true,
+      "fps": 60,
+      "restoredAgainst": "request.json",
+      "originalDevices": [
+        1,
+        441,
+        443,
+        445
+      ]
+    },
+    "sampleCount": 614,
+    "crossings": [
+      {
+        "FromRoom": "wwr-forest-0af5b60b7abb823f",
+        "ToRoom": "wwr-forest-c91a320f94ea770a",
+        "Port": "Right/1",
+        "Ordinal": 1,
+        "FixedTime": 40.87998551587302,
+        "Grounded": true,
+        "x": 20.024971,
+        "y": 2.64000154,
+        "bodyMinX": 19.524971,
+        "bodyMinY": 1.76500154,
+        "bodyMaxX": 20.524971,
+        "bodyMaxY": 3.51500154,
+        "expectedEdge": "F01",
+        "state": {
+          "utc": "2026-10-31T16:47:50.8149747Z",
+          "frame": 763,
+          "gameTime": 40.8799858,
+          "delta": 0.0199999921,
+          "x": 20.024971,
+          "y": 2.64000154,
+          "vx": 9.999997,
+          "vy": 4.17036026e-05,
+          "ground": true,
+          "wall": 0,
+          "state": "move",
+          "input": {
+            "Horizontal": 1.0,
+            "FreshJumpRequested": false
+          },
+          "keys": [
+            "D"
+          ],
+          "player": "568105589204424878",
+          "run": "0d81c37f6a7b4b239342b696d2ce94c9",
+          "flagSession": 46386788,
+          "room": "wwr-forest-c91a320f94ea770a",
+          "loaded": [
+            "wwr-forest-0af5b60b7abb823f",
+            "wwr-forest-c91a320f94ea770a"
+          ],
+          "checkpointRoom": "wwr-forest-0af5b60b7abb823f",
+          "Crossings": 1,
+          "UnlockCommits": 0,
+          "actual": [
+            "windward/flag-wave"
+          ],
+          "expected": [
+            "windward/flag-wave"
+          ],
+          "Owned": [
+            "windward/flag-wave"
+          ],
+          "Events": [],
+          "RemainingUses": 1,
+          "GeneratedCount": 4,
+          "CanWave": true,
+          "InAction": false,
+          "health": 100.0,
+          "IsDying": false,
+          "IsRebirthing": false,
+          "CompletedRecoveries": 0,
+          "checkpoint": "forest/1057989052/checkpoint-9025530827235013759",
+          "camera": "forest/518576824/6271823671405316777/camera-6001296953506686644",
+          "expectedCamera": "forest/518576824/6271823671405316777/camera-6001296953506686644",
+          "cameraX": 0.0,
+          "cameraY": 0.0,
+          "MusicStarts": 1,
+          "Released": false,
+          "players": 1,
+          "presentations": 1,
+          "background": true,
+          "mainCamera": "568105584921281700",
+          "carriers": [],
+          "pickups": [
+            {
+              "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad_Content.unity",
+              "PickupId": "forest-sticker-4",
+              "Collected": false,
+              "Ready": true,
+              "Commits": 0,
+              "LastSaveSucceeded": false,
+              "LastError": null
+            }
+          ],
+          "launches": [],
+          "landings": [
+            "wwr-forest-0af5b60b7abb823f"
+          ],
+          "error": null
+        }
+      }
+    ],
+    "landings": [
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": -16.5,
+        "y": -6.35998774,
+        "frame": 70,
+        "gameTime": 4.14491
+      },
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": -7.816003,
+        "y": -4.36001348,
+        "frame": 571,
+        "gameTime": 30.8675785
+      },
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": -0.612146,
+        "y": -4.36,
+        "frame": 667,
+        "gameTime": 35.9506226
+      },
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": 1.749,
+        "y": 0.6399601,
+        "frame": 691,
+        "gameTime": 37.28133
+      },
+      {
+        "room": "wwr-forest-0af5b60b7abb823f",
+        "x": 15.48496,
+        "y": 2.639975,
+        "frame": 749,
+        "gameTime": 40.18422
+      },
+      {
+        "room": "wwr-forest-c91a320f94ea770a",
+        "x": 29.69274,
+        "y": 1.64000034,
+        "frame": 1066,
+        "gameTime": 56.54738
+      },
+      {
+        "room": "wwr-forest-c91a320f94ea770a",
+        "x": 35.3847542,
+        "y": 3.63998413,
+        "frame": 1078,
+        "gameTime": 57.19442
+      },
+      {
+        "room": "wwr-forest-c91a320f94ea770a",
+        "x": 41.7247772,
+        "y": 5.63999557,
+        "frame": 1095,
+        "gameTime": 58.3032646
+      },
+      {
+        "room": "wwr-forest-c91a320f94ea770a",
+        "x": 35.15897,
+        "y": 3.63998985,
+        "frame": 1125,
+        "gameTime": 59.99267
+      }
+    ],
+    "observedPlayers": [
+      1
+    ],
+    "runs": [
+      "0d81c37f6a7b4b239342b696d2ce94c9"
+    ],
+    "players": [
+      "568105589204424878"
+    ],
+    "flags": [
+      46386788
+    ],
+    "cameraMismatch": 0,
+    "musicStarts": [
+      1
+    ],
+    "healthMin": 100.0,
+    "pacingRestored": true
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "status": "Failed before Play; latest correction requires its own proof",
+  "consoleErrorCount": 2,
+  "errors": [
+    "WindwardForestFlagAcceptance.cs(107,100): error CS0619: Object.GetInstanceID() is obsolete: GetInstanceID is deprecated. Use GetEntityId instead.",
+    "WindwardForestFlagAcceptance.cs(121,24): error CS0619: Object.GetInstanceID() is obsolete: GetInstanceID is deprecated. Use GetEntityId instead."
+  ],
+  "correction": "Compare captured PlayerController by ReferenceEquals; no product or package changes",
+  "playStarted": false
+}

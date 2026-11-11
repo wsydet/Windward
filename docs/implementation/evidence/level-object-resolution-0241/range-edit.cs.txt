@@ -1,0 +1,4 @@
+var id=UnityEditor.SessionState.GetString("Windward.Resolver.Range.Id","");var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var cp=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)).Single(c=>c.CheckpointId==id);var box=cp.GetComponent<UnityEngine.BoxCollider2D>();
+UnityEditor.Undo.IncrementCurrentGroup();UnityEditor.Undo.RecordObject(box,"范围验收组件修改");box.size=new UnityEngine.Vector2(6,2);UnityEditor.Undo.FlushUndoRecordObjects();
+UnityEditor.SessionState.SetString("Windward.Resolver.Range.Step","edited");UnityEditor.SceneView.RepaintAll();return new{size=box.size.ToString()};

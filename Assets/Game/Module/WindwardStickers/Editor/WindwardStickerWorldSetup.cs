@@ -13,10 +13,12 @@ namespace Game.WindwardStickers.Editor
     {
         public static string WireExisting()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardStickerWorldSetup.WireExisting");
+
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)
                 throw new InvalidOperationException("Saved edit scene required.");
             var plan = JObject.Parse(File.ReadAllText("Migration/Mountain/s5-world-presentation-plan.json"));
-            var sound = AssetDatabase.LoadAssetAtPath<AudioClip>((string)plan["audio"]);
+            var sound = AssetDatabase.LoadAssetAtPath<AudioClip>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve((string)plan["audio"]));
             if (sound == null) throw new InvalidOperationException("Audio import missing.");
             string previous = EditorSceneManager.GetActiveScene().path;
             int count = 0;
@@ -36,7 +38,7 @@ namespace Game.WindwardStickers.Editor
                         {
                             foreach (var key in new[] { "idle", "effect" })
                             {
-                                var sprites = AssetDatabase.LoadAllAssetsAtPath((string)plan[key]["image"]).OfType<Sprite>().ToDictionary(s => s.name);
+                                var sprites = AssetDatabase.LoadAllAssetsAtPath(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve((string)plan[key]["image"])).OfType<Sprite>().ToDictionary(s => s.name);
                                 var rows = (JArray)plan[key]["frames"];
                                 var frames = so.FindProperty("_" + key + "Frames"); var times = so.FindProperty("_" + key + "Times");
                                 frames.arraySize = times.arraySize = rows.Count;

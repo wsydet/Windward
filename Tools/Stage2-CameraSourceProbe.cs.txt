@@ -1,0 +1,44 @@
+// Run only after the official prologue Position trial is ready. No teleport or manual Tick.
+if(!UnityEditor.EditorApplication.isPlaying || !Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance.TrialReady) throw new System.InvalidOperationException("Official trial is not ready.");
+var flow=Game.WindwardFlow.WindwardFlowModule.Instance;
+var actor=flow.Active;
+var presentation=UnityEngine.Object.FindFirstObjectByType<Game.WindwardFlow.WindwardRoomPresentation>();
+var channel=Game.Input.GameInputModule.Instance.Service.GetChannel("gameplay").GetAction("Direction").actionMap.asset;
+var previousDevices=channel.devices;
+var keyboard=UnityEngine.InputSystem.InputSystem.AddDevice<UnityEngine.InputSystem.Keyboard>("CameraRoomsProbe");
+channel.devices=new UnityEngine.InputSystem.InputDevice[]{keyboard};
+var oldBackground=Application.runInBackground;Application.runInBackground=true;
+var frames=new System.Collections.Generic.List<object>();
+var began=UnityEditor.EditorApplication.timeSinceStartup;
+var initialPlayer=actor.GetComponent<Game.Player.PlayerController>().GetEntityId().ToString();
+var initialMusic=presentation.MusicStarts;
+var phase="forward";double phaseAt=began;string failure=null;
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{
+ try {
+  var now=UnityEditor.EditorApplication.timeSinceStartup;
+  if(!UnityEditor.EditorApplication.isPlaying||actor==null)throw new System.InvalidOperationException("Play or actor ended unexpectedly.");
+  var player=Game.Player.PlayerModule.Instance.Controller;
+  var brain=Ember.Camera.EmberCameraManager.Instance.Brain;
+  var p=player.transform.position;
+  frames.Add(new{elapsed=now-began,frame=Time.frameCount,phase,x=p.x,y=p.y,vx=player.Context.Motor.Velocity.x,vy=player.Context.Motor.Velocity.y,current=presentation.Current?.SourceId,blending=brain.IsBlending,switches=presentation.Switches,musicStarts=presentation.MusicStarts,player=player.GetEntityId().ToString(),players=UnityEngine.Object.FindObjectsByType<Game.Player.PlayerController>(FindObjectsSortMode.None).Length,checkpoint=actor.Recovery.Checkpoint?.CheckpointId});
+  if(phase=="forward"&&p.x>=24){phase="settle-B";phaseAt=now;}
+  if(phase=="settle-B"&&now-phaseAt>.8){phase="back";phaseAt=now;}
+  if(phase=="back"&&p.x<=17){phase="settle-A";phaseAt=now;}
+  if(phase=="settle-A"&&now-phaseAt>.8)phase="done";
+  if(now-began>9)throw new System.TimeoutException("Source boundary probe timed out.");
+  var keys=phase=="forward"?(now-began<.25?new[]{UnityEngine.InputSystem.Key.D,UnityEngine.InputSystem.Key.Space}:new[]{UnityEngine.InputSystem.Key.D}):phase=="back"?new[]{UnityEngine.InputSystem.Key.A}:new UnityEngine.InputSystem.Key[0];
+  UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(keys));
+  if(phase!="done")return;
+ } catch(System.Exception e){failure=e.ToString();phase="failed";}
+ UnityEditor.EditorApplication.update-=tick;
+ UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState());
+ channel.devices=previousDevices;
+ UnityEngine.InputSystem.InputSystem.RemoveDevice(keyboard);
+ Application.runInBackground=oldBackground;
+ var result=new{scope="Original unsplit prologue; real InputSystem movement across boundary and back. Does not validate independent rooms.",failure,phase,initialPlayer,initialMusic,storageRoot=Game.Player.Editor.PlayerDevelopmentEnvironment.StorageRoot,requestId=Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Request?.requestId,frames};
+ System.IO.File.WriteAllText("docs/implementation/evidence/stage2-camera-rooms-20261028/source-boundary-probe.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+};
+UnityEditor.EditorApplication.update+=tick;
+return new{started=true,storage=Game.Player.Editor.PlayerDevelopmentEnvironment.StorageRoot};
+

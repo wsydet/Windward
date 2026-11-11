@@ -1,0 +1,15 @@
+var key="Windward.ForestWest.Acceptance";var cursor=UnityEditor.SessionState.GetString(key,"");
+if(UnityEditor.SessionState.GetString(key+".CandidateRoot","")!=Game.WindwardFlow.Editor.WindwardSizedPortsCandidate.Root)throw new System.Exception("Wrong candidate.");
+if(UnityEditor.EditorApplication.isPlaying&&!Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance.TrialReady&&!string.IsNullOrEmpty(cursor)&&!UnityEditor.SessionState.GetBool(key+".PacingCaptured",false))
+{
+    var record=new{cursor,previousBackground=UnityEngine.Application.runInBackground,previousFps=UnityEngine.Application.targetFrameRate,scope="Observer startup pacing only; formal initialization/input/lifecycle unchanged"};
+    UnityEditor.SessionState.SetInt(key+".PreviousFps",UnityEngine.Application.targetFrameRate);UnityEditor.SessionState.SetBool(key+".PreviousBackground",UnityEngine.Application.runInBackground);UnityEditor.SessionState.SetBool(key+".PacingCaptured",true);
+    var type=typeof(Game.WindwardFlow.Editor.WindwardForestWestAcceptance);
+    type.GetField("_frameOrigin",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).SetValue(null,UnityEngine.Time.frameCount);
+    type.GetField("_realOrigin",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Static).SetValue(null,UnityEngine.Time.realtimeSinceStartupAsDouble);
+    UnityEngine.Application.runInBackground=true;UnityEngine.Application.targetFrameRate=60;
+    var path=Game.WindwardFlow.Editor.WindwardSizedPortsCandidate.Evidence+"/startup-pacing-"+cursor+".json";
+    if(!System.IO.File.Exists(path))System.IO.File.WriteAllText(path,Newtonsoft.Json.JsonConvert.SerializeObject(record));
+}
+UnityEditor.EditorApplication.QueuePlayerLoopUpdate();
+return new{play=UnityEditor.EditorApplication.isPlaying,ready=Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance.TrialReady,status=Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Status,cursor,background=UnityEngine.Application.runInBackground};

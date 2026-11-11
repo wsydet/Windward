@@ -1,0 +1,13 @@
+{
+  "scope": "MCP read_console immediately after r7 loaded, before any Play",
+  "errors": 0,
+  "warnings": [
+    {
+      "file": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardForestRidgeFlyingRoute.cs",
+      "line": 16,
+      "code": "CS0414",
+      "message": "The field WindwardForestRidgeAcceptance._releaseUntil is assigned but its value is never used",
+      "action": "Removed obsolete jump/release timer fields; explicitly requested another MCP compile before Play"
+    }
+  ]
+}

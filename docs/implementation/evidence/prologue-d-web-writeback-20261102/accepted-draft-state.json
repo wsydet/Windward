@@ -1,0 +1,59 @@
+{
+  "roomId": "wwr-prologue-51717eda4b6b2efa",
+  "acceptedFile": "Windward-地形草稿-2026-11-02 (9).json",
+  "acceptedExportedAt": "2026-11-02T12:20:59.530Z",
+  "acceptedInputSha256": "0e386c6088c9d73ba546724b59e62b4b881932ef88f0bc1ed6fac7c6722314e8",
+  "acceptedPatchCanonicalSha256": "d42545b8258c8e5abfb0a599d9e4e4bcab1c4db977558a8fd8f3bd4aebc0a185",
+  "sourceFingerprintBefore": "42decc9ffe68fa1893a43601b95ad13035a0962e7e565bf5f69f25f7b2d99b3e",
+  "sceneSha256Before": "810c1e3e940227c45eb40ca613a1626d1d9259aa90da1621019a8a7216fcef89",
+  "sceneSha256Current": "fa9c02301f8b5b7620ddd29ccde440f3c1e0641399bca8d43ab6e7ecfb5d42ff",
+  "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Prologue/PrologueD_Content.unity",
+  "adoptOtherRooms": false,
+  "draftFrame": [
+    104,
+    -6,
+    42,
+    24
+  ],
+  "appliedFrame": [
+    104,
+    -13,
+    42,
+    24
+  ],
+  "worldPlacementDelta": [
+    0,
+    -7
+  ],
+  "runtimeAcceptance": "user reports C traversable; previous automated failures affected by old high death zone; final unified acceptance pending",
+  "formalPickupCatalogUnchanged": true,
+  "formalPickupCatalogSha256": "b09789b1fe6b224dbdff91e8797ba52fea6bfa85f471bd0f1e68a9800151a204",
+  "productionReceipt": "docs/implementation/room-production/wwr-prologue-51717eda4b6b2efa/20261102T1239502587003Z-handoff.json",
+  "runtimeFixHistory": [
+    {
+      "beforeSceneSha256": "4dc7ffb0626856f27038a0300f98e84cbd20d9ece114122f85a231f592da308c",
+      "afterSceneSha256": "eb3b9417d1c333015c7e004d56faa3ac8381921e23c9a864214606e7d5f8f4e5",
+      "scope": "User correction: remove all generated whitebox walls, renderer and collider; native content unchanged",
+      "evidence": "docs/implementation/remove-cd-whitebox-20261102.md"
+    },
+    {
+      "beforeSceneSha256": "eb3b9417d1c333015c7e004d56faa3ac8381921e23c9a864214606e7d5f8f4e5",
+      "afterSceneSha256": "b36a3eba2b85a8e0e59f8552053440a7f3fbce763429027d556ae365ba6a8db0",
+      "scope": "Remove user-deleted standalone retained visual fragments and associated obsolete generated physics/landing helpers; native authored tiles unchanged",
+      "evidence": "docs/implementation/bcd-side-fragments-20261102.md"
+    },
+    {
+      "beforeSceneSha256": "b36a3eba2b85a8e0e59f8552053440a7f3fbce763429027d556ae365ba6a8db0",
+      "afterSceneSha256": "b9614a350e0f3cbe097de8864d084cd15a1f175d321ee85acbeb79fe1013b8c8",
+      "scope": "2026-11-03 user feedback: bottom-row death zone; B plank collider alignment; bidirectional doors; D original sticker pose",
+      "evidence": "docs/implementation/prologue-feedback-20261103.md"
+    },
+    {
+      "beforeSceneSha256": "b9614a350e0f3cbe097de8864d084cd15a1f175d321ee85acbeb79fe1013b8c8",
+      "afterSceneSha256": "fa9c02301f8b5b7620ddd29ccde440f3c1e0641399bca8d43ab6e7ecfb5d42ff",
+      "scope": "D sticker follows original terrain-relative position, not old absolute world coordinate; original unique identity retained",
+      "evidence": "docs/implementation/prologue-d-sticker-relative-20261103.md"
+    }
+  ],
+  "webWhiteFrameIsNotRuntimeWallAuthorization": true
+}

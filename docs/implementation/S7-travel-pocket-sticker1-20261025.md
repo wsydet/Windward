@@ -12,7 +12,7 @@ Git普通status被本机LFS/MSYS权限错误打断，关闭该次只读查询的
 
 ## 入口与原解法依据
 
-重新读取[S3原检查点路线](S3-travel-mantis-checkpoint-exit.md)及[受控扫描最终更正](S3-travel-mantis-controlled-scan.md)：Travel中X193～195柱体连接顶部，不能从下层直接翻柱进入贴纸1口袋。已证实的原通路绕经Crossroad下层口、原竖井、右侧平台，再返上层墙，从X203上层开口进入。
+重新读取[S3原检查点路线](../archive/historical-entries/implementation/S3-travel-mantis-checkpoint-exit.md)及[受控扫描最终更正](S3-travel-mantis-controlled-scan.md)：Travel中X193～195柱体连接顶部，不能从下层直接翻柱进入贴纸1口袋。已证实的原通路绕经Crossroad下层口、原竖井、右侧平台，再返上层墙，从X203上层开口进入。
 
 [源对象位置](evidence/s7-travel-pocket-source-20261025.json)保留原检查点(201,135.25)、贴纸1(198,146.5)、贴纸11(166.25,146)及螳螂/蘑菇。地形与危险带沿用上一轮实际核对，不将CameraCheck/Confiner或净空样点当安全区。S3乘员弹射和完整旧用例未重跑，本轮只消费其原解法结论与输入顺序。
 

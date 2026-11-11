@@ -1,0 +1,24 @@
+if(Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status!="T06/await-input-start")return Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status;
+var p=Game.Player.PlayerModule.Instance.Controller;var chapter=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomChapterParticipant>();string output=Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Output;int stage=0,mark=0;
+System.Action<int,string> next=(s,label)=>{stage=s;var pos=p.Context.Motor.Position;System.IO.File.AppendAllText(output+"/full-return-landing-input.ndjson",Newtonsoft.Json.JsonConvert.SerializeObject(new{stage,label,time=Time.time,x=pos.x,y=pos.y,state=p.CurrentStateId})+"\n");};
+var keyboard=UnityEngine.InputSystem.InputSystem.devices.OfType<UnityEngine.InputSystem.Keyboard>().Single(k=>k.name.Contains("Windward M1"));System.Action<string> send=keys=>{Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Hold(keys,5);UnityEngine.InputSystem.InputSystem.QueueStateEvent(keyboard,new UnityEngine.InputSystem.LowLevel.KeyboardState(keys.Split(new[]{','},StringSplitOptions.RemoveEmptyEntries).Select(k=>(UnityEngine.InputSystem.Key)Enum.Parse(typeof(UnityEngine.InputSystem.Key),k)).ToArray()));};
+float releaseAt=0;EditorApplication.CallbackFunction drive=null;drive=()=>{var status=Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Status;if(!EditorApplication.isPlaying||status=="idle"||status=="stopping"){EditorApplication.update-=drive;return;}var pos=p.Context.Motor.Position;var flag=p.GetComponent<Game.WindwardPlayer.WindwardFlagActor>().Session;
+if(stage==0&&status.EndsWith("/r3-high-settle")&&p.Context.JumpWindow.HasGroundSupport&&pos.y>27){send("A");next(1,"actual leftward run-up on original high platform");}
+else if(stage==1&&pos.x<50.2f&&(p.Context.JumpWindow.HasGroundSupport||p.Context.JumpWindow.CanJump)){send("A,Space");next(2,"actual edge takeoff preserving leftward running speed");}
+else if(stage==2&&pos.x<48.5f&&pos.y>30&&flag.CanWave){send("D,Space");next(3,"direct queued right aim while rising");}
+else if(stage==3&&p.Context.Input.Horizontal>.5f&&p.Context.Facing.FacesRight){mark=flag.GeneratedCount;send("D,J,Space");next(4,"direct queued real flag request");}
+else if(stage==4&&flag.GeneratedCount>mark){send("A,Space");next(5,"real recoil across original danger pillar");}
+else if(stage==5&&(p.CurrentStateId??"").Contains("wall-slide")&&pos.x<38.2f){send("A");releaseAt=Time.time;next(55,"release actual held jump on observed left-cap wall slide");}
+else if(stage==55&&Time.time-releaseAt>.08f){send("A,Space");next(56,"fresh real W wall-jump press after release");}
+else if(stage==56&&(p.CurrentStateId??"").Contains("wall-jump")){next(5,"observed actual W wall-jump, continue left");}
+else if(stage==5&&pos.x<35.5f){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Resume("r3-return-left");next(6,"resume actual Bottom to Broken return");}
+else if(stage==6&&chapter.CurrentRoom=="wwr-forest-c91a320f94ea770a"&&p.Context.JumpWindow.HasGroundSupport&&pos.y<5&&pos.x>33.3f&&pos.x<36.5f){send("Space");next(7,"fresh actual neutral ground jump on original collapsing platform");}
+else if(stage==7&&!p.Context.JumpWindow.HasGroundSupport&&pos.y>6.2f&&flag.CanWave){if(p.Context.Facing.FacesRight){mark=flag.GeneratedCount;send("J,Space");next(9,"direct queued F flag with retained actual right facing");}else{send("D,Space");next(8,"actual right aim from F jump toward original left exit");}}
+else if(stage==8&&p.Context.Input.Horizontal>.5f&&p.Context.Facing.FacesRight){mark=flag.GeneratedCount;send("D,J,Space");next(9,"direct queued real F air flag in BrokenRoad");}
+else if(stage==9&&flag.GeneratedCount>mark){send("A,Space");next(10,"actual recoil continues original left-side F return");}
+else if(stage==10&&chapter.CurrentRoom=="wwr-forest-c91a320f94ea770a"&&p.Context.JumpWindow.HasGroundSupport&&pos.x<27f&&p.Context.ContactWall<0){send("A");releaseAt=Time.time;next(11,"release jump at actual original left-side step");}
+else if(stage==11&&Time.time-releaseAt>.12f){send("A,Space");next(12,"fresh ordinary F jump across original floor step");}
+else if(stage==12&&(chapter.CurrentRoom=="wwr-forest-0af5b60b7abb823f"||!p.Context.JumpWindow.HasGroundSupport&&pos.y>2.5f)){next(10,"observed real F hop, continue physical return");}
+else if(stage==10&&chapter.CurrentRoom=="wwr-forest-0af5b60b7abb823f"){send("");next(14,"actual FirstStep crossing, brake for legal landing");}
+else if(stage==14&&p.Context.JumpWindow.HasGroundSupport&&Mathf.Abs(p.Context.Motor.Velocity.x)<.35f){Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Resume("r3-broken-flight");next(15,"observed actual FirstStep landing; original assertions decide result");EditorApplication.update-=drive;}
+};EditorApplication.update+=drive;Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.BeginInputs();return output;

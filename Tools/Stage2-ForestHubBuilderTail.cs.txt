@@ -1,0 +1,96 @@
+        private static object Sync(WindwardRoomDefinition room, int i)
+        {
+            var scene = EditorSceneManager.OpenScene(room.ContentScenePath, OpenSceneMode.Additive);
+            try
+            {
+                var content = Components<WindwardRoomContent>(scene).Single();
+                var box = content.cameraTrigger.GetComponent<BoxCollider2D>(); Physics2D.SyncTransforms(); var before = box.bounds;
+                var min = before.min; var max = before.max;
+                if(i==9)max.y=94.75f;
+                if(i==10){min.y=94.75f;max.y=117.75f;}
+                if(i==11)min.y=117.75f;
+                box.transform.position = new Vector3((min.x+max.x)/2,(min.y+max.y)/2,box.transform.position.z);
+                box.offset=Vector2.zero;box.size=new Vector2(max.x-min.x,max.y-min.y);
+                foreach(var port in room.Ports.Where(p=>p.enabled))
+                {
+                    var portal=Components<WindwardRoomPortal>(scene).SingleOrDefault(p=>p.portKey==port.Key);
+                    if(portal==null){portal=new GameObject("Port_"+port.Key.Replace('/','_')).AddComponent<WindwardRoomPortal>();portal.transform.SetParent(content.transform,false);}
+                    portal.transform.position=room.Anchor(port);portal.content=content;portal.portKey=port.Key;portal.side=port.side;portal.anchor=room.Anchor(port);
+                    portal.GetComponent<BoxCollider2D>().isTrigger=true;portal.GetComponent<BoxCollider2D>().size=port.triggerSize;
+                }
+                EditorSceneManager.SaveScene(scene);
+                return new{path=scene.path,before=new[]{before.min.x,before.min.y,before.max.x,before.max.y},after=new[]{min.x,min.y,max.x,max.y},cameraPoseMoved=false};
+            }
+            finally{EditorSceneManager.CloseScene(scene,true);}
+        }
+        private static void NormalizeReturnSeams()
+        {
+            var backup=".utmp/stage2-forest-hub-20261029/seams-before";
+            if(Directory.Exists(backup)||File.Exists(Evidence+"/return-seams.json"))throw new InvalidOperationException("Preserve previous seam normalization.");
+            Directory.CreateDirectory(backup);var changes=new List<object>();
+            for(int i=10;i<12;i++)
+            {
+                var path=Root+"/"+Names[i]+"_Content.unity";File.Copy(path,backup+"/"+Names[i]+"_Content.unity");
+                var scene=EditorSceneManager.OpenScene(path,OpenSceneMode.Additive);
+                try
+                {
+                    var mapRoot=i==10?"forest/572031565/tilemap-6271823671007955331":"forest/1658144489/tilemap-4419733978505663982";
+                    var map=scene.GetRootGameObjects().Single(r=>r.name==mapRoot).GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true).Single();
+                    foreach(var cell in i==10?new[]{new Vector3Int(-18,-11,0),new Vector3Int(-17,-11,0)}:new[]{new Vector3Int(0,-10,0),new Vector3Int(1,-10,0)})
+                    {
+                        var support=scene.GetRootGameObjects().Single(r=>r.name==mapRoot+"/spawn-"+cell.x+","+cell.y+",0");
+                        var tile=map.GetTile(cell);if(tile==null||!support.activeSelf)throw new InvalidOperationException("Unexpected source seam.");
+                        var shape=support.GetComponent<BoxCollider2D>();Physics2D.SyncTransforms();
+                        changes.Add(new{room=Names[i],root=support.name,cell=new[]{cell.x,cell.y,cell.z},tile=AssetDatabase.GetAssetPath(tile),tileGuid=AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(tile)),beforeActive=true,afterActive=false,worldBounds=new[]{shape.bounds.min.x,shape.bounds.min.y,shape.bounds.max.x,shape.bounds.max.y},gap=i==10?new[]{205,207}:new[]{223,225}});
+                        map.SetTile(cell,null);support.SetActive(false);
+                    }
+                    EditorSceneManager.SaveScene(scene);
+                }
+                finally{EditorSceneManager.CloseScene(scene,true);}
+            }
+            File.WriteAllText(Evidence+"/return-seams.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{reason="Original one-way supports cover each entire vertical mouth; reserve two-cell return gaps only in new candidate, retaining checkpoint/safe platforms. Physical reciprocal passage remains unaccepted until runtime.",changes,sourceRootIdentitiesRetained=true},Newtonsoft.Json.Formatting.Indented));
+        }
+        public static string CreateWiring()
+        {
+            RequireIdle();
+            if(!AssetDatabase.IsValidFolder(Root)||AssetDatabase.LoadAssetAtPath<WindwardRoomGraph>(Root+"/ForestHub_Graph.asset")!=null)throw new InvalidOperationException("Missing content or existing wiring.");
+            var rooms=Names.Select(n=>AssetDatabase.LoadAssetAtPath<WindwardRoomDefinition>(Root+"/"+n+".asset")).ToArray();
+            if(rooms.Any(r=>r==null))throw new InvalidOperationException("Incomplete content.");
+            NormalizeReturnSeams();
+            Span(rooms[9],WindwardRoomSide.Top,205,209);Span(rooms[10],WindwardRoomSide.Bottom,205,209);
+            Span(rooms[10],WindwardRoomSide.Top,223,229);Span(rooms[11],WindwardRoomSide.Bottom,223,229);
+            Port(rooms[9],WindwardRoomSide.Top,new Vector2(207.5f,86.66f),new Vector2(4,1));
+            Port(rooms[10],WindwardRoomSide.Bottom,new Vector2(211.5f,97.66f),new Vector2(4,1));
+            Port(rooms[10],WindwardRoomSide.Top,new Vector2(228.5f,113.66f),new Vector2(6,1));
+            Port(rooms[11],WindwardRoomSide.Bottom,new Vector2(226,120.66f),new Vector2(6,1));
+            Text(rooms[9],"_normalization",new SerializedObject(rooms[9]).FindProperty("_normalization").stringValue+"；本Hub副本新增Top/1(207,94.75)，固定区段x[205,209]，合法出生(207.5,86.66)在原右上支撑；检测上边93→94.75。原内部内容/左口保持，新的上下组合待验。");
+            Text(rooms[9],"_validationStatus","十节点限定证据保持；仅本Hub副本Top新口、Rest邻接与新返回方向待验，未评级。");
+            Text(rooms[10],"_normalization","原底口x[205,209]→Bottom/1(207,94.75)，出生(211.5,97.66)在原右侧地面并留原挥旗反冲余量；顶口x[223,229]→Top/1(226,117.75)，出生(228.5,113.66)在原上行支撑。检测下沿96→94.75/上沿116→117.75。恢复(207,100.75)→(207.5,96.66)落在保留原平台且位于原安全区；源触发不动。仅清除(-18,-11)/(-17,-11)两Tile并停用对应支撑，回落x[205,207]，其余原内容保持，真实往返待验。");
+            Text(rooms[11],"_normalization","原底口x[223,229]→Bottom/1(226,117.75)，出生(226,120.66)在保留原平台/安全区；检测下沿119.000244→117.75。恢复(226,120.75)→(226,120.66)，源触发不动。仅清除(0,-10)/(1,-10)两Tile并停用对应支撑，回落x[223,225]。同一跟随镜头完整60单位高内容保留，以1×3制作版型表达，不拆为多关；其余侧路/顶部尚未接线、未评级。");
+            var active=SceneManager.GetActiveScene();var mapping=new List<object>();
+            try
+            {
+                for(int i=9;i<12;i++)
+                {
+                    rooms[i].Validate();mapping.Add(new{rooms[i].RoomId,scene=Sync(rooms[i],i),ports=rooms[i].Ports.Where(p=>p.enabled).Select(p=>new{p.Key,anchor=new[]{rooms[i].Anchor(p).x,rooms[i].Anchor(p).y},spawn=new[]{p.spawn.x,p.spawn.y},size=new[]{p.triggerSize.x,p.triggerSize.y}}).ToArray(),spans=rooms[i].EdgeSpans});AssetDatabase.SaveAssetIfDirty(rooms[i]);
+                }
+                var old=AssetDatabase.LoadAssetAtPath<WindwardRoomGraph>(WindwardForestForkBuilder.Root+"/ForestFork_Graph.asset");var graph=ScriptableObject.CreateInstance<WindwardRoomGraph>();
+                graph.nodes=rooms.Select(r=>new WindwardRoomNode{room=r,authoredWorldOrigin=Vector2.zero}).ToArray();
+                graph.connections=old.connections.Select(c=>new WindwardRoomConnection{fromRoom=c.fromRoom,fromPort=c.fromPort,toRoom=c.toRoom,toPort=c.toPort,bidirectional=c.bidirectional}).Concat(new[]{
+                    new WindwardRoomConnection{fromRoom=rooms[9].RoomId,fromPort="Top/1",toRoom=rooms[10].RoomId,toPort="Bottom/1"},
+                    new WindwardRoomConnection{fromRoom=rooms[10].RoomId,fromPort="Top/1",toRoom=rooms[11].RoomId,toPort="Bottom/1"}}).ToArray();
+                graph.Validate();AssetDatabase.CreateAsset(graph,Root+"/ForestHub_Graph.asset");WindwardRoomBoard.Arrange(graph);AssetDatabase.SaveAssetIfDirty(graph);
+                var source=AssetDatabase.LoadAssetAtPath<WindwardLevel>("Assets/Game/Levels/Windward/forestLevel.asset");int count=0;
+                for(int i=0;i<rooms.Length;i++)foreach(var port in rooms[i].Ports.Where(p=>p.enabled))foreach(bool neighbors in new[]{false,true})foreach(int state in new[]{0,1,2})
+                {
+                    string label=Names[i]+"_"+port.side+(neighbors?"_Adjacent":"_Single")+new[]{"_Locked","_Ready","_Spent"}[state];string path=Root+"/"+label;
+                    var trial=ScriptableObject.CreateInstance<WindwardRoomTrial>();trial.graph=graph;trial.startRoom=rooms[i].RoomId;trial.startPort=port.Key;trial.includeNeighbors=neighbors;trial.waveUnlocked=state!=0;trial.waveUses=state==1?1:0;trial.initialHealth=source.PlayerConfig.Scheme.Life.Initial;AssetDatabase.CreateAsset(trial,path+"_Trial.asset");
+                    var config=UnityEngine.Object.Instantiate(source.PlayerConfig);Text(config,"_scene","ForestHubHost");config.Configure(config.Graph,port.spawn);AssetDatabase.CreateAsset(config,path+"_Config.asset");
+                    var level=UnityEngine.Object.Instantiate(source);level.name="森林枢纽 "+label;Text(level,"_levelId","windward-forest-hub-"+label.ToLowerInvariant());Text(level,"_scenePath",Root+"/ForestHubHost.unity");Reference(level,"_playerConfig",config);Reference(level,"_roomTrial",trial);Reference(level,"_next",null);AssetDatabase.CreateAsset(level,path+"_Level.asset");count++;
+                }
+                File.WriteAllText(Evidence+"/interface-wiring.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{status="Candidate only; reciprocal passage, safe-region timing, long follow-camera route and recovery require runtime acceptance",presets=count,mapping},Newtonsoft.Json.Formatting.Indented));return Root+"/ForestHub_Graph.asset";
+            }
+            finally{if(active.IsValid()&&active.isLoaded)SceneManager.SetActiveScene(active);}
+        }
+    }
+}

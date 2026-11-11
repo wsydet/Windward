@@ -1,0 +1,8 @@
+var f=Game.WindwardFlow.WindwardFlowModule.Instance;
+if(f.Clock.Deaths<1||!Game.Player.PlayerModule.Instance.Controller.IsRunning)throw new InvalidOperationException("actual contact recovery not complete");
+if(f.Active.Recovery.Checkpoint.CheckpointId!=UnityEditor.SessionState.GetString("Windward.Resolver.Checkpoint",""))throw new InvalidOperationException("wrong recovered checkpoint");
+foreach(var previous in UnityEngine.Object.FindObjectsByType<Game.WindwardFlow.WindwardS8DeltaDriver>(UnityEngine.FindObjectsSortMode.None))UnityEngine.Object.DestroyImmediate(previous.gameObject);
+var root=System.IO.Path.GetFullPath(".utmp/level-object-resolution-0241/input-jump");System.IO.Directory.CreateDirectory(root);
+new UnityEngine.GameObject("Resolver jump input").AddComponent<Game.WindwardFlow.WindwardS8DeltaDriver>().Initialize(root);
+System.IO.File.WriteAllText(System.IO.Path.Combine(root,"delta-command.json"),"{\"id\":\"resolver-jump\",\"steps\":[{\"action\":\"keys\",\"keys\":[\"Space\"],\"seconds\":0.12,\"label\":\"jump\"},{\"action\":\"keys\",\"keys\":[],\"seconds\":0.65,\"label\":\"land\"},{\"action\":\"keys\",\"keys\":[\"D\"],\"seconds\":0.2,\"label\":\"move\"},{\"action\":\"keys\",\"keys\":[],\"seconds\":0.2,\"label\":\"release\"}]}");
+return new{deaths=f.Clock.Deaths,checkpoint=f.Active.Recovery.Checkpoint.CheckpointId,position=f.Active.transform.position.ToString(),running=Game.Player.PlayerModule.Instance.Controller.IsRunning,error=f.LastError,isolatedRoot=Game.Player.Editor.PlayerDevelopmentEnvironment.StorageRoot};

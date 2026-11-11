@@ -1,0 +1,21 @@
+if(Application.dataPath!="C:/Users/wuyu/My/Windward/Assets"||EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating||EditorUtility.scriptCompilationFailed)throw new System.Exception("Compiled idle target required");
+string root=Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Root,evidence=Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Evidence;
+if(System.IO.File.Exists(evidence+"/vertical-whole-body-migration.json"))throw new System.Exception("Keep original migration; inspect instead of replaying");
+var rows=new System.Collections.Generic.List<object>();
+foreach(string chapter in new[]{"Prologue","Forest","Summit"})
+{
+    var graph=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomGraph>(root+"/"+chapter+"/"+chapter+"_Graph.asset");
+    foreach(var node in graph.nodes)
+    {
+        var room=node.room;
+        if(!AssetDatabase.GetAssetPath(room).StartsWith(root+"/",System.StringComparison.Ordinal))throw new System.Exception("Protect old definitions");
+        using(var serialized=new SerializedObject(room)){serialized.FindProperty("_wholeBodyVerticalCrossing").boolValue=true;serialized.ApplyModifiedPropertiesWithoutUndo();}
+        AssetDatabase.SaveAssetIfDirty(room);
+        if(!room.ActiveEndpoints.Any(p=>p.side==Game.WindwardFlow.WindwardRoomSide.Top||p.side==Game.WindwardFlow.WindwardRoomSide.Bottom))continue;
+        Game.WindwardFlow.Editor.WindwardRoomAuthoring.SyncEndpoints(room);
+        rows.Add(new{chapter,room.RoomId,room.ContentScenePath,endpoints=room.ActiveEndpoints.Where(p=>p.side==Game.WindwardFlow.WindwardRoomSide.Top||p.side==Game.WindwardFlow.WindwardRoomSide.Bottom).Select(p=>p.Key).ToArray(),rule="Whole actual player collider must clear the fixed boundary normal by0.02; aperture checks, anchors, terrain and arrivals unchanged"});
+    }
+}
+var affected=new[]{"Edge-Forest-01","Edge-Forest-03","Edge-Forest-05","Edge-Forest-07","Edge-Forest-09","Edge-Forest-10","Edge-Summit-07"};
+var result=new{candidateRoot=root,rows,affected,limits="New AllThemes definitions/content only; old definitions default to center crossing, horizontal and continuous-aperture behavior unchanged; no collision, terrain, player or ability edits. Revalidate and rerun all7 affected vertical pairs before acceptance."};
+System.IO.File.WriteAllText(evidence+"/vertical-whole-body-migration.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return result;

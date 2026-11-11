@@ -1,0 +1,68 @@
+.ww-workspace { background-color: #171c23; color: #dce5ee; }
+.ww-toolbar { height: 34px; padding-left: 8px; background-color: #212b35; }
+.ww-brand { color: #64dbc2; -unity-font-style: bold; font-size: 12px; margin-right: 14px; }
+.ww-hint { height: 28px; padding-left: 12px; -unity-text-align: middle-left; color: #98aabd; background-color: #1c232c; font-size: 11px; }
+.ww-sidebar { background-color: #222b35; border-left-width: 1px; border-left-color: #40505d; padding: 12px; }
+.ww-sidebar-heading { color: #69dbc5; -unity-font-style: bold; font-size: 14px; margin-bottom: 14px; }
+.ww-status { min-height: 28px; white-space: normal; color: #a9b8c8; -unity-text-align: middle-left; padding: 5px 12px; background-color: #1c232c; }
+.ww-status.ww-error { color: #ffc079; }
+#room-board { background-color: #171c23; overflow: hidden; }
+.ww-room { border-radius: 6px; padding: 0; overflow: visible; }
+.ww-room > #node-border { height: 100%; flex-grow: 1; border-width: 1px; border-color: #4d6c7e; border-radius: 6px; background-color: #26323e; overflow: visible; }
+.ww-room.selected > #node-border { border-color: #65e3c9; border-width: 2px; }
+.ww-room > #node-border > #title { height: 24px; margin-top: 12px; border-top-left-radius: 5px; border-top-right-radius: 5px; background-color: #314453; }
+.ww-room #title-label { color: #dfeefa; font-size: 13px; -unity-font-style: bold; margin-left: 16px; margin-right: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ww-card { position: absolute; left: 18px; right: 18px; top: 42px; bottom: 14px; }
+.ww-title-edit { height: 22px; margin: 0 0 7px 0; }
+.ww-title-edit > .unity-text-field__input { background-color: #202a34; border-width: 0; padding-left: 6px; }
+.ww-preview { flex-grow: 1; min-height: 50px; background-color: #121b24; border-radius: 3px; overflow: hidden; }
+.ww-preview > Image { width: 100%; height: 100%; position: absolute; }
+.ww-empty-preview { -unity-text-align: middle-center; flex-grow: 1; font-size: 11px; color: #7892a6; white-space: normal; }
+.ww-room-info { height: 55px; flex-shrink: 0; overflow: hidden; padding-top: 5px; color: #b4d6e4; font-size: 11px; }
+.ww-info-line { height: 15px; flex-shrink: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ww-actions { height: 23px; flex-shrink: 0; flex-direction: row; justify-content: space-between; }
+.ww-actions > Button { flex-grow: 1; background-color: #314756; border-color: #4c6472; color: #d3e6ef; font-size: 11px; margin: 0 3px 0 0; }
+.ww-port { position: absolute; width: 16px; height: 16px; min-width: 16px; min-height: 16px; max-height: 16px; padding: 0; margin: 0; }
+.ww-port #connector { width: 16px; height: 16px; min-width: 16px; margin: 0; padding: 0; }
+.ww-port #type { display: none; }
+.ww-slot { position: absolute; width: 14px; height: 14px; min-width: 14px; min-height: 14px; max-height: 14px; margin: 0; padding: 0; border-radius: 7px; border-width: 2px; border-color: #a3b6c7; background-color: #26323e; }
+.ww-slot:hover { border-color: #e3f3ff; background-color: #4a6377; }
+
+.ww-room #collapse-button { display: none; }
+.ww-opening-band { position: absolute; border-width: 2px; border-color: #55d5bb; background-color: rgba(60, 181, 154, 0.18); border-radius: 4px; }
+.ww-opening-count { position: absolute; color: #84e8d1; font-size: 10px; -unity-text-align: middle-center; height: 18px; width: 28px; background-color: #1b3437; border-radius: 3px; }
+
+.ww-puzzle-shadow { position: absolute; border-width: 3px; border-color: #65e3c9; background-color: rgba(60, 190, 160, 0.15); }
+.ww-puzzle-shadow.ww-invalid { border-color: #ffb36b; background-color: rgba(220, 120, 60, 0.12); }
+.ww-puzzle-shadow > Label { white-space: normal; color: #edfff8; background-color: #23343e; padding: 8px; }
+.ww-puzzle-direction { position: absolute; color: #ffe49b; font-size: 11px; background-color: #202a34; padding: 1px 3px; }
+
+/* 房块由同一真实凹凸多边形填充；矩形底板不得覆盖凹槽。 */
+.ww-room, .ww-room > #node-border, .ww-room.selected > #node-border { background-color: transparent; border-width: 0; border-radius: 0; }
+.ww-room #selection-border { display: none; }
+.ww-room > #node-border > #title { margin-top: 34px; margin-left: 36px; margin-right: 36px; background-color: transparent; }
+.ww-room #title-label { margin-left: 0; margin-right: 0; }
+.ww-card { left: 36px; right: 36px; top: 66px; bottom: 36px; }
+.ww-puzzle-mode .ww-opening-band, .ww-puzzle-mode .ww-opening-count, .ww-puzzle-mode .ww-puzzle-direction { display: none; }
+.ww-puzzle-shadow, .ww-puzzle-shadow.ww-invalid { background-color: transparent; border-width: 0; overflow: visible; }
+.ww-puzzle-shadow > Label { position: absolute; left: 36px; right: 36px; top: 36px; font-size: 10px; }
+.ww-puzzle-shape { overflow: visible; }
+
+/* 核心内容单独收在线框内，边界凹凸留给拼接。 */
+.ww-core { position: absolute; border-width: 1px; border-color: rgba(150, 200, 208, .55); border-radius: 2px; overflow: hidden; }
+.ww-core > #title { height: 24px; margin: 8px 10px 0 10px; background-color: transparent; }
+.ww-core > .ww-card { left: 10px; right: 10px; top: 38px; bottom: 8px; }
+
+
+/* 顶部信息横条；左下预览始终16:9，右侧操作不挤占图像。 */
+.ww-core > #title { position: absolute; left: 8px; right: 8px; top: 6px; height: 28px; margin: 0; flex-direction: row; align-items: center; background-color: rgba(12,22,30,.35); }
+.ww-core > #title #title-label { display: none; }
+.ww-core .ww-title-edit { flex-grow: 1; flex-shrink: 1; min-width: 0; height: 24px; margin: 0 8px 0 0; }
+.ww-core .ww-title-edit > .unity-text-field__input { background-color: transparent; color: #e1edf3; font-size: 13px; -unity-font-style: bold; }
+.ww-core #room-size { flex-shrink: 0; color: #a9c1ce; font-size: 11px; margin-right: 6px; }
+.ww-core > .ww-card { left: 10px; right: 10px; top: 42px; bottom: 10px; }
+.ww-core .ww-preview { position: absolute; flex-grow: 0; min-height: 0; border-width: 1px; border-color: #57717e; border-radius: 0; }
+.ww-core .ww-preview > Image { left: 0; top: 0; width: 100%; height: 100%; }
+.ww-core .ww-empty-preview { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.ww-core .ww-actions { position: absolute; flex-direction: column; justify-content: flex-start; align-items: center; }
+.ww-core .ww-actions > Button { flex-grow: 0; flex-shrink: 0; width: 88px; height: 28px; margin: 4px 0; }

@@ -19,11 +19,13 @@ namespace Game.WindwardPlayer.Editor
         private const string COLLAPSE_EXIT_CONFIG="Assets/Game/Development/Windward/WindwardCollapseCrossroadExitConfig.asset";
         public static string PrepareCollapseExitRoom()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardCollapseRoom.PrepareCollapseExitRoom");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit scene required");
             if(!File.Exists(COLLAPSE_EXIT_CONFIG))
             {
                 if(!AssetDatabase.CopyAsset(COLLAPSE_CONFIG,COLLAPSE_EXIT_CONFIG))throw new IOException("Config copy failed");
-                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(COLLAPSE_EXIT_CONFIG);
+                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(COLLAPSE_EXIT_CONFIG));
                 config.Configure(config.Graph,new Vector2(239,162));
                 using(var so=new SerializedObject(config)){so.FindProperty("_scene").stringValue="WindwardCollapseCrossroadExit";so.ApplyModifiedPropertiesWithoutUndo();}
                 AssetDatabase.SaveAssetIfDirty(config);
@@ -35,7 +37,7 @@ namespace Game.WindwardPlayer.Editor
             {
                 var scene=EditorSceneManager.OpenScene(COLLAPSE_EXIT_ROOM);
                 var input=JsonUtility.FromJson<DandelionRoomData>(File.ReadAllText("Migration/Mountain/s3-dandelion-original-room.json"));
-                var white=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/GameResource/Player/Windward/S2/WindWhite.png");
+                var white=AssetDatabase.LoadAssetAtPath<Sprite>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/GameResource/Player/Windward/S2/WindWhite.png"));
                 foreach(var b in input.boxes)
                 {
                     var g=new GameObject("SourceAdjacentPlatformlessGrid");g.transform.position=new Vector3(b.x,b.y);
@@ -49,6 +51,8 @@ namespace Game.WindwardPlayer.Editor
         }
         public static string PrepareCollapseRoom()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardCollapseRoom.PrepareCollapseRoom");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty) throw new InvalidOperationException("Saved Edit scene required");
             int layer=LayerMask.NameToLayer("WindwardPlayer");
             if(layer<0 || Physics2D.GetIgnoreLayerCollision(layer,0)) throw new InvalidOperationException("Player/terrain layer unavailable or ignored");
@@ -60,7 +64,7 @@ namespace Game.WindwardPlayer.Editor
                 {
                     var scene=EditorSceneManager.OpenScene(COLLAPSE_ROOM);
                     new GameObject("WindwardPlayerOccupancyPolicy").AddComponent<WindwardPlayerOccupancyLayer>();
-                    var go=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(COLLAPSE_PREFAB),scene);
+                    var go=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(COLLAPSE_PREFAB)),scene);
                     go.name="forest/84070461/collapsing-platform-2576857570966069325";
                     go.transform.position=new Vector3(231.5f,144.25f);
                     using(var so=new SerializedObject(go.GetComponent<CollapsingPlatform2D>()))
@@ -76,7 +80,7 @@ namespace Game.WindwardPlayer.Editor
             if(!File.Exists(COLLAPSE_CONFIG))
             {
                 if(!AssetDatabase.CopyAsset(FlowerConfig("1658144489"),COLLAPSE_CONFIG))throw new IOException("Config copy failed");
-                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(COLLAPSE_CONFIG);
+                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(COLLAPSE_CONFIG));
                 config.Configure(config.Graph,new Vector2(231.5f,147));
                 using(var so=new SerializedObject(config)){so.FindProperty("_scene").stringValue="WindwardCollapseCrossroad";so.ApplyModifiedPropertiesWithoutUndo();}
                 AssetDatabase.SaveAssetIfDirty(config);
@@ -85,11 +89,13 @@ namespace Game.WindwardPlayer.Editor
         }
         public static string PrepareSecondCollapseRoomPlatform()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardCollapseRoom.PrepareSecondCollapseRoomPlatform");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit scene required");
             const string prefab="Assets/Game/Development/Windward/WindwardCollapseTwoTileCandidate.prefab";
             if(!File.Exists(prefab))
             {
-                var root=PrefabUtility.LoadPrefabContents(COLLAPSE_PREFAB);
+                var root=PrefabUtility.LoadPrefabContents(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(COLLAPSE_PREFAB));
                 try
                 {
                     root.GetComponent<BoxCollider2D>().size=new Vector2(2,1);
@@ -112,7 +118,7 @@ namespace Game.WindwardPlayer.Editor
                 const string id="forest/755032477/collapsing-platform-3726028958213126783";
                 if(!scene.GetRootGameObjects().Any(g=>g.name==id))
                 {
-                    var go=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(prefab),scene);
+                    var go=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(prefab)),scene);
                     go.name=id;go.transform.position=new Vector3(237,158.25f);
                     using(var so=new SerializedObject(go.GetComponent<CollapsingPlatform2D>()))
                     {

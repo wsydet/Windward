@@ -1,0 +1,20 @@
+if(Application.dataPath!="C:/Users/wuyu/My/Windward/Assets"||EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating||EditorUtility.scriptCompilationFailed)throw new System.Exception("Compiled idle target required");
+string root=Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Root;
+var graph=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomGraph>(root+"/Summit/Summit_Graph.asset");graph.Validate();
+var adapter=Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance;
+var all=adapter.Discover().Where(d=>AssetDatabase.GetAssetPath(d.configuration).StartsWith(root+"/Summit/Trials/")).ToArray();
+var jobs=new[]{new{room="wwr-summit-acaa5d947858add3",adjacent=false,position=false},new{room="wwr-summit-acaa5d947858add3",adjacent=true,position=false},new{room="wwr-summit-acaa5d947858add3",adjacent=true,position=true},new{room="wwr-summit-b1897687dc8b0c8f",adjacent=true,position=true}};
+var rows=new System.Collections.Generic.List<object>();
+foreach(var job in jobs)
+{
+    var d=all.Single(x=>{var l=(Game.WindwardFlow.WindwardLevel)x.configuration;return l.RoomTrial.graph==graph&&l.RoomTrial.startRoom==job.room&&l.RoomTrial.includeNeighbors==job.adjacent&&l.RoomTrial.waveUnlocked&&l.RoomTrial.waveUses==1;});
+    var room=graph.Room(job.room);string port=job.room=="wwr-summit-acaa5d947858add3"?"Bottom/0":"Top/2";
+    var request=new Ember.LevelAuthoring.Editor.EmberLevelTrialRequest{mode=job.position?Ember.LevelAuthoring.Editor.EmberLevelStartMode.Position:Ember.LevelAuthoring.Editor.EmberLevelStartMode.Entrance,position=job.position?room.Port(port).spawn:room.DefaultSpawn};
+    var errors=adapter.Validate(d,request).Where(v=>v.Severity==Ember.LevelAuthoring.Editor.EmberLevelSeverity.Error).Select(v=>v.Message).ToArray();
+    rows.Add(new{job.room,job.adjacent,mode=request.mode.ToString(),position=new[]{request.position.x,request.position.y},errors});
+}
+var wide=adapter.Discover().Single(d=>{var l=d.configuration as Game.WindwardFlow.WindwardLevel;return l!=null&&AssetDatabase.GetAssetPath(l).StartsWith(root+"/Forest/Trials/")&&l.RoomTrial.startRoom=="wwr-forest-ed582e94a0975415"&&l.RoomTrial.includeNeighbors&&l.RoomTrial.waveUnlocked&&l.RoomTrial.waveUses==1;});
+var wideRequest=new Ember.LevelAuthoring.Editor.EmberLevelTrialRequest{mode=Ember.LevelAuthoring.Editor.EmberLevelStartMode.Position,position=new Vector2(282.25f,177.66f)};
+rows.Add(new{room="wwr-forest-ed582e94a0975415",adjacent=true,mode="Position",position=new[]{282.25f,177.66f},errors=adapter.Validate(wide,wideRequest).Where(v=>v.Severity==Ember.LevelAuthoring.Editor.EmberLevelSeverity.Error).Select(v=>v.Message).ToArray()});
+string output=Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Evidence+"/preflight-r4.json";if(System.IO.File.Exists(output))throw new System.Exception("Preserve preflight");
+System.IO.File.WriteAllText(output,Newtonsoft.Json.JsonConvert.SerializeObject(new{scope="Changed summit return seam: VeryClose default Single/Adjacent, actual Bottom arrival, NearTop actual Top departure; revised Wind upper-case safe start. Full formal adapter Edit validation only, no runtime acceptance",rows},Newtonsoft.Json.Formatting.Indented));return rows;

@@ -1,0 +1,189 @@
+{
+  "scope": "Local candidate paired Tilemap contacts; not a general engine diagnosis or exit exception investigation",
+  "rows": [
+    {
+      "case": "W-E",
+      "passed": false,
+      "failure": "System.InvalidOperationException: Crown outward portal not traversed.\r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.CrownEdge (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player, Game.WindwardFlow.WindwardRoomChapterParticipant chapter) [0x00188] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCrownCases.cs:68 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.CrownRoute (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player) [0x00259] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCrownCases.cs:34 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.MainRoute (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player) [0x00014] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestWestCases.cs:92 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.Tick () [0x00497] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestWestAcceptance.cs:226 ",
+      "terminal": {
+        "x": 282.480072,
+        "y": 177.639969,
+        "vx": -2.386605e-08,
+        "ground": true,
+        "input": {
+          "Horizontal": 1.0,
+          "Vertical": 0.0,
+          "JumpRequested": false,
+          "JumpHeld": false,
+          "BufferRemaining": 0.0
+        },
+        "contacts": [
+          {
+            "a": "forest/1490415776/tilemap-6271823670962273789",
+            "b": "WindwardPlayer",
+            "point": [
+              281.980072,
+              176.757477
+            ],
+            "normal": [
+              -7.3314236e-06,
+              1.0
+            ],
+            "separation": -0.0050201416,
+            "enabled": true
+          },
+          {
+            "a": "forest/1490415776/tilemap-6271823670962273789",
+            "b": "WindwardPlayer",
+            "point": [
+              282.980072,
+              176.757477
+            ],
+            "normal": [
+              -7.3314236e-06,
+              1.0
+            ],
+            "separation": -0.0050201416,
+            "enabled": true
+          },
+          {
+            "a": "forest/1443000665/tilemap-6271823670962273789",
+            "b": "WindwardPlayer",
+            "point": [
+              282.990051,
+              176.764969
+            ],
+            "normal": [
+              -1.0,
+              -7.15261e-06
+            ],
+            "separation": -9.15527344e-05,
+            "enabled": true
+          },
+          {
+            "a": "forest/1443000665/tilemap-6271823670962273789",
+            "b": "WindwardPlayer",
+            "point": [
+              282.990051,
+              176.769974
+            ],
+            "normal": [
+              -1.0,
+              -7.15261e-06
+            ],
+            "separation": -9.15527344e-05,
+            "enabled": true
+          }
+        ],
+        "crossings": 0,
+        "LoadCount": 3,
+        "UnloadCount": 0,
+        "clock": {
+          "Seconds": 7.341065500004333,
+          "Counting": true,
+          "region": "Challenge",
+          "phase": "Playing"
+        }
+      }
+    },
+    {
+      "case": "E-W",
+      "passed": false,
+      "failure": "System.InvalidOperationException: Crown outward portal not traversed.\r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.CrownEdge (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player, Game.WindwardFlow.WindwardRoomChapterParticipant chapter) [0x00188] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCrownCases.cs:68 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.CrownRoute (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player) [0x00259] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCrownCases.cs:34 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.MainRoute (System.String name, System.Double now, UnityEngine.Vector2 p, System.Boolean ground, Game.WindwardFlow.WindwardFlowModule flow, Game.WindwardFlow.WindwardLife life, Game.Player.PlayerController player) [0x00014] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestWestCases.cs:92 \r\n  at Game.WindwardFlow.Editor.WindwardForestWestAcceptance.Tick () [0x00497] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestWestAcceptance.cs:226 ",
+      "terminal": {
+        "x": 283.5197,
+        "y": 177.639954,
+        "vx": 9.59971658e-08,
+        "ground": true,
+        "input": {
+          "Horizontal": -1.0,
+          "Vertical": 0.0,
+          "JumpRequested": false,
+          "JumpHeld": false,
+          "BufferRemaining": 0.0
+        },
+        "contacts": [
+          {
+            "a": "forest/1443000665/tilemap-6271823670962273789",
+            "b": "WindwardPlayer",
+            "point": [
+              283.0197,
+              176.757462
+            ],
+            "normal": [
+              -5.91281469e-06,
+              1.0
+            ],
+            "separation": -0.005004883,
+            "enabled": true
+          },
+          {
+            "a": "forest/1443000665/tilemap-6271823670962273789",
+            "b": "WindwardPlayer",
+            "point": [
+              284.0197,
+              176.757477
+            ],
+            "normal": [
+              -5.91281469e-06,
+              1.0
+            ],
+            "separation": -0.0050201416,
+            "enabled": true
+          },
+          {
+            "a": "forest/1490415776/tilemap-6271823670962273789",
+            "b": "WindwardPlayer",
+            "point": [
+              283.009827,
+              176.75
+            ],
+            "normal": [
+              1.0,
+              0.0
+            ],
+            "separation": -0.0002746582,
+            "enabled": true
+          },
+          {
+            "a": "forest/1490415776/tilemap-6271823670962273789",
+            "b": "WindwardPlayer",
+            "point": [
+              283.009827,
+              176.764954
+            ],
+            "normal": [
+              1.0,
+              0.0
+            ],
+            "separation": -0.0002746582,
+            "enabled": true
+          },
+          {
+            "a": "forest/1490415776/tilemap-6271823670962273789",
+            "b": "WindwardPlayer",
+            "point": [
+              283.009827,
+              176.77
+            ],
+            "normal": [
+              1.0,
+              0.0
+            ],
+            "separation": -0.0002746582,
+            "enabled": true
+          }
+        ],
+        "crossings": 0,
+        "LoadCount": 2,
+        "UnloadCount": 0,
+        "clock": {
+          "Seconds": 7.3521031999989646,
+          "Counting": true,
+          "region": "Challenge",
+          "phase": "Playing"
+        }
+      }
+    }
+  ]
+}

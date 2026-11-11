@@ -56,7 +56,7 @@ namespace Game.WindwardPlayer.Editor
         private static async UniTask<PlayerController> Enter(string scene = WindwardFlagPreparation.SCENE, string config = WindwardFlagPreparation.CONFIG, bool requireGround = true, Vector2? diagnosticSpawn = null)
         {
             var flow = GameLauncher.Instance.Fsm;
-            var sourceConfig = AssetDatabase.LoadAssetAtPath<PlayerConfig>(config);
+            var sourceConfig = AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(config));
             var selectedConfig = sourceConfig;
             if (_feelComparisonScheme != null || diagnosticSpawn.HasValue)
             {

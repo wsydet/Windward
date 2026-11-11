@@ -1,0 +1,433 @@
+{
+  "schema": "windward-terrain-completion-candidate/v4",
+  "suiteId": "windward.forest1",
+  "status": "native-candidate-awaiting-user-art-review",
+  "method": "user-authorized native per-pixel construction from existing source corners/edges and palette; imagegen drafts rejected and not used",
+  "nativeCellPixels": [
+    10,
+    10
+  ],
+  "ppu": 10,
+  "alignmentIntent": "preserve effective Center pivot",
+  "base16File": "base16-40x40.png",
+  "crossFile": "tiles/cross.png",
+  "source": {
+    "id": "terrain",
+    "name": "主体地块 · 统一套件",
+    "nums": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      45,
+      46,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74
+    ],
+    "note": "按用户最新澄清，上方与下方地块属于同一套；保留全部边角、过渡、窄条与变化。",
+    "registeredCount": 38,
+    "status": "source-split-for-user-review",
+    "baseAvailable": 14,
+    "baseMissing": 3,
+    "baseSelectedSprites": [
+      "forest2_7",
+      "forest2_9",
+      "forest2_4",
+      "forest2_53",
+      "forest2_0",
+      "forest2_52",
+      "forest2_3",
+      "forest2_66",
+      "forest2_5",
+      "forest2_59",
+      "forest2_62",
+      "forest2_68",
+      "forest2_69",
+      "forest2_74"
+    ]
+  },
+  "slots": [
+    {
+      "shapeId": "outer-top-left",
+      "label": "左上角",
+      "canonicalMask": 137,
+      "file": "tiles/outer-top-left.png",
+      "status": "existing-source-unchanged",
+      "sourceSprite": "forest2_7",
+      "sourceFileID": "-1692287677",
+      "created": false,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 0,
+        "y": 30,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "edge-top",
+      "label": "上边",
+      "canonicalMask": 205,
+      "file": "tiles/edge-top.png",
+      "status": "existing-source-unchanged",
+      "sourceSprite": "forest2_9",
+      "sourceFileID": "-564290462",
+      "created": false,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 10,
+        "y": 30,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "outer-top-right",
+      "label": "右上角",
+      "canonicalMask": 76,
+      "file": "tiles/outer-top-right.png",
+      "status": "existing-source-unchanged",
+      "sourceSprite": "forest2_4",
+      "sourceFileID": "443761048",
+      "created": false,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 20,
+        "y": 30,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "vertical-top",
+      "label": "竖条上端",
+      "canonicalMask": 8,
+      "file": "tiles/vertical-top.png",
+      "status": "new-native-pixel-candidate-awaiting-user-review",
+      "sourceSprite": null,
+      "sourceFileID": null,
+      "created": true,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 30,
+        "y": 30,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "edge-left",
+      "label": "左边",
+      "canonicalMask": 155,
+      "file": "tiles/edge-left.png",
+      "status": "existing-source-unchanged",
+      "sourceSprite": "forest2_53",
+      "sourceFileID": "-2119873151",
+      "created": false,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 0,
+        "y": 20,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "interior",
+      "label": "内部填充",
+      "canonicalMask": 255,
+      "file": "tiles/interior.png",
+      "status": "existing-source-unchanged",
+      "sourceSprite": "forest2_0",
+      "sourceFileID": "926928730",
+      "created": false,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 10,
+        "y": 20,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "edge-right",
+      "label": "右边",
+      "canonicalMask": 110,
+      "file": "tiles/edge-right.png",
+      "status": "existing-source-unchanged",
+      "sourceSprite": "forest2_52",
+      "sourceFileID": "1806398422",
+      "created": false,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 20,
+        "y": 20,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "vertical-middle",
+      "label": "竖条中段",
+      "canonicalMask": 10,
+      "file": "tiles/vertical-middle.png",
+      "status": "existing-source-unchanged",
+      "sourceSprite": "forest2_59",
+      "sourceFileID": "491027407",
+      "created": false,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 30,
+        "y": 20,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "outer-bottom-left",
+      "label": "左下角",
+      "canonicalMask": 19,
+      "file": "tiles/outer-bottom-left.png",
+      "status": "existing-source-unchanged",
+      "sourceSprite": "forest2_3",
+      "sourceFileID": "-17719636",
+      "created": false,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 0,
+        "y": 10,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "edge-bottom",
+      "label": "下边",
+      "canonicalMask": 55,
+      "file": "tiles/edge-bottom.png",
+      "status": "existing-source-unchanged",
+      "sourceSprite": "forest2_66",
+      "sourceFileID": "-156512888",
+      "created": false,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 10,
+        "y": 10,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "outer-bottom-right",
+      "label": "右下角",
+      "canonicalMask": 38,
+      "file": "tiles/outer-bottom-right.png",
+      "status": "existing-source-unchanged",
+      "sourceSprite": "forest2_5",
+      "sourceFileID": "-1654384251",
+      "created": false,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 20,
+        "y": 10,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "vertical-bottom",
+      "label": "竖条下端",
+      "canonicalMask": 2,
+      "file": "tiles/vertical-bottom.png",
+      "status": "existing-source-unchanged",
+      "sourceSprite": "forest2_62",
+      "sourceFileID": "-2147265549",
+      "created": false,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 30,
+        "y": 10,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "horizontal-left",
+      "label": "横条左端",
+      "canonicalMask": 1,
+      "file": "tiles/horizontal-left.png",
+      "status": "existing-source-unchanged",
+      "sourceSprite": "forest2_68",
+      "sourceFileID": "-994786024",
+      "created": false,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 0,
+        "y": 0,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "horizontal-middle",
+      "label": "横条中段",
+      "canonicalMask": 5,
+      "file": "tiles/horizontal-middle.png",
+      "status": "existing-source-unchanged",
+      "sourceSprite": "forest2_69",
+      "sourceFileID": "705638230",
+      "created": false,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 10,
+        "y": 0,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "horizontal-right",
+      "label": "横条右端",
+      "canonicalMask": 4,
+      "file": "tiles/horizontal-right.png",
+      "status": "existing-source-unchanged",
+      "sourceSprite": "forest2_74",
+      "sourceFileID": "-2005276643",
+      "created": false,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 20,
+        "y": 0,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "isolated",
+      "label": "独立块",
+      "canonicalMask": 0,
+      "file": "tiles/isolated.png",
+      "status": "new-native-pixel-candidate-awaiting-user-review",
+      "sourceSprite": null,
+      "sourceFileID": null,
+      "created": true,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": {
+        "x": 30,
+        "y": 0,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "cross",
+      "label": "十字连接",
+      "canonicalMask": 15,
+      "file": "tiles/cross.png",
+      "status": "new-native-pixel-candidate-awaiting-user-review",
+      "sourceSprite": null,
+      "sourceFileID": null,
+      "created": true,
+      "nativeSize": [
+        10,
+        10
+      ],
+      "atlasRectBottomLeft": null
+    }
+  ],
+  "variantReview": "variant-groups.json",
+  "manualOnlyExtras": "manual-only-extras.json",
+  "randomImplemented": false,
+  "manualUiImplemented": false,
+  "unityImported": false,
+  "webIntegrated": false,
+  "variantGroupsFile": "variant-groups.json",
+  "counts": {
+    "originalTerrain": 40,
+    "newCandidates": 3,
+    "totalDistinctTerrainSprites": 43,
+    "baseMain": 17,
+    "sameShapeAlternativeCandidates": 17,
+    "manualOnlyExtras": 9
+  }
+}

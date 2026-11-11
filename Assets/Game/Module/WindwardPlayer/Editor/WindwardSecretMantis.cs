@@ -34,7 +34,7 @@ namespace Game.WindwardPlayer.Editor
                         var c=g.AddComponent<BoxCollider2D>();c.offset=new Vector2(0,.35f);c.size=new Vector2(1,.3f);c.usedByEffector=true;
                         var e=g.AddComponent<PlatformEffector2D>();e.useColliderMask=true;e.colliderMask=~0;e.useOneWay=true;e.useOneWayGrouping=false;e.surfaceArc=179.5f;e.sideArc=1;e.useSideFriction=false;e.useSideBounce=false;
                     }
-                    var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Development/Windward/SecretWalls/forest_"+id+"_secret-wall-6758363641896236044.prefab");
+                    var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/Game/Development/Windward/SecretWalls/forest_"+id+"_secret-wall-6758363641896236044.prefab"));
                     if(prefab==null)throw new InvalidOperationException("Original wall missing "+id);
                     PrefabUtility.InstantiatePrefab(prefab,scene);
                     if(!EditorSceneManager.SaveScene(scene))throw new IOException("Mantis static candidate save failed");

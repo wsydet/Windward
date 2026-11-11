@@ -64,6 +64,8 @@ namespace Game.WindwardPlayer.Editor
         [MenuItem("Windward/Acceptance/S2 Xbox Manual")]
         public static void LaunchXbox()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardXboxAcceptance.LaunchXbox");
+
             if (EditorApplication.isPlayingOrWillChangePlaymode || UnityEngine.SceneManagement.SceneManager.GetActiveScene().path != "Assets/Game/Scenes/FrameworkScene.unity")
                 throw new InvalidOperationException("请在编辑模式打开 FrameworkScene。");
             SessionState.SetBool("Windward.S2.Xbox", true);
@@ -73,6 +75,8 @@ namespace Game.WindwardPlayer.Editor
         [MenuItem("Windward/Acceptance/S2 Keyboard Manual")]
         public static void LaunchKeyboard()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardXboxAcceptance.LaunchKeyboard");
+
             SessionState.SetBool("Windward.S2.ManualKeyboard", true);
             LaunchXbox();
         }
@@ -80,6 +84,8 @@ namespace Game.WindwardPlayer.Editor
         [MenuItem("Windward/Acceptance/S2 Restore Feel Keyboard Manual")]
         public static void LaunchRestoreKeyboard()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardXboxAcceptance.LaunchRestoreKeyboard");
+
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("请先结束当前试跑。");
             SessionState.SetBool("Windward.S2.ManualRestoreFeel", true);
@@ -87,24 +93,24 @@ namespace Game.WindwardPlayer.Editor
         }
 
         [MenuItem("Windward/Acceptance/S3 Keyboard Manual/1 Mantis")]
-        public static void LaunchS3MantisManual() => LaunchS3Manual("Carriers/WindwardMantisPresentation");
+        public static void LaunchS3MantisManual() { global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardXboxAcceptance.LaunchS3MantisManual"); LaunchS3Manual("Carriers/WindwardMantisPresentation"); }
         [MenuItem("Windward/Acceptance/S3 Keyboard Manual/2 Cloud")]
-        public static void LaunchS3CloudManual() => LaunchS3Manual("Carriers/WindwardCloudPresentation");
+        public static void LaunchS3CloudManual() { global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardXboxAcceptance.LaunchS3CloudManual"); LaunchS3Manual("Carriers/WindwardCloudPresentation"); }
         [MenuItem("Windward/Acceptance/S3 Keyboard Manual/3 Dandelion and Hidden Wall")]
-        public static void LaunchS3FlowerManual() => LaunchS3Manual("WindwardSecretDandelionBounce");
+        public static void LaunchS3FlowerManual() { global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardXboxAcceptance.LaunchS3FlowerManual"); LaunchS3Manual("WindwardSecretDandelionBounce"); }
         [MenuItem("Windward/Acceptance/S3 Keyboard Manual/4 Mushroom and Hidden Wall")]
-        public static void LaunchS3MushroomManual() => LaunchS3Manual("WindwardSecretMushroomRoom");
+        public static void LaunchS3MushroomManual() { global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardXboxAcceptance.LaunchS3MushroomManual"); LaunchS3Manual("WindwardSecretMushroomRoom"); }
         [MenuItem("Windward/Acceptance/S3 Keyboard Manual/5 Collapse")]
-        public static void LaunchS3CollapseManual() => LaunchS3Manual("WindwardCollapseFlying");
+        public static void LaunchS3CollapseManual() { global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardXboxAcceptance.LaunchS3CollapseManual"); LaunchS3Manual("WindwardCollapseFlying"); }
 
         private static void LaunchS3Manual(string room)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || UnityEngine.SceneManagement.SceneManager.GetActiveScene().path != "Assets/Game/Scenes/FrameworkScene.unity")
                 throw new InvalidOperationException("请在编辑模式的 FrameworkScene 选择人工验收房间。");
             string scene = "Assets/Game/Development/Windward/" + room + ".unity";
-            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(scene) == null || AssetDatabase.LoadAssetAtPath<PlayerConfig>(scene.Replace(".unity", "Config.asset")) == null)
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(scene)) == null || AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(scene.Replace(".unity", "Config.asset"))) == null)
                 throw new InvalidOperationException("人工验收原房间或配置缺失：" + scene);
-            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(WAVE_TRAJECTORY_SCHEME));
+            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME)));
             SessionState.SetString("Windward.S3.ManualScene", scene);
             SessionState.SetBool("Windward.S2.ManualWaveTrajectory", true);
             LaunchKeyboard();
@@ -150,7 +156,7 @@ namespace Game.WindwardPlayer.Editor
                 bool waveTrajectory = SessionState.GetBool("Windward.S2.ManualWaveTrajectory", false);
                 SessionState.EraseBool("Windward.S2.ManualWaveTrajectory");
                 string schemePath = waveTrajectory ? WAVE_TRAJECTORY_SCHEME : flightRestore ? FLIGHT_RESTORE_SCHEME : wallRestore ? WALL_RESTORE_SCHEME : ordinaryFeel ? ORDINARY_SCHEME : restoreFeel ? RESTORE_SCHEME : null;
-                if (schemePath != null) _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(schemePath);
+                if (schemePath != null) _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(schemePath));
                 if (schemePath != null && _feelComparisonScheme == null) throw new InvalidOperationException("还原候选方案缺失：" + schemePath);
                 ManualEvent("Scheme=" + (schemePath ?? "original S2 config"));
                 bool originalRoute = SessionState.GetBool("Windward.S2.ManualOriginalRoute", false);

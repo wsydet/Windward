@@ -1,0 +1,24 @@
+if(Application.dataPath!="C:/Users/wuyu/My/Windward/Assets"||EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating)throw new System.Exception("Idle target required");
+var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var rows=new System.Collections.Generic.List<object>();
+var jobs=new[]{new{path="Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Prologue/PrologueA_Content.unity",xs=new[]{-.5f,.75f,1.5f,7.125f},top=12f,bottom=-16f},new{path="Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Forest/BetweenWallDandelion_Content.unity",xs=new[]{252f,253f,254.5f,256f,258.5f},top=140f,bottom=110f},new{path="Assets/Game/Development/Windward/LevelAuthoring/AllThemes20261030/Summit/VeryClose_Content.unity",xs=new[]{309.5f,315f,317f,320f,323f,326f},top=90f,bottom=70f}};
+foreach(var job in jobs)
+{
+    if(UnityEngine.SceneManagement.SceneManager.GetSceneByPath(job.path).isLoaded)throw new System.Exception("Preserve already open content scene: "+job.path);
+    var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(job.path,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+    try
+    {
+        foreach(var root in scene.GetRootGameObjects())foreach(var tile in root.GetComponentsInChildren<UnityEngine.Tilemaps.TilemapCollider2D>(true))tile.ProcessTilemapChanges();
+        foreach(var root in scene.GetRootGameObjects())foreach(var composite in root.GetComponentsInChildren<CompositeCollider2D>(true))composite.GenerateGeometry();
+        Physics2D.SyncTransforms();
+        foreach(float x in job.xs)
+        {
+            var hits=Physics2D.RaycastAll(new Vector2(x,job.top),Vector2.down,job.top-job.bottom).Where(h=>h.collider!=null&&h.collider.gameObject.scene==scene).Select(h=>new{y=h.point.y,trigger=h.collider.isTrigger,root=h.collider.transform.root.name,type=h.collider.GetType().Name}).ToArray();
+            rows.Add(new{job.path,x,hits});
+        }
+    }
+    finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);}
+}
+string output="docs/implementation/evidence/stage2-all-theme-migration-20261030/death-gap-survey-r1.json";
+if(System.IO.File.Exists(output))throw new System.Exception("Preserve existing survey");
+System.IO.File.WriteAllText(output,Newtonsoft.Json.JsonConvert.SerializeObject(rows,Newtonsoft.Json.Formatting.Indented));return rows;

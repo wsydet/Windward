@@ -33,4 +33,4 @@ WindwardRunCommands 新增退出意图，返回菜单行为默认参数保持不
 
 ## 后续签收（2026-10-24）
 
-正常退出新增交互已获用户人工全部通过，现场可释放，前述人工待办已关闭。Windows 实际退出／重启边界保持不变；见 [人工签收](S6-normal-quit-manual-20261024.md)和 [S6 收束与 S7 接续](S6-closeout-and-S7-handoff-20261024.md)。
+正常退出新增交互已获用户人工全部通过，现场可释放，前述人工待办已关闭。Windows 实际退出／重启边界保持不变；见 [人工签收](S6-normal-quit-manual-20261024.md)和 [S6 收束与 S7 接续](../archive/stages/S6-closeout-and-S7-handoff-20261024.md)。

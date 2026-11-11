@@ -1,0 +1,299 @@
+{
+  "schema": "windward-terrain-split-review/v1",
+  "suiteId": "windward.forest1.terrain-a.review-v1",
+  "status": "superseded-by-user-unified-terrain-v2",
+  "sourcePixelSize": [
+    10,
+    10
+  ],
+  "ppu": 10,
+  "allowCrossGroupBorrowing": false,
+  "allowTransforms": false,
+  "sourceGroup": {
+    "id": "terrain-a",
+    "name": "地块A · 上方地块",
+    "nums": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "note": "原图上方的顶面、角部及局部过渡；不借用下方地块侧壁或底边。",
+    "registeredCount": 12,
+    "status": "source-split-for-user-review",
+    "baseAvailable": 6,
+    "baseMissing": 11,
+    "baseSelectedSprites": [
+      "forest2_7",
+      "forest2_9",
+      "forest2_4",
+      "forest2_0",
+      "forest2_3",
+      "forest2_5"
+    ]
+  },
+  "slots": [
+    {
+      "shapeId": "outer-top-left",
+      "label": "左上角",
+      "mask": 137,
+      "available": true,
+      "sourceSprite": "forest2_7",
+      "sourceFile": "slices/forest2_7.png",
+      "missingReason": null,
+      "atlasRectBottomLeft": {
+        "x": 0,
+        "y": 30,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "edge-top",
+      "label": "上边",
+      "mask": 205,
+      "available": true,
+      "sourceSprite": "forest2_9",
+      "sourceFile": "slices/forest2_9.png",
+      "missingReason": null,
+      "atlasRectBottomLeft": {
+        "x": 10,
+        "y": 30,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "outer-top-right",
+      "label": "右上角",
+      "mask": 76,
+      "available": true,
+      "sourceSprite": "forest2_4",
+      "sourceFile": "slices/forest2_4.png",
+      "missingReason": null,
+      "atlasRectBottomLeft": {
+        "x": 20,
+        "y": 30,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "vertical-top",
+      "label": "竖条上端",
+      "mask": 8,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "本组未确认匹配该连接形状的独立切片；按用户要求留空。",
+      "atlasRectBottomLeft": {
+        "x": 30,
+        "y": 30,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "edge-left",
+      "label": "左边",
+      "mask": 155,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "_12是向下消退的局部侧边过渡，不当作完整左壁。",
+      "atlasRectBottomLeft": {
+        "x": 0,
+        "y": 20,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "interior",
+      "label": "内部填充",
+      "mask": 255,
+      "available": true,
+      "sourceSprite": "forest2_0",
+      "sourceFile": "slices/forest2_0.png",
+      "missingReason": null,
+      "atlasRectBottomLeft": {
+        "x": 10,
+        "y": 20,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "edge-right",
+      "label": "右边",
+      "mask": 110,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "_13是向下消退的局部侧边过渡，不当作完整右壁。",
+      "atlasRectBottomLeft": {
+        "x": 20,
+        "y": 20,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "vertical-middle",
+      "label": "竖条中段",
+      "mask": 10,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "本组未确认匹配该连接形状的独立切片；按用户要求留空。",
+      "atlasRectBottomLeft": {
+        "x": 30,
+        "y": 20,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "outer-bottom-left",
+      "label": "左下角",
+      "mask": 19,
+      "available": true,
+      "sourceSprite": "forest2_3",
+      "sourceFile": "slices/forest2_3.png",
+      "missingReason": null,
+      "atlasRectBottomLeft": {
+        "x": 0,
+        "y": 10,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "edge-bottom",
+      "label": "下边",
+      "mask": 55,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "未找到本组连续下边；不使用B组_65至67。",
+      "atlasRectBottomLeft": {
+        "x": 10,
+        "y": 10,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "outer-bottom-right",
+      "label": "右下角",
+      "mask": 38,
+      "available": true,
+      "sourceSprite": "forest2_5",
+      "sourceFile": "slices/forest2_5.png",
+      "missingReason": null,
+      "atlasRectBottomLeft": {
+        "x": 20,
+        "y": 10,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "vertical-bottom",
+      "label": "竖条下端",
+      "mask": 2,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "本组未确认匹配该连接形状的独立切片；按用户要求留空。",
+      "atlasRectBottomLeft": {
+        "x": 30,
+        "y": 10,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "horizontal-left",
+      "label": "横条左端",
+      "mask": 1,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "本组未确认匹配该连接形状的独立切片；按用户要求留空。",
+      "atlasRectBottomLeft": {
+        "x": 0,
+        "y": 0,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "horizontal-middle",
+      "label": "横条中段",
+      "mask": 5,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "本组未确认匹配该连接形状的独立切片；按用户要求留空。",
+      "atlasRectBottomLeft": {
+        "x": 10,
+        "y": 0,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "horizontal-right",
+      "label": "横条右端",
+      "mask": 4,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "本组未确认匹配该连接形状的独立切片；按用户要求留空。",
+      "atlasRectBottomLeft": {
+        "x": 20,
+        "y": 0,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "isolated",
+      "label": "独立块",
+      "mask": 0,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "本组未确认匹配该连接形状的独立切片；按用户要求留空。",
+      "atlasRectBottomLeft": {
+        "x": 30,
+        "y": 0,
+        "width": 10,
+        "height": 10
+      }
+    },
+    {
+      "shapeId": "cross",
+      "label": "十字连接",
+      "mask": 15,
+      "available": false,
+      "sourceSprite": null,
+      "sourceFile": null,
+      "missingReason": "本组未确认匹配该连接形状的独立切片；按用户要求留空。",
+      "atlasRectBottomLeft": null
+    }
+  ],
+  "importedIntoUnity": false,
+  "connectedToWeb": false,
+  "currentReview": "../../forest1-unified-v2-20261104/terrain/manifest.json"
+}

@@ -1,6 +1,6 @@
 # S4 产品进度接合与组合死亡增量
 
-> 当前接续：S4 原表现及 Loading 统一版本均已获用户签收；见[S4 最终收束与 S5 接续](S4-final-and-S5-handoff-20261023.md)。以下保留产品／组合专项当时版本与过程，旧“人工待确认”已由后续签收闭合。
+> 当前接续：S4 原表现及 Loading 统一版本均已获用户签收；见[S4 最终收束与 S5 接续](../archive/stages/S4-final-and-S5-handoff-20261023.md)。以下保留产品／组合专项当时版本与过程，旧“人工待确认”已由后续签收闭合。
 
 实际 Unity 6000.5.4f1，Ember 0.21.3，platformer-2d 封存0.11.1/hash `22dd884949be5e2697a2606d5da00c46`。不升级、部署、提交或发布，不修改旧 Mountain、框架或 PackageCache。
 

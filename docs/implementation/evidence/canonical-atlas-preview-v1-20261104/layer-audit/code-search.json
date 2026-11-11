@@ -1,0 +1,167 @@
+[
+  [
+    "Assets\\Game\\State\\GameMainState.cs",
+    36,
+    "// 加载兜底背景页（层级最底 sortingOrder=0），保证黑幕揭开时背景已在底层。"
+  ],
+  [
+    "Assets\\Game\\UI\\GamePages.cs",
+    20,
+    "// Background 层 —— 兜底背景（sortingOrder=0，单例）"
+  ],
+  [
+    "Assets\\Game\\UI\\GamePages.cs",
+    49,
+    "/// <summary>GMPage 页面（FreePage 需显式指定固定 sortingOrder）</summary>"
+  ],
+  [
+    "Assets\\Game\\UI\\GamePages.cs",
+    50,
+    "public static readonly EUIPageDef GMPage = new(\"Assets/GameResource/Resources/UI/Common/Prefabs/GMPage.prefab\", UILayer.TopMost, PageType.FreePage, freePageSortingOrder: 30000);"
+  ],
+  [
+    "Assets\\Game\\UI\\GamePages.User.cs",
+    23,
+    "public static readonly EUIPageDef EUIOwnershipExamplePage = new(\"Assets/GameResource/Resources/UI/Module/UIFoundation/Prefabs/EUIOwnershipExamplePage.prefab\", UILayer.TopMost, PageType.FreePage, freePageSortingOrder: 30000);"
+  ],
+  [
+    "Assets\\Game\\UI\\GamePages.User.cs",
+    53,
+    "public static readonly EUIPageDef WindwardFlag = new(\"Assets/GameResource/Resources/UI/Module/WindwardStickers/Prefabs/EUIWindwardFlagPanel.prefab\", UILayer.Normal, PageType.Overlay, overlaySortingOrder: 30000);"
+  ],
+  [
+    "Assets\\Game\\UI\\GamePages.User.cs",
+    56,
+    "public static readonly EUIPageDef WindwardRunDialog = new(\"Assets/GameResource/Resources/UI/Module/WindwardFlow/Prefabs/EUIWindwardRunDialogPanel.prefab\", UILayer.Normal, PageType.Overlay, overlaySortingOrder: 30000);"
+  ],
+  [
+    "Assets\\Game\\UI\\GamePages.User.cs",
+    59,
+    "public static readonly EUIPageDef WindwardEnding = new(\"Assets/GameResource/Resources/UI/Module/WindwardFlow/Prefabs/EUIWindwardEndingPanel.prefab\", UILayer.Normal, PageType.Overlay, overlaySortingOrder: 30000);"
+  ],
+  [
+    "Assets\\Game\\State\\Editor\\PlatformerLevelFailureAcceptance.cs",
+    71,
+    "if(renderer.drawMode!=SpriteDrawMode.Tiled || renderer.sortingOrder!=-90 || decor.GetComponent<Collider2D>()!=null)throw new Exception(\"运行渲染/碰撞声明不一致\");"
+  ],
+  [
+    "Assets\\Game\\State\\Editor\\PlatformerLevelSamples.cs",
+    167,
+    "background.GetComponent<SpriteRenderer>().color = new Color(.12f,.18f,.27f); background.GetComponent<SpriteRenderer>().sortingOrder = -100;"
+  ],
+  [
+    "Assets\\Game\\State\\Editor\\PlatformerLevelSamples.cs",
+    174,
+    "decor.GetComponent<SpriteRenderer>().color = new Color(.5f,.5f,.8f); decor.GetComponent<SpriteRenderer>().sortingOrder = -1;"
+  ],
+  [
+    "Assets\\Game\\Module\\Guide\\GuideOverlay.cs",
+    17,
+    "/// GuideOverlay (Canvas, ScreenSpaceOverlay, sortingOrder=29000)"
+  ],
+  [
+    "Assets\\Game\\Module\\Guide\\GuideOverlay.cs",
+    195,
+    "canvas.sortingOrder = SORTING_ORDER;"
+  ],
+  [
+    "Assets\\Game\\Module\\Player\\PlayerAttackVisual.cs",
+    61,
+    "_renderer.sortingLayerID = _body.sortingLayerID; _renderer.sortingOrder = _body.sortingOrder + 1;"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardPlayer\\WindwardFieldPresentation.cs",
+    45,
+    "var view = go.AddComponent<SpriteRenderer>(); view.sortingOrder = 4;"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardPlayer\\WindwardMovementPresentation.cs",
+    146,
+    "_renderer.sortingOrder = 5; _renderer.sprite = sequence.Sample(0);"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardStickers\\WindwardStickerWorldPresentation.cs",
+    56,
+    "_effect.sortingLayerID = _visual.sortingLayerID; _effect.sortingOrder = _visual.sortingOrder;"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardStickers\\Editor\\WindwardFlagSnapshotAcceptance.cs",
+    44,
+    "var canvas = canvasObject.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 32760;"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardStickers\\Editor\\WindwardS5PresentationSetup.cs",
+    89,
+    "var renderer=go.AddComponent<SpriteRenderer>();renderer.sprite=AssetDatabase.LoadAssetAtPath<Sprite>(path);renderer.sortingOrder=20;"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardPlayer\\Editor\\WindwardFlagPreparation.cs",
+    207,
+    "view.drawMode = SpriteDrawMode.Sliced; view.size = new Vector2(14, 6); view.sortingOrder = -1;"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardPlayer\\Editor\\WindwardSecretAcceptance.cs",
+    32,
+    "var map=go.AddComponent<Tilemap>();go.AddComponent<TilemapRenderer>().sortingOrder=4;"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardPlayer\\Editor\\WindwardSecretCollection.cs",
+    18,
+    "public Vector3 origin; public Color color; public int sortingOrder; public SecretCell[] cells;"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardPlayer\\Editor\\WindwardSecretCollection.cs",
+    38,
+    "go.AddComponent<TilemapRenderer>().sortingOrder=item.sortingOrder;"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardFlow\\Editor\\WindwardFormalAssembly.cs",
+    92,
+    "var renderer=tm.gameObject.AddComponent<TilemapRenderer>();renderer.enabled=(bool)map[\"renderer\"];renderer.sortingOrder=(int)map[\"sortingOrder\"];"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardFlow\\Editor\\WindwardS4PresentationSetup.cs",
+    66,
+    "renderer.color=C(bg[\"color\"]);renderer.sortingOrder=(int)bg[\"order\"];renderer.drawMode=(SpriteDrawMode)(int)bg[\"drawMode\"];renderer.size=V(bg[\"size\"]);renderer.enabled=false;"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardAuthoringAcceptance.cs",
+    43,
+    "var map = go.AddComponent<Tilemap>(); go.AddComponent<TilemapRenderer>().sortingOrder=0;"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardRoomCreator.cs",
+    115,
+    "renderer.sharedMaterials=sourceRenderer.sharedMaterials;renderer.sortingLayerID=sourceRenderer.sortingLayerID;renderer.sortingOrder=sourceRenderer.sortingOrder;"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardRoomProtectionBuilder.cs",
+    224,
+    "var renderer=go.GetComponent<SpriteRenderer>();if(renderer.sprite==null){renderer.sprite=white;renderer.sharedMaterial=AssetDatabase.LoadAssetAtPath<Material>(\"Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat\");renderer.sortingOrder=10;}renderer.enabled=true;renderer.drawMode=SpriteDrawMode.Tiled;renderer.size=region.Rect.size;"
+  ],
+  [
+    "Assets\\Game\\Module\\WindwardFlow\\Editor\\Terrain\\WindwardLayeredDecorations.cs",
+    42,
+    "var a=target.GetComponent<TilemapRenderer>();var b=body.GetComponent<TilemapRenderer>();if(a==null||b==null||a.sortingLayerID!=b.sortingLayerID||(foreground?a.sortingOrder<=b.sortingOrder:a.sortingOrder>=b.sortingOrder))throw new ArgumentException(\"背景需在主体后，顶层需在主体前；请核对同一Sorting Layer上的实际Order\");"
+  ],
+  [
+    "Assets\\Game\\Module\\Player\\Editor\\PlayerLabTrail.cs",
+    58,
+    "_line.sortingOrder = 100;"
+  ],
+  [
+    "Assets\\Game\\Development\\Windward\\LevelAuthoring\\B02Validation\\B02BuildObservation.cs",
+    84,
+    "sorting = map.GetComponent<TilemapRenderer>().sortingOrder,"
+  ],
+  [
+    "Assets\\Game\\Development\\Windward\\LevelAuthoring\\B02Validation\\B02BuildObservation.cs",
+    85,
+    "sortingLayer = map.GetComponent<TilemapRenderer>().sortingLayerID,"
+  ],
+  [
+    "Assets\\Game\\Development\\Windward\\LevelAuthoring\\B02Validation\\B03FollowupObservation.cs",
+    103,
+    "canvas.sortingOrder = 32000;"
+  ]
+]

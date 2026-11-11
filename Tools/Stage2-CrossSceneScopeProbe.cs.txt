@@ -1,0 +1,30 @@
+// Minimal public lifecycle preflight. Edit mode only, no source asset writes.
+if(UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)throw new System.InvalidOperationException("Edit mode required.");
+var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var host=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+var content=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+object result=null;
+try {
+ var hg=new GameObject("ProbeHost");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(hg,host);
+ var scope=hg.AddComponent<Game.SceneFlow.GameSceneScope>();
+ var cg=new GameObject("ProbeContentParticipant");UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cg,content);
+ var participant=cg.AddComponent<Game.WindwardFlow.WindwardSceneParticipant>();
+ using(var so=new UnityEditor.SerializedObject(scope)) {
+  var p=so.FindProperty("_participants");p.arraySize=1;p.GetArrayElementAtIndex(0).objectReferenceValue=participant;so.ApplyModifiedPropertiesWithoutUndo();
+ }
+ bool assigned;
+ using(var so=new UnityEditor.SerializedObject(scope))assigned=so.FindProperty("_participants").GetArrayElementAtIndex(0).objectReferenceValue==participant;
+ string status=null,error=null,stack=null;
+ try {
+  var request=scope.PrepareAsync(1,new object(),System.Threading.CancellationToken.None);
+  status=request.Status.ToString();
+  if(request.Status!=Cysharp.Threading.Tasks.UniTaskStatus.Pending) request.GetAwaiter().GetResult();
+ } catch(System.Exception e) {error=e.Message;stack=e.ToString();}
+ result=new{scope="Cross-scene participant declaration through SerializedObject and official GameSceneScope.PrepareAsync; two temporary preview scenes",status,error,stack,referenceAssigned=assigned,participantActive=participant.isActiveAndEnabled,sameScene=scope.gameObject.scene==participant.gameObject.scene,sourceAssetsWritten=false};
+ System.IO.File.WriteAllText("docs/implementation/evidence/stage2-camera-rooms-20261028/cross-scene-scope-preflight.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+} finally {
+ UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(content);
+ UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(host);
+ UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);
+}
+return result;

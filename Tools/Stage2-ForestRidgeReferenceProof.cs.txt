@@ -1,0 +1,52 @@
+var evidence=Game.WindwardFlow.Editor.WindwardForestRidgeBuilder.Evidence;
+var manifest=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(evidence+"/content-created.json"));
+var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();var errors=new List<string>();var rows=new List<object>();
+Func<UnityEngine.Object,string> Identity=o=>{
+ if(o==null)return null;
+ string guid;long local;if(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(o,out guid,out local)&&EditorUtility.IsPersistent(o))return guid+":"+local;
+ var c=o as Component;var go=c!=null?c.gameObject:o as GameObject;
+ if(go==null)return o.GetType().FullName+":"+o.name;
+ var names=new List<string>();var t=go.transform;while(t!=null){names.Add(t.name);t=t.parent;}names.Reverse();
+ return string.Join("/",names)+":"+o.GetType().FullName;
+};
+Func<MonoBehaviour,string> Value=c=>{
+ var full=Newtonsoft.Json.Linq.JObject.Parse(EditorJsonUtility.ToJson(c));
+ var j=full["MonoBehaviour"] as Newtonsoft.Json.Linq.JObject ?? full;
+ foreach(var p in j.Properties().Where(p=>p.Name.StartsWith("m_")).ToArray())p.Remove();
+ if(c is Game.WindwardFlow.WindwardCheckpoint)j.Remove("_recoveryPosition");
+ var serialized=new SerializedObject(c);var property=serialized.GetIterator();
+ while(property.Next(true)){
+  if(property.propertyType!=SerializedPropertyType.ObjectReference||property.propertyPath.StartsWith("m_"))continue;
+  var token=j.SelectToken(property.propertyPath.Replace(".Array.data[","["));
+  if(token!=null){var identity=Identity(property.objectReferenceValue);token.Replace(identity==null?Newtonsoft.Json.Linq.JValue.CreateNull():new Newtonsoft.Json.Linq.JValue(identity));}
+ }
+ return Newtonsoft.Json.JsonConvert.SerializeObject(new{enabled=c.enabled,data=j});
+};
+foreach(var entry in manifest["mapping"]){
+ var source=UnityEditor.SceneManagement.EditorSceneManager.OpenScene((string)entry["source"],UnityEditor.SceneManagement.OpenSceneMode.Additive);
+ var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene((string)entry["path"],UnityEditor.SceneManagement.OpenSceneMode.Additive);
+ try{
+  var wanted=entry["roots"].Values<string>().ToHashSet();
+  var sourceRoots=source.GetRootGameObjects().Where(r=>wanted.Contains(r.name)).ToDictionary(r=>r.name);
+  int count=0;
+  foreach(var r in scene.GetRootGameObjects().Where(r=>wanted.Contains(r.name))){
+   var a=sourceRoots[r.name].GetComponentsInChildren<MonoBehaviour>(true);var b=r.GetComponentsInChildren<MonoBehaviour>(true);
+   if(a.Length!=b.Length){errors.Add("Component count: "+r.name);continue;}
+   for(int i=0;i<a.Length;i++){if(a[i]==null||b[i]==null){errors.Add("Missing script: "+r.name);continue;}count++;
+    if(Identity(a[i])!=Identity(b[i])||Value(a[i])!=Value(b[i]))errors.Add("Serialized config/reference mismatch: "+Identity(b[i]));
+   }
+  }
+  var outside=new List<string>();
+  foreach(var c in scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<MonoBehaviour>(true)).Where(c=>c!=null)){
+   var so=new SerializedObject(c);var p=so.GetIterator();while(p.Next(true)){
+    if(p.propertyType!=SerializedPropertyType.ObjectReference||p.objectReferenceValue==null||p.propertyPath.StartsWith("m_"))continue;
+    var refComponent=p.objectReferenceValue as Component;var refGo=refComponent!=null?refComponent.gameObject:p.objectReferenceValue as GameObject;
+    if(refGo!=null&&refGo.scene.IsValid()&&refGo.scene!=scene)outside.Add(Identity(c)+"."+p.propertyPath+"->"+Identity(p.objectReferenceValue));
+   }
+  }
+  if(outside.Count>0)errors.AddRange(outside);
+  rows.Add(new{path=(string)entry["path"],comparedBehaviours=count,crossSceneReferences=outside});
+ }finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);UnityEditor.SceneManagement.EditorSceneManager.CloseScene(source,true);}
+}
+if(active.IsValid()&&active.isLoaded)UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);
+System.IO.File.WriteAllText(evidence+"/reference-proof.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{errors,rows},Newtonsoft.Json.Formatting.Indented));return new{errors=errors.ToArray(),rooms=rows.Count};

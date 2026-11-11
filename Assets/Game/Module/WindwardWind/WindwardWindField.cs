@@ -13,7 +13,7 @@ namespace Game.WindwardWind
         private readonly List<Collider2D> _stale = new();
         private SpriteRenderer _view;
         private float _weakLifetime;
-        private bool _initialized;
+        private bool _initialized, _residencySuspended;
         public bool Strong { get; private set; }
         public bool IsAlive { get; private set; }
         public int Direction { get; private set; }
@@ -36,7 +36,12 @@ namespace Game.WindwardWind
         private void OnTriggerEnter2D(Collider2D other) => Touch(other);
         private void OnTriggerStay2D(Collider2D other) => Touch(other);
         private void OnTriggerExit2D(Collider2D other) => Remove(other);
-        private void OnDisable() => Invalidate();
+        private void OnDisable()
+        {
+            if(!_residencySuspended){Invalidate();return;}
+            foreach(var receiver in _touches.Values)if(receiver!=null)receiver.Remove(this);
+            _touches.Clear();
+        }
         private void OnDestroy() => Invalidate();
         #endregion
 
@@ -67,6 +72,7 @@ namespace Game.WindwardWind
 
         // --------------------------------------------------------
         #region 外部方法
+        public void SetResidencySuspended(bool suspended)=>_residencySuspended=suspended;
         public void Initialize(int direction, float weakLifetime)
         {
             if (_initialized) throw new InvalidOperationException("风场实例不能重复初始化。");

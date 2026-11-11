@@ -1,0 +1,598 @@
+[
+  {
+    "name": "forest/578296993/collapsing-platform-2576857570966069325",
+    "colliders": [
+      {
+        "isTrigger": false,
+        "enabled": true,
+        "min": [
+          114.0,
+          67.75
+        ],
+        "max": [
+          117.0,
+          68.75
+        ]
+      },
+      {
+        "isTrigger": true,
+        "enabled": true,
+        "min": [
+          114.05,
+          68.72
+        ],
+        "max": [
+          116.95,
+          68.8800049
+        ]
+      },
+      {
+        "isTrigger": true,
+        "enabled": true,
+        "min": [
+          113.98,
+          67.73
+        ],
+        "max": [
+          117.02,
+          68.77
+        ]
+      }
+    ],
+    "components": [
+      {
+        "type": "Game.Entity.CollapsingPlatform2D",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.CollapsingPlatform2D\",\"_stableId\":\"forest/578296993/collapsing-platform-2576857570966069325\",\"_solid\":{\"instanceID\":0},\"_standingProbe\":{\"instanceID\":0},\"_clearanceProbe\":{\"instanceID\":0},\"_occupants\":{\"serializedVersion\":\"2\",\"m_Bits\":256},\"_collapseDelay\":0.6666666865348816,\"_recoveryDelay\":2.0,\"_collapseOnLeave\":true,\"_canRecover\":true}}",
+        "refs": [
+          {
+            "property": "m_PrefabInstance",
+            "target": ""
+          },
+          {
+            "property": "m_GameObject",
+            "target": "forest/578296993/collapsing-platform-2576857570966069325"
+          },
+          {
+            "property": "_solid",
+            "target": "forest/578296993/collapsing-platform-2576857570966069325"
+          },
+          {
+            "property": "_standingProbe",
+            "target": "forest/578296993/collapsing-platform-2576857570966069325"
+          },
+          {
+            "property": "_clearanceProbe",
+            "target": "forest/578296993/collapsing-platform-2576857570966069325"
+          }
+        ]
+      },
+      {
+        "type": "Game.WindwardPlayer.WindwardCollapsePresentation",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.WindwardPlayer.Runtime::Game.WindwardPlayer.WindwardCollapsePresentation\"}}",
+        "refs": [
+          {
+            "property": "m_PrefabInstance",
+            "target": ""
+          },
+          {
+            "property": "m_GameObject",
+            "target": "forest/578296993/collapsing-platform-2576857570966069325"
+          }
+        ]
+      },
+      {
+        "type": "Game.WindwardPlayer.WindwardCollapsePresentation",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.WindwardPlayer.Runtime::Game.WindwardPlayer.WindwardCollapsePresentation\"}}",
+        "refs": [
+          {
+            "property": "m_PrefabInstance",
+            "target": ""
+          },
+          {
+            "property": "m_GameObject",
+            "target": "forest/578296993/collapsing-platform-2576857570966069325"
+          }
+        ]
+      },
+      {
+        "type": "Game.WindwardPlayer.WindwardCollapsePresentation",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.WindwardPlayer.Runtime::Game.WindwardPlayer.WindwardCollapsePresentation\"}}",
+        "refs": [
+          {
+            "property": "m_PrefabInstance",
+            "target": ""
+          },
+          {
+            "property": "m_GameObject",
+            "target": "forest/578296993/collapsing-platform-2576857570966069325"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "forest/950470810/wind-machine-7338410049439587099",
+    "colliders": [
+      {
+        "isTrigger": false,
+        "enabled": true,
+        "min": [
+          63.65,
+          52.875
+        ],
+        "max": [
+          66.35,
+          54.025
+        ]
+      },
+      {
+        "isTrigger": false,
+        "enabled": true,
+        "min": [
+          63.6,
+          53.75
+        ],
+        "max": [
+          66.4,
+          54.0500031
+        ]
+      }
+    ],
+    "components": [
+      {
+        "type": "Game.Entity.EntityTranslationSupport2D",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.EntityTranslationSupport2D\",\"_departure\":0,\"_teleportDistance\":0.5,\"_constrainMotion\":true,\"_motionLayers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"_motionSkin\":0.02500000037252903}}",
+        "refs": [
+          {
+            "property": "m_PrefabInstance",
+            "target": ""
+          },
+          {
+            "property": "m_GameObject",
+            "target": "forest/950470810/wind-machine-7338410049439587099"
+          }
+        ]
+      },
+      {
+        "type": "Game.Entity.TranslationSupportLaunchTarget2D",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.TranslationSupportLaunchTarget2D\"}}",
+        "refs": [
+          {
+            "property": "m_PrefabInstance",
+            "target": ""
+          },
+          {
+            "property": "m_GameObject",
+            "target": "forest/950470810/wind-machine-7338410049439587099"
+          }
+        ]
+      },
+      {
+        "type": "Game.WindwardPlayer.WindwardCarrierMotion",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.WindwardPlayer.Runtime::Game.WindwardPlayer.WindwardCarrierMotion\",\"_kind\":0,\"_normalAccX\":2.0,\"_normalAccY\":2.0,\"_normalSpeedY\":-4.0,\"_windSpeedY\":-1.5,\"_weakSpeed\":4.0,\"_strongSpeed\":8.0,\"_cloudSpeed\":4.0,\"_cloudAcc\":1.0,\"_bobSpeed\":10.0,\"_cloudFrames\":240}}",
+        "refs": [
+          {
+            "property": "m_PrefabInstance",
+            "target": ""
+          },
+          {
+            "property": "m_GameObject",
+            "target": "forest/950470810/wind-machine-7338410049439587099"
+          }
+        ]
+      },
+      {
+        "type": "Game.WindwardPlayer.WindwardCarrierPresentation",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.WindwardPlayer.Runtime::Game.WindwardPlayer.WindwardCarrierPresentation\"}}",
+        "refs": [
+          {
+            "property": "m_PrefabInstance",
+            "target": ""
+          },
+          {
+            "property": "m_GameObject",
+            "target": "forest/950470810/wind-machine-7338410049439587099"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "forest/1137387767/collapsing-platform-3726028958213126783",
+    "colliders": [
+      {
+        "isTrigger": false,
+        "enabled": true,
+        "min": [
+          64.0,
+          59.75
+        ],
+        "max": [
+          66.0,
+          60.75
+        ]
+      },
+      {
+        "isTrigger": true,
+        "enabled": true,
+        "min": [
+          64.05,
+          60.72
+        ],
+        "max": [
+          65.95,
+          60.8800049
+        ]
+      },
+      {
+        "isTrigger": true,
+        "enabled": true,
+        "min": [
+          63.9800034,
+          59.73
+        ],
+        "max": [
+          66.02,
+          60.77
+        ]
+      }
+    ],
+    "components": [
+      {
+        "type": "Game.Entity.CollapsingPlatform2D",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.CollapsingPlatform2D\",\"_stableId\":\"forest/1137387767/collapsing-platform-3726028958213126783\",\"_solid\":{\"instanceID\":0},\"_standingProbe\":{\"instanceID\":0},\"_clearanceProbe\":{\"instanceID\":0},\"_occupants\":{\"serializedVersion\":\"2\",\"m_Bits\":256},\"_collapseDelay\":0.6666666865348816,\"_recoveryDelay\":2.0,\"_collapseOnLeave\":true,\"_canRecover\":true}}",
+        "refs": [
+          {
+            "property": "m_PrefabInstance",
+            "target": ""
+          },
+          {
+            "property": "m_GameObject",
+            "target": "forest/1137387767/collapsing-platform-3726028958213126783"
+          },
+          {
+            "property": "_solid",
+            "target": "forest/1137387767/collapsing-platform-3726028958213126783"
+          },
+          {
+            "property": "_standingProbe",
+            "target": "forest/1137387767/collapsing-platform-3726028958213126783"
+          },
+          {
+            "property": "_clearanceProbe",
+            "target": "forest/1137387767/collapsing-platform-3726028958213126783"
+          }
+        ]
+      },
+      {
+        "type": "Game.WindwardPlayer.WindwardCollapsePresentation",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.WindwardPlayer.Runtime::Game.WindwardPlayer.WindwardCollapsePresentation\"}}",
+        "refs": [
+          {
+            "property": "m_PrefabInstance",
+            "target": ""
+          },
+          {
+            "property": "m_GameObject",
+            "target": "forest/1137387767/collapsing-platform-3726028958213126783"
+          }
+        ]
+      },
+      {
+        "type": "Game.WindwardPlayer.WindwardCollapsePresentation",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.WindwardPlayer.Runtime::Game.WindwardPlayer.WindwardCollapsePresentation\"}}",
+        "refs": [
+          {
+            "property": "m_PrefabInstance",
+            "target": ""
+          },
+          {
+            "property": "m_GameObject",
+            "target": "forest/1137387767/collapsing-platform-3726028958213126783"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "forest/97697300/danger-9159914072777334422",
+    "colliders": [
+      {
+        "isTrigger": true,
+        "enabled": true,
+        "min": [
+          101.744278,
+          60.5000076
+        ],
+        "max": [
+          104.255722,
+          61.9999924
+        ]
+      }
+    ],
+    "components": [
+      {
+        "type": "Game.Entity.Entity2D",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.Entity2D\"}}",
+        "refs": [
+          {
+            "property": "m_GameObject",
+            "target": "forest/97697300/danger-9159914072777334422"
+          }
+        ]
+      },
+      {
+        "type": "Game.Entity.EntityContactTrap",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.EntityContactTrap\",\"_stableId\":\"forest/97697300/danger-9159914072777334422\",\"_team\":2,\"_shape\":{\"instanceID\":0},\"_layers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"_interval\":0.5,\"_payload\":{\"_category\":\"physical\",\"_damage\":10000.0,\"_knockbackVelocity\":{\"x\":0.0,\"y\":0.0},\"_braking\":30.0,\"_stunSeconds\":0.0,\"_priority\":0}}}",
+        "refs": [
+          {
+            "property": "m_GameObject",
+            "target": "forest/97697300/danger-9159914072777334422"
+          },
+          {
+            "property": "_shape",
+            "target": "forest/97697300/danger-9159914072777334422"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "forest/300427867/danger-9159914072777334422",
+    "colliders": [
+      {
+        "isTrigger": true,
+        "enabled": true,
+        "min": [
+          120.500137,
+          57.25
+        ],
+        "max": [
+          129.749863,
+          58.25
+        ]
+      }
+    ],
+    "components": [
+      {
+        "type": "Game.Entity.Entity2D",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.Entity2D\"}}",
+        "refs": [
+          {
+            "property": "m_GameObject",
+            "target": "forest/300427867/danger-9159914072777334422"
+          }
+        ]
+      },
+      {
+        "type": "Game.Entity.EntityContactTrap",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.EntityContactTrap\",\"_stableId\":\"forest/300427867/danger-9159914072777334422\",\"_team\":2,\"_shape\":{\"instanceID\":0},\"_layers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"_interval\":0.5,\"_payload\":{\"_category\":\"physical\",\"_damage\":10000.0,\"_knockbackVelocity\":{\"x\":0.0,\"y\":0.0},\"_braking\":30.0,\"_stunSeconds\":0.0,\"_priority\":0}}}",
+        "refs": [
+          {
+            "property": "m_GameObject",
+            "target": "forest/300427867/danger-9159914072777334422"
+          },
+          {
+            "property": "_shape",
+            "target": "forest/300427867/danger-9159914072777334422"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "forest/416021160/danger-9159914072777334422",
+    "colliders": [
+      {
+        "isTrigger": true,
+        "enabled": true,
+        "min": [
+          125.500107,
+          58.25
+        ],
+        "max": [
+          127.499893,
+          62.75
+        ]
+      }
+    ],
+    "components": [
+      {
+        "type": "Game.Entity.Entity2D",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.Entity2D\"}}",
+        "refs": [
+          {
+            "property": "m_GameObject",
+            "target": "forest/416021160/danger-9159914072777334422"
+          }
+        ]
+      },
+      {
+        "type": "Game.Entity.EntityContactTrap",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.EntityContactTrap\",\"_stableId\":\"forest/416021160/danger-9159914072777334422\",\"_team\":2,\"_shape\":{\"instanceID\":0},\"_layers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"_interval\":0.5,\"_payload\":{\"_category\":\"physical\",\"_damage\":10000.0,\"_knockbackVelocity\":{\"x\":0.0,\"y\":0.0},\"_braking\":30.0,\"_stunSeconds\":0.0,\"_priority\":0}}}",
+        "refs": [
+          {
+            "property": "m_GameObject",
+            "target": "forest/416021160/danger-9159914072777334422"
+          },
+          {
+            "property": "_shape",
+            "target": "forest/416021160/danger-9159914072777334422"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "forest/444947562/danger-9159914072777334422",
+    "colliders": [
+      {
+        "isTrigger": true,
+        "enabled": true,
+        "min": [
+          98.0001,
+          55.25
+        ],
+        "max": [
+          108.9999,
+          56.25
+        ]
+      }
+    ],
+    "components": [
+      {
+        "type": "Game.Entity.Entity2D",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.Entity2D\"}}",
+        "refs": [
+          {
+            "property": "m_GameObject",
+            "target": "forest/444947562/danger-9159914072777334422"
+          }
+        ]
+      },
+      {
+        "type": "Game.Entity.EntityContactTrap",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.EntityContactTrap\",\"_stableId\":\"forest/444947562/danger-9159914072777334422\",\"_team\":2,\"_shape\":{\"instanceID\":0},\"_layers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"_interval\":0.5,\"_payload\":{\"_category\":\"physical\",\"_damage\":10000.0,\"_knockbackVelocity\":{\"x\":0.0,\"y\":0.0},\"_braking\":30.0,\"_stunSeconds\":0.0,\"_priority\":0}}}",
+        "refs": [
+          {
+            "property": "m_GameObject",
+            "target": "forest/444947562/danger-9159914072777334422"
+          },
+          {
+            "property": "_shape",
+            "target": "forest/444947562/danger-9159914072777334422"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "forest/863955857/danger-9159914072777334422",
+    "colliders": [
+      {
+        "isTrigger": true,
+        "enabled": true,
+        "min": [
+          114.7501,
+          56.25
+        ],
+        "max": [
+          125.7499,
+          57.25
+        ]
+      }
+    ],
+    "components": [
+      {
+        "type": "Game.Entity.Entity2D",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.Entity2D\"}}",
+        "refs": [
+          {
+            "property": "m_GameObject",
+            "target": "forest/863955857/danger-9159914072777334422"
+          }
+        ]
+      },
+      {
+        "type": "Game.Entity.EntityContactTrap",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.EntityContactTrap\",\"_stableId\":\"forest/863955857/danger-9159914072777334422\",\"_team\":2,\"_shape\":{\"instanceID\":0},\"_layers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"_interval\":0.5,\"_payload\":{\"_category\":\"physical\",\"_damage\":10000.0,\"_knockbackVelocity\":{\"x\":0.0,\"y\":0.0},\"_braking\":30.0,\"_stunSeconds\":0.0,\"_priority\":0}}}",
+        "refs": [
+          {
+            "property": "m_GameObject",
+            "target": "forest/863955857/danger-9159914072777334422"
+          },
+          {
+            "property": "_shape",
+            "target": "forest/863955857/danger-9159914072777334422"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "forest/1126994787/danger-9159914072777334422",
+    "colliders": [
+      {
+        "isTrigger": true,
+        "enabled": true,
+        "min": [
+          113.744431,
+          67.4999847
+        ],
+        "max": [
+          117.255569,
+          68.5000153
+        ]
+      }
+    ],
+    "components": [
+      {
+        "type": "Game.Entity.Entity2D",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.Entity2D\"}}",
+        "refs": [
+          {
+            "property": "m_GameObject",
+            "target": "forest/1126994787/danger-9159914072777334422"
+          }
+        ]
+      },
+      {
+        "type": "Game.Entity.EntityContactTrap",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.EntityContactTrap\",\"_stableId\":\"forest/1126994787/danger-9159914072777334422\",\"_team\":2,\"_shape\":{\"instanceID\":0},\"_layers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"_interval\":0.5,\"_payload\":{\"_category\":\"physical\",\"_damage\":10000.0,\"_knockbackVelocity\":{\"x\":0.0,\"y\":0.0},\"_braking\":30.0,\"_stunSeconds\":0.0,\"_priority\":0}}}",
+        "refs": [
+          {
+            "property": "m_GameObject",
+            "target": "forest/1126994787/danger-9159914072777334422"
+          },
+          {
+            "property": "_shape",
+            "target": "forest/1126994787/danger-9159914072777334422"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "forest/1434667926/danger-9159914072777334422",
+    "colliders": [
+      {
+        "isTrigger": true,
+        "enabled": true,
+        "min": [
+          65.62605,
+          50.5
+        ],
+        "max": [
+          85.00195,
+          51.5
+        ]
+      }
+    ],
+    "components": [
+      {
+        "type": "Game.Entity.Entity2D",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.Entity2D\"}}",
+        "refs": [
+          {
+            "property": "m_GameObject",
+            "target": "forest/1434667926/danger-9159914072777334422"
+          }
+        ]
+      },
+      {
+        "type": "Game.Entity.EntityContactTrap",
+        "configuration": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Game.Entity.Runtime::Game.Entity.EntityContactTrap\",\"_stableId\":\"forest/1434667926/danger-9159914072777334422\",\"_team\":2,\"_shape\":{\"instanceID\":0},\"_layers\":{\"serializedVersion\":\"2\",\"m_Bits\":4294967295},\"_interval\":0.5,\"_payload\":{\"_category\":\"physical\",\"_damage\":10000.0,\"_knockbackVelocity\":{\"x\":0.0,\"y\":0.0},\"_braking\":30.0,\"_stunSeconds\":0.0,\"_priority\":0}}}",
+        "refs": [
+          {
+            "property": "m_GameObject",
+            "target": "forest/1434667926/danger-9159914072777334422"
+          },
+          {
+            "property": "_shape",
+            "target": "forest/1434667926/danger-9159914072777334422"
+          }
+        ]
+      }
+    ]
+  }
+]

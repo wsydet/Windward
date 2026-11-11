@@ -1,0 +1,12 @@
+{
+  "status": "prepared endpoints passed physical preflight; new long-route execution awaits explicit authorization",
+  "scope": "Existing two independent canopy rooms and their existing adjacency only",
+  "routes": [
+    {"id":"S-MainSingle","level":"StandOnMantis_Single_Ready","start":[77.5,45.66],"via":["original Mantis actual support","original upper checkpoint at59.96,61.66","existing flag and original collapse platform"],"target":[89.5,58.66],"neighbors":false},
+    {"id":"S-MainAdjacent","level":"StandOnMantis_Adjacent_Ready","start":[77.5,45.66],"via":["same complete Mantis room route","actual Right/1 to Bounce Left/1 crossing"],"targetCheckpoint":"forest/828152402/6271823670815076622/checkpoint-9025530827235013759","target":[94.75,58.66],"neighbors":true},
+    {"id":"O-MainSingle","level":"BounceOtherWay_Single_Ready","start":[96.5,58.66],"via":["original right-launching mushroom334394813","original left-launching mushroom449786399","original collapse platform578296993","existing flag to original upper-left ledge"],"target":[100,69.66],"neighbors":false,"boundary":"Stop on original upper-left ledge inside this room; next node is not implemented or tested"}
+  ],
+  "assertions":["formal start; continuous actual input, no runtime position/velocity/health/ability writes","no death, recovery or mid-route restart","one player; stable player/run; MusicStarts1; correct room/camera ownership","actual mechanism events and adjacent content load/unload where applicable"],
+  "estimate":"20–40 minutes; input-route repair duration uncertain",
+  "excluded":["other forest/summit rooms","optional branches","ratings/X","new abilities","claiming Player complete routes from Editor results"]
+}

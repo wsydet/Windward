@@ -1,0 +1,89 @@
+{
+  "version": "r3",
+  "status": "candidate-await-review",
+  "roomId": "wwr-forest-f832ece3672dc63f",
+  "legacyRoomId": "forest/1778836078",
+  "sceneGuid": "5b812c806d9d4e7a9ca18fce276da900",
+  "reviewFrame": [
+    242,
+    141.75,
+    42,
+    24
+  ],
+  "targetFrame": [
+    255,
+    151.5,
+    42,
+    24
+  ],
+  "gameplayReviewFrame": [
+    242,
+    141.75,
+    42,
+    24
+  ],
+  "gameplayTargetFrame": [
+    255,
+    151.5,
+    42,
+    24
+  ],
+  "rigidTransformFromMountain": [
+    13,
+    9.75
+  ],
+  "ports": [
+    {
+      "key": "original-left-lower",
+      "originalBoundaryX": 243,
+      "originalRange": [
+        146.75,
+        152.75
+      ],
+      "targetBoundaryX": 256,
+      "outerContinuationBoundaryX": 255,
+      "range": [
+        156.5,
+        162.5
+      ],
+      "physicalWidth": 6,
+      "status": "original aperture preserved; pairing unresolved"
+    },
+    {
+      "key": "original-left-upper",
+      "originalBoundaryX": 243,
+      "originalRange": [
+        159.75,
+        163.75
+      ],
+      "targetBoundaryX": 256,
+      "outerContinuationBoundaryX": 255,
+      "range": [
+        169.5,
+        173.5
+      ],
+      "physicalWidth": 4,
+      "status": "original upper aperture restored; pairing unresolved"
+    }
+  ],
+  "bodyDecorSeparated": 0,
+  "frameReason": "Original terrain including hazardous floor fits 42x24 frame without moving relative gameplay content",
+  "unityWritten": false,
+  "webWritten": false,
+  "parentCandidate": "../platformless-jump-original-ports-r2-20261107/candidate-native.json",
+  "userConstraint": "Preserve old Mountain entrances/exits; no standardized reshaping or new roof aperture",
+  "rejectedPortChanges": [
+    "r1 Left/2 four-cell reshaping and steps",
+    "r1 Top/2 new roof opening"
+  ],
+  "connectionConflicts": [
+    {
+      "connection": "Crossroad Right/5",
+      "status": "approved neighbor stays unchanged; no forced alignment of original local mouth"
+    },
+    {
+      "connection": "WindAboveMantis Bottom/2",
+      "status": "existing graph has Top/2 but original roof is closed; no new opening authorized"
+    }
+  ]
+}

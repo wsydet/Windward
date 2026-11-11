@@ -1,0 +1,30 @@
+var w=UnityEditor.EditorWindow.GetWindow<Game.WindwardFlow.Editor.WindwardRoomGraphWindow>();
+var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+var rows=new System.Collections.Generic.List<object>();float maxSlot=0,maxCap=0,maxWire=0;int slots=0;
+foreach(var node in w.Board.nodes)
+{
+    var data=(Game.WindwardFlow.WindwardRoomNode)node.GetType().GetField("Data",flags).GetValue(node);var room=data.room;var frame=node.mainContainer.worldBound;var nominal=Game.WindwardFlow.Editor.WindwardRoomBoard.Size(room);
+    var points=new System.Collections.Generic.List<System.Tuple<string,UnityEngine.Vector2>>();
+    foreach(var button in UnityEngine.UIElements.UQueryExtensions.Query<UnityEngine.UIElements.Button>(node,null,"ww-slot").ToList())points.Add(System.Tuple.Create(button.tooltip.Split(new[]{" · "},System.StringSplitOptions.None)[0],button.worldBound.center));
+    foreach(var p in UnityEngine.UIElements.UQueryExtensions.Query<UnityEditor.Experimental.GraphView.Port>(node).ToList())
+    {
+        string key=(string)p.userData.GetType().GetField("Key",flags).GetValue(p.userData);var center=(UnityEngine.Vector2)p.GetGlobalCenter();points.Add(System.Tuple.Create(key,center));
+        var cap=(UnityEngine.UIElements.VisualElement)typeof(UnityEditor.Experimental.GraphView.Port).GetField("m_ConnectorBoxCap",flags).GetValue(p);
+        maxCap=UnityEngine.Mathf.Max(maxCap,UnityEngine.Vector2.Distance(center,cap.worldBound.center));
+    }
+    foreach(var point in points)
+    {
+        var p=room.Ports.Single(candidate=>candidate.Key==point.Item1);var at=Game.WindwardFlow.Editor.WindwardRoomBoard.LocalAnchor(room,p);var expected=frame.min+new UnityEngine.Vector2(at.x/nominal.x*frame.width,at.y/nominal.y*frame.height);
+        switch(p.side){case Game.WindwardFlow.WindwardRoomSide.Top:expected.y+=.5f;break;case Game.WindwardFlow.WindwardRoomSide.Bottom:expected.y-=.5f;break;case Game.WindwardFlow.WindwardRoomSide.Left:expected.x+=.5f;break;default:expected.x-=.5f;break;}
+        maxSlot=UnityEngine.Mathf.Max(maxSlot,UnityEngine.Vector2.Distance(expected,point.Item2));
+    }
+    int unique=points.Select(p=>p.Item1).Distinct().Count();if(unique!=room.Ports.Length)throw new System.Exception("Missing visual slot: "+room.name);slots+=unique;
+    rows.Add(new{room.RoomId,size=new[]{room.AuthoringSize.x,room.AuthoringSize.y},frame=new[]{frame.width,frame.height},slots=unique});
+}
+foreach(var edge in w.Board.edges)
+{
+    maxWire=UnityEngine.Mathf.Max(maxWire,UnityEngine.Vector2.Distance(UnityEngine.UIElements.VisualElementExtensions.LocalToWorld(edge.parent,edge.edgeControl.from),edge.output.GetGlobalCenter()));
+    maxWire=UnityEngine.Mathf.Max(maxWire,UnityEngine.Vector2.Distance(UnityEngine.UIElements.VisualElementExtensions.LocalToWorld(edge.parent,edge.edgeControl.to),edge.input.GetGlobalCenter()));
+}
+var result=new{rows,slots,maxSlotError=maxSlot,maxGlyphCenterError=maxCap,maxWireEndpointError=maxWire,scale=w.Board.contentViewContainer.resolvedStyle.scale.value.x,passed=maxSlot<.05f&&maxCap<.05f&&maxWire<.05f};
+string path="docs/implementation/evidence/stage2-forest-crown-20261030/ui-geometry-final.json";if(System.IO.File.Exists(path))throw new System.Exception("Keep existing receipt.");System.IO.File.WriteAllText(path,Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return result;

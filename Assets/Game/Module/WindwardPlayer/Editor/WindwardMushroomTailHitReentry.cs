@@ -21,11 +21,13 @@ namespace Game.WindwardPlayer.Editor
         private const string P06_HIT_CONFIG = "Assets/Game/Development/Windward/WindwardP06HitProbeConfig.asset";
         public static string PrepareP06HitProbe()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardMushroomTailHitReentry.PrepareP06HitProbe");
+
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)
                 throw new InvalidOperationException("Saved edit scene required");
             var reason = Ember.Core.Editor.EmberProjectSetup.GetTemplateSkillExecutionBlockReason("ember-platformer-tune-feel");
             if (reason != null) throw new InvalidOperationException(reason);
-            var source = AssetDatabase.LoadAssetAtPath<PlayerScheme>(WAVE_TRAJECTORY_SCHEME);
+            var source = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME));
             if (!File.Exists(P06_HIT_SCHEME))
             {
                 var candidate = PlayerSchemeWorkflow.Copy(source, P06_HIT_SCHEME);
@@ -36,7 +38,7 @@ namespace Game.WindwardPlayer.Editor
                 so.ApplyModifiedProperties();
                 PlayerSchemeWorkflow.Validate(candidate); PlayerSchemeWorkflow.Save(candidate);
             }
-            var copied = AssetDatabase.LoadAssetAtPath<PlayerScheme>(P06_HIT_SCHEME);
+            var copied = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(P06_HIT_SCHEME));
             PlayerSchemeWorkflow.Validate(copied);
             if (!File.Exists(P06_HIT_SCENE))
             {
@@ -65,15 +67,15 @@ namespace Game.WindwardPlayer.Editor
             if (!File.Exists(P06_HIT_CONFIG))
             {
                 if (!AssetDatabase.CopyAsset(S3_PROBE_CONFIG, P06_HIT_CONFIG)) throw new IOException("Config copy");
-                var config = AssetDatabase.LoadAssetAtPath<PlayerConfig>(P06_HIT_CONFIG);
+                var config = AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(P06_HIT_CONFIG));
                 using var so = new SerializedObject(config);
                 so.FindProperty("_scene").stringValue = "WindwardP06HitProbe";
                 so.ApplyModifiedProperties();
                 AssetDatabase.SaveAssetIfDirty(config);
             }
             // Opening/closing editor scenes may unload assets that are not referenced by them.
-            source = AssetDatabase.LoadAssetAtPath<PlayerScheme>(WAVE_TRAJECTORY_SCHEME);
-            copied = AssetDatabase.LoadAssetAtPath<PlayerScheme>(P06_HIT_SCHEME);
+            source = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME));
+            copied = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(P06_HIT_SCHEME));
             var report = "closure=" + PlayerSchemeWorkflow.Configuration(copied).Count + "\n" +
                 string.Join("\n", PlayerSchemeWorkflow.Compare(source, copied));
             File.WriteAllText("docs/implementation/evidence/p06-hit-candidate.txt", report);
@@ -83,7 +85,7 @@ namespace Game.WindwardPlayer.Editor
         private static async UniTask MushroomTailHit(string mode)
         {
             var original = _feelComparisonScheme;
-            _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(mode == "damage-only" ? WAVE_TRAJECTORY_SCHEME : P06_HIT_SCHEME);
+            _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(mode == "damage-only" ? WAVE_TRAJECTORY_SCHEME : P06_HIT_SCHEME));
             PlayerController p;
             try { p = await Enter(P06_HIT_SCENE, P06_HIT_CONFIG); }
             catch { _feelComparisonScheme = original; throw; }
@@ -140,7 +142,7 @@ namespace Game.WindwardPlayer.Editor
 
         private static async UniTask MushroomTailReentry(bool held)
         {
-            _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(WAVE_TRAJECTORY_SCHEME);
+            _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME));
             var p = await Enter(S3_PROBE_SCENE, S3_PROBE_CONFIG);
             double rt = Time.realtimeSinceStartupAsDouble; int frames = Time.frameCount;
             Evidence.Add("OBS reentry frozen candidate=" + AssetDatabase.GetAssetPath(_feelComparisonScheme));

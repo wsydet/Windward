@@ -1,0 +1,58 @@
+{
+  "roomId": "wwr-prologue-80db955d83d136f9",
+  "acceptedExportedAt": "2026-11-02T08:28:10.321Z",
+  "acceptedPatchCanonicalSha256": "921293ffaec117dcc3d16636f5a001bc08e199300f5c4c3f90a5ee53cea5f2cd",
+  "sourceFingerprintBefore": "5cfbca222cd326369ea4e38e2e4f18c03780c5e3fab3771ba350cb81cb1835ae",
+  "sceneSha256After": "b9c29e2a5589fb23ca20d1e778db61e4893fae66f91a558c65871f0b7e4dd6a9",
+  "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Prologue/PrologueB_Content.unity",
+  "adoptOtherRooms": false,
+  "runtimeAcceptance": "user reports C traversable; previous automated failures affected by old high death zone; final unified acceptance pending",
+  "draftFrame": [
+    20,
+    -6,
+    42,
+    24
+  ],
+  "appliedFrame": [
+    20,
+    -20,
+    42,
+    24
+  ],
+  "worldPlacementDelta": [
+    0,
+    -14
+  ],
+  "sceneSha256Current": "85d2fed79a14a460b57b9ae828b8eadb33f7c1b5afe0919bc425a10be8245304",
+  "terrainRuleMigration": {
+    "receipt": "docs/implementation/terrain-rules-20261102.md",
+    "previousSceneSha256": "b9c29e2a5589fb23ca20d1e778db61e4893fae66f91a558c65871f0b7e4dd6a9",
+    "preservedVisualsAndPhysics": true
+  },
+  "runtimeFixHistory": [
+    {
+      "evidence": "docs/implementation/prologue-abc-play-20261102.md",
+      "beforeSceneSha256": "fe1acb2ae4707102126cb3686aa778d1f5562ec8b225237e0688277b5781b97a",
+      "afterSceneSha256": "ee287a629aa563f880e4e5c5e315c8890944a0055704891f4888ccda61070249",
+      "scope": "stale generated helper collision deactivation only; authored cell occupancy/style/matrix/color and object IDs unchanged"
+    },
+    {
+      "evidence": "docs/implementation/prologue-abc-manual-20261102.md",
+      "beforeSceneSha256": "ee287a629aa563f880e4e5c5e315c8890944a0055704891f4888ccda61070249",
+      "afterSceneSha256": "bbd95de1667f8ea07632dc46a912527adfaa9101529856da7c3c7257402e1432",
+      "scope": "User authorized deletion of 5 inactive obsolete helpers; no external references; terrain and mechanisms unchanged"
+    },
+    {
+      "beforeSceneSha256": "bbd95de1667f8ea07632dc46a912527adfaa9101529856da7c3c7257402e1432",
+      "afterSceneSha256": "da59166088e95fd858e8337d428f3621eaec86a466e0dfb10836212fbb52aeba",
+      "scope": "Remove user-deleted standalone retained visual fragments and associated obsolete generated physics/landing helpers; native authored tiles unchanged",
+      "evidence": "docs/implementation/bcd-side-fragments-20261102.md"
+    },
+    {
+      "beforeSceneSha256": "da59166088e95fd858e8337d428f3621eaec86a466e0dfb10836212fbb52aeba",
+      "afterSceneSha256": "85d2fed79a14a460b57b9ae828b8eadb33f7c1b5afe0919bc425a10be8245304",
+      "scope": "2026-11-03 user feedback: bottom-row death zone; B plank collider alignment; bidirectional doors; D original sticker pose",
+      "evidence": "docs/implementation/prologue-feedback-20261103.md"
+    }
+  ]
+}

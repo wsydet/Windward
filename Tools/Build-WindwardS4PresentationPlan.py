@@ -16,7 +16,7 @@ def stage(guid):
  src=guidpaths[guid];target=existing.get(guid)
  if target:assert sha(src)==sha(target),str(target)
  else:
-  target=ROOT/'Assets/GameResource/Levels/Mountain'/src.relative_to(OLD/'Assets');target.parent.mkdir(parents=True,exist_ok=True)
+  target=ROOT/'Assets/GameResource/Windward/Art/SourcePreserved/Mountain'/src.relative_to(OLD/'Assets');target.parent.mkdir(parents=True,exist_ok=True)
   if target.exists():assert sha(src)==sha(target)
   else:shutil.copyfile(src,target)
   meta=Path(str(target)+'.meta')
@@ -54,7 +54,7 @@ for level,path in ns['scenes'].items():
 blocks=ns['document'](ns['scenes']['summit']);sprite=ns['parsed'](blocks[1124555655]);tile=ns['parsed'](blocks[106383120])
 assert sprite['m_RD']['texture']['fileID']==0 and tile['m_Sprite']['fileID']==1124555655
 plan['embeddedSprite']={'source':'Assets/Level/Level-Top.unity','sourceHash':sha(OLD/ns['scenes']['summit']),'spriteFileId':'1124555655','texture':None,'tile':tile,'cells':read('s4-formal-assembly-plan.json')['unresolvedVisualCells'],'decision':'Preserve exact native Sprite with null source texture; do not invent replacement art.'}
-out=ROOT/'Assets/GameResource/Levels/Mountain/EmbeddedTopSprite.asset'
+out=ROOT/'Assets/GameResource/Windward/Art/SourcePreserved/Mountain/EmbeddedTopSprite.asset'
 if not out.exists():out.write_text('%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\n'+blocks[1124555655]['raw'].lstrip('\r\n'),encoding='utf-8')
 plan['embeddedSprite']['path']=out.relative_to(ROOT).as_posix()
 plan['sourceHashes']=[{'path':p,'sha256':h} for p,h in sorted(ns['HASHES'].items())]

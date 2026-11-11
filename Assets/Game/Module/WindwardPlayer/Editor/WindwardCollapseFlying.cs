@@ -30,7 +30,7 @@ namespace Game.WindwardPlayer.Editor
                 {
                     var audio=platform.transform.Find("OriginalTile"+tile.offset).GetComponentInChildren<AudioSource>();
                     audio.volume=tile.volume;audio.pitch=tile.pitch;audio.playOnAwake=false;
-                    audio.clip=tile.audioAbsent?null:AssetDatabase.LoadAssetAtPath<AudioClip>(AssetDatabase.GUIDToAssetPath(tile.clip));
+                    audio.clip=tile.audioAbsent?null:AssetDatabase.LoadAssetAtPath<AudioClip>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(AssetDatabase.GUIDToAssetPath(tile.clip)));
                     audio.enabled=!tile.audioAbsent;
                     if(!tile.audioAbsent && audio.clip==null)throw new InvalidOperationException("Missing source audio");
                     PrefabUtility.RecordPrefabInstancePropertyModifications(audio);
@@ -103,6 +103,8 @@ namespace Game.WindwardPlayer.Editor
         }
         public static string PrepareFlyingCollapse()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardCollapseFlying.PrepareFlyingCollapse");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit required");
             if(File.Exists(FLYING_COLLAPSE))throw new InvalidOperationException("Existing candidate protected");
             string previous=EditorSceneManager.GetActiveScene().path;
@@ -113,7 +115,7 @@ namespace Game.WindwardPlayer.Editor
                 int layer=LayerMask.NameToLayer("WindwardPlayer");
                 if(layer<0 || Physics2D.GetIgnoreLayerCollision(layer,0))throw new InvalidOperationException("Occupancy layer incompatible");
                 new GameObject("WindwardPlayerOccupancyPolicy").AddComponent<WindwardPlayerOccupancyLayer>();
-                var go=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(COLLAPSE_PREFAB),scene);
+                var go=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(COLLAPSE_PREFAB)),scene);
                 go.name="forest/177000620/collapsing-platform-2576857570966069325";go.transform.position=new Vector3(142.5f,89.25f);
                 go.GetComponent<BoxCollider2D>().size=new Vector2(7,1);
                 using(var so=new SerializedObject(go.GetComponent<CollapsingPlatform2D>()))
@@ -135,7 +137,7 @@ namespace Game.WindwardPlayer.Editor
                 foreach(var component in go.GetComponentsInChildren<Component>())if(component!=null)PrefabUtility.RecordPrefabInstancePropertyModifications(component);
                 if(!EditorSceneManager.SaveScene(scene))throw new IOException("Save failed");
                 if(!AssetDatabase.CopyAsset(MantisSecretConfig("237546509"),FLYING_COLLAPSE_CONFIG))throw new IOException("Config copy failed");
-                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(FLYING_COLLAPSE_CONFIG);
+                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(FLYING_COLLAPSE_CONFIG));
                 config.Configure(config.Graph,new Vector2(140.5f,91.3f));
                 using(var so=new SerializedObject(config)){so.FindProperty("_scene").stringValue="WindwardCollapseFlying";so.ApplyModifiedPropertiesWithoutUndo();}
                 AssetDatabase.SaveAssetIfDirty(config);

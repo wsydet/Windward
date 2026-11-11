@@ -1,0 +1,22 @@
+var graph=UnityEngine.ScriptableObject.CreateInstance<Game.WindwardFlow.WindwardRoomGraph>();
+var source=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomDefinition>(Game.WindwardFlow.Editor.WindwardSizedPortsCandidate.Root+"/TravelWithMantis.asset");
+var a=UnityEngine.Object.Instantiate(source);var b=UnityEngine.Object.Instantiate(source);
+try
+{
+    foreach(var room in new[]{a,b})
+    {
+        bool first=room==a;var so=new UnityEditor.SerializedObject(room);so.FindProperty("_roomId").stringValue=first?"memory-a":"memory-b";so.FindProperty("_contentScenePath").stringValue=first?"memory-a.unity":"memory-b.unity";
+        so.FindProperty("_checkpointIds").arraySize=0;so.FindProperty("_requiredRoomIds").arraySize=0;so.FindProperty("_edgeSpans").arraySize=0;
+        so.FindProperty("_connectionBoundary").rectValue=new UnityEngine.Rect(first?0:-40,0,40,24);so.ApplyModifiedPropertiesWithoutUndo();
+        foreach(var p in room.Ports){p.enabled=false;p.entrance=false;p.exit=false;}
+    }
+    var ap=a.Ports.Where(p=>p.side==Game.WindwardFlow.WindwardRoomSide.Left).ToArray();var bp=b.Ports.Where(p=>p.side==Game.WindwardFlow.WindwardRoomSide.Right).ToArray();
+    ap[0].enabled=true;ap[0].entrance=true;bp[0].enabled=true;bp[0].exit=true;
+    ap[1].enabled=true;ap[1].exit=true;bp[1].enabled=true;bp[1].entrance=true;
+    graph.nodes=new[]{new Game.WindwardFlow.WindwardRoomNode{room=a},new Game.WindwardFlow.WindwardRoomNode{room=b}};
+    graph.connections=new[]{new Game.WindwardFlow.WindwardRoomConnection{fromRoom=b.RoomId,fromPort=bp[0].Key,toRoom=a.RoomId,toPort=ap[0].Key,bidirectional=false},new Game.WindwardFlow.WindwardRoomConnection{fromRoom=a.RoomId,fromPort=ap[1].Key,toRoom=b.RoomId,toPort=bp[1].Key,bidirectional=false}};
+    graph.Validate();if(graph.Target(a.RoomId,ap[1].Key)!=b.RoomId||graph.Target(b.RoomId,bp[0].Key)!=a.RoomId)throw new System.Exception("Same-side directed entrance/exit failed.");
+    var result=new{scope="In-memory graph validation only; no physical passage claim",sameSideEntrance=ap[0].Key,sameSideExit=ap[1].Key,passed=true};
+    System.IO.File.WriteAllText(Game.WindwardFlow.Editor.WindwardSizedPortsCandidate.Evidence+"/same-side-directions.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return result;
+}
+finally{UnityEngine.Object.DestroyImmediate(graph);UnityEngine.Object.DestroyImmediate(a);UnityEngine.Object.DestroyImmediate(b);}

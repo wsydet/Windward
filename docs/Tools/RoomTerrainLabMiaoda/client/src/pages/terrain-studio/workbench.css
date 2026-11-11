@@ -1,0 +1,92 @@
+.layer-workbench [hidden] { display: none !important; }
+.layer-workbench .app { grid-template-columns: 222px minmax(340px, 1fr) 300px; }
+.layer-workbench .room-heading { padding: 15px 18px 12px; gap: 14px; flex-wrap: wrap; }
+.layer-workbench .room-heading > div:last-child { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+.layer-workbench #copy-original-room { background: #32472c; border-color: #6d885b; color: #d4edbd; }
+.layer-workbench .toolbar { padding: 8px 16px; }
+.layer-workbench .tools { align-items: center; gap: 6px; }
+.layer-workbench .tools button { font-size: 12px; padding: 7px 10px; }
+.layer-workbench #undo { margin-left: 10px; }
+.layer-workbench .view-options { gap: 14px; padding: 8px 16px; font-size: 11px; }
+.layer-workbench .workbench-more { position: relative; font-size: 12px; }
+.layer-workbench .workbench-more > summary { cursor: pointer; padding: 7px 10px; color: #a9bdad; border: 1px solid #354a3d; border-radius: 6px; }
+.layer-workbench .workbench-popover { position: absolute; z-index: 20; top: calc(100% + 6px); right: 0; width: 245px; background: #1b2921; border: 1px solid #57745c; padding: 12px; border-radius: 8px; box-shadow: 0 14px 36px #0009; display: grid; gap: 8px; }
+.layer-workbench .display-settings .workbench-popover { left: 0; right: auto; }
+.layer-workbench .workbench-popover button { text-align: left; }
+.layer-workbench .workbench-popover label { padding: 5px; }
+.layer-workbench .quick-layers { margin: 0 14px 10px; padding: 10px; border: 1px solid #3a5143; border-radius: 7px; gap: 6px; background: #18271f; }
+.layer-workbench .quick-layers > strong { width: 100%; color: #8fa997; font-size: 10px; font-weight: 500; letter-spacing: 1px; }
+.layer-workbench .quick-layer { padding: 0; gap: 0; border-radius: 5px; background: #17231d; }
+.layer-workbench .quick-layer button { border: 0; background: transparent; padding: 7px 9px; font-size: 12px; }
+.layer-workbench .quick-layer label { padding: 6px 7px 6px 0; }
+.layer-workbench .quick-layer.active { background: #364b30; border-color: #b0d393; }
+.layer-workbench .quick-layer.active button { color: #def0cd; }
+.layer-workbench .properties { padding: 18px 15px; overflow-y: auto; }
+.layer-workbench #context-title { font-size: 17px; font-weight: 600; margin-bottom: 4px; color: #d8e7d3; }
+.layer-workbench .context-help { color: #93aa9a; font-size: 11px; margin: 0 0 18px; line-height: 1.7; }
+.layer-workbench .palette-kicker { color: #b5c9b7; font-size: 11px; margin: 16px 0 8px; }
+.layer-workbench .active-material { font-size: 12px; color: #c6dfb4; margin: 8px 0; }
+.layer-workbench .palette-brushes { display: flex; gap: 7px; margin: 10px 0; }
+.layer-workbench .palette-brushes button { flex: 1; font-size: 12px; }
+.layer-workbench #rule-palette, .layer-workbench .context-materials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: none; overflow: visible; margin: 10px 0 18px; }
+.layer-workbench .material-card { min-height: 88px; padding: 9px 6px; border-color: #3a5042; gap: 7px; background: #132019; }
+.layer-workbench .material-card.active { border-color: #b6d99d; box-shadow: inset 0 0 0 1px #b6d99d; background: #2c3e2b; }
+.layer-workbench .material-card span { font-size: 12px; }
+.layer-workbench .material-card small { font-size: 10px; color: #86a68d; }
+.layer-workbench .material-card canvas { width: 100px; height: 60px; border-radius: 3px; }
+.layer-workbench #interior-brush { grid-column: 1 / -1; min-height: 36px; flex-direction: row; justify-content: center; padding: 5px; }
+.layer-workbench #interior-brush img { width: 28px !important; height: 22px !important; }
+.layer-workbench .material-mosaic { display: grid; grid-template-columns: repeat(3, 22px); width: 66px; gap: 0; }
+.layer-workbench .material-mosaic img { display: block; width: 22px; height: 22px; image-rendering: pixelated; }
+.layer-workbench #rule-tiles-section, .layer-workbench .canonical-details { border-top: 1px solid #405445; border-bottom: 1px solid #405445; margin: 12px 0 18px; padding: 7px 0; }
+.layer-workbench details > summary { cursor: pointer; color: #b9cdb5; font-size: 12px; }
+.layer-workbench .canonical-details > summary { padding: 8px 0; }
+.layer-workbench #canonical-palette { margin-top: 16px; }
+.layer-workbench #canonical-palette select { display: block; width: 100%; margin-top: 7px; font-size: 12px; }
+.layer-workbench #canonical-palette .forest-decor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+.layer-workbench #canonical-palette .forest-decor-grid button { min-height: 65px; min-width: 0; padding: 6px; }
+.layer-workbench #canonical-palette .forest-decor-grid img { width: 100%; height: 50px; }
+.layer-workbench #palette:empty { display: none; }
+.layer-workbench .selection-disclosure { border-top: 1px solid #405445; margin-top: 22px; padding-top: 12px; }
+.layer-workbench .selection-controls { border-top: 0; margin-top: 8px; }
+.layer-workbench .help { font-size: 11px; line-height: 1.7; }
+.layer-workbench .camera-notice { margin-bottom: 8px; }
+.layer-workbench .camera-notice.ok:empty { display: none; }
+.layer-workbench .pickup-row { margin: 7px 0; font-size: 12px; }
+.layer-workbench .field-label { font-size: 12px; }
+@media (max-width: 1100px) {
+  .layer-workbench .app { grid-template-columns: 180px minmax(330px, 1fr) 260px; }
+  .layer-workbench .material-card canvas { width: 85px; height: 51px; }
+}
+
+.layer-workbench .material-card { white-space: normal; overflow-wrap: anywhere; }
+.layer-workbench .display-settings .camera-notice { margin: 8px 0; width: 260px; }
+.layer-workbench .app > main { min-height: 0; overflow: hidden; }
+.layer-workbench .canvases section { min-height: 0; }
+.layer-workbench .room-heading h2 { font-size: 18px; line-height: 1.35; }
+.layer-workbench .room-heading { row-gap: 8px; }
+/* V2: mutually exclusive operation tabs keep the canvas tall. */
+.layer-workbench .room-heading { padding: 10px 16px 8px; flex-wrap: nowrap; min-height: 48px; }
+.layer-workbench .room-heading > div:first-child { min-width: 0; }
+.layer-workbench .room-heading h2 { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.layer-workbench #current-layer-shortcut { flex-shrink: 0; font-size: 11px; padding: 4px 8px; color: #c5dfb6; }
+.layer-workbench .operation-tabs { display: flex; gap: 16px; padding: 0 16px; border-bottom: 1px solid #354a3d; flex-shrink: 0; }
+.layer-workbench .operation-tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; padding: 7px 2px; font-size: 12px; }
+.layer-workbench .operation-tabs button[aria-selected="true"] { color: #c4e6b5; border-bottom-color: #b6e2a5; }
+.layer-workbench .operation-deck { flex-shrink: 0; padding-bottom: 6px; }
+.layer-workbench .operation-deck .toolbar { border: 0; padding: 8px 16px; }
+.layer-workbench .operation-deck .quick-layers { border: 0; border-radius: 0; margin: 0; padding: 8px 16px; }
+.layer-workbench .operation-deck .quick-layers > strong { display: none; }
+.layer-workbench #operation-panel-room { padding: 8px 16px; }
+.layer-workbench #operation-panel-room > div:first-child { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+.layer-workbench #operation-panel-room #dimensions { margin: 7px 0 2px; }
+.layer-workbench #operation-panel-room #theme-label { display: none; }
+.layer-workbench .operation-deck .view-options { margin: 0; }
+/* V3: tools and layers stay together; strengthen the comparison divider. */
+.layer-workbench #operation-panel-edit .quick-layers { padding-top: 2px; padding-bottom: 6px; gap: 4px; }
+.layer-workbench #operation-panel-edit .quick-layer button { padding: 5px 7px; font-size: 11px; }
+.layer-workbench #operation-panel-edit .quick-layer label { padding: 4px 6px 4px 0; }
+.layer-workbench .canvases { gap: 7px; background: #809985; border-color: #546f5c; }
+.layer-workbench #original-pane { border-right: 1px solid #b6cfb9; }
+.layer-workbench #editor-pane { border-left: 1px solid #b6cfb9; }
+.layer-workbench #reset-view { color: #cee6bf; border-color: #657f5b; }

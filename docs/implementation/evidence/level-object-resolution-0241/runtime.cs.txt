@@ -1,0 +1,6 @@
+var flow=Game.WindwardFlow.WindwardFlowModule.Instance;
+if(!Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance.TrialReady||flow.Active==null)throw new InvalidOperationException("trial not ready");
+var root=System.IO.Path.GetFullPath(".utmp/level-object-resolution-0241/input-separated");System.IO.Directory.CreateDirectory(root);
+var host=new UnityEngine.GameObject("Resolver acceptance input");host.AddComponent<Game.WindwardFlow.WindwardS8DeltaDriver>().Initialize(root);
+System.IO.File.WriteAllText(System.IO.Path.Combine(root,"delta-command.json"),"{\"id\":\"resolver-controls\",\"steps\":[{\"action\":\"keys\",\"keys\":[\"D\"],\"seconds\":0.4,\"label\":\"move\"},{\"action\":\"keys\",\"keys\":[],\"seconds\":0.12,\"label\":\"brake\"},{\"action\":\"keys\",\"keys\":[\"Space\"],\"seconds\":0.12,\"label\":\"jump\"},{\"action\":\"keys\",\"keys\":[],\"seconds\":0.4,\"label\":\"release\"}]}");
+return new{ready=true,running=Game.Player.PlayerModule.Instance.Controller.IsRunning,checkpoint=flow.Active.Recovery.Checkpoint.CheckpointId,requested=Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Request.checkpointId,storageRoot=Game.Player.Editor.PlayerDevelopmentEnvironment.StorageRoot,driverRoot=root,position=flow.Active.transform.position.ToString(),error=flow.LastError};

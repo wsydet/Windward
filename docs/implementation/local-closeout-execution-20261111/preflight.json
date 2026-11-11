@@ -1,0 +1,338 @@
+{
+  "backupRoot": ".utmp/ember-doc-maintenance/before/closeout-execution-20261111-144220",
+  "archiveCount": 20,
+  "redirectCount": 14,
+  "removedOldPaths": 6,
+  "frozenIncoming": {
+    "docs/implementation/art-cleanup-20261110/README.md": [
+      {
+        "source": "docs/implementation/historical-progress-index-20261111.md",
+        "target": "art-cleanup-20261110/README.md"
+      },
+      {
+        "source": "docs/implementation/evidence/passability-20261107/progress.md",
+        "target": "../../art-cleanup-20261110/README.md"
+      }
+    ],
+    "docs/implementation/map-inventory-20261110/README.md": [
+      {
+        "source": "docs/implementation/historical-progress-index-20261111.md",
+        "target": "map-inventory-20261110/README.md"
+      },
+      {
+        "source": "docs/implementation/evidence/passability-20261107/progress.md",
+        "target": "../../map-inventory-20261110/README.md"
+      }
+    ],
+    "docs/implementation/stage2-connection-closure-20261031.md": [
+      {
+        "source": "docs/implementation/historical-progress-index-20261111.md",
+        "target": "stage2-connection-closure-20261031.md"
+      }
+    ],
+    "docs/implementation/S8-delta-closeout-20261026.md": [
+      {
+        "source": "docs/implementation/historical-progress-index-20261111.md",
+        "target": "S8-delta-closeout-20261026.md"
+      }
+    ],
+    "docs/implementation/S7-closeout-and-S8-handoff-20261026.md": [
+      {
+        "source": "docs/implementation/historical-progress-index-20261111.md",
+        "target": "S7-closeout-and-S8-handoff-20261026.md"
+      }
+    ],
+    "docs/implementation/S6-closeout-and-S7-handoff-20261024.md": [
+      {
+        "source": "docs/implementation/historical-progress-index-20261111.md",
+        "target": "S6-closeout-and-S7-handoff-20261024.md"
+      }
+    ],
+    "docs/implementation/S5-readonly-flag-view-20261024.md": [
+      {
+        "source": "docs/implementation/historical-progress-index-20261111.md",
+        "target": "S5-readonly-flag-view-20261024.md"
+      },
+      {
+        "source": "docs/implementation/historical-progress-index-20261111.md",
+        "target": "S5-readonly-flag-view-20261024.md"
+      }
+    ],
+    "docs/implementation/S5-manual-signoff-and-remaining-gates-20261024.md": [
+      {
+        "source": "docs/implementation/historical-progress-index-20261111.md",
+        "target": "S5-manual-signoff-and-remaining-gates-20261024.md"
+      }
+    ],
+    "docs/implementation/S3-flying-mantis-route.md": [
+      {
+        "source": "docs/implementation/historical-progress-index-20261111.md",
+        "target": "S3-flying-mantis-route.md"
+      },
+      {
+        "source": "docs/implementation/evidence/flyingmantis-old-source-20261106/handoff.md",
+        "target": "../../S3-flying-mantis-route.md"
+      },
+      {
+        "source": "docs/implementation/evidence/flyingmantis-restored-preview-20261106/handoff.md",
+        "target": "../../S3-flying-mantis-route.md"
+      }
+    ]
+  },
+  "c1": [
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLab/__pycache__/camera_audit.cpython-314.pyc",
+      "type": "file",
+      "bytes": "17899",
+      "sha256": "7143d61e21a5593d37af59824da72fdaa4e2f8b0adf6947429dcf93145686007",
+      "reason": "对应Python源码存在，CPython导入缓存可重建；不是源代码、证据报告或Unity资产",
+      "dependency": "docs/Tools/RoomTerrainLab/camera_audit.py",
+      "rollback": "本批若获确认，先逐项保存原字节及SHA，再删原位；原位恢复字节或由对应Python源码重新导入生成",
+      "condition": "确认无当前写入，重新核对SHA及源码存在；用户确认后执行",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLab/__pycache__/serve_lab.cpython-314.pyc",
+      "type": "file",
+      "bytes": "3937",
+      "sha256": "a7daf4510b5e407fcdcfa1323d9f69e416a1a4a99fa5a7ebe36f1c773de5e499",
+      "reason": "对应Python源码存在，CPython导入缓存可重建；不是源代码、证据报告或Unity资产",
+      "dependency": "docs/Tools/RoomTerrainLab/serve_lab.py",
+      "rollback": "本批若获确认，先逐项保存原字节及SHA，再删原位；原位恢复字节或由对应Python源码重新导入生成",
+      "condition": "确认无当前写入，重新核对SHA及源码存在；用户确认后执行",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/common/constants",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/common/filters",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/common/interfaces",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/modules/hello",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/modules/terrain-drafts",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/modules/view",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client/assets",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client/assets",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/common",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/database",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server/modules",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps/client",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/client",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/server",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/shared",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist/sourcemaps",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLabMiaoda/dist",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "Tools/__pycache__",
+      "type": "empty directory",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "无文件的目录壳；按最深子目录优先移除，父目录需待列出子目录删完后再次检查完全为空；非Unity资产，无.meta",
+      "dependency": "Python或网页构建后可再建；不是Assets中受保护的20个空目录",
+      "rollback": "按原绝对路径重新建立空目录",
+      "condition": "确认后删除前再次逐项检查为空，不递归删父目录",
+      "status": "not executed"
+    },
+    {
+      "batch": "C1",
+      "path": "docs/Tools/RoomTerrainLab/__pycache__",
+      "type": "directory after listed children removed",
+      "bytes": "0",
+      "sha256": "",
+      "reason": "Remove only after the exact listed child files/directories are removed and the directory is completely empty",
+      "dependency": "No extra child files allowed; stop and retain on change",
+      "rollback": "Recreate exact original directory and restore backed-up file bytes if needed",
+      "condition": "User confirmation; non-recursive empty-directory removal only",
+      "status": "not executed"
+    }
+  ],
+  "allTargetsWithinWorkspace": true,
+  "optionalC2Executed": false
+}

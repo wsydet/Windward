@@ -1,0 +1,47 @@
+        private static object Sync(WindwardRoomDefinition room, int index)
+        {
+            var scene=EditorSceneManager.OpenScene(room.ContentScenePath,OpenSceneMode.Additive);
+            try{
+                var content=Components<WindwardRoomContent>(scene).Single();var box=content.cameraTrigger.GetComponent<BoxCollider2D>();Physics2D.SyncTransforms();var before=box.bounds;var min=before.min;var max=before.max;
+                if(index==11)max.x=243;else min.x=243;
+                box.transform.position=new Vector3((min.x+max.x)/2,(min.y+max.y)/2,box.transform.position.z);box.offset=Vector2.zero;box.size=new Vector2(max.x-min.x,max.y-min.y);
+                foreach(var port in room.Ports.Where(p=>p.enabled)){
+                    var portal=Components<WindwardRoomPortal>(scene).SingleOrDefault(p=>p.portKey==port.Key);
+                    if(portal==null){portal=new GameObject("Port_"+port.Key.Replace('/','_')).AddComponent<WindwardRoomPortal>();portal.transform.SetParent(content.transform,false);}
+                    portal.transform.position=room.Anchor(port);portal.content=content;portal.portKey=port.Key;portal.side=port.side;portal.anchor=room.Anchor(port);portal.GetComponent<BoxCollider2D>().isTrigger=true;portal.GetComponent<BoxCollider2D>().size=port.triggerSize;
+                }
+                EditorSceneManager.SaveScene(scene);return new{path=scene.path,before=new[]{before.min.x,before.min.y,before.max.x,before.max.y},after=new[]{min.x,min.y,max.x,max.y},cameraPoseMoved=false};
+            }finally{EditorSceneManager.CloseScene(scene,true);}
+        }
+        public static string CreateWiring()
+        {
+            RequireIdle();
+            if(!AssetDatabase.IsValidFolder(Root)||AssetDatabase.LoadAssetAtPath<WindwardRoomGraph>(Root+"/ForestJunction_Graph.asset")!=null)throw new InvalidOperationException("Missing content or existing wiring.");
+            var rooms=Names.Select(n=>AssetDatabase.LoadAssetAtPath<WindwardRoomDefinition>(Root+"/"+n+".asset")).ToArray();if(rooms.Any(r=>r==null))throw new InvalidOperationException("Incomplete content.");
+            Span(rooms[11],WindwardRoomSide.Right,117.75f,153.75f);
+            Span(rooms[12],WindwardRoomSide.Left,119.75f,127.75f);Span(rooms[13],WindwardRoomSide.Left,144.75f,150.75f);
+            Port(rooms[11],WindwardRoomSide.Right,new Vector2(240.5f,121.66f),new Vector2(1,8),2);
+            Port(rooms[11],WindwardRoomSide.Right,new Vector2(240.5f,147.66f),new Vector2(1,6),0);
+            Port(rooms[12],WindwardRoomSide.Left,new Vector2(246.75f,120.66f),new Vector2(1,8));
+            Port(rooms[13],WindwardRoomSide.Left,new Vector2(249.5f,148.66f),new Vector2(1,6));
+            Text(rooms[11],"_normalization",new SerializedObject(rooms[11]).FindProperty("_normalization").stringValue+"；本Junction副本仅新增右侧固定区段y[117.75,153.75]：Right/2(243,123.75)接Between、Right/0(243,147.75)接Platformless；合法出生(240.5,121.66)/(240.5,147.66)。检测右边242.25→243，原底口/地图/检查点/同一跟随镜头保持；新往返与自身恢复待验。");
+            Text(rooms[11],"_validationStatus","十二节点已通过范围保持；仅本Junction两个新右口/邻接、原Crossroad自身死亡恢复待验，未评级。");
+            Text(rooms[12],"_normalization","原左开口由底部119.75/120.75地面至124.75顶沿；Left/1(243,123.75)，固定区段y[119.75,127.75]，8高检测覆盖实际通道，出生(246.75,120.66)在原地面。镜头检测左边243.75→243；检查点恢复(246.75,120.75)→(246.75,120.66)，触发器不动。保留原一步落差及回返所需跳跃，内部内容不重铺；实际通行待验。");
+            Text(rooms[13],"_normalization","原左开口地面146.75、顶沿152.75；Left/1(243,147.75)，固定区段y[144.75,150.75]，出生(246.5,147.66)经正式Ready实测被反冲推至x242.37并跌落，修订为(249.5,148.66)的原左台阶；预留反冲回落至原下层左支撑的空间，三态及通行须重新实测。镜头检测左边243.75→243；检查点恢复(245.5,148)→(245.5,147.66)，触发器不动。原两平台/两蒲公英/两蘑菇/四危险区完整保持；实际通行待验。");
+            var active=SceneManager.GetActiveScene();var mapping=new List<object>();
+            try{
+                for(int i=11;i<14;i++){rooms[i].Validate();mapping.Add(new{rooms[i].RoomId,scene=Sync(rooms[i],i),ports=rooms[i].Ports.Where(p=>p.enabled).Select(p=>new{p.Key,anchor=new[]{rooms[i].Anchor(p).x,rooms[i].Anchor(p).y},spawn=new[]{p.spawn.x,p.spawn.y},size=new[]{p.triggerSize.x,p.triggerSize.y}}).ToArray(),spans=rooms[i].EdgeSpans});AssetDatabase.SaveAssetIfDirty(rooms[i]);}
+                var old=AssetDatabase.LoadAssetAtPath<WindwardRoomGraph>(WindwardForestHubBuilder.Root+"/ForestHub_Graph.asset");var graph=ScriptableObject.CreateInstance<WindwardRoomGraph>();graph.nodes=rooms.Select(r=>new WindwardRoomNode{room=r,authoredWorldOrigin=Vector2.zero}).ToArray();
+                graph.connections=old.connections.Select(c=>new WindwardRoomConnection{fromRoom=c.fromRoom,fromPort=c.fromPort,toRoom=c.toRoom,toPort=c.toPort,bidirectional=c.bidirectional}).Concat(new[]{new WindwardRoomConnection{fromRoom=rooms[11].RoomId,fromPort="Right/2",toRoom=rooms[12].RoomId,toPort="Left/1"},new WindwardRoomConnection{fromRoom=rooms[11].RoomId,fromPort="Right/0",toRoom=rooms[13].RoomId,toPort="Left/1"}}).ToArray();graph.Validate();AssetDatabase.CreateAsset(graph,Root+"/ForestJunction_Graph.asset");WindwardRoomBoard.Arrange(graph);AssetDatabase.SaveAssetIfDirty(graph);
+                var source=AssetDatabase.LoadAssetAtPath<WindwardLevel>("Assets/Game/Levels/Windward/forestLevel.asset");int count=0;
+                for(int i=0;i<rooms.Length;i++)foreach(var port in rooms[i].Ports.Where(p=>p.enabled))foreach(bool neighbors in new[]{false,true})foreach(int state in new[]{0,1,2}){
+                    string portLabel=port.side.ToString()+(port.slot==1?"":"Slot"+port.slot);string label=Names[i]+"_"+portLabel+(neighbors?"_Adjacent":"_Single")+new[]{"_Locked","_Ready","_Spent"}[state];string path=Root+"/"+label;
+                    var trial=ScriptableObject.CreateInstance<WindwardRoomTrial>();trial.graph=graph;trial.startRoom=rooms[i].RoomId;trial.startPort=port.Key;trial.includeNeighbors=neighbors;trial.waveUnlocked=state!=0;trial.waveUses=state==1?1:0;trial.initialHealth=source.PlayerConfig.Scheme.Life.Initial;AssetDatabase.CreateAsset(trial,path+"_Trial.asset");
+                    var config=UnityEngine.Object.Instantiate(source.PlayerConfig);Text(config,"_scene","ForestJunctionHost");config.Configure(config.Graph,port.spawn);AssetDatabase.CreateAsset(config,path+"_Config.asset");
+                    var level=UnityEngine.Object.Instantiate(source);level.name="森林双分支 "+label;Text(level,"_levelId","windward-forest-junction-"+label.ToLowerInvariant());Text(level,"_scenePath",Root+"/ForestJunctionHost.unity");Reference(level,"_playerConfig",config);Reference(level,"_roomTrial",trial);Reference(level,"_next",null);AssetDatabase.CreateAsset(level,path+"_Level.asset");count++;
+                }
+                File.WriteAllText(Evidence+"/interface-wiring.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{status="Candidate only; new reciprocal passage, route, original hazard recovery and Player validation pending",presets=count,mapping},Newtonsoft.Json.Formatting.Indented));return Root+"/ForestJunction_Graph.asset";
+            }finally{if(active.IsValid()&&active.isLoaded)SceneManager.SetActiveScene(active);}
+        }
+    }
+}

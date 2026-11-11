@@ -18,6 +18,8 @@ namespace Game.WindwardPlayer.Editor
         [Serializable] private sealed class GeneratedPlatformData { public RouteBox[] platforms; }
         public static string PrepareCrossroadGeneratedPlatforms()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardCollapseAscent.PrepareCrossroadGeneratedPlatforms");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit scene required");
             if(!File.Exists(ASCENT_ROOM))
             {
@@ -27,7 +29,7 @@ namespace Game.WindwardPlayer.Editor
                 {
                     var scene=EditorSceneManager.OpenScene(ASCENT_ROOM);
                     var data=JsonUtility.FromJson<GeneratedPlatformData>(File.ReadAllText("Migration/Mountain/s3-crossroad-generated-platforms.json"));
-                    var white=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/GameResource/Player/Windward/S2/WindWhite.png");
+                    var white=AssetDatabase.LoadAssetAtPath<Sprite>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/GameResource/Player/Windward/S2/WindWhite.png"));
                     foreach(var b in data.platforms)
                     {
                         var g=new GameObject("SourceRuleTilePlatform");g.transform.position=new Vector3(b.x,b.y);
@@ -43,7 +45,7 @@ namespace Game.WindwardPlayer.Editor
             if(!File.Exists(ASCENT_CONFIG))
             {
                 if(!AssetDatabase.CopyAsset(COLLAPSE_EXIT_CONFIG,ASCENT_CONFIG))throw new IOException("Config copy failed");
-                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(ASCENT_CONFIG);config.Configure(config.Graph,new Vector2(226,120.75f));
+                var config=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ASCENT_CONFIG));config.Configure(config.Graph,new Vector2(226,120.75f));
                 using(var so=new SerializedObject(config)){so.FindProperty("_scene").stringValue="WindwardCrossroadCompleteGeometry";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(config);
             }
             return "18 original generated one-way colliders, original checkpoint origin226,120.75; independent scene/config";

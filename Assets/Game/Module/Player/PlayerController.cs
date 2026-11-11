@@ -108,6 +108,17 @@ namespace Game.Player
         #endregion
         // --------------------------------------------------------
         #region 外部方法
+        /// <summary>不可生存的世界边界请求死亡；由既有生命 FSM 提交和恢复，不直接传送或调用死亡处理器。</summary>
+        public bool RequestEnvironmentalDeath()
+        {
+            var life = Context?.Life;
+            if (!IsRunning || life?.Health == null || life.IsDead ||
+                life.Configuration.Life.Death == PlayerDeathMode.NonLethal) return false;
+            // 世界外没有可继续交互的战斗目标，不受战斗减伤或短时受击保护影响。
+            life.Health.Restore(0);
+            return true;
+        }
+
         internal void PrepareNewGame(object owner, PlayerConfig config, GameInputService input,
             Vector2? initialPosition = null, Vector2? initialVelocity = null, PlayerTrialStart trial = null)
         {

@@ -23,7 +23,7 @@
 
 ## 未通过连接及失败记录
 
-Flying Mantis主线到Dandelion Bounce相邻落地已有[S3证据](S3-flying-mantis-route.md)，本轮不重复整条主线。为寻找上方支路曾从右原检查点准备，再从入口原检查点准备；均没有得到连续进入Lonely Sticker的证据。随后单独使用Lonely Sticker原检查点验证贴纸，不能把受控准备代替物理连接。
+Flying Mantis主线到Dandelion Bounce相邻落地已有[S3证据](../archive/historical-entries/implementation/S3-flying-mantis-route.md)，本轮不重复整条主线。为寻找上方支路曾从右原检查点准备，再从入口原检查点准备；均没有得到连续进入Lonely Sticker的证据。随后单独使用Lonely Sticker原检查点验证贴纸，不能把受控准备代替物理连接。
 
 - 020130：从第二株蘑菇直接右移，被悬垂挡住后落入底部危险，死亡1→2；020205在悬垂下方补右回弹通过。[实际危险范围](evidence/s7-sticker-right-hazards-20261025.json)保留。
 - 020300：从Flying Mantis右检查点尝试直接左壁爬升，受悬垂阻挡回落；020326左行落入下层上弹蘑菇范围，均无死亡。

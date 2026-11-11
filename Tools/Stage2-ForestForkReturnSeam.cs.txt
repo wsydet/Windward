@@ -1,0 +1,25 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Active)throw new Exception("Stop trial first");
+var root=Game.WindwardFlow.Editor.WindwardForestForkBuilder.Root;
+var evidence=Game.WindwardFlow.Editor.WindwardForestForkBuilder.Evidence;
+var backup=".utmp/stage2-forest-fork-acceptance-20261029/return-seam-before-r3";
+if(System.IO.Directory.Exists(backup)||System.IO.File.Exists(evidence+"/return-seam-r3.json"))throw new Exception("Preserve prior normalization");
+System.IO.Directory.CreateDirectory(backup);
+foreach(var p in new[]{root+"/LonelySticker_Content.unity",root+"/LonelySticker.asset"})System.IO.File.Copy(p,backup+"/"+System.IO.Path.GetFileName(p));
+var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(root+"/LonelySticker_Content.unity",UnityEditor.SceneManagement.OpenSceneMode.Additive);
+var changes=new List<object>();
+try{
+ var map=scene.GetRootGameObjects().Single(g=>g.name=="forest/521500712/tilemap-6271823671007955331").GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true).Single();
+ foreach(var cell in new[]{new Vector3Int(-14,-11,0),new Vector3Int(-13,-11,0)}){
+  var g=scene.GetRootGameObjects().Single(o=>o.name=="forest/521500712/tilemap-6271823671007955331/spawn-"+cell.x+","+cell.y+",0");
+  var tile=map.GetTile(cell);if(tile==null||!g.activeSelf)throw new Exception("Unexpected pre-normalization seam");
+  var shape=g.GetComponent<BoxCollider2D>();
+  changes.Add(new{cell=new[]{cell.x,cell.y,cell.z},tile=AssetDatabase.GetAssetPath(tile),tileGuid=AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(tile)),root=g.name,worldBounds=new[]{shape.bounds.min.x,shape.bounds.min.y,shape.bounds.max.x,shape.bounds.max.y},beforeActive=true,afterActive=false,worldGap=new[]{157,159}});
+  map.SetTile(cell,null);g.SetActive(false);
+ }
+ UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+}finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);}
+var room=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomDefinition>(root+"/LonelySticker.asset");
+using(var so=new SerializedObject(room)){so.FindProperty("_normalization").stringValue+=" 实际Flying上行与Lonely检查点已触发，返回被原单向桥阻挡；仅Fork候选清除(-14,-11)/(-13,-11)两Tile并停用对应源支撑根，世界x[157,159]回落口，保留159–161上行支撑及全部根身份。底口出生(154.64,97.66)、锚点/触发区/检查点与其余内容保持。";so.ApplyModifiedPropertiesWithoutUndo();}
+AssetDatabase.SaveAssetIfDirty(room);room.Validate();
+System.IO.File.WriteAllText(evidence+"/return-seam-r3.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{reason="Actual F-L ascent and Lonely checkpoint succeeded; return blocked by original one-way bridge, raw failure retained",changes,spawnUnchanged=new[]{154.64f,97.66f},anchorUnchanged=new[]{159f,94.75f},sourceRootIdentitiesRetained=true},Newtonsoft.Json.Formatting.Indented));
+return changes.Count;

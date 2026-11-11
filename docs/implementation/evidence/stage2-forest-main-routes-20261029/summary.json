@@ -1,0 +1,366 @@
+{
+  "passed": true,
+  "selected": [
+    {
+      "case": "S-MainSingle",
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-6de6b449ad8e4906b0980eaab86d8bdf/S-MainSingle.json",
+      "samples": 526,
+      "seconds": 16.581953600005363,
+      "player": "568105589209382194",
+      "run": "f7dc234f8a824527ac98770cc97158e6",
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "recoveries": 0,
+      "deathImpulses": 0,
+      "rode": true,
+      "carrierDriven": true,
+      "launched": [],
+      "stepped": [
+        "forest/1137387767/collapsing-platform-3726028958213126783"
+      ],
+      "terminal": {
+        "x": 89.2410049,
+        "y": 58.6399727,
+        "ground": true,
+        "health": 100.0,
+        "room": "wwr-forest-7553d1e6c32e272b",
+        "loaded": [
+          "wwr-forest-7553d1e6c32e272b"
+        ],
+        "crossings": 0,
+        "LoadCount": 1,
+        "UnloadCount": 0,
+        "checkpoint": "forest/1820702166/6271823670815076622/checkpoint-9025530827235013759",
+        "musicStarts": 1,
+        "GeneratedCount": 4,
+        "FlagJumpCount": 2
+      }
+    },
+    {
+      "case": "S-MainAdjacent",
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-9c19984a27d74d42b9108747524d5a90/S-MainAdjacent.json",
+      "samples": 542,
+      "seconds": 17.081352999986848,
+      "player": "568105589209363342",
+      "run": "934f6ce711ab4a939f97c6cfc16cadcd",
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "recoveries": 0,
+      "deathImpulses": 0,
+      "rode": true,
+      "carrierDriven": true,
+      "launched": [],
+      "stepped": [
+        "forest/1137387767/collapsing-platform-3726028958213126783"
+      ],
+      "terminal": {
+        "x": 93.4489441,
+        "y": 58.6400146,
+        "ground": true,
+        "health": 100.0,
+        "room": "wwr-forest-2df1548254742f3d",
+        "loaded": [
+          "wwr-forest-2df1548254742f3d",
+          "wwr-forest-7553d1e6c32e272b"
+        ],
+        "crossings": 1,
+        "LoadCount": 4,
+        "UnloadCount": 2,
+        "checkpoint": "forest/828152402/6271823670815076622/checkpoint-9025530827235013759",
+        "musicStarts": 1,
+        "GeneratedCount": 4,
+        "FlagJumpCount": 2
+      }
+    },
+    {
+      "case": "O-MainSingle",
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-c52254c634614516ad1eb746501dfdcd/O-MainSingle.json",
+      "samples": 224,
+      "seconds": 8.666556500000297,
+      "player": "568105589209531686",
+      "run": "23304e959ebd4705a6fcdaeb32633319",
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "recoveries": 0,
+      "deathImpulses": 0,
+      "rode": false,
+      "carrierDriven": false,
+      "launched": [
+        "forest/334394813/directional-mushroom-9037270167134032688",
+        "forest/449786399/directional-mushroom-4205716329157744143"
+      ],
+      "stepped": [
+        "forest/578296993/collapsing-platform-2576857570966069325"
+      ],
+      "terminal": {
+        "x": 101.837,
+        "y": 69.63999,
+        "ground": true,
+        "health": 100.0,
+        "room": "wwr-forest-2df1548254742f3d",
+        "loaded": [
+          "wwr-forest-2df1548254742f3d"
+        ],
+        "crossings": 0,
+        "LoadCount": 1,
+        "UnloadCount": 0,
+        "checkpoint": "forest/828152402/6271823670815076622/checkpoint-9025530827235013759",
+        "musicStarts": 1,
+        "GeneratedCount": 5,
+        "FlagJumpCount": 0
+      }
+    }
+  ],
+  "pending": [],
+  "samples": 1292,
+  "attempts": [
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-d01be2fe20fc4c6694656b7ece068822/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.TimeoutException: S-MainSingle / s-mid-jump\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x0041d] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:146 ",
+      "phase": "s-mid-jump"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-18b7e4f9c2d84d51be10805594c226f8/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "Stopped blocked input attempt: middle shelf must be approached at its actual left wall, not underneath. Preserve trace; no runtime state edited.",
+      "phase": "s-mid-jump"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-c4d16566ed2a4c0cba83fa6d68303423/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.TimeoutException: 等待正式Main与隔离存储\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x00171] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:120 ",
+      "phase": null
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-12a9fa8b9d4f491fa1f62c7924ab1043/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.TimeoutException: S-MainSingle / s-mid-jump\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x00427] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:149 ",
+      "phase": "s-mid-jump"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-0b1f035bf73f47f6a711a3563bb9f8a0/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "Input route blocked by original lower corridor step at x76.52; restore actual jump input, preserve terrain.",
+      "phase": "s-low-left"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-55a7f18a08654a67ad693357557e9a53/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "Normal jump blocked under the original stepped ledge at x67.62; inspect ascent bounds and approach the outer step.",
+      "phase": "s-mid-jump"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-b6845e3cede94a878123299bd0e74c72/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "Repeated outer-step jump did not establish wall contact; retain measured ascent for the next input plan.",
+      "phase": "s-mid-jump"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-48a865f8d0d04d4c95a09ab6a1f0e630/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.InvalidOperationException: Original hazard hit during mushroom route.\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x00458] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:148 ",
+      "phase": "s-exit-jump"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-7d03a6df79c249829d9a06922ff21dd1/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "Carrier drive needs actual boarding jump after recoil returns the player to the original middle floor; preserve carrier/player trajectory.",
+      "phase": "s-carrier-drive"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-7db54c7470734a389a5769d2a47f8a95/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "Upper ascent returned to the original safe middle floor; input observer needs game-loop timing and a real reboarding retry, no gameplay state edits.",
+      "phase": "s-upper-fly"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-182dc451118a497ea6b6d09621e040df/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.TimeoutException: S-MainSingle / s-upper-walljump\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x00487] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:156 ",
+      "phase": "s-upper-walljump"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-90da426a633d4f5fb549a794a5c10c2e/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.InvalidOperationException: Original hazard hit during mushroom route.\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x00458] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:153 ",
+      "phase": "s-carrier-air"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-fca1d915ec5845d2ab1d21f8defa6bb9/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.TimeoutException: S-MainSingle / s-exit-stairs\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x00487] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:156 ",
+      "phase": "s-exit-stairs"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-1a628655c0514576bf052ebe2cb94d8e/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.InvalidOperationException: Original hazard hit during mushroom route.\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x00458] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:153 ",
+      "phase": "s-exit-wall-release"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-e41d717f180f413bbf604fead9b39714/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.InvalidOperationException: Original hazard hit during mushroom route.\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x00458] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:153 ",
+      "phase": "s-carrier-drive"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-a39159ffb8794926bb7adbabd9724198/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.InvalidOperationException: Original hazard hit during mushroom route.\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x00458] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:153 ",
+      "phase": "s-exit-walljump"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-6de6b449ad8e4906b0980eaab86d8bdf/S-MainSingle.json",
+      "case": "S-MainSingle",
+      "passed": true,
+      "cleanup": true,
+      "failure": null,
+      "phase": "s-finish"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-9c19984a27d74d42b9108747524d5a90/S-MainAdjacent.json",
+      "case": "S-MainAdjacent",
+      "passed": true,
+      "cleanup": true,
+      "failure": null,
+      "phase": "s-finish"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-d01be2fe20fc4c6694656b7ece068822/O-MainSingle.json",
+      "case": "O-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.TimeoutException: O-MainSingle / o-mid-flight\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x0041d] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:146 ",
+      "phase": "o-mid-flight"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-18b7e4f9c2d84d51be10805594c226f8/O-MainSingle.json",
+      "case": "O-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.InvalidOperationException: Original hazard hit during mushroom route.\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x003ee] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:143 ",
+      "phase": "o-upper-fly"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-c4d16566ed2a4c0cba83fa6d68303423/O-MainSingle.json",
+      "case": "O-MainSingle",
+      "passed": false,
+      "cleanup": false,
+      "failure": "System.TimeoutException: 等待正式Main与隔离存储\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x00171] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:120 ",
+      "phase": null
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-3ae697de05784c3aaf417e1ab7ed404f/O-MainSingle.json",
+      "case": "O-MainSingle",
+      "passed": false,
+      "cleanup": false,
+      "failure": "System.TimeoutException: 等待正式Main与隔离存储\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x00171] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:120 ",
+      "phase": null
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-5bd18cead22740c0aacbbb78371cb62f/O-MainSingle.json",
+      "case": "O-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.InvalidOperationException: Original hazard hit during mushroom route.\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x003f8] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:146 ",
+      "phase": "o-upper-fly"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-12a9fa8b9d4f491fa1f62c7924ab1043/O-MainSingle.json",
+      "case": "O-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.InvalidOperationException: Original hazard hit during mushroom route.\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x003f8] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:146 ",
+      "phase": "o-left-approach"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-0b1f035bf73f47f6a711a3563bb9f8a0/O-MainSingle.json",
+      "case": "O-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.InvalidOperationException: Original hazard hit during mushroom route.\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x003f8] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:146 ",
+      "phase": "o-left-approach"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-55a7f18a08654a67ad693357557e9a53/O-MainSingle.json",
+      "case": "O-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "The ordinary jump alone did not reach the original mushroom contact; retained as an incomplete route, restore implemented airborne flag input.",
+      "phase": "o-left-jump"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-b6845e3cede94a878123299bd0e74c72/O-MainSingle.json",
+      "case": "O-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.InvalidOperationException: Original hazard hit during mushroom route.\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x003f8] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:146 ",
+      "phase": "o-mid-flight"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-48a865f8d0d04d4c95a09ab6a1f0e630/O-MainSingle.json",
+      "case": "O-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.InvalidOperationException: Original hazard hit during mushroom route.\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x00458] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:148 ",
+      "phase": "o-left-jump"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-7d03a6df79c249829d9a06922ff21dd1/O-MainSingle.json",
+      "case": "O-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "System.TimeoutException: 等待正式Main与隔离存储\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyMainAcceptance.Tick () [0x0017b] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyMainAcceptance.cs:123 ",
+      "phase": null
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-7db54c7470734a389a5769d2a47f8a95/O-MainSingle.json",
+      "case": "O-MainSingle",
+      "passed": false,
+      "cleanup": true,
+      "failure": "The first airborne flag passed left of the original mushroom before its rebound; player landed safely, preserve this incomplete prefix.",
+      "phase": "o-left-jump"
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-main-routes-20261029/editor-c52254c634614516ad1eb746501dfdcd/O-MainSingle.json",
+      "case": "O-MainSingle",
+      "passed": true,
+      "cleanup": true,
+      "failure": null,
+      "phase": "o-finish"
+    }
+  ]
+}

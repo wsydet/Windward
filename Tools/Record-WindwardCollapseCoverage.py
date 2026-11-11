@@ -1,4 +1,8 @@
 """Record source-instance coverage, never equate saved prefab checks with route acceptance."""
+
+if __name__ == "__main__":
+    raise SystemExit("Historical map inputs were archived by the approved 2026-11-10 cleanup. See docs/implementation/level-cleanup-execution-20261110/README.md; restore the matching backup before historical reproduction.")
+
 from pathlib import Path
 import json,hashlib
 root=Path(__file__).resolve().parents[1]

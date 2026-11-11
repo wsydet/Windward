@@ -1,0 +1,66 @@
+// Unity MCP only. Keep false until the user explicitly adopts a reviewed layout.
+const bool saveToScene=false;
+const string inputPath=".utmp/native-mechanisms-20261105/moves.json";
+const string reportPath="docs/implementation/evidence/native-mechanisms-20261105/writeback-preview.json";
+var reason=Ember.Core.Editor.EmberProjectSetup.GetTemplateSkillExecutionBlockReason("ember-level-add-mechanism");if(!string.IsNullOrEmpty(reason))throw new Exception(reason);
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating)throw new Exception("Editor not idle");
+for(int n=0;n<UnityEngine.SceneManagement.SceneManager.sceneCount;n++)if(UnityEngine.SceneManagement.SceneManager.GetSceneAt(n).isDirty)throw new Exception("Protect unsaved scene");
+var catalog=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/mechanisms.json"));
+var payload=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(inputPath));var moves=payload["moves"]==null?payload["rooms"].Children<Newtonsoft.Json.Linq.JProperty>().SelectMany(r=>r.Value["unityMechanismMoves"]??new Newtonsoft.Json.Linq.JArray()).ToArray():payload["moves"].ToArray();
+// Authoring commands need their own reviewed preview; never silently drop them.
+if(payload["rooms"] is Newtonsoft.Json.Linq.JObject && payload["rooms"].Children<Newtonsoft.Json.Linq.JProperty>().Any(r =>
+ (r.Value["unityMechanismCreates"]?.Any() ?? false) || (r.Value["unitySecretWallEdits"]?.Any() ?? false) ||
+ (r.Value["patch"]?["secretWallEdits"]?.Any() ?? false) ||
+ (r.Value["patch"]?["added"]?.Any(i => i["mechanismCreation"] != null) ?? false)))
+ throw new Exception("Draft includes mushroom creation/secret coverage. Move-only writer cannot consume these commands. Review the authoring plan first.");
+Func<string,string> hash=text=>{using(var sha=System.Security.Cryptography.SHA256.Create())return string.Concat(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(text)).Select(b=>b.ToString("x2")));};
+Func<string,string> fileHash=path=>{using(var sha=System.Security.Cryptography.SHA256.Create())return string.Concat(sha.ComputeHash(System.IO.File.ReadAllBytes(path)).Select(b=>b.ToString("x2")));};
+Func<UnityEngine.Object,string> gid=o=>o==null?null:GlobalObjectId.GetGlobalObjectIdSlow(o).ToString();
+Func<Component,string> references=c=>{var so=new SerializedObject(c);var p=so.GetIterator();var list=new List<string>();while(p.Next(true))if(p.propertyType==SerializedPropertyType.ObjectReference)list.Add(p.propertyPath+"="+gid(p.objectReferenceValue));return string.Join("\n",list.ToArray());};
+var kinds=new Dictionary<string,string>{{"mushroom","Game.WindwardPlayer.WindwardMushroom"},{"dandelion","Game.WindwardPlayer.WindwardDandelion"},{"collapsing-platform","Game.Entity.CollapsingPlatform2D"},{"carrier","Game.WindwardPlayer.WindwardCarrierMotion"},{"secret-wall","Game.WindwardPlayer.WindwardSecretWall"},{"checkpoint","Game.WindwardFlow.WindwardCheckpoint"},{"unlock-zone","Game.WindwardFlow.WindwardRoomUnlockZone"}};
+Func<Newtonsoft.Json.Linq.JToken,int,float[]> numbers=(t,n)=>{if(t==null||t.Type!=Newtonsoft.Json.Linq.JTokenType.Array||t.Count()!=n||t.Any(v=>v.Type!=Newtonsoft.Json.Linq.JTokenType.Integer&&v.Type!=Newtonsoft.Json.Linq.JTokenType.Float))throw new Exception("Invalid numeric coordinates");var values=t.Values<float>().ToArray();if(values.Any(v=>float.IsNaN(v)||float.IsInfinity(v)))throw new Exception("Nonfinite coordinates");return values;};
+var bindings=new Dictionary<string,Newtonsoft.Json.Linq.JToken>();
+// Validate every payload row before opening scenes or applying changes.
+foreach(var move in moves){
+ string id=(string)move["globalObjectId"],kind=(string)move["kind"];if((string)move["schema"]!="windward-native-mechanism-move/v1"||!kinds.ContainsKey(kind))throw new Exception("Unsupported native move");
+ if(bindings.ContainsKey(id))throw new Exception("Duplicate native move");
+ var b=catalog["items"].SingleOrDefault(x=>(string)x["roomId"]==(string)move["roomId"]&&(string)x["globalObjectId"]==id);if(b==null)throw new Exception("Unregistered native instance");
+ foreach(var key in new[]{"objectId","componentId","globalComponentId","stableId","kind"})if((string)move[key]!=(string)b[key])throw new Exception("Native identity mismatch: "+key);
+ if((string)move["scene"]!=(string)b["sourceScene"]||(string)b["componentType"]!=kinds[kind])throw new Exception("Native scene/type mismatch");
+ if((string)move["expectedSceneSha256"]!=(string)b["sourceSceneSha256"]||(string)move["expectedBehaviorSha256"]!=(string)b["sourceBehaviorSha256"]||!numbers(move["sourceWorldPosition"],3).SequenceEqual(numbers(b["sourceWorldPosition"],3)))throw new Exception("Draft origin changed; rebase first");
+ if(fileHash((string)b["sourceScene"])!=(string)b["sourceSceneSha256"])throw new Exception("Saved scene changed; rebase first");
+ var delta=numbers(move["deltaWorld"],3);if(delta.Length!=3||delta.Any(v=>float.IsNaN(v)||float.IsInfinity(v)||Math.Abs(v)>10000)||delta[2]!=0)throw new Exception("Only finite XY translation is allowed");
+ var origin=b["sourceWorldPosition"].Values<float>().ToArray();var target=numbers(move["targetWorldPosition"],3);if(target.Length!=3||Enumerable.Range(0,3).Any(i=>Math.Abs(target[i]-origin[i]-delta[i])>.0001f))throw new Exception("Target mismatch");
+ if(kind=="checkpoint"){if(!numbers(move["sourceRecoveryPosition"],2).SequenceEqual(numbers(b["recoveryPosition"],2)))throw new Exception("Recovery origin mismatch");var recovery=numbers(move["targetRecoveryPosition"],2);var value=b["recoveryPosition"].Values<float>().ToArray();if(recovery.Length!=2||Enumerable.Range(0,2).Any(i=>Math.Abs(recovery[i]-value[i]-delta[i])>.0001f))throw new Exception("Recovery target mismatch");}
+ bindings.Add(id,b);
+}
+var opened=new List<UnityEngine.SceneManagement.Scene>();var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();var jobs=new List<Action>();var reports=new List<object>();
+try{
+ foreach(var group in moves.GroupBy(m=>(string)m["scene"])){
+  if(saveToScene&&UnityEngine.SceneManagement.SceneManager.GetSceneByPath(group.Key).isLoaded)throw new Exception("Protect already-open target scene");
+  var s=saveToScene?UnityEditor.SceneManagement.EditorSceneManager.OpenScene(group.Key,UnityEditor.SceneManagement.OpenSceneMode.Additive):UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene(group.Key);opened.Add(s);
+  var transforms=s.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Transform>(true)).ToArray();var targets=group.Select(m=>transforms.Single(t=>gid(t.gameObject)==(string)m["globalObjectId"])).ToArray();
+  if(targets.Any(t=>targets.Any(other=>t!=other&&t.IsChildOf(other))))throw new Exception("Overlapping native roots");
+  foreach(var move in group){
+   var b=bindings[(string)move["globalObjectId"]];var root=targets.Single(t=>gid(t.gameObject)==(string)move["globalObjectId"]);var components=root.GetComponentsInChildren<Component>(true).Where(c=>c!=null).ToArray();var component=components.Single(c=>gid(c)==(string)b["globalComponentId"]);
+   if(component.GetType().FullName!=(string)b["componentType"]||hash(EditorJsonUtility.ToJson(component))!=(string)b["sourceBehaviorSha256"])throw new Exception("Native behavior changed");
+   var source=b["sourceWorldPosition"].Values<float>().ToArray();var before=root.position;if(Vector3.Distance(before,new Vector3(source[0],source[1],source[2]))>.0001f)throw new Exception("Native pose changed");
+   var expectedComponents=b["sourceComponents"].ToArray();var nonTransforms=components.Where(c=>!(c is Transform)).ToArray();if(nonTransforms.Length!=expectedComponents.Length)throw new Exception("Native subtree changed");
+   foreach(var c in nonTransforms){var expected=expectedComponents.Single(e=>(string)e["globalId"]==gid(c));if(c.GetType().FullName!=(string)expected["type"]||hash(EditorJsonUtility.ToJson(c))!=(string)expected["sha256"])throw new Exception("Native component configuration changed");}
+   var cso=new SerializedObject(component);foreach(var r in b["linkedReferences"]){var property=cso.FindProperty((string)r["property"]);if(property==null||gid(property.objectReferenceValue)!=(string)r["id"])throw new Exception("Native association changed");}
+   var ids=components.Select(c=>gid(c)).ToArray();var beforeJson=nonTransforms.Select(c=>EditorJsonUtility.ToJson(c)).ToArray();var beforeRefs=components.Select(references).ToArray();var childPos=components.OfType<Transform>().Where(t=>t!=root).Select(t=>t.localPosition).ToArray();var rotation=root.rotation;var scale=root.localScale;var delta=numbers(move["deltaWorld"],3);
+   jobs.Add(()=>{
+    root.position=before+new Vector3(delta[0],delta[1],0);
+    if((string)b["kind"]=="checkpoint"){var so=new SerializedObject(component);var property=so.FindProperty("_recoveryPosition");var value=b["recoveryPosition"].Values<float>().ToArray();property.vector2Value=new Vector2(value[0]+delta[0],value[1]+delta[1]);so.ApplyModifiedPropertiesWithoutUndo();if(property.vector2Value!=new Vector2(value[0]+delta[0],value[1]+delta[1]))throw new Exception("Recovery not translated");}
+    Physics2D.SyncTransforms();
+    if(root.rotation!=rotation||root.localScale!=scale||!components.Select(c=>gid(c)).SequenceEqual(ids)||!components.Select(references).SequenceEqual(beforeRefs)||!components.OfType<Transform>().Where(t=>t!=root).Select(t=>t.localPosition).SequenceEqual(childPos))throw new Exception("Native identity/association/child transform changed");
+    for(int i=0;i<nonTransforms.Length;i++){var now=Newtonsoft.Json.Linq.JObject.Parse(EditorJsonUtility.ToJson(nonTransforms[i]));var old=Newtonsoft.Json.Linq.JObject.Parse(beforeJson[i]);if(nonTransforms[i]==component&&(string)b["kind"]=="checkpoint")now["MonoBehaviour"]["_recoveryPosition"]=old["MonoBehaviour"]["_recoveryPosition"].DeepClone();if(!Newtonsoft.Json.Linq.JToken.DeepEquals(old,now))throw new Exception("Unexpected native parameter mutation");}
+    if(saveToScene){PrefabUtility.RecordPrefabInstancePropertyModifications(root);if((string)b["kind"]=="checkpoint")PrefabUtility.RecordPrefabInstancePropertyModifications(component);UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(s);}
+    reports.Add(new{roomId=(string)b["roomId"],kind=(string)b["kind"],globalObjectId=gid(root.gameObject),from=new[]{before.x,before.y,before.z},to=new[]{root.position.x,root.position.y,root.position.z},protectedComponents=nonTransforms.Length,identityPreserved=true,associationsPreserved=true,behaviorPreserved=true,recoveryTranslated=(string)b["kind"]=="checkpoint",saved=saveToScene});
+   });
+  }
+ }
+ foreach(var job in jobs)job();
+ if(saveToScene)foreach(var s in opened){if(fileHash(s.path)!=(string)bindings.Values.First(b=>(string)b["sourceScene"]==s.path)["sourceSceneSha256"])throw new Exception("Scene changed during operation");if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(s))throw new Exception("Save failed");}
+ System.IO.File.WriteAllText(reportPath,Newtonsoft.Json.JsonConvert.SerializeObject(reports,Newtonsoft.Json.Formatting.Indented));return new{moves=reports.Count,saved=saveToScene};
+}finally{foreach(var s in opened){if(saveToScene)UnityEditor.SceneManagement.EditorSceneManager.CloseScene(s,true);else UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(s);}if(active.IsValid()&&active.isLoaded)UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);}

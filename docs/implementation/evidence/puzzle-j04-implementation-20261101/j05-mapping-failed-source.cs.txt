@@ -1,0 +1,25 @@
+string root="Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031";
+var graphs=new[]{"Prologue","Forest","Summit"}.Select(theme=>AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomGraph>(root+"/"+theme+"/"+theme+"_Graph.asset")).Where(g=>g!=null).ToArray();
+var rooms=graphs.SelectMany(g=>g.nodes).Select(n=>n.room).Distinct().ToArray();
+var rows=new List<object>();var targets=new Dictionary<string,Dictionary<string,Vector2>>();int endpoints=0;
+foreach(var room in rooms){
+ var byPort=new Dictionary<string,Vector2>();targets.Add(room.RoomId,byPort);var ports=new List<object>();
+ foreach(var p in room.ActiveEndpoints){
+  endpoints++;var boundary=Game.WindwardFlow.WindwardRoomPuzzleStandard.Boundary(room.ConnectionBoundary.min,room.AuthoringSize);float length=Game.WindwardFlow.WindwardRoomPuzzleStandard.SlotLength(p.side);bool horizontal=p.side==Game.WindwardFlow.WindwardRoomSide.Top||p.side==Game.WindwardFlow.WindwardRoomSide.Bottom;
+  int slots=3*(horizontal?room.AuthoringSize.x:room.AuthoringSize.y);int chosen=-1;Vector2 best=Vector2.zero;float distance=float.PositiveInfinity;
+  for(int first=0;first+p.CoveredSlotCount<=slots;first++){
+   float along=(first+p.CoveredSlotCount*.5f)*length;Vector2 at;
+   if(p.side==Game.WindwardFlow.WindwardRoomSide.Top)at=new Vector2(boundary.xMin+along,boundary.yMax);
+   else if(p.side==Game.WindwardFlow.WindwardRoomSide.Bottom)at=new Vector2(boundary.xMin+along,boundary.yMin);
+   else if(p.side==Game.WindwardFlow.WindwardRoomSide.Left)at=new Vector2(boundary.xMin,boundary.yMax-along);
+   else at=new Vector2(boundary.xMax,boundary.yMax-along);
+   float delta=Vector2.Distance(room.Anchor(p),at);if(delta<distance){distance=delta;chosen=first;best=at;}
+  }
+  byPort.Add(p.Key,best);ports.Add(new{key=p.Key,side=p.side.ToString(),oldSlot=p.slot,count=p.CoveredSlotCount,oldAnchor=room.Anchor(p),oldTrigger=p.triggerSize,p.spawn,passage=Game.WindwardFlow.WindwardRoomPuzzleStandard.Passage(room,p).ToString(),proposedFirstSlot=chosen,proposedAnchor=best,delta=distance,requiresIdentityMapping=!p.IsOpening&&p.slot!=chosen,requiresPassageSelection=Game.WindwardFlow.WindwardRoomPuzzleStandard.Passage(room,p)==Game.WindwardFlow.WindwardRoomPassage.Unspecified});
+ }
+ rows.Add(new{room=room.RoomId,path=AssetDatabase.GetAssetPath(room),scene=room.ContentScenePath,guid=room.ContentSceneGuid,size=room.AuthoringSize,oldBoundary=room.ConnectionBoundary,proposedBoundary=Game.WindwardFlow.WindwardRoomPuzzleStandard.Boundary(room.ConnectionBoundary.min,room.AuthoringSize),ports});
+}
+var edges=graphs.SelectMany(g=>g.connections.Select(c=>new{graph=AssetDatabase.GetAssetPath(g),c.fromRoom,c.fromPort,c.toRoom,c.toPort,c.bidirectional,targetAnchorDelta=Vector2.Distance(targets[c.fromRoom][c.fromPort],targets[c.toRoom][c.toPort]),note="Nearest-slot proposal only; not a selected migration or reachability proof"})).ToArray();
+var result=new{utc=DateTime.UtcNow.ToString("O"),scope="J05 read-only nearest-standard-slot proposals; no asset mutation or Play",graphs=graphs.Length,roomCount=rooms.Length,endpointCount=endpoints,rows,edges};
+System.IO.File.WriteAllText("docs/implementation/evidence/puzzle-j04-implementation-20261101/j05-nearest-slot-proposals.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+return new{graphs=graphs.Length,rooms=rooms.Length,endpoints,edges=edges.Length,stillMisalignedEdges=edges.Count(e=>e.targetAnchorDelta>.01f)};

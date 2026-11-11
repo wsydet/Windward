@@ -1,4 +1,8 @@
 """Join resolved source data for formal S4 authoring; never edits Mountain or existing candidates."""
+
+if __name__ == "__main__":
+    raise SystemExit("Historical map inputs were archived by the approved 2026-11-10 cleanup. See docs/implementation/level-cleanup-execution-20261110/README.md; restore the matching backup before historical reproduction.")
+
 import hashlib, json, math, pathlib, re, shutil
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 OLD=pathlib.Path('C:/Users/wuyu/My/Mountain')
@@ -52,7 +56,7 @@ for t in visual['textures']:
   assert sha(existing)==sha(src),('GUID collision with different bytes',str(existing))
   target=existing
  else:
-  target=ROOT/'Assets/GameResource/Levels/Mountain'/t['source'].removeprefix('Assets/')
+  target=ROOT/'Assets/GameResource/Windward/Art/SourcePreserved/Mountain'/t['source'].removeprefix('Assets/')
   target.parent.mkdir(parents=True,exist_ok=True)
   if target.exists(): assert sha(target)==sha(src)
   else: shutil.copyfile(src,target)

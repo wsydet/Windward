@@ -1,0 +1,682 @@
+{
+  "scope": "M2.02",
+  "graphHash": "d3676f07202984d3f923b7c3dc4553ee",
+  "runtime": "58d1f6b2-b60b-4ef4-be30-f21df26c1bc3",
+  "entry": {
+    "source": "original FirstStep low checkpoint",
+    "checkpoint": "forest/6271823672192556911/6271823670815076622/checkpoint-9025530827235013759",
+    "x": -16.5,
+    "y": -6.34,
+    "qualification": "isolated F; no formal prior flag grant",
+    "adjacentPreset": "FirstStep_Adjacent_Ready_M20220261101",
+    "originalPresetNeighbors": false
+  },
+  "segments": [
+    {
+      "edge": {
+        "id": "F01",
+        "fromRoom": "wwr-forest-0af5b60b7abb823f",
+        "fromName": "FirstStep",
+        "fromPort": "Right/1",
+        "toRoom": "wwr-forest-c91a320f94ea770a",
+        "toName": "BrokenRoad",
+        "toPort": "Left/2",
+        "bidirectional": true,
+        "fromSlots": 1,
+        "toSlots": 1,
+        "currentEvidence": "R3同解锁会话反向真实通行；正向F完整路线仍待补",
+        "nextTask": "M2.02",
+        "standardized": false
+      },
+      "source": {
+        "id": "wwr-forest-0af5b60b7abb823f",
+        "name": "FirstStep",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/FirstStep.asset",
+        "hash": "6ffe385dc7cefe2c474554f041a0eaa0",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/FirstStep_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/F.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [],
+        "checkpoints": [
+          "forest/1057989052/checkpoint-9025530827235013759",
+          "forest/6271823672192556911/6271823670815076622/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": -20.0,
+          "y": -8.25,
+          "w": 40.0,
+          "h": 22.0
+        }
+      },
+      "target": {
+        "id": "wwr-forest-c91a320f94ea770a",
+        "name": "BrokenRoad",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad.asset",
+        "hash": "38863a6a15ae5dccad0dd0d8054c3a0c",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/F.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [
+          "wwr-forest-0af5b60b7abb823f"
+        ],
+        "checkpoints": [
+          "forest/427226069/checkpoint-9025530827235013759",
+          "forest/518576824/6271823670815076622/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 20.0,
+          "y": -0.85,
+          "w": 40.0,
+          "h": 21.6
+        }
+      },
+      "routeStatus": "not run",
+      "seamStatus": "not run",
+      "mechanisms": "required separate audit, not inferred from crossing",
+      "human": "not confirmed"
+    },
+    {
+      "edge": {
+        "id": "F02",
+        "fromRoom": "wwr-forest-c91a320f94ea770a",
+        "fromName": "BrokenRoad",
+        "fromPort": "Top/0",
+        "toRoom": "wwr-forest-ddcf6fc698203d14",
+        "toName": "JumpMushroom",
+        "toPort": "Bottom/0",
+        "bidirectional": true,
+        "fromSlots": 1,
+        "toSlots": 1,
+        "currentEvidence": "R3同解锁会话反向真实通行；正向F完整路线仍待补",
+        "nextTask": "M2.02",
+        "standardized": false
+      },
+      "source": {
+        "id": "wwr-forest-c91a320f94ea770a",
+        "name": "BrokenRoad",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad.asset",
+        "hash": "38863a6a15ae5dccad0dd0d8054c3a0c",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/F.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [
+          "wwr-forest-0af5b60b7abb823f"
+        ],
+        "checkpoints": [
+          "forest/427226069/checkpoint-9025530827235013759",
+          "forest/518576824/6271823670815076622/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 20.0,
+          "y": -0.85,
+          "w": 40.0,
+          "h": 21.6
+        }
+      },
+      "target": {
+        "id": "wwr-forest-ddcf6fc698203d14",
+        "name": "JumpMushroom",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom.asset",
+        "hash": "e2fd8ba4affa7191384e076368155017",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/F.asset",
+        "after": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "grant": "forest.unlock.wall-tech.v1",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [],
+        "checkpoints": [
+          "forest/75565365/6271823670815076622/checkpoint-9025530827235013759",
+          "forest/172335416/checkpoint-9025530827235013759",
+          "forest/1486690034/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 20.0,
+          "y": 20.75,
+          "w": 40.0,
+          "h": 22.0
+        }
+      },
+      "routeStatus": "not run",
+      "seamStatus": "not run",
+      "mechanisms": "required separate audit, not inferred from crossing",
+      "human": "not confirmed"
+    },
+    {
+      "edge": {
+        "id": "F03",
+        "fromRoom": "wwr-forest-ddcf6fc698203d14",
+        "fromName": "JumpMushroom",
+        "fromPort": "Right/2",
+        "toRoom": "wwr-forest-9ce2e49aa8757c03",
+        "toName": "MushroomForest",
+        "toPort": "Left/3",
+        "bidirectional": true,
+        "fromSlots": 1,
+        "toSlots": 1,
+        "currentEvidence": "R2/R3真实解锁后的双向物理通行；整体后续路线另验",
+        "nextTask": "M2.02",
+        "standardized": false
+      },
+      "source": {
+        "id": "wwr-forest-ddcf6fc698203d14",
+        "name": "JumpMushroom",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom.asset",
+        "hash": "e2fd8ba4affa7191384e076368155017",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/F.asset",
+        "after": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "grant": "forest.unlock.wall-tech.v1",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [],
+        "checkpoints": [
+          "forest/75565365/6271823670815076622/checkpoint-9025530827235013759",
+          "forest/172335416/checkpoint-9025530827235013759",
+          "forest/1486690034/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 20.0,
+          "y": 20.75,
+          "w": 40.0,
+          "h": 22.0
+        }
+      },
+      "target": {
+        "id": "wwr-forest-9ce2e49aa8757c03",
+        "name": "MushroomForest",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/MushroomForest.asset",
+        "hash": "17c72438a7179185c29ab6d13325681e",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/MushroomForest_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 2,
+        "geometryVersion": 0,
+        "dependencies": [
+          "wwr-forest-ddcf6fc698203d14"
+        ],
+        "checkpoints": [
+          "forest/315962002/checkpoint-9025530827235013759",
+          "forest/7665112017050687200/4419733978027437411/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 60.0,
+          "y": 7.41666651,
+          "w": 40.0,
+          "h": 36.3333321
+        }
+      },
+      "routeStatus": "not run",
+      "seamStatus": "not run",
+      "mechanisms": "required separate audit, not inferred from crossing",
+      "human": "not confirmed"
+    },
+    {
+      "edge": {
+        "id": "F04",
+        "fromRoom": "wwr-forest-9ce2e49aa8757c03",
+        "fromName": "MushroomForest",
+        "fromPort": "Top/1",
+        "toRoom": "wwr-forest-7553d1e6c32e272b",
+        "toName": "StandOnMantis",
+        "toPort": "Bottom/1",
+        "bidirectional": true,
+        "fromSlots": 1,
+        "toSlots": 1,
+        "currentEvidence": "历史旧几何/旧Legacy状态证据保留；不能自动覆盖当前FW白名单/完整路线",
+        "nextTask": "M2.02",
+        "standardized": false
+      },
+      "source": {
+        "id": "wwr-forest-9ce2e49aa8757c03",
+        "name": "MushroomForest",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/MushroomForest.asset",
+        "hash": "17c72438a7179185c29ab6d13325681e",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/MushroomForest_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 2,
+        "geometryVersion": 0,
+        "dependencies": [
+          "wwr-forest-ddcf6fc698203d14"
+        ],
+        "checkpoints": [
+          "forest/315962002/checkpoint-9025530827235013759",
+          "forest/7665112017050687200/4419733978027437411/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 60.0,
+          "y": 7.41666651,
+          "w": 40.0,
+          "h": 36.3333321
+        }
+      },
+      "target": {
+        "id": "wwr-forest-7553d1e6c32e272b",
+        "name": "StandOnMantis",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/StandOnMantis.asset",
+        "hash": "858e138eaaf2c0cd6d28d2092ff0ce40",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/StandOnMantis_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [],
+        "checkpoints": [
+          "forest/1820702166/6271823670815076622/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 51.0,
+          "y": 43.75,
+          "w": 40.0,
+          "h": 23.0
+        }
+      },
+      "routeStatus": "not run",
+      "seamStatus": "not run",
+      "mechanisms": "required separate audit, not inferred from crossing",
+      "human": "not confirmed"
+    },
+    {
+      "edge": {
+        "id": "F05",
+        "fromRoom": "wwr-forest-7553d1e6c32e272b",
+        "fromName": "StandOnMantis",
+        "fromPort": "Right/1",
+        "toRoom": "wwr-forest-2df1548254742f3d",
+        "toName": "BounceOtherWay",
+        "toPort": "Left/1",
+        "bidirectional": true,
+        "fromSlots": 1,
+        "toSlots": 1,
+        "currentEvidence": "历史旧几何/旧Legacy状态证据保留；不能自动覆盖当前FW白名单/完整路线",
+        "nextTask": "M2.02",
+        "standardized": false
+      },
+      "source": {
+        "id": "wwr-forest-7553d1e6c32e272b",
+        "name": "StandOnMantis",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/StandOnMantis.asset",
+        "hash": "858e138eaaf2c0cd6d28d2092ff0ce40",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/StandOnMantis_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [],
+        "checkpoints": [
+          "forest/1820702166/6271823670815076622/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 51.0,
+          "y": 43.75,
+          "w": 40.0,
+          "h": 23.0
+        }
+      },
+      "target": {
+        "id": "wwr-forest-2df1548254742f3d",
+        "name": "BounceOtherWay",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BounceOtherWay.asset",
+        "hash": "6efc103f97a40d545811ea87ade60b77",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BounceOtherWay_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [],
+        "checkpoints": [
+          "forest/828152402/6271823670815076622/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 91.0,
+          "y": 54.75,
+          "w": 40.0,
+          "h": 23.0
+        }
+      },
+      "routeStatus": "not run",
+      "seamStatus": "not run",
+      "mechanisms": "required separate audit, not inferred from crossing",
+      "human": "not confirmed"
+    },
+    {
+      "edge": {
+        "id": "F06",
+        "fromRoom": "wwr-forest-2df1548254742f3d",
+        "fromName": "BounceOtherWay",
+        "fromPort": "Top/1",
+        "toRoom": "wwr-forest-bec59908c3ed3e6f",
+        "toName": "StickerBehind",
+        "toPort": "Bottom/1",
+        "bidirectional": true,
+        "fromSlots": 1,
+        "toSlots": 1,
+        "currentEvidence": "历史旧几何/旧Legacy状态证据保留；不能自动覆盖当前FW白名单/完整路线",
+        "nextTask": "M2.02",
+        "standardized": false
+      },
+      "source": {
+        "id": "wwr-forest-2df1548254742f3d",
+        "name": "BounceOtherWay",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BounceOtherWay.asset",
+        "hash": "6efc103f97a40d545811ea87ade60b77",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BounceOtherWay_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [],
+        "checkpoints": [
+          "forest/828152402/6271823670815076622/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 91.0,
+          "y": 54.75,
+          "w": 40.0,
+          "h": 23.0
+        }
+      },
+      "target": {
+        "id": "wwr-forest-bec59908c3ed3e6f",
+        "name": "StickerBehind",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/StickerBehind.asset",
+        "hash": "fbdb3e8cbd498ab89a61f20424505334",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/StickerBehind_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [],
+        "checkpoints": [
+          "forest/149414978/checkpoint-9025530827235013759",
+          "forest/754588450/6271823670815076622/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 91.0,
+          "y": 77.75,
+          "w": 40.0,
+          "h": 23.0
+        }
+      },
+      "routeStatus": "not run",
+      "seamStatus": "not run",
+      "mechanisms": "required separate audit, not inferred from crossing",
+      "human": "not confirmed"
+    },
+    {
+      "edge": {
+        "id": "F07",
+        "fromRoom": "wwr-forest-bec59908c3ed3e6f",
+        "fromName": "StickerBehind",
+        "fromPort": "Right/1",
+        "toRoom": "wwr-forest-11dbc64b059c3201",
+        "toName": "FlyingMantis",
+        "toPort": "Left/1",
+        "bidirectional": true,
+        "fromSlots": 1,
+        "toSlots": 1,
+        "currentEvidence": "历史旧几何/旧Legacy状态证据保留；不能自动覆盖当前FW白名单/完整路线",
+        "nextTask": "M2.02",
+        "standardized": false
+      },
+      "source": {
+        "id": "wwr-forest-bec59908c3ed3e6f",
+        "name": "StickerBehind",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/StickerBehind.asset",
+        "hash": "fbdb3e8cbd498ab89a61f20424505334",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/StickerBehind_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [],
+        "checkpoints": [
+          "forest/149414978/checkpoint-9025530827235013759",
+          "forest/754588450/6271823670815076622/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 91.0,
+          "y": 77.75,
+          "w": 40.0,
+          "h": 23.0
+        }
+      },
+      "target": {
+        "id": "wwr-forest-11dbc64b059c3201",
+        "name": "FlyingMantis",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/FlyingMantis.asset",
+        "hash": "e8696cc98f70d36596813098ba6af84e",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/FlyingMantis_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [],
+        "checkpoints": [
+          "forest/237546509/6271823670815076622/checkpoint-9025530827235013759",
+          "forest/624774542/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 131.0,
+          "y": 71.75,
+          "w": 40.0,
+          "h": 23.0
+        }
+      },
+      "routeStatus": "not run",
+      "seamStatus": "not run",
+      "mechanisms": "required separate audit, not inferred from crossing",
+      "human": "not confirmed"
+    },
+    {
+      "edge": {
+        "id": "F09",
+        "fromRoom": "wwr-forest-11dbc64b059c3201",
+        "fromName": "FlyingMantis",
+        "fromPort": "Right/1",
+        "toRoom": "wwr-forest-9e2f1d664212f5a5",
+        "toName": "DandelionBounce",
+        "toPort": "Left/1",
+        "bidirectional": true,
+        "fromSlots": 1,
+        "toSlots": 1,
+        "currentEvidence": "历史旧几何/旧Legacy状态证据保留；不能自动覆盖当前FW白名单/完整路线",
+        "nextTask": "M2.02",
+        "standardized": false
+      },
+      "source": {
+        "id": "wwr-forest-11dbc64b059c3201",
+        "name": "FlyingMantis",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/FlyingMantis.asset",
+        "hash": "e8696cc98f70d36596813098ba6af84e",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/FlyingMantis_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [],
+        "checkpoints": [
+          "forest/237546509/6271823670815076622/checkpoint-9025530827235013759",
+          "forest/624774542/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 131.0,
+          "y": 71.75,
+          "w": 40.0,
+          "h": 23.0
+        }
+      },
+      "target": {
+        "id": "wwr-forest-9e2f1d664212f5a5",
+        "name": "DandelionBounce",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/DandelionBounce.asset",
+        "hash": "7dae650e0b89db956cde9b912507bc9f",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/DandelionBounce_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [],
+        "checkpoints": [
+          "forest/1547666139/6271823670815076622/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 171.0,
+          "y": 71.75,
+          "w": 40.0,
+          "h": 23.0
+        }
+      },
+      "routeStatus": "not run",
+      "seamStatus": "not run",
+      "mechanisms": "required separate audit, not inferred from crossing",
+      "human": "not confirmed"
+    },
+    {
+      "edge": {
+        "id": "F10",
+        "fromRoom": "wwr-forest-9e2f1d664212f5a5",
+        "fromName": "DandelionBounce",
+        "fromPort": "Top/1",
+        "toRoom": "wwr-forest-d25d19083cfa2aee",
+        "toName": "Rest",
+        "toPort": "Bottom/1",
+        "bidirectional": true,
+        "fromSlots": 1,
+        "toSlots": 1,
+        "currentEvidence": "历史旧几何/旧Legacy状态证据保留；不能自动覆盖当前FW白名单/完整路线",
+        "nextTask": "M2.02",
+        "standardized": false
+      },
+      "source": {
+        "id": "wwr-forest-9e2f1d664212f5a5",
+        "name": "DandelionBounce",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/DandelionBounce.asset",
+        "hash": "7dae650e0b89db956cde9b912507bc9f",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/DandelionBounce_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [],
+        "checkpoints": [
+          "forest/1547666139/6271823670815076622/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 171.0,
+          "y": 71.75,
+          "w": 40.0,
+          "h": 23.0
+        }
+      },
+      "target": {
+        "id": "wwr-forest-d25d19083cfa2aee",
+        "name": "Rest",
+        "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Rest.asset",
+        "hash": "195df52b738a466f16bdcbddebcfabf8",
+        "content": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Rest_Content.unity",
+        "profile": "Assets/Game/Development/Windward/LevelAuthoring/ForestAbilityMigration20261031/Profiles/FW.asset",
+        "after": "",
+        "grant": "",
+        "width": 1,
+        "height": 1,
+        "geometryVersion": 0,
+        "dependencies": [],
+        "checkpoints": [
+          "forest/572031565/6271823670815076622/checkpoint-9025530827235013759"
+        ],
+        "bounds": {
+          "x": 203.0,
+          "y": 94.75,
+          "w": 40.0,
+          "h": 23.0
+        }
+      },
+      "routeStatus": "not run",
+      "seamStatus": "not run",
+      "mechanisms": "required separate audit, not inferred from crossing",
+      "human": "not confirmed"
+    }
+  ],
+  "inputReferences": [
+    {
+      "path": "docs/implementation/evidence/forest-m1-20261031-r3/low-edge-input.cs.txt",
+      "sha256": "200d598e497f356ea708757ad7662bdd77482dafba791bc877045c3449d97e6d",
+      "reuse": "input navigation only; current M2 route requires fresh real-input evidence"
+    },
+    {
+      "path": "docs/implementation/evidence/forest-m1-20261031-r3/full-return-vertical-input.cs.txt",
+      "sha256": "7140e5ef5c26e5cf13e93510ec6417c6a75aa51e29dcd0caf7977806d6dd85f2",
+      "reuse": "input navigation only; current M2 route requires fresh real-input evidence"
+    },
+    {
+      "path": "Tools/Stage2-ForestCanopyMainRoutes.cs.txt",
+      "sha256": "5e76ce80a3d772942c5ac509cb4f8f71b7100e88ff389b4ed728687b7ead41da",
+      "reuse": "input navigation only; current M2 route requires fresh real-input evidence"
+    },
+    {
+      "path": "Tools/Stage2-ForestHubCaseBodies.cs.txt",
+      "sha256": "df7bbcdbbeccbd9e94f6c8618ce6ae9fd00ecd6ca3028e8123caa48b22c96680",
+      "reuse": "input navigation only; current M2 route requires fresh real-input evidence"
+    },
+    {
+      "path": "Tools/Stage2-ForestRidgeFlyingPlan.json",
+      "sha256": "45aaf341619705330abbd7279376e35488238e401735274c21d8b8cf4b34b05d",
+      "reuse": "input navigation only; current M2 route requires fresh real-input evidence"
+    },
+    {
+      "path": "Tools/Stage2-ForestRidgeCarrierPlanR10.json",
+      "sha256": "8b4f1382632303b64cba075862b56214ca6dccf4077a3d69ae39d68df8ab9be5",
+      "reuse": "input navigation only; current M2 route requires fresh real-input evidence"
+    }
+  ],
+  "limits": {
+    "readySeconds": 300,
+    "inputWaitSeconds": 300,
+    "segmentSeconds": 180,
+    "attemptSeconds": 1200,
+    "maxAttempts": 3,
+    "batchMinutes": 90
+  },
+  "authorization": "not requested; authorization.json must not be created before explicit user approval",
+  "parentCompleted": false
+}

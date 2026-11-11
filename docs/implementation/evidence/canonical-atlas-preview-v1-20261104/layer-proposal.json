@@ -1,0 +1,40 @@
+{
+  "status": "principle-confirmed-layer-names-and-orders-proposed-not-applied",
+  "acceptedPrinciple": "Ordinary decorations are above terrain and below player. Only explicitly selected occluders go above player. The same Sprite can be used for either placement role.",
+  "backToFront": [
+    "WW_Backdrop",
+    "WW_Background",
+    "WW_Terrain",
+    "WW_TerrainDecor",
+    "WW_WorldObjects",
+    "WW_Actors",
+    "WW_ForegroundOcclusion",
+    "WW_WorldHints"
+  ],
+  "ui": "Existing EUI/Canvas system retained",
+  "physicsLayersChanged": false,
+  "tagManagerChanged": false,
+  "sceneFilesRead": 33,
+  "explicitSerializedRendererRecords": 1046,
+  "allSerializedSortingLayerIds": [
+    0
+  ],
+  "runtimePlayVerified": false,
+  "playerPrefabDefaultOrder": 0,
+  "bodyOrderTypical": 2,
+  "knownRuntimeOrderSources": [
+    {
+      "path": "Assets/Game/Module/WindwardPlayer/WindwardFieldPresentation.cs",
+      "order": 4
+    },
+    {
+      "path": "Assets/Game/Module/WindwardPlayer/WindwardMovementPresentation.cs",
+      "order": 5
+    },
+    {
+      "path": "Assets/Game/Module/Player/PlayerAttackVisual.cs",
+      "relativeOrder": "body+1"
+    }
+  ],
+  "implementationDependency": "Current decoration validation requires identical SortingLayer IDs; update to compare layer rank and Order before using separate named layers."
+}

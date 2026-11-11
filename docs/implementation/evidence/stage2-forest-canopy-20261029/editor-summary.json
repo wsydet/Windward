@@ -1,0 +1,1074 @@
+{
+  "scope": "15 arrival states, 12 bounded passage/checkpoint/hazard/mechanism/cleanup cases; no full internal routes",
+  "selected": 27,
+  "samples": 1900,
+  "cameraMismatch": 0,
+  "maxPlayers": 1,
+  "allPassed": true,
+  "allMusicStartsOne": true,
+  "allRunsStable": true,
+  "failedAttemptsRetained": [
+    {
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-2ee445da25ec476eb6ca00b04b7472df/O-Mushroom98.json",
+      "failure": "System.InvalidOperationException: Original hazard hit during continuous passage/launch; preserve trajectory.\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyAcceptance.Drive (System.String name, System.Double now, Game.Player.PlayerController player, Game.WindwardFlow.WindwardFlowModule flow) [0x009a3] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyCases.cs:108 \r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyAcceptance.Tick () [0x00738] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyAcceptance.cs:111 "
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-2ee445da25ec476eb6ca00b04b7472df/O-Platform.json",
+      "failure": "System.TimeoutException: O-Platform / platform\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyAcceptance.Tick () [0x007a4] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyAcceptance.cs:112 "
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-2ee445da25ec476eb6ca00b04b7472df/S-Carrier.json",
+      "failure": "System.TimeoutException: S-Carrier / carrier\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyAcceptance.Tick () [0x007a4] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyAcceptance.cs:112 "
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-7cb50c46d73449a98a9e98a3c24aa800/M-S.json",
+      "failure": "System.TimeoutException: M-S / return-left\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyAcceptance.Tick () [0x007a4] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyAcceptance.cs:112 "
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-7cb50c46d73449a98a9e98a3c24aa800/O-Death.json",
+      "failure": "System.TimeoutException: O-Death / hazard\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyAcceptance.Tick () [0x007a4] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyAcceptance.cs:112 "
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-bec916ffce6b4fa6ab3eeb2e105326b7/O-Mushroom126.json",
+      "failure": "System.InvalidOperationException: Original hazard hit during continuous passage/launch; preserve trajectory.\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyAcceptance.Drive (System.String name, System.Double now, Game.Player.PlayerController player, Game.WindwardFlow.WindwardFlowModule flow) [0x007f0] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyCases.cs:102 \r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyAcceptance.Tick () [0x00738] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyAcceptance.cs:111 "
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-bec916ffce6b4fa6ab3eeb2e105326b7/O-Mushroom98.json",
+      "failure": "System.TimeoutException: O-Mushroom98 / mushroom\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyAcceptance.Tick () [0x007a4] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyAcceptance.cs:112 "
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-bec916ffce6b4fa6ab3eeb2e105326b7/O-Platform.json",
+      "failure": "System.TimeoutException: O-Platform / platform\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyAcceptance.Tick () [0x007a4] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyAcceptance.cs:112 "
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-fe73ab183f9f4c5a8ae8ce3c60bba44b/O-Mushroom98.json",
+      "failure": "System.TimeoutException: O-Mushroom98 / mushroom98-jump\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyAcceptance.Tick () [0x007a4] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyAcceptance.cs:112 "
+    },
+    {
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-fe73ab183f9f4c5a8ae8ce3c60bba44b/O-Platform.json",
+      "failure": "System.TimeoutException: O-Platform / platform\r\n  at Game.WindwardFlow.Editor.WindwardForestCanopyAcceptance.Tick () [0x007a4] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestCanopyAcceptance.cs:112 "
+    }
+  ],
+  "cases": [
+    {
+      "name": "MushroomForest_Single_Locked",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-5072444e3c934df08ea082c3c87c4453/MushroomForest_Single_Locked.json",
+      "passed": true,
+      "samples": 65,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 64.5,
+        "y": 19.64001,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210918858",
+        "run": "f0b9163bd43c432b8f3389a90bc90784",
+        "room": "wwr-forest-9ce2e49aa8757c03",
+        "loaded": [
+          "wwr-forest-9ce2e49aa8757c03",
+          "wwr-forest-ddcf6fc698203d14"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "MushroomForest_Single_Ready",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-5072444e3c934df08ea082c3c87c4453/MushroomForest_Single_Ready.json",
+      "passed": true,
+      "samples": 63,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 63.515007,
+        "y": 19.6400261,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210901624",
+        "run": "c2aed6019ca84f4b8d52648255ed2687",
+        "room": "wwr-forest-9ce2e49aa8757c03",
+        "loaded": [
+          "wwr-forest-9ce2e49aa8757c03",
+          "wwr-forest-ddcf6fc698203d14"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "MushroomForest_Single_Spent",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-5072444e3c934df08ea082c3c87c4453/MushroomForest_Single_Spent.json",
+      "passed": true,
+      "samples": 69,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 64.5,
+        "y": 19.64001,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210884160",
+        "run": "6fa92b27f6bd45caac9d7a51c09a7417",
+        "room": "wwr-forest-9ce2e49aa8757c03",
+        "loaded": [
+          "wwr-forest-9ce2e49aa8757c03",
+          "wwr-forest-ddcf6fc698203d14"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "MushroomForest_Top_Single_Locked",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-5072444e3c934df08ea082c3c87c4453/MushroomForest_Top_Single_Locked.json",
+      "passed": true,
+      "samples": 65,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 80.0,
+        "y": 40.6400223,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210866910",
+        "run": "578ccdac276f47afb2b5317c1c729a50",
+        "room": "wwr-forest-9ce2e49aa8757c03",
+        "loaded": [
+          "wwr-forest-9ce2e49aa8757c03",
+          "wwr-forest-ddcf6fc698203d14"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "MushroomForest_Top_Single_Ready",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-5072444e3c934df08ea082c3c87c4453/MushroomForest_Top_Single_Ready.json",
+      "passed": true,
+      "samples": 71,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 79.51501,
+        "y": 40.6400223,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210849676",
+        "run": "cea08b3a1e424cdd883b6a02b746f4a1",
+        "room": "wwr-forest-9ce2e49aa8757c03",
+        "loaded": [
+          "wwr-forest-9ce2e49aa8757c03",
+          "wwr-forest-ddcf6fc698203d14"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "MushroomForest_Top_Single_Spent",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-5072444e3c934df08ea082c3c87c4453/MushroomForest_Top_Single_Spent.json",
+      "passed": true,
+      "samples": 71,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 80.0,
+        "y": 40.6400223,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210832176",
+        "run": "e99a23af82904f678a7e03d62a0e722f",
+        "room": "wwr-forest-9ce2e49aa8757c03",
+        "loaded": [
+          "wwr-forest-9ce2e49aa8757c03",
+          "wwr-forest-ddcf6fc698203d14"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "StandOnMantis_Single_Locked",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-bec916ffce6b4fa6ab3eeb2e105326b7/StandOnMantis_Single_Locked.json",
+      "passed": true,
+      "samples": 63,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 77.5,
+        "y": 45.64,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210408732",
+        "run": "e5113a64713446a1af2b2f2c5de93081",
+        "room": "wwr-forest-7553d1e6c32e272b",
+        "loaded": [
+          "wwr-forest-7553d1e6c32e272b"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "StandOnMantis_Single_Ready",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-bec916ffce6b4fa6ab3eeb2e105326b7/StandOnMantis_Single_Ready.json",
+      "passed": true,
+      "samples": 54,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 76.51497,
+        "y": 45.64,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210391594",
+        "run": "e6a2691ba7f042dc8a69a67391965237",
+        "room": "wwr-forest-7553d1e6c32e272b",
+        "loaded": [
+          "wwr-forest-7553d1e6c32e272b"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "StandOnMantis_Single_Spent",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-bec916ffce6b4fa6ab3eeb2e105326b7/StandOnMantis_Single_Spent.json",
+      "passed": true,
+      "samples": 54,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 77.5,
+        "y": 45.64,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210374232",
+        "run": "1f410c3779ca48d0b4781c05fbf3a1ae",
+        "room": "wwr-forest-7553d1e6c32e272b",
+        "loaded": [
+          "wwr-forest-7553d1e6c32e272b"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "StandOnMantis_Right_Single_Locked",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-5072444e3c934df08ea082c3c87c4453/StandOnMantis_Right_Single_Locked.json",
+      "passed": true,
+      "samples": 69,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 89.5,
+        "y": 58.6399765,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210763358",
+        "run": "bba478badbcf4dbb9dc4a5b53227bdc4",
+        "room": "wwr-forest-7553d1e6c32e272b",
+        "loaded": [
+          "wwr-forest-7553d1e6c32e272b"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "StandOnMantis_Right_Single_Ready",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-5072444e3c934df08ea082c3c87c4453/StandOnMantis_Right_Single_Ready.json",
+      "passed": true,
+      "samples": 66,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 85.37198,
+        "y": 53.63998,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210746220",
+        "run": "c1cdf178195846a6a622a97f4c46e289",
+        "room": "wwr-forest-7553d1e6c32e272b",
+        "loaded": [
+          "wwr-forest-7553d1e6c32e272b"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "StandOnMantis_Right_Single_Spent",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-5072444e3c934df08ea082c3c87c4453/StandOnMantis_Right_Single_Spent.json",
+      "passed": true,
+      "samples": 71,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 89.5,
+        "y": 58.6399765,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210728822",
+        "run": "50f165c24f9f445391c6fcb2353deffb",
+        "room": "wwr-forest-7553d1e6c32e272b",
+        "loaded": [
+          "wwr-forest-7553d1e6c32e272b"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "BounceOtherWay_Single_Locked",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-5072444e3c934df08ea082c3c87c4453/BounceOtherWay_Single_Locked.json",
+      "passed": true,
+      "samples": 71,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 96.5,
+        "y": 58.6399879,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210711648",
+        "run": "a844dbb9889d49c199a621f9af608594",
+        "room": "wwr-forest-2df1548254742f3d",
+        "loaded": [
+          "wwr-forest-2df1548254742f3d"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "BounceOtherWay_Single_Ready",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-5072444e3c934df08ea082c3c87c4453/BounceOtherWay_Single_Ready.json",
+      "passed": true,
+      "samples": 71,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 92.37198,
+        "y": 58.63997,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210694470",
+        "run": "b57fe2766dce4f2281e9b8d99a2105eb",
+        "room": "wwr-forest-2df1548254742f3d",
+        "loaded": [
+          "wwr-forest-2df1548254742f3d"
+        ],
+        "checkpoint": "forest/828152402/6271823670815076622/checkpoint-9025530827235013759",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "BounceOtherWay_Single_Spent",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-5072444e3c934df08ea082c3c87c4453/BounceOtherWay_Single_Spent.json",
+      "passed": true,
+      "samples": 72,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 96.5,
+        "y": 58.6399879,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210677068",
+        "run": "03975a1031714f1e96e34b0042179602",
+        "room": "wwr-forest-2df1548254742f3d",
+        "loaded": [
+          "wwr-forest-2df1548254742f3d"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "M-S",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-bec916ffce6b4fa6ab3eeb2e105326b7/M-S.json",
+      "passed": true,
+      "samples": 55,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 82.33091,
+        "y": 40.64,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210530264",
+        "run": "8bbadea46bbd44bc90be1f716296b723",
+        "room": "wwr-forest-9ce2e49aa8757c03",
+        "loaded": [
+          "wwr-forest-7553d1e6c32e272b",
+          "wwr-forest-9ce2e49aa8757c03",
+          "wwr-forest-ddcf6fc698203d14"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "S-O",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-7cb50c46d73449a98a9e98a3c24aa800/S-O.json",
+      "passed": true,
+      "samples": 97,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 88.50001,
+        "y": 58.6399879,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210659492",
+        "run": "41aba6b4135f4adebdd9fb8baed48487",
+        "room": "wwr-forest-7553d1e6c32e272b",
+        "loaded": [
+          "wwr-forest-2df1548254742f3d",
+          "wwr-forest-7553d1e6c32e272b",
+          "wwr-forest-9ce2e49aa8757c03",
+          "wwr-forest-ddcf6fc698203d14"
+        ],
+        "checkpoint": "forest/828152402/6271823670815076622/checkpoint-9025530827235013759",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "CP-S",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-7cb50c46d73449a98a9e98a3c24aa800/CP-S.json",
+      "passed": true,
+      "samples": 63,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 61.1000023,
+        "y": 61.63998,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210623724",
+        "run": "7bc79752350641258fe823aed90d3f61",
+        "room": "wwr-forest-7553d1e6c32e272b",
+        "loaded": [
+          "wwr-forest-7553d1e6c32e272b"
+        ],
+        "checkpoint": "forest/1820702166/6271823670815076622/checkpoint-9025530827235013759",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "CP-O",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-7cb50c46d73449a98a9e98a3c24aa800/CP-O.json",
+      "passed": true,
+      "samples": 59,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 95.6499939,
+        "y": 58.6399841,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210606338",
+        "run": "d9f76c8cded6485ebadb40f28f48f81f",
+        "room": "wwr-forest-2df1548254742f3d",
+        "loaded": [
+          "wwr-forest-2df1548254742f3d"
+        ],
+        "checkpoint": "forest/828152402/6271823670815076622/checkpoint-9025530827235013759",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "S-Death",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-7cb50c46d73449a98a9e98a3c24aa800/S-Death.json",
+      "passed": true,
+      "samples": 191,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 60.86,
+        "y": 61.63998,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210588920",
+        "run": "361b9cac556a4db99bea1a24e889c8b1",
+        "room": "wwr-forest-7553d1e6c32e272b",
+        "loaded": [
+          "wwr-forest-7553d1e6c32e272b"
+        ],
+        "checkpoint": "forest/1820702166/6271823670815076622/checkpoint-9025530827235013759",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "O-Death",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-bec916ffce6b4fa6ab3eeb2e105326b7/O-Death.json",
+      "passed": true,
+      "samples": 120,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 94.75,
+        "y": 58.63998,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210512146",
+        "run": "0c61ef12fcb844d891db1761e0fce5bb",
+        "room": "wwr-forest-2df1548254742f3d",
+        "loaded": [
+          "wwr-forest-2df1548254742f3d"
+        ],
+        "checkpoint": "forest/828152402/6271823670815076622/checkpoint-9025530827235013759",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "S-Carrier",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-fe73ab183f9f4c5a8ae8ce3c60bba44b/S-Carrier.json",
+      "passed": true,
+      "samples": 117,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 62.5,
+        "y": 53.63999,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210273566",
+        "run": "f0e522cbab69467a9110e0897d240aa7",
+        "room": "wwr-forest-7553d1e6c32e272b",
+        "loaded": [
+          "wwr-forest-7553d1e6c32e272b"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 1,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "S-Platform",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-bec916ffce6b4fa6ab3eeb2e105326b7/S-Platform.json",
+      "passed": true,
+      "samples": 70,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 65.38999,
+        "y": 54.845005,
+        "ground": true,
+        "state": "idle",
+        "health": 100.0,
+        "player": "568105589210477738",
+        "run": "a32793b96d1a418ea61da3af46e622b2",
+        "room": "wwr-forest-7553d1e6c32e272b",
+        "loaded": [
+          "wwr-forest-7553d1e6c32e272b"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "O-Platform",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-802138ae40aa4e48b50e05d7e93ae8f4/O-Platform.json",
+      "passed": true,
+      "samples": 85,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 124.0,
+        "y": 64.66,
+        "ground": false,
+        "state": "windward-rebirth",
+        "health": 100.0,
+        "player": "568105589210218920",
+        "run": "b11c29ec56014706a452f8807b19fec5",
+        "room": "wwr-forest-2df1548254742f3d",
+        "loaded": [
+          "wwr-forest-2df1548254742f3d"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": true,
+        "IsRebirthing": true,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "O-Mushroom98",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-802138ae40aa4e48b50e05d7e93ae8f4/O-Mushroom98.json",
+      "passed": true,
+      "samples": 41,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 101.339943,
+        "y": 64.34397,
+        "ground": false,
+        "state": "jump",
+        "health": 100.0,
+        "player": "568105589210201646",
+        "run": "50eeb640925f40e6b00e0ca6874e66e5",
+        "room": "wwr-forest-2df1548254742f3d",
+        "loaded": [
+          "wwr-forest-2df1548254742f3d"
+        ],
+        "checkpoint": "forest/828152402/6271823670815076622/checkpoint-9025530827235013759",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "O-Mushroom126",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-2ee445da25ec476eb6ca00b04b7472df/O-Mushroom126.json",
+      "passed": true,
+      "samples": 7,
+      "cameraMismatch": 0,
+      "maxPlayers": 1,
+      "terminal": {
+        "x": 123.639984,
+        "y": 67.95995,
+        "ground": false,
+        "state": "jump",
+        "health": 100.0,
+        "player": "568105589210299616",
+        "run": "46cd1a76b51244998ca54d6b2bc92acf",
+        "room": "wwr-forest-2df1548254742f3d",
+        "loaded": [
+          "wwr-forest-2df1548254742f3d"
+        ],
+        "checkpoint": "forest/entry",
+        "IsDying": false,
+        "IsRebirthing": false,
+        "CompletedRecoveries": 0,
+        "music": 1
+      },
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "Cancel",
+      "path": "docs/implementation/evidence/stage2-forest-canopy-20261029/editor-7cb50c46d73449a98a9e98a3c24aa800/Cancel.json",
+      "passed": true,
+      "samples": 0,
+      "cameraMismatch": 0,
+      "maxPlayers": 0,
+      "terminal": null,
+      "cleanup": {
+        "play": false,
+        "trial": false,
+        "cleaning": false,
+        "LastError": null,
+        "scenes": [
+          {
+            "path": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+            "isDirty": false
+          }
+        ]
+      }
+    }
+  ]
+}

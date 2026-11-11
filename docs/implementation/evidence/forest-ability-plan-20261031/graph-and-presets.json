@@ -1,0 +1,6936 @@
+{
+  "utc": "2026-10-31T07:13:22.9084391Z",
+  "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+  "guid": "c2d635307ece4698818aaba0a0831a5a",
+  "abilityEntrances": [],
+  "HasAbilityRules": false,
+  "rooms": [
+    {
+      "name": "FirstStep",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/FirstStep.asset",
+      "roomId": "wwr-forest-0af5b60b7abb823f",
+      "sceneGuid": "c517315d981f4e68a26ffb4025f7c553",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/FirstStep_Content.unity",
+      "title": "森林入口 · First Step",
+      "profile": "",
+      "ChallengeEvidence": "原入口台阶、单向支撑、秘密墙与三条完整危险区；普通跳跃/已有挥旗的路线需求待实测，不自动授予能力。 现有锁定/可用/耗尽三态及左入口至右侧地面的3次挥旗连续路线已实测；不等于证明挥旗是唯一路径。",
+      "RequiredAbilities": [],
+      "CheckpointIds": [
+        "forest/1057989052/checkpoint-9025530827235013759",
+        "forest/6271823672192556911/6271823670815076622/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        16.25,
+        2.66
+      ],
+      "boundary": [
+        -20.0,
+        -8.25,
+        40.0,
+        22.0
+      ],
+      "graphPosition": [
+        60.0,
+        2590.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Right/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            20.0,
+            2.75
+          ],
+          "spawn": [
+            18.75,
+            2.66
+          ],
+          "size": [
+            1.0,
+            4.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BrokenRoad",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad.asset",
+      "roomId": "wwr-forest-c91a320f94ea770a",
+      "sceneGuid": "2a6319ed18d9476d9be63b37417ba648",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BrokenRoad_Content.unity",
+      "title": "断路 · Broken Road",
+      "profile": "",
+      "ChallengeEvidence": "原断路、三组既有塌陷平台及其探头、秘密墙和原贴纸；下层与上层路线均保留，未据名称评级。 原下层连续路线经3组平台、4次挥旗至右端地面已实测；原贴纸仅合法局部起点拾取/去重/保存继续通过，未证明上层完整路线。",
+      "RequiredAbilities": [],
+      "CheckpointIds": [
+        "forest/427226069/checkpoint-9025530827235013759",
+        "forest/518576824/6271823670815076622/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [
+        "wwr-forest-0af5b60b7abb823f"
+      ],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        26.0,
+        12.66
+      ],
+      "boundary": [
+        20.0,
+        -0.85,
+        40.0,
+        21.6
+      ],
+      "graphPosition": [
+        402.0,
+        2500.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Top/0",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            26.666666,
+            20.75
+          ],
+          "spawn": [
+            26.0,
+            12.66
+          ],
+          "size": [
+            6.0,
+            1.0
+          ]
+        },
+        {
+          "key": "Left/2",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            20.0,
+            2.75
+          ],
+          "spawn": [
+            25.0,
+            2.66
+          ],
+          "size": [
+            1.0,
+            4.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "JumpMushroom",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom.asset",
+      "roomId": "wwr-forest-ddcf6fc698203d14",
+      "sceneGuid": "6a7df1304b7f40c29dc2b1d955083d7f",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/JumpMushroom_Content.unity",
+      "title": "蘑菇教学 · Jump using Mushroom",
+      "profile": "",
+      "ChallengeEvidence": "保留有效根Grid、1原蘑菇、2完整危险区、3检查点及原贴纸。正式底口起步，经原台阶、蘑菇弹射和1次既有挥旗到右端；同一路线继续进入跟随段下检查点，均同一player/run、无死亡。两危险区均有直接StableId致死、完整恢复及继续输入证据。其他可选分支未整体通行；能力要求和评级仍待明确，不由测试预设反推。",
+      "RequiredAbilities": [],
+      "CheckpointIds": [
+        "forest/75565365/6271823670815076622/checkpoint-9025530827235013759",
+        "forest/172335416/checkpoint-9025530827235013759",
+        "forest/1486690034/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        29.5,
+        23.66
+      ],
+      "boundary": [
+        20.0,
+        20.75,
+        40.0,
+        22.0
+      ],
+      "graphPosition": [
+        402.0,
+        2158.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Bottom/0",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            26.666666,
+            20.75
+          ],
+          "spawn": [
+            25.5,
+            23.66
+          ],
+          "size": [
+            6.0,
+            1.0
+          ]
+        },
+        {
+          "key": "Right/2",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            60.0,
+            24.4166679
+          ],
+          "spawn": [
+            58.25,
+            22.66
+          ],
+          "size": [
+            1.0,
+            6.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "MushroomForest",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/MushroomForest.asset",
+      "roomId": "wwr-forest-9ce2e49aa8757c03",
+      "sceneGuid": "270ae6e4d554448087b2a96f7dc7c9a6",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/MushroomForest_Content.unity",
+      "title": "蘑菇森林 · Mushroom Forest",
+      "profile": "",
+      "ChallengeEvidence": "同一有效跟随镜头，原限位/内容保持，制作版型1×2。正式左口连续到原右检查点：1951360969→812767135→56593674→334431509四原蘑菇，4次既有挥旗及1次当前Scheme已有墙跳；全程同一player/run、BGM一次、无死亡/复生，未新增能力。2危险区均有直接StableId致死与完整恢复。保留2检查点/原贴纸，其他可选分支及后续出口连接未全覆盖；未评级。",
+      "RequiredAbilities": [],
+      "CheckpointIds": [
+        "forest/315962002/checkpoint-9025530827235013759",
+        "forest/7665112017050687200/4419733978027437411/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [
+        "wwr-forest-ddcf6fc698203d14"
+      ],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        95.0,
+        33.66
+      ],
+      "boundary": [
+        60.0,
+        7.41666651,
+        40.0,
+        36.3333321
+      ],
+      "graphPosition": [
+        744.0,
+        2068.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Top/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            80.0,
+            43.75
+          ],
+          "spawn": [
+            80.0,
+            40.66
+          ],
+          "size": [
+            10.0,
+            1.0
+          ]
+        },
+        {
+          "key": "Left/3",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            60.0,
+            24.4166679
+          ],
+          "spawn": [
+            64.5,
+            19.66
+          ],
+          "size": [
+            1.0,
+            6.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StandOnMantis",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/StandOnMantis.asset",
+      "roomId": "wwr-forest-7553d1e6c32e272b",
+      "sceneGuid": "cf7f865cad3b45c3b61796a5d597a363",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/StandOnMantis_Content.unity",
+      "title": "螳螂承载 · Stand on Mantis",
+      "profile": "",
+      "ChallengeEvidence": "原螳螂载具/表现与风响应、原2格塌陷平台、完整危险区、秘密墙及检查点保持；未评级。",
+      "RequiredAbilities": [],
+      "CheckpointIds": [
+        "forest/1820702166/6271823670815076622/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        59.96,
+        61.66
+      ],
+      "boundary": [
+        51.0,
+        43.75,
+        40.0,
+        23.0
+      ],
+      "graphPosition": [
+        744.0,
+        1726.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Bottom/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            80.0,
+            43.75
+          ],
+          "spawn": [
+            77.5,
+            45.66
+          ],
+          "size": [
+            10.0,
+            1.0
+          ]
+        },
+        {
+          "key": "Right/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            91.0,
+            60.75
+          ],
+          "spawn": [
+            89.5,
+            58.66
+          ],
+          "size": [
+            1.0,
+            6.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BounceOtherWay",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BounceOtherWay.asset",
+      "roomId": "wwr-forest-2df1548254742f3d",
+      "sceneGuid": "7d0acf989bf040148a096e1b805e30c9",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BounceOtherWay_Content.unity",
+      "title": "反向弹射 · Bounce the other way",
+      "profile": "",
+      "ChallengeEvidence": "原左右方向蘑菇、3格塌陷平台、6完整危险区、秘密墙及检查点保持；未评级。",
+      "RequiredAbilities": [],
+      "CheckpointIds": [
+        "forest/828152402/6271823670815076622/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        94.75,
+        58.66
+      ],
+      "boundary": [
+        91.0,
+        54.75,
+        40.0,
+        23.0
+      ],
+      "graphPosition": [
+        1086.0,
+        1726.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Top/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            96.5,
+            77.75
+          ],
+          "spawn": [
+            96.5,
+            69.66
+          ],
+          "size": [
+            5.0,
+            1.0
+          ]
+        },
+        {
+          "key": "Left/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            91.0,
+            60.75
+          ],
+          "spawn": [
+            96.5,
+            58.66
+          ],
+          "size": [
+            1.0,
+            6.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "StickerBehind",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/StickerBehind.asset",
+      "roomId": "wwr-forest-bec59908c3ed3e6f",
+      "sceneGuid": "a19ca4e4434f40e8b66e99887d4e99bf",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/StickerBehind_Content.unity",
+      "title": "背后的贴纸 · Sticker behind",
+      "profile": "",
+      "ChallengeEvidence": "原两塌陷平台、两方向蘑菇、两检查点、五条完整危险区、秘密墙与原贴纸保持；待验证连续上行/横向出口，未评级。",
+      "RequiredAbilities": [],
+      "CheckpointIds": [
+        "forest/149414978/checkpoint-9025530827235013759",
+        "forest/754588450/6271823670815076622/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        128.0,
+        84.66
+      ],
+      "boundary": [
+        91.0,
+        77.75,
+        40.0,
+        23.0
+      ],
+      "graphPosition": [
+        1086.0,
+        1384.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Bottom/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            96.5,
+            77.75
+          ],
+          "spawn": [
+            100.5,
+            81.66
+          ],
+          "size": [
+            5.0,
+            1.0
+          ]
+        },
+        {
+          "key": "Right/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            131.0,
+            90.25
+          ],
+          "spawn": [
+            130.0,
+            88.66
+          ],
+          "size": [
+            1.0,
+            3.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FlyingMantis",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/FlyingMantis.asset",
+      "roomId": "wwr-forest-11dbc64b059c3201",
+      "sceneGuid": "458f95ef41b24a209223bc721ad15f38",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/FlyingMantis_Content.unity",
+      "title": "飞行螳螂 · Flying Mantis",
+      "profile": "",
+      "ChallengeEvidence": "原螳螂及完整七格塌陷平台、三方向蘑菇、两检查点、五条完整危险区与秘密墙保持；未评级。",
+      "RequiredAbilities": [],
+      "CheckpointIds": [
+        "forest/237546509/6271823670815076622/checkpoint-9025530827235013759",
+        "forest/624774542/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        133.0,
+        88.66
+      ],
+      "boundary": [
+        131.0,
+        71.75,
+        40.0,
+        23.0
+      ],
+      "graphPosition": [
+        1428.0,
+        1384.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Top/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            159.0,
+            94.75
+          ],
+          "spawn": [
+            155.0,
+            90.66
+          ],
+          "size": [
+            4.0,
+            1.0
+          ]
+        },
+        {
+          "key": "Left/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            131.0,
+            90.25
+          ],
+          "spawn": [
+            135.5,
+            88.66
+          ],
+          "size": [
+            1.0,
+            3.0
+          ]
+        },
+        {
+          "key": "Right/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            171.0,
+            89.75
+          ],
+          "spawn": [
+            169.5,
+            88.66
+          ],
+          "size": [
+            1.0,
+            4.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LonelySticker",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/LonelySticker.asset",
+      "roomId": "wwr-forest-ec85df5390f4b76a",
+      "sceneGuid": "6b161a677dee41ef93973bbd61b7a8d2",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/LonelySticker_Content.unity",
+      "title": "孤独的贴纸 · Lonely Sticker",
+      "profile": "",
+      "ChallengeEvidence": "原秘密墙、检查点和forest-sticker-7保持；原中层台阶、连续墙跳及已实现空中挥旗到中央贴纸柱顶，正式单关与Flying接入均连续真实输入、健康100/无死亡恢复。返回口仅声明两Tile/两源支撑停用；原危险区恢复借邻居Flying，不虚构本关危险区。挑战依据与所需能力/评级分开，未自动授予。",
+      "RequiredAbilities": [],
+      "CheckpointIds": [
+        "forest/521500712/6271823670815076622/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        154.64,
+        97.66
+      ],
+      "boundary": [
+        151.0,
+        94.75,
+        40.0,
+        23.0
+      ],
+      "graphPosition": [
+        1428.0,
+        1042.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Bottom/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            159.0,
+            94.75
+          ],
+          "spawn": [
+            154.64,
+            97.66
+          ],
+          "size": [
+            4.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DandelionBounce",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/DandelionBounce.asset",
+      "roomId": "wwr-forest-9e2f1d664212f5a5",
+      "sceneGuid": "679b3988222540a09e941cc3bbb9737c",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/DandelionBounce_Content.unity",
+      "title": "蒲公英接力 · Dandelion Bounce",
+      "profile": "",
+      "ChallengeEvidence": "原六蒲公英局部逐一实际弹射、原塌陷平台完整周期、风中禁用/占据后净空恢复均有选定回执。正式左口经两原蒲公英、原下层风区、右墙跳和已实现空中挥旗到原右上支撑，连续真实输入、健康100/无死亡恢复。三原危险区形状/参数保持；死亡恢复只覆盖已记录原1260924241，未逐条覆盖。挑战依据与所需能力/评级分开，未自动授予。",
+      "RequiredAbilities": [],
+      "CheckpointIds": [
+        "forest/1547666139/6271823670815076622/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        172.99,
+        88.66
+      ],
+      "boundary": [
+        171.0,
+        71.75,
+        40.0,
+        23.0
+      ],
+      "graphPosition": [
+        1770.0,
+        1384.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Top/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            207.0,
+            94.75
+          ],
+          "spawn": [
+            207.5,
+            86.66
+          ],
+          "size": [
+            4.0,
+            1.0
+          ]
+        },
+        {
+          "key": "Left/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            171.0,
+            89.75
+          ],
+          "spawn": [
+            175.5,
+            89.66
+          ],
+          "size": [
+            1.0,
+            4.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Rest",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Rest.asset",
+      "roomId": "wwr-forest-d25d19083cfa2aee",
+      "sceneGuid": "fb320bb001214dd4a79aa43d91077eff",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Rest_Content.unity",
+      "title": "休息处 · Rest",
+      "profile": "",
+      "ChallengeEvidence": "原阶梯/悬垂/上层单向支撑连续主路线通过；已有空中挥旗衔接，原安全区暂停/恢复计时。借相邻Dandelion原2007632137危险区实际死亡、恢复原Rest检查点并保存继续通过；未评级。",
+      "RequiredAbilities": [
+        "已有空中挥旗（选定主路线）"
+      ],
+      "CheckpointIds": [
+        "forest/572031565/6271823670815076622/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        207.5,
+        96.66
+      ],
+      "boundary": [
+        203.0,
+        94.75,
+        40.0,
+        23.0
+      ],
+      "graphPosition": [
+        1770.0,
+        1042.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Top/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            226.0,
+            117.75
+          ],
+          "spawn": [
+            228.5,
+            113.66
+          ],
+          "size": [
+            6.0,
+            1.0
+          ]
+        },
+        {
+          "key": "Bottom/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            207.0,
+            94.75
+          ],
+          "spawn": [
+            211.5,
+            97.66
+          ],
+          "size": [
+            4.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Crossroad",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Crossroad.asset",
+      "roomId": "wwr-forest-ace469229fdc7fa9",
+      "sceneGuid": "ae47f4a5a1f24ec2a948efcea633c4fb",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Crossroad_Content.unity",
+      "title": "岔路长段 · Crossroad",
+      "profile": "",
+      "ChallengeEvidence": "原同一跟随镜头1×3长段：底口经原墙体、三次已有空中挥旗、原下层塌陷平台至原右侧支撑，连续路线无死亡/恢复通过，实际跟随移动。两原平台完整周期、两原蒲公英弹射、贴纸12拾取/去重/继续、安全区通过；自身死亡恢复及其他分支尚未覆盖，未评级。",
+      "RequiredAbilities": [
+        "已有空中挥旗（选定主路线）"
+      ],
+      "CheckpointIds": [
+        "forest/1658144489/4419733978027437411/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        226.0,
+        120.66
+      ],
+      "boundary": [
+        203.0,
+        117.75,
+        40.0,
+        60.0
+      ],
+      "graphPosition": [
+        1770.0,
+        160.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Bottom/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            226.0,
+            117.75
+          ],
+          "spawn": [
+            226.0,
+            120.66
+          ],
+          "size": [
+            6.0,
+            1.0
+          ]
+        },
+        {
+          "key": "Left/0",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            203.0,
+            167.75
+          ],
+          "spawn": [
+            206.9,
+            168.69
+          ],
+          "size": [
+            1.0,
+            6.0
+          ]
+        },
+        {
+          "key": "Left/4",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            203.0,
+            146.25
+          ],
+          "spawn": [
+            204.5,
+            145.66
+          ],
+          "size": [
+            1.0,
+            3.0
+          ]
+        },
+        {
+          "key": "Left/6",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            203.0,
+            135.75
+          ],
+          "spawn": [
+            208.5,
+            136.66
+          ],
+          "size": [
+            1.0,
+            6.0
+          ]
+        },
+        {
+          "key": "Right/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            243.0,
+            171.75
+          ],
+          "spawn": [
+            240.5,
+            171.66
+          ],
+          "size": [
+            1.0,
+            3.0
+          ]
+        },
+        {
+          "key": "Right/3",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            243.0,
+            147.75
+          ],
+          "spawn": [
+            240.5,
+            147.66
+          ],
+          "size": [
+            1.0,
+            6.0
+          ]
+        },
+        {
+          "key": "Right/6",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            243.0,
+            123.75
+          ],
+          "spawn": [
+            240.5,
+            121.66
+          ],
+          "size": [
+            1.0,
+            8.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "BetweenWallDandelion",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BetweenWallDandelion.asset",
+      "roomId": "wwr-forest-76b24395fccdde01",
+      "sceneGuid": "7c98d55d7f3c4f2695ed2ad370eca1b4",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/BetweenWallDandelion_Content.unity",
+      "title": "墙间蒲公英 · Between Wall and Dandelion",
+      "profile": "",
+      "ChallengeEvidence": "原秘密墙、塌陷平台、四蒲公英、方向蘑菇、贴纸8、三危险区与检查点保持；独立通行/路线/恢复待验，未评级。",
+      "RequiredAbilities": [
+        "已有空中挥旗（选定主路线）"
+      ],
+      "CheckpointIds": [
+        "forest/1399359012/6271823670815076622/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        246.75,
+        120.66
+      ],
+      "boundary": [
+        243.0,
+        113.75,
+        40.0,
+        24.0
+      ],
+      "graphPosition": [
+        2112.0,
+        610.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Left/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            243.0,
+            123.75
+          ],
+          "spawn": [
+            246.75,
+            120.66
+          ],
+          "size": [
+            1.0,
+            8.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PlatformlessJump",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/PlatformlessJump.asset",
+      "roomId": "wwr-forest-f832ece3672dc63f",
+      "sceneGuid": "5b812c806d9d4e7a9ca18fce276da900",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/PlatformlessJump_Content.unity",
+      "title": "无平台跳跃 · Platformless Jump",
+      "profile": "",
+      "ChallengeEvidence": "原两塌陷平台、两蒲公英、两方向蘑菇、四危险区与检查点保持；独立通行/路线/恢复待验，未评级。",
+      "RequiredAbilities": [
+        "已有空中挥旗（选定主路线）"
+      ],
+      "CheckpointIds": [
+        "forest/1778836078/6271823670815076622/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        245.5,
+        147.66
+      ],
+      "boundary": [
+        243.0,
+        142.75,
+        40.0,
+        24.0
+      ],
+      "graphPosition": [
+        2112.0,
+        340.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Top/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            267.0,
+            166.75
+          ],
+          "spawn": [
+            265.0,
+            166.66
+          ],
+          "size": [
+            2.0,
+            5.0
+          ]
+        },
+        {
+          "key": "Left/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            243.0,
+            147.75
+          ],
+          "spawn": [
+            249.5,
+            148.66
+          ],
+          "size": [
+            1.0,
+            6.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TravelWithMantis",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/TravelWithMantis.asset",
+      "roomId": "wwr-forest-dfbe1907e814fd54",
+      "sceneGuid": "1025b7ed508d49348c4b6e754bd1ef7c",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/TravelWithMantis_Content.unity",
+      "title": "螳螂同行 · Travel with Mantis",
+      "profile": "",
+      "ChallengeEvidence": "原螳螂承载/风响应、上弹蘑菇、三危险区、检查点、贴纸1/11及秘密墙保持；独立通行、恢复和连续路线待验，未评级。",
+      "RequiredAbilities": [],
+      "CheckpointIds": [
+        "forest/1128353692/6271823670815076622/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        201.0,
+        134.66
+      ],
+      "boundary": [
+        163.0,
+        128.75,
+        40.0,
+        24.0
+      ],
+      "graphPosition": [
+        1428.0,
+        520.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Right/0",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            203.0,
+            146.25
+          ],
+          "spawn": [
+            201.5,
+            145.66
+          ],
+          "size": [
+            1.0,
+            3.0
+          ]
+        },
+        {
+          "key": "Right/2",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            203.0,
+            135.75
+          ],
+          "spawn": [
+            201.0,
+            134.66
+          ],
+          "size": [
+            1.0,
+            6.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FallingMantis",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/FallingMantis.asset",
+      "roomId": "wwr-forest-27d45be2ec25626f",
+      "sceneGuid": "cf818fc84f3d4bf1b227b96b3bd26c7e",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/FallingMantis_Content.unity",
+      "title": "下落螳螂 · Falling Mantis",
+      "profile": "",
+      "ChallengeEvidence": "原下落螳螂、三蒲公英、方向蘑菇、四危险区、检查点、贴纸9及秘密墙保持；独立通行、恢复和连续路线待验，未评级。",
+      "RequiredAbilities": [],
+      "CheckpointIds": [
+        "forest/608916339/6271823670815076622/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        193.0,
+        166.66
+      ],
+      "boundary": [
+        163.0,
+        152.75,
+        40.0,
+        23.0
+      ],
+      "graphPosition": [
+        1428.0,
+        70.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Right/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            203.0,
+            167.75
+          ],
+          "spawn": [
+            202.0,
+            168.66
+          ],
+          "size": [
+            1.0,
+            6.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WindAboveMantis",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/WindAboveMantis.asset",
+      "roomId": "wwr-forest-ed582e94a0975415",
+      "sceneGuid": "b1281aa96bc14b789d365062c472baa8",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/WindAboveMantis_Content.unity",
+      "title": "螳螂上方的风 · Wind above Mantis",
+      "profile": "",
+      "ChallengeEvidence": "正式左口经原螳螂真实承载/风位移、原上弹蘑菇、原蒲公英弹射及双株风门至右检查点，再连续接End通过；双蒲公英分别实际触发，原危险区/2检查点保留并实测恢复。按当前已实现能力，不据名称自动评级。",
+      "RequiredAbilities": [],
+      "CheckpointIds": [
+        "forest/994004380/checkpoint-9025530827235013759",
+        "forest/1490415776/6271823670815076622/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        249.0,
+        171.66
+      ],
+      "boundary": [
+        243.0,
+        166.75,
+        40.0,
+        24.0
+      ],
+      "graphPosition": [
+        2112.0,
+        70.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "Bottom/1",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            267.0,
+            166.75
+          ],
+          "spawn": [
+            264.0,
+            173.66
+          ],
+          "size": [
+            2.0,
+            5.0
+          ]
+        },
+        {
+          "key": "Left/2",
+          "entrance": true,
+          "exit": true,
+          "wide": false,
+          "slots": 1,
+          "anchor": [
+            243.0,
+            171.75
+          ],
+          "spawn": [
+            249.0,
+            171.66
+          ],
+          "size": [
+            1.0,
+            3.0
+          ]
+        },
+        {
+          "key": "opening-east-passage",
+          "entrance": true,
+          "exit": true,
+          "wide": true,
+          "slots": 2,
+          "anchor": [
+            283.0,
+            183.75
+          ],
+          "spawn": [
+            281.0,
+            177.66
+          ],
+          "size": [
+            1.0,
+            14.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EndOfForest",
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/EndOfForest.asset",
+      "roomId": "wwr-forest-fdaecf5e5fc11fc2",
+      "sceneGuid": "c6e7c3ddda3c405e926eb8c6bfee761f",
+      "scenePath": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/EndOfForest_Content.unity",
+      "title": "森林尽头 · End of Forest",
+      "profile": "",
+      "ChallengeEvidence": "正式左口经原两台阶、两间隙至原右上支撑连续通过；原危险区/检查点恢复及保存继续通过。原章节出口保留，本隔离候选未采用森林到山顶转换；未评级。",
+      "RequiredAbilities": [],
+      "CheckpointIds": [
+        "forest/1443000665/6271823670815076622/checkpoint-9025530827235013759"
+      ],
+      "RequiredRoomIds": [],
+      "HasDefaultSpawn": true,
+      "spawn": [
+        285.75,
+        177.66
+      ],
+      "boundary": [
+        283.0,
+        167.75,
+        44.0,
+        23.0
+      ],
+      "graphPosition": [
+        2454.0,
+        70.0
+      ],
+      "worldOrigin": [
+        0.0,
+        0.0
+      ],
+      "ports": [
+        {
+          "key": "opening-west-passage",
+          "entrance": true,
+          "exit": true,
+          "wide": true,
+          "slots": 2,
+          "anchor": [
+            283.0,
+            183.75
+          ],
+          "spawn": [
+            289.0,
+            178.66
+          ],
+          "size": [
+            1.0,
+            14.0
+          ]
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "fromRoom": "wwr-forest-0af5b60b7abb823f",
+      "fromPort": "Right/1",
+      "toRoom": "wwr-forest-c91a320f94ea770a",
+      "toPort": "Left/2",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-c91a320f94ea770a",
+      "fromPort": "Top/0",
+      "toRoom": "wwr-forest-ddcf6fc698203d14",
+      "toPort": "Bottom/0",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-ddcf6fc698203d14",
+      "fromPort": "Right/2",
+      "toRoom": "wwr-forest-9ce2e49aa8757c03",
+      "toPort": "Left/3",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-9ce2e49aa8757c03",
+      "fromPort": "Top/1",
+      "toRoom": "wwr-forest-7553d1e6c32e272b",
+      "toPort": "Bottom/1",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-7553d1e6c32e272b",
+      "fromPort": "Right/1",
+      "toRoom": "wwr-forest-2df1548254742f3d",
+      "toPort": "Left/1",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-2df1548254742f3d",
+      "fromPort": "Top/1",
+      "toRoom": "wwr-forest-bec59908c3ed3e6f",
+      "toPort": "Bottom/1",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-bec59908c3ed3e6f",
+      "fromPort": "Right/1",
+      "toRoom": "wwr-forest-11dbc64b059c3201",
+      "toPort": "Left/1",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-11dbc64b059c3201",
+      "fromPort": "Top/1",
+      "toRoom": "wwr-forest-ec85df5390f4b76a",
+      "toPort": "Bottom/1",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-11dbc64b059c3201",
+      "fromPort": "Right/1",
+      "toRoom": "wwr-forest-9e2f1d664212f5a5",
+      "toPort": "Left/1",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-9e2f1d664212f5a5",
+      "fromPort": "Top/1",
+      "toRoom": "wwr-forest-d25d19083cfa2aee",
+      "toPort": "Bottom/1",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-d25d19083cfa2aee",
+      "fromPort": "Top/1",
+      "toRoom": "wwr-forest-ace469229fdc7fa9",
+      "toPort": "Bottom/1",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-ace469229fdc7fa9",
+      "fromPort": "Right/6",
+      "toRoom": "wwr-forest-76b24395fccdde01",
+      "toPort": "Left/1",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-ace469229fdc7fa9",
+      "fromPort": "Right/3",
+      "toRoom": "wwr-forest-f832ece3672dc63f",
+      "toPort": "Left/1",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-ace469229fdc7fa9",
+      "fromPort": "Left/6",
+      "toRoom": "wwr-forest-dfbe1907e814fd54",
+      "toPort": "Right/2",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-ace469229fdc7fa9",
+      "fromPort": "Left/0",
+      "toRoom": "wwr-forest-27d45be2ec25626f",
+      "toPort": "Right/1",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-ace469229fdc7fa9",
+      "fromPort": "Left/4",
+      "toRoom": "wwr-forest-dfbe1907e814fd54",
+      "toPort": "Right/0",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-ace469229fdc7fa9",
+      "fromPort": "Right/1",
+      "toRoom": "wwr-forest-ed582e94a0975415",
+      "toPort": "Left/2",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-ed582e94a0975415",
+      "fromPort": "opening-east-passage",
+      "toRoom": "wwr-forest-fdaecf5e5fc11fc2",
+      "toPort": "opening-west-passage",
+      "bidirectional": true
+    },
+    {
+      "fromRoom": "wwr-forest-f832ece3672dc63f",
+      "fromPort": "Top/1",
+      "toRoom": "wwr-forest-ed582e94a0975415",
+      "toPort": "Bottom/1",
+      "bidirectional": true
+    }
+  ],
+  "trials": [
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BetweenWallDandelion/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-76b24395fccdde01",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BetweenWallDandelion/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-76b24395fccdde01",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BetweenWallDandelion/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-76b24395fccdde01",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BetweenWallDandelion/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-76b24395fccdde01",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BetweenWallDandelion/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-76b24395fccdde01",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BetweenWallDandelion/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-76b24395fccdde01",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BounceOtherWay/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-2df1548254742f3d",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BounceOtherWay/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-2df1548254742f3d",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BounceOtherWay/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-2df1548254742f3d",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BounceOtherWay/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-2df1548254742f3d",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BounceOtherWay/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-2df1548254742f3d",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BounceOtherWay/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-2df1548254742f3d",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BrokenRoad/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-c91a320f94ea770a",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BrokenRoad/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-c91a320f94ea770a",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BrokenRoad/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-c91a320f94ea770a",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BrokenRoad/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-c91a320f94ea770a",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BrokenRoad/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-c91a320f94ea770a",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/BrokenRoad/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-c91a320f94ea770a",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/Crossroad/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-ace469229fdc7fa9",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/Crossroad/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-ace469229fdc7fa9",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/Crossroad/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-ace469229fdc7fa9",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/Crossroad/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-ace469229fdc7fa9",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/Crossroad/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-ace469229fdc7fa9",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/Crossroad/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-ace469229fdc7fa9",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/DandelionBounce/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-9e2f1d664212f5a5",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/DandelionBounce/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-9e2f1d664212f5a5",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/DandelionBounce/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-9e2f1d664212f5a5",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/DandelionBounce/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-9e2f1d664212f5a5",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/DandelionBounce/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-9e2f1d664212f5a5",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/DandelionBounce/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-9e2f1d664212f5a5",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/EndOfForest/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-fdaecf5e5fc11fc2",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/EndOfForest/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-fdaecf5e5fc11fc2",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/EndOfForest/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-fdaecf5e5fc11fc2",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/EndOfForest/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-fdaecf5e5fc11fc2",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/EndOfForest/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-fdaecf5e5fc11fc2",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/EndOfForest/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-fdaecf5e5fc11fc2",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FallingMantis/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-27d45be2ec25626f",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FallingMantis/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-27d45be2ec25626f",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FallingMantis/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-27d45be2ec25626f",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FallingMantis/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-27d45be2ec25626f",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FallingMantis/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-27d45be2ec25626f",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FallingMantis/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-27d45be2ec25626f",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FirstStep/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-0af5b60b7abb823f",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FirstStep/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-0af5b60b7abb823f",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FirstStep/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-0af5b60b7abb823f",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FirstStep/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-0af5b60b7abb823f",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FirstStep/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-0af5b60b7abb823f",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FirstStep/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-0af5b60b7abb823f",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FlyingMantis/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-11dbc64b059c3201",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FlyingMantis/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-11dbc64b059c3201",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FlyingMantis/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-11dbc64b059c3201",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FlyingMantis/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-11dbc64b059c3201",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FlyingMantis/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-11dbc64b059c3201",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/FlyingMantis/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-11dbc64b059c3201",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/JumpMushroom/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-ddcf6fc698203d14",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/JumpMushroom/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-ddcf6fc698203d14",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/JumpMushroom/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-ddcf6fc698203d14",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/JumpMushroom/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-ddcf6fc698203d14",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/JumpMushroom/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-ddcf6fc698203d14",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/JumpMushroom/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-ddcf6fc698203d14",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/LonelySticker/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-ec85df5390f4b76a",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/LonelySticker/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-ec85df5390f4b76a",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/LonelySticker/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-ec85df5390f4b76a",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/LonelySticker/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-ec85df5390f4b76a",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/LonelySticker/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-ec85df5390f4b76a",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/LonelySticker/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-ec85df5390f4b76a",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/MushroomForest/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-9ce2e49aa8757c03",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/MushroomForest/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-9ce2e49aa8757c03",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/MushroomForest/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-9ce2e49aa8757c03",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/MushroomForest/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-9ce2e49aa8757c03",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/MushroomForest/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-9ce2e49aa8757c03",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/MushroomForest/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-9ce2e49aa8757c03",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/PlatformlessJump/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-f832ece3672dc63f",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/PlatformlessJump/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-f832ece3672dc63f",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/PlatformlessJump/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-f832ece3672dc63f",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/PlatformlessJump/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-f832ece3672dc63f",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/PlatformlessJump/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-f832ece3672dc63f",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/PlatformlessJump/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-f832ece3672dc63f",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/Rest/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-d25d19083cfa2aee",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/Rest/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-d25d19083cfa2aee",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/Rest/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-d25d19083cfa2aee",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/Rest/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-d25d19083cfa2aee",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/Rest/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-d25d19083cfa2aee",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/Rest/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-d25d19083cfa2aee",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/StandOnMantis/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-7553d1e6c32e272b",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/StandOnMantis/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-7553d1e6c32e272b",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/StandOnMantis/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-7553d1e6c32e272b",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/StandOnMantis/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-7553d1e6c32e272b",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/StandOnMantis/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-7553d1e6c32e272b",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/StandOnMantis/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-7553d1e6c32e272b",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/StickerBehind/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-bec59908c3ed3e6f",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/StickerBehind/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-bec59908c3ed3e6f",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/StickerBehind/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-bec59908c3ed3e6f",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/StickerBehind/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-bec59908c3ed3e6f",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/StickerBehind/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-bec59908c3ed3e6f",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/StickerBehind/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-bec59908c3ed3e6f",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/TravelWithMantis/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-dfbe1907e814fd54",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/TravelWithMantis/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-dfbe1907e814fd54",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/TravelWithMantis/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-dfbe1907e814fd54",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/TravelWithMantis/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-dfbe1907e814fd54",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/TravelWithMantis/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-dfbe1907e814fd54",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/TravelWithMantis/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-dfbe1907e814fd54",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/WindAboveMantis/Adjacent_Locked_Level.asset",
+      "roomId": "wwr-forest-ed582e94a0975415",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/WindAboveMantis/Adjacent_Ready_Level.asset",
+      "roomId": "wwr-forest-ed582e94a0975415",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/WindAboveMantis/Adjacent_Spent_Level.asset",
+      "roomId": "wwr-forest-ed582e94a0975415",
+      "startPort": "",
+      "includeNeighbors": true,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/WindAboveMantis/Single_Locked_Level.asset",
+      "roomId": "wwr-forest-ed582e94a0975415",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": false,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/WindAboveMantis/Single_Ready_Level.asset",
+      "roomId": "wwr-forest-ed582e94a0975415",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 1,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Trials/WindAboveMantis/Single_Spent_Level.asset",
+      "roomId": "wwr-forest-ed582e94a0975415",
+      "startPort": "",
+      "includeNeighbors": false,
+      "mode": "LegacyDiagnostic",
+      "waveUnlocked": true,
+      "waveUses": 0,
+      "powers": "Assets/Game/Development/Windward/S4/Life/Scheme.asset",
+      "abilities": [
+        {
+          "id": "air-jump",
+          "Enabled": false
+        },
+        {
+          "id": "wall-slide",
+          "Enabled": true
+        },
+        {
+          "id": "wall-jump",
+          "Enabled": true
+        },
+        {
+          "id": "drop-through",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-hang",
+          "Enabled": false
+        },
+        {
+          "id": "ledge-climb",
+          "Enabled": false
+        },
+        {
+          "id": "head-jump",
+          "Enabled": false
+        }
+      ],
+      "skills": [
+        {
+          "id": "ground-dash",
+          "Enabled": false
+        },
+        {
+          "id": "air-dash",
+          "Enabled": false
+        }
+      ]
+    }
+  ]
+}

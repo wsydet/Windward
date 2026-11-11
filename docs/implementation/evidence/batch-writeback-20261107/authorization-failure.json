@@ -1,0 +1,31 @@
+{
+  "businessError": "token_missing",
+  "scope": "spark:app:write",
+  "authorizationCommand": "lark-cli auth login --domain apps --no-wait --json",
+  "authorizationError": "device authorization failed: missing required parameter client_secret",
+  "authStatus": {
+    "identity": "none",
+    "userStatus": "missing",
+    "botStatus": "not_configured"
+  },
+  "verificationUrl": null,
+  "resolved": true,
+  "cause": "Sandbox isolated Windows credential manager. Existing credentials were present and valid.",
+  "resolution": "Use explicit --profile windward-miaoda with normal Windows user credential-manager access.",
+  "profiles": [
+    {
+      "name": "windward-miaoda",
+      "verified": true,
+      "user": "吴彧",
+      "appsReadWrite": true
+    },
+    {
+      "name": "cli_aacd99f2eff81bd8",
+      "verified": true,
+      "user": "吴彧",
+      "appsReadWrite": true
+    }
+  ],
+  "reloginPerformed": false,
+  "profileSwitched": false
+}

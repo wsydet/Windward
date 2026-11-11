@@ -17,6 +17,8 @@ namespace Game.WindwardPlayer.Editor
 
         public static void LaunchFeelComparison()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardFeelAcceptance.LaunchFeelComparison");
+
             SessionState.SetBool("Windward.S2.NoCapture", true);
             SessionState.SetBool("Windward.S2.FeelCompare", true);
             SessionState.SetBool("Windward.S2.FeelCompareReport", true);
@@ -42,7 +44,7 @@ namespace Game.WindwardPlayer.Editor
             SessionState.EraseBool("Windward.S2.FeelCandidateOnly");
             foreach (string label in candidateOnly ? new[] { "candidate" } : new[] { "baseline", "candidate" })
             {
-                _feelComparisonScheme = label == "candidate" ? AssetDatabase.LoadAssetAtPath<PlayerScheme>(RESTORE_SCHEME) : null;
+                _feelComparisonScheme = label == "candidate" ? AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(RESTORE_SCHEME)) : null;
                 if (SessionState.GetBool("Windward.S2.FeelRouteResume", false))
                 {
                     SessionState.EraseBool("Windward.S2.FeelRouteResume");

@@ -31,7 +31,7 @@ namespace Game.WindwardPlayer.Editor
             {
                 string label = (air ? "air" : "ground") + " facing=" + direction;
                 if (only.Length > 0 && !only.Split(',').Contains(label)) continue;
-                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/GameResource/Player/Windward/S2/Windward" + (air ? "Air" : "Ground") + "Flag.anim");
+                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/GameResource/Player/Windward/S2/Windward" + (air ? "Air" : "Ground") + "Flag.anim"));
                 var binding = AnimationUtility.GetObjectReferenceCurveBindings(clip).Single(b => b.propertyName == "m_Sprite");
                 var frames = AnimationUtility.GetObjectReferenceCurve(clip, binding);
                 Check(frames.Length == (air ? 3 : 7) && !clip.isLooping && clip.events.Length == 0, "clip frames/nonloop/no gameplay events " + label);

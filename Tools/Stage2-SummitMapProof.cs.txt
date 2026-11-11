@@ -1,0 +1,39 @@
+var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var expected=new System.Collections.Generic.Dictionary<string,string>();var counts=new System.Collections.Generic.Dictionary<string,int>();
+System.Func<UnityEngine.Tilemaps.Tilemap,string> fingerprint=map=>{
+    var text=new System.Text.StringBuilder();var t=map.transform;var grid=map.GetComponentInParent<Grid>();
+    text.Append(t.position.ToString("R")).Append(t.rotation.ToString("R")).Append(t.lossyScale.ToString("R")).Append(map.tileAnchor.ToString("R")).Append(map.orientationMatrix.ToString("R"));
+    if(grid!=null)text.Append(grid.cellSize.ToString("R")).Append(grid.cellGap.ToString("R")).Append(grid.cellLayout).Append(grid.cellSwizzle);
+    var renderer=map.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>();text.Append(renderer.sortingLayerID).Append(':').Append(renderer.sortingOrder);
+    foreach(var cell in map.cellBounds.allPositionsWithin)
+    {
+        var tile=map.GetTile(cell);if(tile==null)continue;string guid;long local;AssetDatabase.TryGetGUIDAndLocalFileIdentifier(tile,out guid,out local);
+        text.Append(cell.ToString()).Append(':').Append(guid).Append(':').Append(local).Append(map.GetColor(cell).ToString("R")).Append(map.GetTransformMatrix(cell).ToString("R")).Append(map.GetTileFlags(cell));
+    }
+    using(var sha=System.Security.Cryptography.SHA256.Create())return System.BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(text.ToString()))).Replace("-","");
+};
+System.Func<UnityEngine.Tilemaps.Tilemap,string> key=map=>map.transform.root.name+"/"+AnimationUtility.CalculateTransformPath(map.transform,map.transform.root);
+var source=UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Game/Levels/Windward/summit.unity",UnityEditor.SceneManagement.OpenSceneMode.Additive);
+try
+{
+    foreach(var map in Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Components<UnityEngine.Tilemaps.Tilemap>(source))
+    {string id=key(map);expected.Add(id,fingerprint(map));counts.Add(id,0);}
+}
+finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(source,true);}
+var mismatches=new System.Collections.Generic.List<string>();int cells=0,maps=0;
+foreach(string path in System.IO.Directory.GetFiles(Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Root+"/Summit","*_Content.unity"))
+{
+    var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path.Replace('\\','/'),UnityEditor.SceneManagement.OpenSceneMode.Additive);
+    try
+    {
+        foreach(var map in Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Components<UnityEngine.Tilemaps.Tilemap>(scene))
+        {
+            maps++;string id=key(map);if(!expected.ContainsKey(id)){mismatches.Add("Unknown "+id);continue;}counts[id]++;if(expected[id]!=fingerprint(map))mismatches.Add(id);
+            foreach(var cell in map.cellBounds.allPositionsWithin)if(map.HasTile(cell))cells++;
+        }
+    }
+    finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);}
+}
+UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);
+var result=new{passed=maps==100&&cells==11168&&counts.All(p=>p.Value==1)&&mismatches.Count==0,maps,cells,uniqueSourceMaps=expected.Count,mismatches,exactlyOnce=counts.All(p=>p.Value==1),scope="All100 runtime Tilemaps including10 prefab secret-wall visual layers: actual tile/color/matrix/flags, world transform, Grid/Anchor and renderer order; no Play"};
+string receipt=Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Evidence+"/summit-full-map-fingerprint.json";if(System.IO.File.Exists(receipt))throw new System.Exception("Preserve receipt");System.IO.File.WriteAllText(receipt,Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return result;

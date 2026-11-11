@@ -1,0 +1,442 @@
+{
+  "status": "authorized P4 diagnostic lifecycle passed",
+  "passed": true,
+  "result": "p4-lifecycle-20261031T0402432273698Z.json",
+  "passedAssertions": 27,
+  "failedAssertions": 0,
+  "inputFrames": 245,
+  "inputRounds": [
+    0,
+    1
+  ],
+  "allSampledExpectedActualEqual": true,
+  "movementObservations": 40,
+  "runtimeMvid": "8cb0b419-01f8-41c8-892c-5382d225656a",
+  "editorMvid": "f6e488dc-d38d-490c-bf0d-62ed129b6131",
+  "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\9ab1e1461e134293b49cd541da470cd2",
+  "cases": [
+    {
+      "label": "live unlock differs from last successful empty disk record",
+      "passed": true,
+      "time": 239.46955180034274,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "rejected save keeps live unlock and reports failure",
+      "passed": true,
+      "time": 239.492377000337,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": false,
+      "lastError": "Draining: "
+    },
+    {
+      "label": "resume storage through the public drain ticket",
+      "passed": true,
+      "time": 239.49311830035003,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": false,
+      "lastError": "Draining: "
+    },
+    {
+      "label": "failed save preserves last successful disk unlock set",
+      "passed": true,
+      "time": 239.85833360033575,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": false,
+      "lastError": "Draining: "
+    },
+    {
+      "label": "identify only the deliberately rejected save request",
+      "passed": true,
+      "time": 239.85969280033896,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": false,
+      "lastError": "Draining: "
+    },
+    {
+      "label": "original exit refuses unresolved rejected save and preserves live ownership",
+      "passed": true,
+      "time": 239.86403910034278,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": false,
+      "lastError": "Draining: "
+    },
+    {
+      "label": "abandon unsaved isolated session to Main: Completed",
+      "passed": true,
+      "time": 243.14489180034434,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": false,
+      "lastError": "Draining: "
+    },
+    {
+      "label": "continue last successful empty checkpoint",
+      "passed": true,
+      "time": 247.06061300034344,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [],
+      "events": [],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "disk restore overrides retained unsaved in-memory unlock",
+      "passed": true,
+      "time": 247.0612523003365,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [],
+      "events": [],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "ordinary product edit cannot remove authoritative unlocks: ",
+      "passed": true,
+      "time": 272.45610000034503,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "stale product revision cannot overwrite the updated state",
+      "passed": true,
+      "time": 272.4561187003419,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "successful retry commits earned unlock through original checkpoint service",
+      "passed": true,
+      "time": 272.6600396003487,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "disk round trip contains exact ability/event state",
+      "passed": true,
+      "time": 272.84751590034284,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "death setup actually reaches qualified B",
+      "passed": true,
+      "time": 278.3761501003464,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "death retains U/event while respawn room applies local whitelist",
+      "passed": true,
+      "time": 281.3935409003461,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": false,
+      "lastError": null
+    },
+    {
+      "label": "default checkpoint identity restores physical A and its room policy after death in B",
+      "passed": true,
+      "time": 281.39378430033685,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": false,
+      "lastError": null
+    },
+    {
+      "label": "save unlock and return through product transaction",
+      "passed": true,
+      "time": 283.9545487003488,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Menu",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "continue successful unlock checkpoint",
+      "passed": true,
+      "time": 288.24579540034756,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "continued session restores run and rejects prior-session drafts",
+      "passed": true,
+      "time": 288.2460502003378,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "continued A rejects actual flag input despite owned unlock",
+      "passed": true,
+      "time": 289.36214130034205,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "saved event opens high exit and actual flag without duplicate contact grant",
+      "passed": true,
+      "time": 299.328801100346,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Playing",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "return before isolated new-run replacement",
+      "passed": true,
+      "time": 302.00765780035,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Menu",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "open existing restart confirmation",
+      "passed": true,
+      "time": 302.00822240034177,
+      "runId": "705b559f0fe54e9888c871261a2cf0fa",
+      "phase": "Menu",
+      "owned": [
+        "windward/flag-wave"
+      ],
+      "events": [
+        "fixture-wave-contact"
+      ],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "existing atomic restart creates a new isolated run",
+      "passed": true,
+      "time": 308.6524679003487,
+      "runId": "d150c84c05b341818d1c312c3f082a8c",
+      "phase": "Playing",
+      "owned": [],
+      "events": [],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "new run clears only current unlock progress with new RunId",
+      "passed": true,
+      "time": 309.0433569003362,
+      "runId": "d150c84c05b341818d1c312c3f082a8c",
+      "phase": "Playing",
+      "owned": [],
+      "events": [],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "new run local room remains restricted",
+      "passed": true,
+      "time": 309.0434110003407,
+      "runId": "d150c84c05b341818d1c312c3f082a8c",
+      "phase": "Playing",
+      "owned": [],
+      "events": [],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    },
+    {
+      "label": "leave final isolated new-run record and Main cleanly",
+      "passed": true,
+      "time": 312.6102965003374,
+      "runId": "d150c84c05b341818d1c312c3f082a8c",
+      "phase": "Menu",
+      "owned": [],
+      "events": [],
+      "lastSaveSucceeded": true,
+      "lastError": null
+    }
+  ],
+  "cleanup": {
+    "playing": false,
+    "changing": false,
+    "trial": false,
+    "driver": false,
+    "cleaning": false,
+    "pacingOverride": false,
+    "compiling": false,
+    "updating": false,
+    "scriptCompilationFailed": false,
+    "scene": "Assets/Game/Development/Windward/LevelAuthoring/Candidates/B02Candidate.unity",
+    "sceneDirty": false,
+    "consoleErrorsWarnings": 0
+  },
+  "diagnosticGeometry": "One additive bevel cap in new diagnostic X at x60, max rise.04. Existing12 transforms and sceneGUID preserved. Runtime closed-gate case and post-continue traversal passed after this authored correction. No player/motor/old-level/package changes.",
+  "baselineIdentityCoverage": "The current diagnostic host uses serialized prologue/entry and legacy mapping to A. The added roomId.default compatibility branch is compiled; this run proves the physical default-spawn/room-policy lifecycle for this host, not every creator/host identity combination.",
+  "attempts": [
+    {
+      "result": "p4-lifecycle-20261031T0315480458006Z.json",
+      "passed": false
+    },
+    {
+      "result": "p4-lifecycle-20261031T0325348574487Z.json",
+      "passed": false
+    },
+    {
+      "result": "p4-lifecycle-20261031T0352565527132Z.json",
+      "passed": false
+    },
+    {
+      "result": "p4-lifecycle-20261031T0402432273698Z.json",
+      "passed": true
+    }
+  ],
+  "limits": [
+    "This isolated A-X-B route only, plus prior14 in-memory checks",
+    "Death uses public health depletion, not lethal trap collision input acceptance",
+    "No full process/cold-boot resume test",
+    "No formal saves migration or route adoption",
+    "No old25 matrix, builds, template/Skill transaction, commits or publication",
+    "Automatic input results do not constitute human experience sign-off"
+  ]
+}

@@ -1,0 +1,15 @@
+var root=Game.WindwardFlow.Editor.WindwardForestRidgeBuilder.Root;
+var evidence=Game.WindwardFlow.Editor.WindwardForestRidgeBuilder.Evidence;
+var adapter=Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance;
+var selected=adapter.Discover().Where(d=>AssetDatabase.GetAssetPath(d.configuration).StartsWith(root+"/")&&(d.configuration.name.StartsWith("StickerBehind_")||d.configuration.name.StartsWith("FlyingMantis_")||d.configuration.name.StartsWith("BounceOtherWay_Top_"))).ToArray();
+var rows=new List<object>();int failures=0;
+foreach(var d in selected){
+ var level=(Game.WindwardFlow.WindwardLevel)d.configuration;
+ var request=new Ember.LevelAuthoring.Editor.EmberLevelTrialRequest{mode=Ember.LevelAuthoring.Editor.EmberLevelStartMode.Entrance,position=level.PlayerConfig.Spawn};
+ var diagnostics=adapter.Validate(d,request).ToArray();
+ var errors=diagnostics.Where(x=>x.Severity==Ember.LevelAuthoring.Editor.EmberLevelSeverity.Error).ToArray();failures+=errors.Length;
+ rows.Add(new{path=AssetDatabase.GetAssetPath(level),spawn=new[]{level.PlayerConfig.Spawn.x,level.PlayerConfig.Spawn.y},diagnostics=diagnostics.Select(x=>new{x.RuleId,x.Message,severity=x.Severity.ToString()}).ToArray()});
+}
+var data=new{scope="New two rooms and new Bounce upper entrance; entrance and three wave states, single/adjacent; Edit mode only",count=selected.Length,failures,rows};
+System.IO.File.WriteAllText(evidence+"/preflight-r6.json",Newtonsoft.Json.JsonConvert.SerializeObject(data,Newtonsoft.Json.Formatting.Indented));
+return new{data.count,data.failures};

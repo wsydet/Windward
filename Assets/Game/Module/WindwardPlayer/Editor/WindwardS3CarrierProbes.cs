@@ -26,7 +26,7 @@ namespace Game.WindwardPlayer.Editor
         {
             if(filter.StartsWith("product-",StringComparison.Ordinal)){await VerifyProductCarriers(filter);return;}
             if(filter.StartsWith("accept-",StringComparison.Ordinal)){await VerifyCarrierAcceptance(filter);return;}
-            _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(WAVE_TRAJECTORY_SCHEME);
+            _feelComparisonScheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME));
             Application.targetFrameRate = 120; QualitySettings.vSyncCount = 0;
             Evidence.Add("Carrier contract diagnostics; Ember0.20.4/template0.9.0; real Unity Play physics; no production wiring");
             Evidence.Add("S2 listening pending; controller deferred; frozen " + WAVE_TRAJECTORY_SCHEME);

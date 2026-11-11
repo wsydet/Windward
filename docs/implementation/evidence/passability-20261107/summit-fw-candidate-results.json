@@ -1,0 +1,232 @@
+[
+  {
+    "name": "MoveWithCloud",
+    "onlyProfileDiff": true,
+    "originalSha256": "1521a4169894a10af94821a273e0ef2eba525e1f5e2d559dee26a1447ce8babe",
+    "sceneSha256": "279da5e8575da752aefe7b04f75a15a341a6365ff477222b495dde44c719373e",
+    "status": "main-cloud-ride-walljump-and-Right0-transition-passed",
+    "runtimeEvidence": [
+      "summit-start-15/MoveWithCloud-first-real-cloud-board.json",
+      "summit-start-15/MoveWithCloud-bank-start-air-flag-board.json",
+      "summit-start-15/MoveWithCloud-under-pillar-cloud-ride.json",
+      "summit-start-15/MoveWithCloud-cloud-depart-walljump-right-bank.json",
+      "summit-start-15/MoveWithCloud-Right0-WallAndJump-Left2.json"
+    ],
+    "newDeaths": 1,
+    "recovery": "MoveWithCloud-natural-recovery-1.json",
+    "notes": "真实FW/event；岸上启动→空中追云→实际乘云→悬柱下方→到期前离云→墙跳右岸→Right0/Left2接地健康100。原Legacy未迁移，反向与云到期危险恢复待补。",
+    "originalRoomUnchanged": true,
+    "sourceSceneUnchanged": true,
+    "cloudLifetimeRecoveryStatus": "real-start-4s-expiry-collision-off-natural-death-full-recovery-reboard-passed",
+    "cloudLifetimeEvidence": [
+      "forest-start-20/MoveCloud-r105-expiry-observed.json",
+      "forest-start-20/MoveCloud-r107-after-natural-recovery.json",
+      "forest-start-20/MoveCloud-r108-after-recovery-real-board.json"
+    ]
+  },
+  {
+    "name": "WallAndJump",
+    "onlyProfileDiff": true,
+    "originalSha256": "396953b27cc7e7711be453ec3e079409754bd5c83b5d201fde46fc9505da92ba",
+    "sceneSha256": "177572f554f6c28c976e3f39f96d27b0b17cfaa3438beb4779cb5f566ffa9240",
+    "status": "main-route-and-Right2-transition-passed",
+    "runtimeEvidence": [
+      "summit-start-15/WallAndJump-left-stair-takeoff.json",
+      "summit-start-15/WallAndJump-collapse-platform.json",
+      "summit-start-15/WallAndJump-window005-observed-chain-r3.json",
+      "summit-start-15/WallAndJump-under-right-post-reserved-flag-exit.json",
+      "summit-start-15/WallAndJump-Right2-FromWallToCloud-Left2.json"
+    ],
+    "newDeaths": 6,
+    "notes": "实际转换窗0.05秒，右缘起跳→向墙竖跳→窗内外转换→另一柱墙跳越刺→悬柱下方→保留F接右岸。7次候选死亡中本房6，全部自然恢复；场景未改。",
+    "originalRoomUnchanged": true,
+    "sourceSceneUnchanged": true,
+    "reverseInterfaceStatus": "passed-local-interface-only",
+    "reverseInterfaceEvidence": "forest-start-20/Summit-r96-R1-reverse.json",
+    "reverseScopeNote": "2026-11-09同Run真实FW/event；独立相邻入口实走、健康落地。非整房内部反向通关，非Legacy采用。"
+  },
+  {
+    "name": "FromWallToCloud",
+    "onlyProfileDiff": true,
+    "originalSha256": "07cd94cc766a1e4462202f6d340635a09c9d5271cd126d350259c9698976d2e0",
+    "sceneSha256": "d82cdb58f2caa2551f244de55146266b7a90bb6eef1eb26f23a2414382b6202e",
+    "status": "main-wall-cloud-flagjump-and-Right0-transition-passed",
+    "runtimeEvidence": [
+      "summit-start-15/FromWallToCloud-FW-wall-to-original-cloud.json",
+      "summit-start-15/FromWallToCloud-ground-flagjump-drive-reboard.json",
+      "summit-start-15/FromWallToCloud-active-cloud-ride-to-right.json",
+      "summit-start-15/FromWallToCloud-cloud-jump-right-bank.json",
+      "summit-start-15/FromWallToCloud-Right0-TwoCloud-Left2.json"
+    ],
+    "newDeaths": 1,
+    "notes": "墙跳到原云，真实FlagJumpCount增加，发风后/自动回弹前新跳跃输入退出原动作并成功启动再登云，乘云接右岸与下一房。原场景无改动；普通自动回弹/右缘发风失败保留。",
+    "originalRoomUnchanged": true,
+    "sourceSceneUnchanged": true,
+    "reverseInterfaceStatus": "passed-local-interface-only",
+    "reverseInterfaceEvidence": "forest-start-20/Summit-r96-R2-reverse.json",
+    "reverseScopeNote": "2026-11-09同Run真实FW/event；独立相邻入口实走、健康落地。非整房内部反向通关，非Legacy采用。"
+  },
+  {
+    "name": "TwoCloud",
+    "onlyProfileDiff": true,
+    "originalSha256": "b88d5870a8eb5c8a577f93287480bfcff6fbd5c799c710bd203a94a6f23f2972",
+    "sceneSha256": "e163e07b8ac385b8bef6c0aa86a875da0d7e794b277623e5e9bfb38bf39e9b6d",
+    "status": "main-route-and-Right0-transition-passed",
+    "runtimeEvidence": [
+      "summit-start-15/TwoCloud-first-cloud-board.json",
+      "summit-start-15/TwoCloud-first-cloud-flagjump-drive-reboard.json",
+      "summit-start-15/TwoCloud-lower-cloud-ride-to-wall.json",
+      "summit-start-15/TwoCloud-wall-FW-return-to-upper-cloud.json",
+      "summit-start-15/TwoCloud-right-wall-natural-return-upper-cloud.json",
+      "summit-start-15/TwoCloud-upper-cloud-left-wall-early-turn-clean-r3.json",
+      "summit-start-15/TwoCloud-Right0-FollowCloud-Left3.json"
+    ],
+    "newDeaths": 2,
+    "notes": "实际第一云发风旗跳再登乘，临到期离云接右墙，FW/F回到第二云，左上墙/FW窗口内转向至右岸(136.063,32.64)。两次死亡自然恢复；第二云作为实际承载平台通过，未声称其启动/到期独立验收。无场景改动。",
+    "originalRoomUnchanged": true,
+    "sourceSceneUnchanged": true,
+    "reverseInterfaceStatus": "passed-local-interface-only",
+    "reverseInterfaceEvidence": "forest-start-20/Summit-r96-R3-reverse.json",
+    "reverseScopeNote": "2026-11-09同Run真实FW/event；独立相邻入口实走、健康落地。非整房内部反向通关，非Legacy采用。",
+    "secondCloudLifetimeRecoveryStatus": "real-flagjump-start-expiry-collision-off-natural-death-reset-actual-reboard-passed",
+    "secondCloudEvidence": [
+      "forest-start-20/TwoCloud-r116-second-cloud-real-start-reboard.json",
+      "forest-start-20/TwoCloud-r117-second-expiry-observed.json",
+      "forest-start-20/TwoCloud-r119-both-clouds-after-recovery.json",
+      "forest-start-20/TwoCloud-r123-recovery-second-real-board.json"
+    ]
+  },
+  {
+    "name": "FollowCloud",
+    "onlyProfileDiff": true,
+    "originalSha256": "5ea967e3ddf81ec207f94d575fbf00f0c9c030dfc8936c0e50f6f63c33dd695e",
+    "sceneSha256": "9e93bec050c0209772c3393e57e1fce41fc9698d22c0f807d778c2e3955ee538",
+    "status": "FW-original-mushroom-route-and-Right2-transition-passed; direct-cloud-reboard-pending",
+    "originalRoomUnchanged": true,
+    "sourceSceneUnchanged": true,
+    "newDeaths": 6,
+    "allNaturalRecoveriesPassed": true,
+    "runtimeEvidence": [
+      "summit-start-15/FollowCloud-original-mushroom-launch-accepted.json",
+      "summit-start-15/FollowCloud-original-mushroom-flag-wall-exit-r2.json",
+      "summit-start-15/FollowCloud-upper-post-normal-jump-air-flag-right-bank.json",
+      "summit-start-15/FollowCloud-Right2-JumpToOtherSide-Left1.json"
+    ],
+    "notes": "原左墙蘑菇(20,10)接受弹射、真实launch门禁解除后新F、第二柱墙跳、普通起跳+空中F至右岸(181.269,40.64)健康100。原云承载/发风启动已见证，但云下方直接再登乘未通过，单列辅助项。早先把蘑菇弹射误解为墙跳失败/输入异常的推测不作为缺陷结论；事件接受证据为准。本轮新增2次死亡均自然恢复，Play15累积16次、总预计56待正式Save核对。源场景/能力参数未改。",
+    "reverseInterfaceStatus": "passed-local-interface-only",
+    "reverseInterfaceEvidence": "forest-start-20/Summit-r96-R4-reverse.json",
+    "reverseScopeNote": "2026-11-09同Run真实FW/event；独立相邻入口实走、健康落地。非整房内部反向通关，非Legacy采用。"
+  },
+  {
+    "name": "JumpToOtherSide",
+    "onlyProfileDiff": true,
+    "originalSha256": "f48b1e953209ccaaa0e474ee3f49b3bf1fae58b5a106716b8be2103c0745c929",
+    "sceneSha256": "52226b2cac5f7b1671fbdbdeb0cb844a5a7a737a4e47b9f29bee26c3f6bfa32a",
+    "status": "main-route-and-Right0-transition-passed",
+    "originalRoomUnchanged": true,
+    "sourceSceneUnchanged": true,
+    "newDeaths": 4,
+    "allNaturalRecoveriesPassed": true,
+    "runtimeEvidence": [
+      "summit-start-15/JumpToOtherSide-first-post-to-collapse-r5.json",
+      "summit-start-15/JumpToOtherSide-high-vertical-flag-right-bank-r5.json",
+      "summit-start-15/JumpToOtherSide-Right0-FollowCloudToOtherSide-Left1.json"
+    ],
+    "notes": "实际第一柱跨越落塌台，再右缘起跳→第二柱竖直墙跳高点新F→右岸(222.225,47.64)健康100。提前转换/返程F条件过窄/低点F的四次失败均保留并自然恢复；无场景/能力参数修改，正式Legacy不变。候选累计20次自然恢复，预计总60待存档核对。",
+    "reverseInterfaceStatus": "passed-local-interface-only",
+    "reverseInterfaceEvidence": "forest-start-20/Summit-r96-R5-reverse.json",
+    "reverseScopeNote": "2026-11-09同Run真实FW/event；独立相邻入口实走、健康落地。非整房内部反向通关，非Legacy采用。"
+  },
+  {
+    "name": "FollowCloudToOtherSide",
+    "onlyProfileDiff": true,
+    "originalSha256": "59451e1a5e4c41e6a894ee21896522721019ef64b566235a4e4022886d80dd1d",
+    "sceneSha256": "dffe744a30f49856bbbfcaa1e84800eb00ec41a40350839bab83566ecb9026d0",
+    "status": "main-moving-cloud-route-and-Right0-transition-passed",
+    "originalRoomUnchanged": true,
+    "sourceSceneUnchanged": true,
+    "newDeaths": 0,
+    "runtimeEvidence": [
+      "summit-start-15/FollowCloudToOtherSide-original-cloud-board.json",
+      "summit-start-15/FollowCloudToOtherSide-ground-flagjump-drive-reboard.json",
+      "summit-start-15/FollowCloudToOtherSide-first-post-FW-reboard.json",
+      "summit-start-15/FollowCloudToOtherSide-cloud-follow-between-posts.json",
+      "summit-start-15/FollowCloudToOtherSide-second-post-right-wood-bank.json",
+      "summit-start-15/FollowCloudToOtherSide-Right0-NearTop-Left2.json"
+    ],
+    "notes": "真实云启动/载具支撑，第一刺柱墙跳/F后在刺区右侧再登移动云，继续跟云到期前离云，第二刺柱墙跳/F至右木(265.645,52.64)健康100。本房0新增死亡，源Scene/参数无改动。",
+    "reverseInterfaceStatus": "passed-local-interface-only",
+    "reverseInterfaceEvidence": "forest-start-20/Summit-r96-R6-reverse.json",
+    "reverseScopeNote": "2026-11-09同Run真实FW/event；独立相邻入口实走、健康落地。非整房内部反向通关，非Legacy采用。"
+  },
+  {
+    "name": "NearTop",
+    "onlyProfileDiff": true,
+    "originalSha256": "de6dbc98e8dbe1eb7058a2255565360b45395cb95ed28c0626d1c73b0b041f02",
+    "sceneSha256": "8fea475f86e55f6c1d0f5a0d4694546d0802ebcbd16e1b940ff803fdbe8ff9e8",
+    "status": "main-platform-FW-shaft-and-Top4-to-VeryClose-supported-arrival-passed",
+    "originalRoomUnchanged": true,
+    "sourceSceneUnchanged": true,
+    "newDeaths": 1,
+    "allNaturalRecoveriesPassed": true,
+    "runtimeEvidence": [
+      "summit-start-15/NearTop-left-stair-centred-r2.json",
+      "summit-start-15/NearTop-small-pillar-centred-r2.json",
+      "summit-start-15/NearTop-middle-platform-FW.json",
+      "summit-start-15/NearTop-middle-upper-stair.json",
+      "summit-start-15/NearTop-right-bank-FW.json",
+      "summit-start-15/NearTop-upper-shaft-floor.json",
+      "summit-start-15/NearTop-upper-shaft-FW-to-Top4-wood.json",
+      "summit-start-15/NearTop-Top4-VeryClose-Bottom0-full-arrival.json",
+      "summit-start-15/NearTop-Top4-VeryClose-Bottom0-actual-supported-arrival.json"
+    ],
+    "notes": "上层FW竖井落原Top4木/激活检查点，Top4→VeryClose Bottom0实际跨房并稳站(310.485,77.64)健康100。脚底76.765、实际向上接触法线1，VeryClose既定R2到达点(309.5,77.66)，故早期策略错误要求y>78导致success=false，不作缺陷；另存实配置和实际支撑证据。1次边缘惯性滑落自然恢复，无资源改动。",
+    "reverseInterfaceStatus": "passed-local-interface-only",
+    "reverseInterfaceEvidence": "forest-start-20/Summit-r96-R7-reverse.json",
+    "reverseScopeNote": "2026-11-09同Run真实FW/event；独立相邻入口实走、健康落地。非整房内部反向通关，非Legacy采用。"
+  },
+  {
+    "name": "VeryClose",
+    "onlyProfileDiff": true,
+    "originalSha256": "053617cfbff718b0404b93a283fb7f96d75638af4e09569f300feaa371f1759f",
+    "sceneSha256": "537b61e2cf91c68a82a9fbca8b0e3ea6f6bffe045849023e6d3585217b7592c5",
+    "status": "main-entry-two-gaps-right-stairs-and-Right0-to-Top-Left1-transition-passed",
+    "originalRoomUnchanged": true,
+    "sourceSceneUnchanged": true,
+    "newDeaths": 0,
+    "runtimeEvidence": [
+      "summit-start-15/VeryClose-bottom-entry-to-left-stairs.json",
+      "summit-start-15/VeryClose-left-upper-stair-FW.json",
+      "summit-start-15/VeryClose-first-gap-middle-platform.json",
+      "summit-start-15/VeryClose-middle-upper-step.json",
+      "summit-start-15/VeryClose-second-gap-right-bank-FW.json",
+      "summit-start-15/VeryClose-final-upper-step.json",
+      "summit-start-15/VeryClose-Right0-Top-Left1.json"
+    ],
+    "notes": "原ReturnSeamR2 Scene从Bottom0实际到达后，经左台阶、两段底刺间隙及右阶至Right0。健康100，本房0新增死亡；right-upper-stairs-FW有界只到中间阶，后续final-upper-step补验最终高阶，不误标单文件全过。原Scene/Legacy保持。",
+    "reverseInterfaceStatus": "passed-local-interface-only",
+    "reverseInterfaceEvidence": "forest-start-20/Summit-r96-R8-VeryClose-Bottom0-NearTop-Top4-reverse.json",
+    "reverseScopeNote": "2026-11-09同Run真实FW/event；独立相邻入口实走、健康落地。非整房内部反向通关，非Legacy采用。"
+  },
+  {
+    "name": "Top",
+    "onlyProfileDiff": true,
+    "originalSha256": "55a905800fb7c5cff00e01d43c27ed787b97f9cf0f9b4ca07cc6310e0db1bc3a",
+    "sceneSha256": "ca82a08f6876e20bec94380d8a6359c505ff92c4370dc9fac91e2699b58d8443",
+    "status": "terminal-physical-route-and-stable-original-exit-overlap-passed; canonical-ending-not-adopted",
+    "originalRoomUnchanged": true,
+    "sourceSceneUnchanged": true,
+    "newDeaths": 0,
+    "notes": "原阶梯→山顶→原终点触发区内稳定接地，健康100。候选未绑定正式路线，Accepted=0；未迁移Legacy。首次冲过出口后使用本轮新保存的当前检查点经正式Save/Return/Continue重试，同一Run/Play，无Start、无旧档导入。失败与部分完成记录均保留。",
+    "runtimeEvidence": [
+      "summit-start-15/Top-original-stair-route-to-summit-crest.json",
+      "summit-start-15/Top-first-exit-crossing-frame-evidence.json",
+      "summit-start-15/Top-current-progress-native-checkpoint-retry.json",
+      "summit-start-15/Top-actual-exit-overlap-r3.json",
+      "summit-start-15/Top-final-stable-exit-overlap-r2.json"
+    ],
+    "reverseInterfaceStatus": "passed-local-interface-only",
+    "reverseInterfaceEvidence": "forest-start-20/Summit-r96-R9-reverse.json",
+    "reverseScopeNote": "2026-11-09同Run真实FW/event；独立相邻入口实走、健康落地。非整房内部反向通关，非Legacy采用。"
+  }
+]

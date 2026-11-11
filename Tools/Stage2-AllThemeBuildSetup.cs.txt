@@ -1,0 +1,23 @@
+if(Application.dataPath!="C:/Users/wuyu/My/Windward/Assets"||EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating||EditorUtility.scriptCompilationFailed)throw new System.Exception("Compiled idle Windward required");
+for(int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)if(UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)throw new System.Exception("Preserve unsaved scene");
+string root=Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Root,evidence=Game.WindwardFlow.Editor.WindwardAllThemeBatchBuilder.Evidence;
+string boot=root+"/AllThemesBuildBoot.unity";
+if(AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(boot)!=null||System.IO.File.Exists(evidence+"/build-plan-r1.json"))throw new System.Exception("Preserve existing build setup; inspect original request");
+if(!AssetDatabase.CopyAsset("Assets/Game/Development/Windward/LevelAuthoring/ForestCrownOpenings20261030/ForestOpeningsBuildBoot.unity",boot))throw new System.Exception("Boot copy failed");
+var choices=new[]{"Prologue/Trials/PrologueC","Forest/Trials/EndOfForest","Summit/Trials/FollowCloudToOtherSide"}.Select(p=>AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardLevel>(root+"/"+p+"/Adjacent_Ready_Level.asset")).ToArray();
+if(choices.Any(l=>l==null))throw new System.Exception("Explicit native whitelist missing");
+var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(boot,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+try
+{
+    var probe=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Game.WindwardFlow.WindwardAuthoringBuildProbe>(true)).Single();
+    using(var so=new SerializedObject(probe)){so.FindProperty("_level").objectReferenceValue=choices[0];var array=so.FindProperty("_testLevels");array.arraySize=choices.Length;for(int i=0;i<choices.Length;i++)array.GetArrayElementAtIndex(i).objectReferenceValue=choices[i];so.ApplyModifiedPropertiesWithoutUndo();}
+    UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+}
+finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);}
+var scenes=new System.Collections.Generic.List<string>{boot,"Assets/Game/Scenes/GameplayScene.unity","Assets/Game/Scenes/MainScene.unity","Assets/Game/Scenes/SettingsScene.unity","Assets/Game/Levels/Windward/prologue.unity","Assets/Game/Levels/Windward/forest.unity","Assets/Game/Levels/Windward/summit.unity"};
+foreach(string chapter in new[]{"Prologue","Forest","Summit"})
+{
+    scenes.Add(root+"/"+chapter+"/"+chapter+"Host.unity");var graph=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomGraph>(root+"/"+chapter+"/"+chapter+"_Graph.asset");scenes.AddRange(graph.nodes.Select(n=>n.room.ContentScenePath));
+}
+var plan=new{scenes=scenes.ToArray(),levels=choices.Select(l=>new{l.LevelId,path=AssetDatabase.GetAssetPath(l),room=l.RoomTrial.startRoom,chapter=l.RoomTrial.graph.name}).ToArray(),output="Builds/Windows64/Stage2-AllThemes-R1-20261030/Windward.exe",scope="Explicit isolated development boot; all32 content and3 hosts. Formal scene list retained as dependencies; formal route unchanged. Native checks limited to three whitelisted candidates loading/input/save-continue/menu cleanup; Editor connection matrix remains separate."};
+System.IO.File.WriteAllText(evidence+"/build-plan-r1.json",Newtonsoft.Json.JsonConvert.SerializeObject(plan,Newtonsoft.Json.Formatting.Indented));return plan;

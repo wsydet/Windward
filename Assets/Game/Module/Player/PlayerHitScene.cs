@@ -111,6 +111,22 @@ namespace Game.Player
         private EntityHitBatch.Target _player;
         private PlayerContext _context;
         private bool _disposed;
+        private readonly Dictionary<Scene, ContentLease> _contents = new();
+        private sealed class ContentLease : IDisposable
+        {
+            internal PlayerHitScene Owner;
+            internal Scene Scene;
+            internal readonly List<Actor> Actors = new();
+            internal readonly List<Trap> Traps = new();
+            public void Dispose()
+            {
+                var owner = Owner; Owner = null;
+                if (owner == null) return;
+                foreach (var actor in Actors) { actor.Dispose(); owner._actors.Remove(actor); }
+                foreach (var trap in Traps) { trap.Dispose(); owner._traps.Remove(trap); }
+                owner._contents.Remove(Scene);
+            }
+        }
         internal IReadOnlyList<Actor> Actors => _actors;
         internal EntityHitBatch Batch => _batch;
         #endregion
@@ -119,16 +135,29 @@ namespace Game.Player
         {
             try
             {
-                foreach (var root in scene.GetRootGameObjects())
-                {
-                    foreach (var actor in root.GetComponentsInChildren<EntityHitActor>(false))
-                        if (actor.isActiveAndEnabled) _actors.Add(new Actor(_batch, actor));
-                    foreach (var trap in root.GetComponentsInChildren<EntityContactTrap>(false))
-                        if (trap.isActiveAndEnabled) _traps.Add(new Trap(_batch, trap));
-                }
+                RegisterContent(scene);
                 Bind(context);
             }
             catch { Dispose(); throw; }
+        }
+        internal IDisposable RegisterContent(Scene scene)
+        {
+            if (_disposed || !scene.IsValid() || !scene.isLoaded || _contents.ContainsKey(scene))
+                throw new InvalidOperationException("命中内容场景未加载、失效或重复登记。");
+            var lease = new ContentLease { Owner = this, Scene = scene };
+            _contents.Add(scene, lease);
+            try
+            {
+                foreach (var root in scene.GetRootGameObjects())
+                {
+                    foreach (var actor in root.GetComponentsInChildren<EntityHitActor>(false))
+                        if (actor.isActiveAndEnabled) { var item = new Actor(_batch, actor); lease.Actors.Add(item); _actors.Add(item); }
+                    foreach (var trap in root.GetComponentsInChildren<EntityContactTrap>(false))
+                        if (trap.isActiveAndEnabled) { var item = new Trap(_batch, trap); lease.Traps.Add(item); _traps.Add(item); }
+                }
+                return lease;
+            }
+            catch { lease.Dispose(); throw; }
         }
         internal void Bind(PlayerContext context)
         {
@@ -168,6 +197,7 @@ namespace Game.Player
             if (_disposed) return; _disposed = true;
             _context?.Combat?.Hits?.Dispose();
             if (_context?.Combat != null) _context.Combat.Hits = null;
+            foreach (var content in _contents.Values.ToArray()) content.Dispose();
             foreach (var actor in _actors) actor.Dispose();
             foreach (var trap in _traps) trap.Dispose(); _traps.Clear();
             _actors.Clear(); _batch.Dispose(); _context = null;

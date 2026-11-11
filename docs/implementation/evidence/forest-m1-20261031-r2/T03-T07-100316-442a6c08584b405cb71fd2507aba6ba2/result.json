@@ -1,0 +1,285 @@
+{
+  "name": "T03-T07",
+  "passed": false,
+  "failure": "System.InvalidOperationException: 链包含实际通行、F返程及W墙动作\r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Assert (System.Boolean condition, System.String label) [0x00026] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:74 \r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Chain (System.Double t, UnityEngine.Vector2 p, System.Boolean ground) [0x00773] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:240 \r\n  at Game.WindwardFlow.Editor.WindwardForestMigrationAcceptance.Tick () [0x00468] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\Editor\\LevelAuthoring\\WindwardForestMigrationAcceptance.cs:169 ",
+  "phase": "recover",
+  "checks": [
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.039198100013891235
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.09420190000673756
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.15513520000968128
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.18845139999757521
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.22782390000065789
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.26499470000271685
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.33215989999007434
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.36485240000183694
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.401397999987239
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.43918180000036955
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.51311130000976846
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.56852150001213886
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.60362310000346042
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.666724200011231
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.705726499989396
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.74218060000566766
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.774901900003897
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 0.83567229998880066
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 1.637691400013864
+    },
+    {
+      "passed": true,
+      "label": "T01 Ready实际挥旗消耗",
+      "elapsed": 1.7144638999889139
+    },
+    {
+      "passed": true,
+      "label": "T01普通移动和地跳实际执行",
+      "elapsed": 1.7144658000033814
+    },
+    {
+      "passed": true,
+      "label": "T01实际贴墙跳跃/滑墙请求不能执行墙技",
+      "elapsed": 1.7144663000071887
+    },
+    {
+      "passed": true,
+      "label": "本帧实际F允许集合",
+      "elapsed": 1.7186143000144511
+    },
+    {
+      "passed": true,
+      "label": "T04持续接触不重复提交",
+      "elapsed": 7.9811787999933586
+    },
+    {
+      "passed": true,
+      "label": "T05同会话实际进入MushroomForest",
+      "elapsed": 8.020633700012695
+    },
+    {
+      "passed": true,
+      "label": "T07真实危险区完整恢复后解锁保留",
+      "elapsed": 15.266803100006655
+    },
+    {
+      "passed": false,
+      "label": "链包含实际通行、F返程及W墙动作",
+      "elapsed": 15.266804699989734
+    }
+  ],
+  "initialUses": 1,
+  "_maxGenerated": 2,
+  "_minUses": 0,
+  "_wallContacts": 28,
+  "_wallRequests": 12,
+  "_wallStates": 13,
+  "_groundJump": true,
+  "_spentRejected": false,
+  "_refreshed": false,
+  "_sawUnlock": true,
+  "_sawMushroom": true,
+  "_sawEarlyF": false,
+  "_sawDeath": true,
+  "contacts": [
+    "forest/1803962457/danger-9159914072777334422"
+  ],
+  "terminal": {
+    "elapsed": 15.274420100002317,
+    "frame": 300,
+    "gameTime": 18.8095,
+    "phase": "recover",
+    "keys": [],
+    "x": 55.2500038,
+    "y": 22.6399879,
+    "vx": 1.74013564E-06,
+    "vy": 0.0,
+    "ground": true,
+    "wall": 0,
+    "jumpRequested": false,
+    "direction": 0.0,
+    "state": "idle",
+    "IsRunning": true,
+    "CanStartWallJump": false,
+    "CanContinueWallSlide": false,
+    "player": "568105589205020510",
+    "run": "acc1bc2d863b47fcb55ffa754b8f4f09",
+    "flagSession": -908771652,
+    "room": "wwr-forest-ddcf6fc698203d14",
+    "checkpointRoom": "wwr-forest-ddcf6fc698203d14",
+    "loaded": [
+      "wwr-forest-0af5b60b7abb823f",
+      "wwr-forest-9ce2e49aa8757c03",
+      "wwr-forest-c91a320f94ea770a",
+      "wwr-forest-ddcf6fc698203d14"
+    ],
+    "Crossings": 2,
+    "UnlockCommits": 1,
+    "expected": [
+      "ability/wall-jump",
+      "ability/wall-slide",
+      "windward/flag-wave"
+    ],
+    "actual": [
+      "ability/wall-jump",
+      "ability/wall-slide",
+      "windward/flag-wave"
+    ],
+    "owned": [
+      "ability/wall-jump",
+      "ability/wall-slide",
+      "windward/flag-wave"
+    ],
+    "events": [
+      "forest.unlock.wall-tech.v1"
+    ],
+    "RemainingUses": 1,
+    "CanWave": true,
+    "InAction": false,
+    "ActionElapsed": 0.0,
+    "GeneratedCount": 0,
+    "WaveUnlocked": true,
+    "wallPowers": [
+      {
+        "Id": "wall-slide",
+        "IsOpen": true
+      },
+      {
+        "Id": "wall-jump",
+        "IsOpen": true
+      }
+    ],
+    "health": 100.0,
+    "IsDying": false,
+    "IsRebirthing": false,
+    "CompletedRecoveries": 1,
+    "checkpoint": "forest/172335416/checkpoint-9025530827235013759",
+    "camera": "forest/75565365/6271823671405316777/camera-6001296953506686644",
+    "musicStarts": 1,
+    "players": 1,
+    "gate": [
+      {
+        "name": "__RuntimeAbilityGate_Right_1",
+        "enabled": false,
+        "x": 20.0,
+        "y": 2.75
+      },
+      {
+        "name": "__RuntimeAbilityGate_Left_3",
+        "enabled": false,
+        "x": 60.0,
+        "y": 24.4166679
+      },
+      {
+        "name": "__RuntimeAbilityGate_Left_2",
+        "enabled": false,
+        "x": 20.0,
+        "y": 2.75
+      },
+      {
+        "name": "__RuntimeAbilityGate_Top_0",
+        "enabled": false,
+        "x": 26.666666,
+        "y": 20.75
+      },
+      {
+        "name": "__RuntimeAbilityGate_Top_1",
+        "enabled": true,
+        "x": 80.0,
+        "y": 43.75
+      },
+      {
+        "name": "__RuntimeAbilityGate_Bottom_0",
+        "enabled": false,
+        "x": 26.666666,
+        "y": 20.75
+      },
+      {
+        "name": "__RuntimeAbilityGate_Right_2",
+        "enabled": false,
+        "x": 60.0,
+        "y": 24.4166679
+      }
+    ],
+    "error": null,
+    "contacts": [
+      "forest/1803962457/danger-9159914072777334422"
+    ],
+    "launches": [
+      "forest/1215955169/directional-mushroom-7376168520802427316"
+    ]
+  },
+  "note": "Only this named real-input case. Not full forest, build or human acceptance. Pass also requires separate successful formal cleanup."
+}

@@ -1,0 +1,9 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode||Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Active)throw new Exception("Stop trial first");
+var root=Game.WindwardFlow.Editor.WindwardForestForkBuilder.Root;var path=root+"/ForestForkBuildBoot.unity";
+if(AssetDatabase.LoadAssetAtPath<SceneAsset>(path)!=null)throw new Exception("Preserve existing boot");
+if(!AssetDatabase.CopyAsset(Game.WindwardFlow.Editor.WindwardForestRidgeBuilder.Root+"/ForestRidgeBuildBoot.unity",path))throw new Exception("Boot copy failed");
+var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+try{var probe=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Game.WindwardFlow.WindwardAuthoringBuildProbe>(true)).Single();using(var so=new SerializedObject(probe)){so.FindProperty("_level").objectReferenceValue=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardLevel>(root+"/FlyingMantis_Right_Adjacent_Ready_Level.asset");so.ApplyModifiedPropertiesWithoutUndo();}UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);}finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);}
+var graph=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomGraph>(root+"/ForestFork_Graph.asset");
+var scenes=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path=="Assets/Game/Scenes/FrameworkScene.unity"?path:s.path).Concat(new[]{root+"/ForestForkHost.unity"}).Concat(graph.nodes.Select(n=>n.room.ContentScenePath)).Distinct().ToArray();
+System.IO.File.WriteAllText(Game.WindwardFlow.Editor.WindwardForestForkBuilder.Evidence+"/build-scenes.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{scenes,registeredScenesUnchanged=true,scope="Selected native F-right to Dandelion check; Lonely is initially loaded as F neighbor; complete new routes are separately validated in Editor"},Newtonsoft.Json.Formatting.Indented));return scenes;

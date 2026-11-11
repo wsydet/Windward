@@ -1,0 +1,28 @@
+        private const string D="wwr-forest-9e2f1d664212f5a5",R="wwr-forest-d25d19083cfa2aee",C="wwr-forest-ace469229fdc7fa9";
+        private const string RCheckpoint="forest/572031565/6271823670815076622/checkpoint-9025530827235013759",CCheckpoint="forest/1658144489/4419733978027437411/checkpoint-9025530827235013759";
+        public static readonly Dictionary<string,Vector2> LocalPoints=new(){
+            {"Platform-Lower",new(231.5f,145.66f)},{"Platform-Upper",new(237,159.66f)},
+            {"Dandelion-Middle",new(218.5f,145.66f)},{"Dandelion-Upper",new(210.5f,155.66f)},{"Pickup-C",new(237,159.66f)}
+        };
+        private static readonly List<(CollapsingPlatform2D source,Action<CollapsingPlatformPhase> callback)> PlatformSubs=new();
+        private static readonly List<(WindwardDandelion source,Action<PlayerLaunchTarget2D> callback)> DandelionSubs=new();
+        private static readonly Dictionary<string,int> Cycles=new();private static readonly List<object> PlatformEvents=new();private static readonly HashSet<string> WindAffected=new();
+        private static bool _rode,_windOccupied,_duplicateRejected,_reloadDone,_safePause,_safeResume;
+        private static string _reloadError;private static double _jumpUntil,_releaseUntil,_settledAt=-1,_clockBefore;private static int _wallSide;private static float _followMin,_followMax;
+        private static void ResetMain(){_rode=_windOccupied=_duplicateRejected=_reloadDone=_safePause=_safeResume=false;_reloadError=null;_jumpUntil=_releaseUntil=0;_settledAt=-1;_followMin=float.PositiveInfinity;_followMax=float.NegativeInfinity;Cycles.Clear();PlatformEvents.Clear();WindAffected.Clear();}
+        private static InputKey[] Keys(params InputKey[] keys)=>keys;
+        private static InputKey[] Aim(PlayerController player,float x){float stop=player.Context.Motor.Position.x+player.Context.Motor.Velocity.x*.12f;return stop>x+.1f?Keys(InputKey.A):stop<x-.1f?Keys(InputKey.D):Keys();}
+        private static bool Settle(PlayerController player,float x,out InputKey[] keys){float delta=x-player.Context.Motor.Position.x,vx=player.Context.Motor.Velocity.x;keys=Mathf.Abs(delta)<.13f||Mathf.Abs(delta)<.6f&&Mathf.Abs(vx)>1.5f?Keys():delta>0?Keys(InputKey.D):Keys(InputKey.A);bool stable=player.Context.JumpWindow.HasGroundSupport&&Mathf.Abs(delta)<.18f&&Mathf.Abs(vx)<.5f&&Mathf.Abs(player.Context.Input.Horizontal)<.01f;if(!stable)_settledAt=-1;else if(_settledAt<0)_settledAt=Time.timeAsDouble;return stable&&Time.timeAsDouble-_settledAt>.16;}
+        private static InputKey[] AutoJump(PlayerController player,int direction){double game=Time.timeAsDouble;bool jump=game<_jumpUntil;if(!jump&&game>=_releaseUntil&&(player.Context.JumpWindow.HasGroundSupport||player.Context.ContactWall==direction&&player.Context.Motor.Velocity.y<3)){_jumpUntil=game+.24;_releaseUntil=_jumpUntil+.08;jump=true;}return jump?Keys(direction>0?InputKey.D:InputKey.A,InputKey.Space):Keys(direction>0?InputKey.D:InputKey.A);}
+        private static string ExpectedCamera(string room)=>room switch{D=>"forest/1547666139/",R=>"forest/572031565/",C=>"forest/1658144489/",_=>throw new InvalidOperationException("Unexpected current room "+room)};
+        private static string InitialPhase(string name)=>States.Contains(name)?"ability-wait":name.StartsWith("Save-")?"save-wait":name.StartsWith("Safe-")?"safe-in":name.StartsWith("Platform-")?"platform":name=="Dandelion-Middle"?"dandelion-middle":name=="Dandelion-Upper"?"dandelion-upper-out":name=="Pickup-C"?"pickup":name=="Death-R"?"hazard-drop":name=="D-R"?"dr-align":name=="R-C"?"rc-align":name=="C-MainSingle"?"c-low":"r-low";
+        private static void ConfigureStart(string name,out WindwardLevel level,out EmberLevelStartMode mode,out Vector2 point,out string checkpoint)
+        {
+            string label=States.Contains(name)?name:name switch{
+                "D-R"=>"DandelionBounce_Top_Adjacent_Ready","R-C"=>"Rest_Top_Adjacent_Ready",
+                "Death-R"=>"Rest_Bottom_Adjacent_Ready","Save-R" or "Safe-R" or "R-MainSingle"=>"Rest_Bottom_Single_Ready","R-C-MainAdjacent"=>"Rest_Bottom_Adjacent_Ready",
+                _=>"Crossroad_Bottom_Single_Ready"};
+            level=AssetDatabase.LoadAssetAtPath<WindwardLevel>(WindwardForestHubBuilder.Root+"/"+label+"_Level.asset");if(level==null)throw new InvalidOperationException("Missing "+label);
+            point=LocalPoints.TryGetValue(name,out var local)?local:level.PlayerConfig.Spawn;mode=LocalPoints.ContainsKey(name)?EmberLevelStartMode.Position:EmberLevelStartMode.Entrance;checkpoint=null;
+            if(name.StartsWith("Save-")||name.StartsWith("Safe-")||name=="Death-R"){mode=EmberLevelStartMode.Checkpoint;checkpoint=name.EndsWith("-R")?RCheckpoint:CCheckpoint;}
+        }

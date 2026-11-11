@@ -16,7 +16,7 @@ sources.update(str(src[g].relative_to(old)).replace('\\','/') for g in texture_g
 records=[]
 for relative in sorted(sources):
     p=old/relative;meta=pathlib.Path(str(p)+'.meta');guid=re.search(r'^guid: (\w+)',meta.read_text(encoding='utf-8-sig'),re.M)[1]
-    target=dst.get(guid,root/'Assets/GameResource/Mechanisms/Windward/Secret'/p.name)
+    target=dst.get(guid,root/'Assets/GameResource/Windward/Art/Mechanisms/Secret'/p.name)
     if target.exists():
         assert target.read_bytes()==p.read_bytes(),str(target)
     else:

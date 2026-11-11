@@ -83,7 +83,13 @@ namespace Game.WindwardPlayer
             foreach(var shape in GetComponents<BoxCollider2D>())
             {
                 if(!shape.enabled||shape.isTrigger)continue;
-                foreach(var c in Physics2D.OverlapBoxAll(shape.bounds.center,shape.bounds.size,0))
+                // 挥旗风场从脚底起算；支撑皮肤及平台微沉会让下沿高于踏面。
+                // 仅扩展顶部感知至既有 .025m 接触间隙，不扩大实体碰撞或风场。
+                const float windContactSkin = .025f;
+                var sensingBounds = shape.bounds;
+                sensingBounds.center += Vector3.up * (windContactSkin * .5f);
+                sensingBounds.size += Vector3.up * windContactSkin;
+                foreach(var c in Physics2D.OverlapBoxAll(sensingBounds.center,sensingBounds.size,0))
                 {var f=c.GetComponentInParent<WindwardWindField>();if(f!=null&&f.IsAlive&&f.isActiveAndEnabled)_fields.Add(f);}
             }
             foreach(var f in _fields){int bit=f.Direction<0?1:2;if(f.Strong)StrongBits|=bit;else WeakBits|=bit;}

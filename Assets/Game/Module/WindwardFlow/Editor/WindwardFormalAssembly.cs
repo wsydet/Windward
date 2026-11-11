@@ -35,7 +35,7 @@ namespace Game.WindwardFlow.Editor
             if(string.IsNullOrEmpty(guid))return null; string key=guid+":"+fileId;
             if(Sprites.TryGetValue(key,out var found))return found;
             string path=AssetDatabase.GUIDToAssetPath(guid);
-            foreach(var sprite in AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>())
+            foreach(var sprite in AssetDatabase.LoadAllAssetsAtPath(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(path)).OfType<Sprite>())
             { AssetDatabase.TryGetGUIDAndLocalFileIdentifier(sprite,out string g,out long id); if(id.ToString()==fileId)return Sprites[key]=sprite; }
             throw new InvalidOperationException("Unresolved imported sprite "+key+" at "+path);
         }
@@ -50,6 +50,8 @@ namespace Game.WindwardFlow.Editor
         }
         public static string Assemble()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardFormalAssembly.Assemble");
+
             if(EditorApplication.isPlayingOrWillChangePlaymode||EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit scene required.");
             if(Directory.Exists(ROOT))throw new InvalidOperationException("Formal output already exists; inspect and repair specific assets, never replay assembly.");
             var plan=JObject.Parse(File.ReadAllText("Migration/Mountain/s4-formal-assembly-plan.json"));
@@ -59,7 +61,7 @@ namespace Game.WindwardFlow.Editor
             {
                 foreach(string id in new[]{"prologue","forest","summit"})report[id]=Build(plan,id);
                 foreach(var pair in new[]{new[]{"prologue","forest"},new[]{"forest","summit"}})
-                { var a=AssetDatabase.LoadAssetAtPath<WindwardLevel>(ROOT+"/"+pair[0]+"Level.asset"); Set(a,"_next",AssetDatabase.LoadAssetAtPath<WindwardLevel>(ROOT+"/"+pair[1]+"Level.asset")); AssetDatabase.SaveAssetIfDirty(a); }
+                { var a=AssetDatabase.LoadAssetAtPath<WindwardLevel>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ROOT+"/"+pair[0]+"Level.asset")); Set(a,"_next",AssetDatabase.LoadAssetAtPath<WindwardLevel>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ROOT+"/"+pair[1]+"Level.asset"))); AssetDatabase.SaveAssetIfDirty(a); }
                 report["unresolvedVisualCells"]=plan["unresolvedVisualCells"].DeepClone();
                 File.WriteAllText("docs/implementation/evidence/s4-formal-assembly-20261023.json",report.ToString());
             }
@@ -113,7 +115,7 @@ namespace Game.WindwardFlow.Editor
             }
             foreach(var source in plan["mechanisms"].Where(x=>(string)x["levelId"]==id))
             {
-                var go=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>((string)source["prefab"]),scene);go.name=(string)source["id"];
+                var go=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve((string)source["prefab"])),scene);go.name=(string)source["id"];
                 string kind=(string)source["kind"];var cfg=source["configuration"];
                 // Secret and collapse prefabs already own resolved world geometry and child curves.
                 if(kind!="secret-wall"&&kind!="collapsing-platform")
@@ -147,8 +149,8 @@ namespace Game.WindwardFlow.Editor
             Set(player.GetComponent<PlayerRegionTracker2D>(),"_regions",regions.ToArray());
             foreach(var b in entry["exitTriggerBoxes"])
             {var box=new GameObject(id+"-exit").AddComponent<BoxCollider2D>();box.transform.position=V(b["worldCenter"]);box.size=V(b["worldAabb"]["max"])-V(b["worldAabb"]["min"]);box.isTrigger=true;var exit=box.gameObject.AddComponent<WindwardExit>();Set(exit,"_sourceLevelId",id);Set(exit,"_destinationId",(string)entry["sourceRoute"]["nextLevelId"]);}
-            var config=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<PlayerConfig>(WindwardS4Setup.ROOT+"/ConfigA.asset"));
-            PlayerSchemeConversion.SelectScheme(config,AssetDatabase.LoadAssetAtPath<PlayerScheme>(WindwardS4LifeSetup.ROOT+"/Scheme.asset"),false);config.Configure(config.Scheme.Graph,spawn);Set(config,"_scene",id);AssetDatabase.CreateAsset(config,ROOT+"/"+id+"Config.asset");
+            var config=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WindwardS4Setup.ROOT+"/ConfigA.asset")));
+            PlayerSchemeConversion.SelectScheme(config,AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WindwardS4LifeSetup.ROOT+"/Scheme.asset")),false);config.Configure(config.Scheme.Graph,spawn);Set(config,"_scene",id);AssetDatabase.CreateAsset(config,ROOT+"/"+id+"Config.asset");
             var level=ScriptableObject.CreateInstance<WindwardLevel>();Set(level,"_levelId",id);Set(level,"_scenePath",scenePath);Set(level,"_entrySpawnId",id+"/entry");Set(level,"_playerConfig",config);AssetDatabase.CreateAsset(level,ROOT+"/"+id+"Level.asset");
             EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssetIfDirty(config);AssetDatabase.SaveAssetIfDirty(level);
             return JObject.FromObject(new{scenePath,maps,cells,supports,mechanisms,checkpoints,hazards,regions=regions.Count,spawn=new{x=spawn.x,y=spawn.y}});

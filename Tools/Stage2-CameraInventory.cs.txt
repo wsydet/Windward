@@ -1,0 +1,61 @@
+// MCP execute_code method body. Read-only scene inspection; writes evidence outside Assets.
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating)
+    throw new System.InvalidOperationException("Editor must be idle in edit mode.");
+var setup = UnityEditor.SceneManagement.EditorSceneManager.GetSceneManagerSetup();
+for (int i=0;i<UnityEngine.SceneManagement.SceneManager.sceneCount;i++)
+    if (UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty) throw new System.InvalidOperationException("Unsaved scene; inspection aborted.");
+System.Func<UnityEngine.Object,string> gid = o => o == null ? null : UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(o).ToString();
+System.Func<Transform,string> path = t => { var parts = new System.Collections.Generic.List<string>(); while(t!=null){parts.Add(t.name+"["+t.GetSiblingIndex()+"]");t=t.parent;} parts.Reverse();return string.Join("/",parts); };
+System.Func<Vector3,object> vec = v => new { x=v.x,y=v.y,z=v.z };
+System.Func<Bounds,object> box = b => new { min=vec(b.min),max=vec(b.max) };
+var chapters = new System.Collections.Generic.List<object>();
+try {
+ foreach(var id in new[]{"prologue","forest","summit"}) {
+  var scenePath="Assets/Game/Levels/Windward/"+id+".unity";
+  var scene=UnityEngine.SceneManagement.SceneManager.GetSceneByPath(scenePath);
+  bool opened=!scene.IsValid()||!scene.isLoaded;
+  if(opened)scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(scenePath,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+  try {
+   var transforms=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Transform>(true)).ToArray();
+   var components=transforms.SelectMany(t=>t.GetComponents<Component>()).Where(c=>c!=null).ToArray();
+   var triggers=components.OfType<Game.WindwardFlow.WindwardRoomCameraTrigger>().ToArray();
+   var colliders=components.OfType<Collider2D>().ToArray();
+   var maps=components.OfType<UnityEngine.Tilemaps.Tilemap>().ToArray();
+   var mapData=new System.Collections.Generic.List<object>();
+   foreach(var m in maps) {
+    var cells=new System.Collections.Generic.List<object>();
+    foreach(var p in m.cellBounds.allPositionsWithin) {
+     var tile=m.GetTile(p);if(tile==null)continue;
+     var matrix=m.GetTransformMatrix(p);var color=m.GetColor(p);
+     cells.Add(new { cell=new[]{p.x,p.y,p.z}, tile=gid(tile), color=new[]{color.r,color.g,color.b,color.a}, matrix=Enumerable.Range(0,16).Select(n=>matrix[n]).ToArray(), world=vec(m.CellToWorld(p)) });
+    }
+    mapData.Add(new { key=gid(m), path=path(m.transform), active=m.gameObject.activeInHierarchy, enabled=m.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>()?.enabled, anchor=vec(m.tileAnchor), position=vec(m.transform.position), scale=vec(m.transform.lossyScale), rotation=vec(m.transform.eulerAngles), grid=m.layoutGrid==null?null:new {key=gid(m.layoutGrid),cellSize=vec(m.layoutGrid.cellSize),cellGap=vec(m.layoutGrid.cellGap)}, collider=gid(m.GetComponent<UnityEngine.Tilemaps.TilemapCollider2D>()), cells });
+   }
+   var behaviorData=new System.Collections.Generic.List<object>();
+   foreach(var c in components.OfType<MonoBehaviour>()) {
+    var strings=new System.Collections.Generic.Dictionary<string,string>();
+    var refs=new System.Collections.Generic.List<object>();
+    using(var so=new UnityEditor.SerializedObject(c)) {
+     var it=so.GetIterator();while(it.NextVisible(true)) {
+      if(it.propertyType==UnityEditor.SerializedPropertyType.String)strings[it.propertyPath]=it.stringValue;
+      if(it.propertyType==UnityEditor.SerializedPropertyType.ObjectReference&&it.objectReferenceValue!=null) {
+       var target=it.objectReferenceValue;var tc=target as Component;var go=target as GameObject;
+       refs.Add(new { field=it.propertyPath,target=gid(target),asset=UnityEditor.AssetDatabase.GetAssetPath(target),scene=tc!=null?tc.gameObject.scene.path:go!=null?go.scene.path:null,path=tc!=null?path(tc.transform):go!=null?path(go.transform):target.name });
+      }
+     }
+    }
+    behaviorData.Add(new {key=gid(c),path=path(c.transform),type=c.GetType().FullName,active=c.gameObject.activeInHierarchy,enabled=c.enabled,position=vec(c.transform.position),strings,refs,prefab=UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(c)});
+   }
+   var cameraData=triggers.Select(r=>new {key=gid(r),path=path(r.transform),sourceId=r.SourceId,active=r.isActiveAndEnabled,follow=r.FollowPlayer,registration=gid(r.Registration),camera=gid(r.Camera),cameraKey=r.Registration.CameraKey,cameraPosition=vec(r.Camera.transform.position),ortho=r.Camera.Lens.OrthographicSize,colliders=r.GetComponents<BoxCollider2D>().Select(b=>new {key=gid(b),b.enabled,b.isTrigger,offset=new[]{b.offset.x,b.offset.y},size=new[]{b.size.x,b.size.y},world=box(b.bounds)}).ToArray()}).ToArray();
+   var colliderData=colliders.Select(c=>new {key=gid(c),path=path(c.transform),type=c.GetType().FullName,active=c.isActiveAndEnabled,c.isTrigger,world=box(c.bounds),map=gid(c.GetComponent<UnityEngine.Tilemaps.Tilemap>()),body=gid(c.attachedRigidbody)}).ToArray();
+   var level=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardLevel>("Assets/Game/Levels/Windward/"+id+"Level.asset");
+   chapters.Add(new {id,scenePath,sceneGuid=UnityEditor.AssetDatabase.AssetPathToGUID(scenePath),levelGuid=gid(level),entry=vec(level.PlayerConfig.Spawn),scheme=gid(level.PlayerConfig.Scheme),next=level.Next?.LevelId,cameras=cameraData,maps=mapData,behaviors=behaviorData,colliders=colliderData,checkpoints=components.OfType<Game.WindwardFlow.WindwardCheckpoint>().Select(c=>new {key=gid(c),id=c.CheckpointId,position=vec(c.RecoveryPosition),path=path(c.transform)}).ToArray()});
+   if(scene.isDirty)throw new System.InvalidOperationException("Read inspection dirtied source: "+scenePath);
+  } finally {if(opened)UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);}
+ }
+} finally {UnityEngine.SceneManagement.SceneManager.SetActiveScene(UnityEngine.SceneManagement.SceneManager.GetSceneByPath(setup.Single(s=>s.isActive).path));}
+var result=new {schema=1,utc=System.DateTime.UtcNow.ToString("o"),scope="Live source scene inspection. Trigger overlap is not traversability or runtime acceptance.",chapters};
+var destination="docs/implementation/evidence/stage2-camera-rooms-20261028/live-source-inventory.json";
+System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(destination));
+System.IO.File.WriteAllText(destination,Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));
+return new {destination,chapters=chapters.Count,restored=UnityEngine.SceneManagement.SceneManager.GetActiveScene().path};

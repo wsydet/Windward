@@ -1,0 +1,32 @@
+[
+  {
+    "key": "vertical-top",
+    "refs": [
+      "C:/Users/wuyu/My/Windward/docs/implementation/evidence/forest1-variants-v3-20261104/slices/forest2_59.png",
+      "C:/Users/wuyu/My/Windward/docs/implementation/evidence/forest1-variants-v3-20261104/slices/forest2_62.png",
+      "C:/Users/wuyu/My/Windward/Assets/GameResource/Mechanisms/Windward/Secret/forest2.png"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset: one missing terrain tile for Windward forest1. The reference PNGs are ORIGINAL pixel-art sprites, not thumbnails. Preserve their exceptionally coarse native 10x10 pixel art, exact colors, opaque pitch-black interior, asymmetrical moss wear and pixel scale. Palette ONLY transparent, opaque #000000, #1d2b1a, #374534, #415e3b, #5b8053. Produce ONE sprite on genuine transparent background. Request exact 10x10 PNG output if supported; if output is enlarged, show a perfectly regular 10-column by 10-row logical pixel grid filling the entire image without margins: each logical pixel a uniform flat square, no subpixels. No labels, no checkerboard baked in, no lighting, gradient, antialiasing, high-resolution detail, grass blades, flowers or decorations. Do not add dense texture to opaque black. Create a VERTICAL STRIP TOP CAP, connects DOWN only (neighbor mask8). The reference first sprite is the vertical middle; second is bottom cap, third is original atlas for palette. Exposed TOP needs restrained 1-pixel grey-green moss highlights and dark green inward transition; exposed LEFT/RIGHT rim must connect to the middle sprite below. The bottom edge is open connection to the strip below, no bottom horizontal border. This is a 10x10 tile, not a tall pillar or whole strip. Whole tile takes all canvas; almost full-square silhouette with only tiny exposed top corner transparent cutouts. Keep source black center."
+  },
+  {
+    "key": "isolated",
+    "refs": [
+      "C:/Users/wuyu/My/Windward/docs/implementation/evidence/forest1-variants-v3-20261104/slices/forest2_7.png",
+      "C:/Users/wuyu/My/Windward/docs/implementation/evidence/forest1-variants-v3-20261104/slices/forest2_4.png",
+      "C:/Users/wuyu/My/Windward/docs/implementation/evidence/forest1-variants-v3-20261104/slices/forest2_3.png",
+      "C:/Users/wuyu/My/Windward/docs/implementation/evidence/forest1-variants-v3-20261104/slices/forest2_5.png",
+      "C:/Users/wuyu/My/Windward/Assets/GameResource/Mechanisms/Windward/Secret/forest2.png"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset: one missing terrain tile for Windward forest1. The reference PNGs are ORIGINAL pixel-art sprites, not thumbnails. Preserve their exceptionally coarse native 10x10 pixel art, exact colors, opaque pitch-black interior, asymmetrical moss wear and pixel scale. Palette ONLY transparent, opaque #000000, #1d2b1a, #374534, #415e3b, #5b8053. Produce ONE sprite on genuine transparent background. Request exact 10x10 PNG output if supported; if output is enlarged, show a perfectly regular 10-column by 10-row logical pixel grid filling the entire image without margins: each logical pixel a uniform flat square, no subpixels. No labels, no checkerboard baked in, no lighting, gradient, antialiasing, high-resolution detail, grass blades, flowers or decorations. Do not add dense texture to opaque black. Create an ISOLATED TERRAIN BLOCK (mask0), four exposed sides. References1-4 are authentic outer corners TL/TR/BL/BR and last is source atlas. It must look like ONE native tile joining the four outer-edge styles, with fine irregular 1-pixel moss rim, darker uneven transition, opaque BLACK inner area. Top slightly lighter, bottom restrained. No centrally inset separate object and no large padding. Nearly fills square tile with tiny 1-pixel transparent outer corners. NOT a detailed mossy stone illustration."
+  },
+  {
+    "key": "cross",
+    "refs": [
+      "C:/Users/wuyu/My/Windward/docs/implementation/evidence/forest1-variants-v3-20261104/slices/forest2_0.png",
+      "C:/Users/wuyu/My/Windward/docs/implementation/evidence/forest1-variants-v3-20261104/slices/forest2_56.png",
+      "C:/Users/wuyu/My/Windward/docs/implementation/evidence/forest1-variants-v3-20261104/slices/forest2_57.png",
+      "C:/Users/wuyu/My/Windward/Assets/GameResource/Mechanisms/Windward/Secret/forest2.png"
+    ],
+    "prompt": "Use case: precise-object-edit. Asset: one missing terrain tile for Windward forest1. The reference PNGs are ORIGINAL pixel-art sprites, not thumbnails. Preserve their exceptionally coarse native 10x10 pixel art, exact colors, opaque pitch-black interior, asymmetrical moss wear and pixel scale. Palette ONLY transparent, opaque #000000, #1d2b1a, #374534, #415e3b, #5b8053. Produce ONE sprite on genuine transparent background. Request exact 10x10 PNG output if supported; if output is enlarged, show a perfectly regular 10-column by 10-row logical pixel grid filling the entire image without margins: each logical pixel a uniform flat square, no subpixels. No labels, no checkerboard baked in, no lighting, gradient, antialiasing, high-resolution detail, grass blades, flowers or decorations. Do not add dense texture to opaque black. Create the CROSS JUNCTION CENTER TILE, mask15: UP RIGHT DOWN LEFT connect; all four diagonal neighbor cells empty. This sprite is a square center CELL, NOT a plus icon and NOT an isolated outlined block. Its four cardinal side middles MUST be fully open OPAQUE BLACK to merge with adjoining terrain branch interiors. Show exactly FOUR tiny inward concave moss-lined corner notches: 1-2 logical pixels per corner. Transparent outer-corner notch, grey-green inner lip, dark-green transition around notch; majority of tile stays opaque pitch black. NO straight moss border crossing the middle of ANY of the four sides. Reference1 is required black fill;2/3 show source local corner transitions;4 is actual atlas. A continuous black center linking four open side middles, four small moss concave corners."
+  }
+]

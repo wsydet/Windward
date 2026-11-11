@@ -1,0 +1,134 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Cysharp.Threading.Tasks;
+using Ember.LevelAuthoring.Editor;
+using Game.Entity;
+using Game.Player;
+using Game.WindwardPlayer;
+using Game.WindwardStickers;
+using UnityEditor;
+using UnityEngine;
+using InputKey=UnityEngine.InputSystem.Key;
+namespace Game.WindwardFlow.Editor
+{
+    public static partial class WindwardForestWestAcceptance
+    {
+        private const string C="wwr-forest-ace469229fdc7fa9",T="wwr-forest-dfbe1907e814fd54",F="wwr-forest-27d45be2ec25626f";
+        private const string TCheckpoint="forest/1128353692/6271823670815076622/checkpoint-9025530827235013759",FCheckpoint="forest/608916339/6271823670815076622/checkpoint-9025530827235013759";
+        public static readonly Dictionary<string,Vector2> LocalPoints=new(){
+            {"Carrier-T",new(195.5f,135.66f)},{"Carrier-F",new(171.5f,165.66f)},
+            {"Mushroom-T",new(198.5f,137.66f)},{"Mushroom-F",new(171.5f,165.66f)},
+            {"Dandelion-FLeft",new(172.5f,156.66f)},{"Dandelion-FLow",new(191.5f,155.66f)},{"Dandelion-FHigh",new(191.5f,155.66f)},
+            {"Pickup-T1",new(196.5f,144.66f)},{"Pickup-T11",new(168.5f,144.66f)},{"Pickup-F9",new(196.5f,157.66f)}
+        };
+        private static readonly Dictionary<string,string> LaunchSources=new(){
+            {"Mushroom-T","forest/31322592/"},{"Mushroom-F","forest/61974402/"},
+            {"Dandelion-FLeft","forest/432494100/"},{"Dandelion-FLow","forest/645529785/"},{"Dandelion-FHigh","forest/916617620/"}
+        };
+        private static readonly List<(WindwardDandelion source,Action<PlayerLaunchTarget2D> callback)> DandelionSubs=new();
+        private static readonly List<(WindwardMushroom source,Action<WindwardCarrierMotion> callback)> CarrierSubs=new();
+        private static readonly HashSet<string> WindAffected=new(),CarrierLaunches=new();
+        private static bool _rode,_duplicateRejected,_reloadDone;private static string _reloadError;private static double _jumpUntil,_releaseUntil,_settledAt=-1;private static int _waveMark;private static float _carrierOriginalX;
+        private static void ResetMain(){_rode=_duplicateRejected=_reloadDone=false;_reloadError=null;_jumpUntil=_releaseUntil=0;_settledAt=-1;_waveMark=0;_carrierOriginalX=0;WindAffected.Clear();CarrierLaunches.Clear();}
+        // ESTABLISHED_INPUT_HELPERS
+        private static bool Has(string source)=>Launched.Any(x=>x.StartsWith(source,StringComparison.Ordinal));
+        private static string ExpectedCamera(string room)=>room switch{C=>"forest/1658144489/",T=>"forest/1128353692/",F=>"forest/608916339/",_=>throw new InvalidOperationException("Unexpected room "+room)};
+        private static string InitialPhase(string name)=>States.Contains(name)?"ability-wait":name.StartsWith("Save-")?"save-wait":name.StartsWith("Death-")?"death-approach":name.StartsWith("Pickup-")?"pickup":name.StartsWith("Dandelion-")||name.StartsWith("Mushroom-")?"launch-approach":name.StartsWith("C-")?"edge-out":name.StartsWith("Carrier-")?"carrier-approach":name.StartsWith("T-")?"travel-approach":"falling-approach";
+        private static bool Travel(string name)=>name.EndsWith("-T")||name.StartsWith("T-")||name.StartsWith("Pickup-T")||name=="C-T-MainAdjacent";
+        private static void ConfigureStart(string name,out WindwardLevel level,out EmberLevelStartMode mode,out Vector2 point,out string checkpoint)
+        {
+            string label=States.Contains(name)?name:name.StartsWith("C-T")?"Crossroad_LeftSlot2_Adjacent_Ready":name=="C-F"?"Crossroad_LeftSlot0_Adjacent_Ready":(Travel(name)?"TravelWithMantis":"FallingMantis")+"_Right_Single_Ready";
+            level=AssetDatabase.LoadAssetAtPath<WindwardLevel>(WindwardForestWestBuilder.Root+"/"+label+"_Level.asset");if(level==null)throw new InvalidOperationException("Missing "+label);
+            point=LocalPoints.TryGetValue(name,out var local)?local:level.PlayerConfig.Spawn;mode=LocalPoints.ContainsKey(name)?EmberLevelStartMode.Position:EmberLevelStartMode.Entrance;checkpoint=null;
+            if(name.StartsWith("Save-")||name.StartsWith("Death-")){mode=EmberLevelStartMode.Checkpoint;checkpoint=Travel(name)?TCheckpoint:FCheckpoint;}
+        }
+        private static void ObserveMechanisms()
+        {
+            foreach(var d in UnityEngine.Object.FindObjectsByType<WindwardDandelion>()){var source=d;Action<PlayerLaunchTarget2D> cb=target=>{Launched.Add(source.name);LaunchEvents.Add(new{source=source.name,elapsed=EditorApplication.timeSinceStartup-_at,x=target.transform.position.x,y=target.transform.position.y});};d.Launched+=cb;DandelionSubs.Add((d,cb));}
+            foreach(var m in UnityEngine.Object.FindObjectsByType<WindwardMushroom>()){var source=m;Action<WindwardCarrierMotion> cb=target=>{CarrierLaunches.Add(source.name);LaunchEvents.Add(new{source=source.name,carrier=target.name,elapsed=EditorApplication.timeSinceStartup-_at,x=target.transform.position.x,y=target.transform.position.y});};m.CarrierLaunched+=cb;CarrierSubs.Add((m,cb));}
+        }
+        private static void ReleaseMechanisms(){foreach(var d in DandelionSubs)if(d.source!=null)d.source.Launched-=d.callback;DandelionSubs.Clear();foreach(var m in CarrierSubs)if(m.source!=null)m.source.CarrierLaunched-=m.callback;CarrierSubs.Clear();}
+        private static object MechanismResult()=>new{windAffected=WindAffected.ToArray(),carrierLaunches=CarrierLaunches.ToArray(),duplicateRejected=_duplicateRejected,reloadError=_reloadError};
+        // ESTABLISHED_FORMAL_RELOAD
+        private static string PickupId(string name)=>name=="Pickup-T1"?"forest-sticker-1":name=="Pickup-T11"?"forest-sticker-11":"forest-sticker-9";
+        private static (bool finished,InputKey[] keys) MainRoute(string name,double now,Vector2 p,bool ground,WindwardFlowModule flow,WindwardLife life,PlayerController player)
+        {
+            double t=Time.timeAsDouble-_phaseGameAt;var keys=Keys();var flag=player.GetComponent<WindwardFlagActor>().Session;var chapter=UnityEngine.Object.FindAnyObjectByType<WindwardRoomChapterParticipant>();
+            foreach(var d in UnityEngine.Object.FindObjectsByType<WindwardDandelion>())if(d.InWind)WindAffected.Add(d.name);
+            if(_phase=="main-warmup"){if(ground&&t>.75)Phase(InitialPhase(name),now);return(false,keys);}
+            if(_phase=="ability-wait"){if(ground&&t>.3)Phase("ability",now);}
+            else if(_phase=="ability"){if(t>.2&&t<.4)keys=Keys(InputKey.J);if(t>2.3){Finish(name,flag.WaveUnlocked==!name.EndsWith("Locked")&&(flag.GeneratedCount>0)==name.EndsWith("Ready")&&ground&&chapter.LoadedRoomIds.Length==1&&life.CompletedRecoveries==0,null);return(true,keys);}}
+            else if(_phase=="save-wait"){if(ground&&t>.6&&life.Recovery.Checkpoint?.CheckpointId==(Travel(name)?TCheckpoint:FCheckpoint)){Phase("reload",now);Reload(flow.Level).Forget();}}
+            else if(_phase=="reload"){if(_reloadError!=null)throw new InvalidOperationException(_reloadError);if(_reloadDone)Phase("continued",now);}
+            else if(_phase=="continued"){
+                if(t<.06)keys=Keys(InputKey.D);if(t>1&&ground){bool pass=flow.RunId==_initialRun;
+                    if(name.StartsWith("Death-"))pass&=DeathContacts.Count>0&&_recoveries==1&&_deathImpulses==1;
+                    if(name.StartsWith("Death-")||name.StartsWith("Save-"))pass&=life.Recovery.Checkpoint?.CheckpointId==(Travel(name)?TCheckpoint:FCheckpoint)&&chapter.CurrentRoom==(Travel(name)?T:F);
+                    if(name.StartsWith("Pickup-")){string id=PickupId(name);var progress=flow.ReadProgressSnapshot().Progress;pass&=_duplicateRejected&&progress.collectedPickupIds.Count(x=>x==id)==1&&progress.bag.Count(x=>x.instanceId=="pickup:"+id)==1;}
+                    Finish(name,pass,null);return(true,keys);
+                }
+            }
+            else if(_phase=="pickup"){
+                keys=name=="Pickup-T11"?Keys(InputKey.A):Keys(InputKey.D);
+                var pickup=UnityEngine.Object.FindObjectsByType<WindwardStickerPickup>().Single(x=>x.PickupId==PickupId(name));if(pickup.Collected&&pickup.LastSaveSucceeded){_duplicateRejected=!pickup.TryCollect(life);Phase("reload",now);Reload(flow.Level).Forget();}
+            }
+            else if(_phase=="death-approach"){keys=Keys(InputKey.A);if(life.IsDying)Phase("recover",now);}
+            else if(_phase=="recover"){if(life.CompletedRecoveries>0&&!life.IsDying&&!life.IsRebirthing&&ground){Phase("reload",now);Reload(flow.Level).Forget();}}
+            else if(_phase.StartsWith("edge-"))return Edge(name,now,p,ground,life,player,chapter);
+            else if(name.StartsWith("Dandelion-")||name.StartsWith("Mushroom-"))return LaunchCase(name,now,p,ground,life,player);
+            else return CarrierRoute(name,now,p,ground,life,player);
+            return(false,keys);
+        }
+        private static (bool finished,InputKey[] keys) Edge(string name,double now,Vector2 p,bool ground,WindwardLife life,PlayerController player,WindwardRoomChapterParticipant chapter)
+        {
+            double t=Time.timeAsDouble-_phaseGameAt;bool travel=name!="C-F";var keys=Keys();float target=travel?201:200.5f;
+            if(_phase=="edge-out"){keys=Keys(InputKey.A);if(chapter.CurrentRoom==(travel?T:F)&&ground&&p.x<202.2f){if(name=="C-T-MainAdjacent")Phase("travel-approach",now);else Phase("edge-settle",now);}else if(t>6)throw new InvalidOperationException("Declared left portal was not traversed");}
+            else if(_phase=="edge-settle"){if(Settle(player,target,out keys))Phase("edge-arrived",now);}
+            else if(_phase=="edge-arrived"){if(t>.3)Phase("edge-back",now);}
+            else if(_phase=="edge-back"){keys=Keys(InputKey.D);if(chapter.CurrentRoom==C&&ground&&p.x>204.3f){Finish(name,chapter.Crossings>=2&&chapter.UnloadCount>=1&&life.CompletedRecoveries==0,null);return(true,keys);}else if(t>6)throw new InvalidOperationException("Declared right return portal was not traversed");}
+            return(false,keys);
+        }
+        private static (bool finished,InputKey[] keys) LaunchCase(string name,double now,Vector2 p,bool ground,WindwardLife life,PlayerController player)
+        {
+            double t=Time.timeAsDouble-_phaseGameAt;var keys=Keys();string source=LaunchSources[name];
+            if(Has(source)){Finish(name,!life.IsDying&&life.CompletedRecoveries==0,null);return(true,keys);}
+            if(name=="Mushroom-T"){
+                if(_phase=="launch-approach"){keys=AutoJump(player,-1,.4f);if(p.x<195&&p.y>139)Phase("launch-aim",now);}else keys=Aim(player,184);
+            }else if(name=="Mushroom-F"){
+                keys=Keys(InputKey.D);if(p.x>173.4f)keys=Keys(InputKey.A);
+            }else{
+                bool left=name=="Dandelion-FLeft",high=name=="Dandelion-FHigh";float target=left?177.25f:187;
+                if(_phase=="launch-approach"){keys=high?Keys(InputKey.Space):Keys(left?InputKey.D:InputKey.A);if(high&&p.y>157.8f)Phase("launch-aim",now);}
+                else keys=Aim(player,target);
+            }
+            if(t>10)throw new InvalidOperationException("Original launch not reached: "+name+" / "+_phase);return(false,keys);
+        }
+        private static (bool finished,InputKey[] keys) CarrierRoute(string name,double now,Vector2 p,bool ground,WindwardLife life,PlayerController player)
+        {
+            double t=Time.timeAsDouble-_phaseGameAt;bool travel=Travel(name);var keys=Keys();var flag=player.GetComponent<WindwardFlagActor>().Session;
+            var carrier=UnityEngine.Object.FindObjectsByType<WindwardCarrierMotion>().Single(c=>c.name.StartsWith(travel?"forest/1682250494/":"forest/1851599756/"));
+            if(carrier.StrongBits!=0||carrier.WeakBits!=0)WindAffected.Add(carrier.name);
+            if(_phase=="travel-approach"){keys=AutoJump(player,-1);if(p.x<196.2f&&ground){Phase("carrier-approach",now);keys=Keys();}}
+            else if(_phase=="falling-approach"){keys=AutoJump(player,-1,.4f);if(p.x<193&&p.y>169){Phase("carrier-board",now);}}
+            else if(_phase=="carrier-approach"){
+                if(ground&&t>.2){_waveMark=flag.GeneratedCount;_carrierOriginalX=carrier.transform.position.x;Phase("carrier-wave",now);keys=Keys(travel?InputKey.A:InputKey.D,InputKey.J);}
+            }
+            else if(_phase=="carrier-wave"){keys=Keys(travel?InputKey.A:InputKey.D,InputKey.J);if(t>.3&&flag.GeneratedCount>_waveMark)Phase("carrier-board",now);else if(t>1)throw new InvalidOperationException("Formal wave not accepted");}
+            else if(_phase=="carrier-board"){
+                int direction=carrier.transform.position.x>p.x?1:-1;keys=ground?AutoJump(player,direction,.4f):Aim(player,carrier.transform.position.x);
+                if(carrier.HasRider){_rode=true;Phase("carrier-ride",now);keys=Keys();}
+            }
+            else if(_phase=="carrier-ride"){
+                keys=Keys();
+                if(name.StartsWith("Carrier-")){if(t>.35&&WindAffected.Contains(carrier.name)&&Mathf.Abs(carrier.transform.position.x-_carrierOriginalX)>.3f){Finish(name,_rode&&life.CompletedRecoveries==0,null);return(true,keys);}}
+                else if(travel){if(carrier.LaunchCount>0&&p.y>143){Phase("route-left",now);keys=Keys(InputKey.A);}}
+                else {if(p.x<181&&p.y>166){Phase("route-left",now);keys=Keys(InputKey.A,InputKey.Space);}}
+            }
+            else if(_phase=="route-left"){
+                float target=travel?166.5f:171.5f;keys=Aim(player,target);if(ground&&Mathf.Abs(p.x-target)<.65f&&p.y>(travel?144:165)&&t>.3){Finish(name,_rode&&life.CompletedRecoveries==0&&(!travel||CarrierLaunches.Any(x=>x.StartsWith("forest/31322592/"))),null);return(true,keys);}
+            }
+            if(t>18)throw new InvalidOperationException("Carrier route phase not completed: "+_phase);return(false,keys);
+        }
+    }
+}

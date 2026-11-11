@@ -1,0 +1,22 @@
+var root=Game.WindwardFlow.Editor.WindwardForestHubBuilder.Root;var evidence=Game.WindwardFlow.Editor.WindwardForestHubBuilder.Evidence;
+var adapter=Game.WindwardFlow.Editor.WindwardLevelAuthoringAdapter.Instance;
+var descriptors=adapter.Discover().Where(d=>AssetDatabase.GetAssetPath(d.configuration).StartsWith(root+"/",StringComparison.Ordinal)).ToArray();
+var prefixes=new[]{"DandelionBounce_Top_","Rest_Bottom_","Rest_Top_","Crossroad_Bottom_"};var rows=new List<object>();int errorCount=0;
+foreach(var d in descriptors.Where(d=>prefixes.Any(p=>System.IO.Path.GetFileNameWithoutExtension(AssetDatabase.GetAssetPath(d.configuration)).StartsWith(p)))){
+ var request=new Ember.LevelAuthoring.Editor.EmberLevelTrialRequest{mode=Ember.LevelAuthoring.Editor.EmberLevelStartMode.Entrance};
+ var diagnostics=adapter.Validate(d,request).ToArray();errorCount+=diagnostics.Count(x=>x.Severity==Ember.LevelAuthoring.Editor.EmberLevelSeverity.Error);
+ rows.Add(new{name=d.configuration.name,diagnostics=diagnostics.Select(x=>new{x.RuleId,x.Message,severity=x.Severity.ToString()}).ToArray()});
+}
+System.IO.File.WriteAllText(evidence+"/preflight.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{count=rows.Count,errors=errorCount,rows},Newtonsoft.Json.Formatting.Indented));
+var checks=new List<object>();int checkpointErrors=0;
+foreach(var name in new[]{"Rest","Crossroad"}){
+ var d=descriptors.Single(v=>AssetDatabase.GetAssetPath(v.configuration)==root+"/"+name+"_Bottom_Single_Ready_Level.asset");
+ var room=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomDefinition>(root+"/"+name+".asset");
+ foreach(var id in room.CheckpointIds){var request=new Ember.LevelAuthoring.Editor.EmberLevelTrialRequest{mode=Ember.LevelAuthoring.Editor.EmberLevelStartMode.Checkpoint,checkpointId=id};var diagnostics=adapter.Validate(d,request).ToArray();checkpointErrors+=diagnostics.Count(x=>x.Severity==Ember.LevelAuthoring.Editor.EmberLevelSeverity.Error);checks.Add(new{name,id,position=new[]{request.position.x,request.position.y},diagnostics=diagnostics.Select(x=>new{x.RuleId,x.Message,severity=x.Severity.ToString()}).ToArray()});}
+}
+System.IO.File.WriteAllText(evidence+"/checkpoint-preflight.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{count=checks.Count,errors=checkpointErrors,rows=checks},Newtonsoft.Json.Formatting.Indented));
+var local=new[]{new{name="CollapseLower",point=new Vector2(231.5f,145.66f)},new{name="CollapseUpper",point=new Vector2(237,159.66f)},new{name="DandelionMiddle",point=new Vector2(218.5f,145.66f)},new{name="DandelionUpper",point=new Vector2(210.5f,155.66f)},new{name="Pickup12",point=new Vector2(237,159.66f)},new{name="CrossroadRightGoal",point=new Vector2(241,147.66f)}};
+var localRows=new List<object>();int localErrors=0;var cross=descriptors.Single(v=>AssetDatabase.GetAssetPath(v.configuration)==root+"/Crossroad_Bottom_Single_Ready_Level.asset");
+foreach(var point in local){var request=new Ember.LevelAuthoring.Editor.EmberLevelTrialRequest{mode=Ember.LevelAuthoring.Editor.EmberLevelStartMode.Position,position=point.point};var diagnostics=adapter.Validate(cross,request).ToArray();localErrors+=diagnostics.Count(x=>x.Severity==Ember.LevelAuthoring.Editor.EmberLevelSeverity.Error);localRows.Add(new{point.name,point=new[]{point.point.x,point.point.y},diagnostics=diagnostics.Select(x=>new{x.RuleId,x.Message,severity=x.Severity.ToString()}).ToArray()});}
+System.IO.File.WriteAllText(evidence+"/local-start-preflight.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{count=localRows.Count,errors=localErrors,rows=localRows},Newtonsoft.Json.Formatting.Indented));
+return new{entrances=rows.Count,errorCount,checkpoints=checks.Count,checkpointErrors,local=localRows.Count,localErrors};

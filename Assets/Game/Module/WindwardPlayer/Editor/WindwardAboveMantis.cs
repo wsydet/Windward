@@ -15,18 +15,20 @@ namespace Game.WindwardPlayer.Editor
   const string ABOVE_SCENE=CARRIER_FOLDER+"/WindwardAboveMantis.unity",ABOVE_CONFIG=CARRIER_FOLDER+"/WindwardAboveMantisConfig.asset";
   public static string PrepareAboveMantis()
   {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardAboveMantis.PrepareAboveMantis");
+
    if(EditorApplication.isPlayingOrWillChangePlaymode||EditorSceneManager.GetActiveScene().isDirty)throw new InvalidOperationException("Saved Edit required");
    string old=EditorSceneManager.GetActiveScene().path;
    try{
     if(!File.Exists(ABOVE_SCENE)){
      if(!AssetDatabase.CopyAsset(FlowerScene("1490415776"),ABOVE_SCENE))throw new IOException("copy");
      var scene=EditorSceneManager.OpenScene(ABOVE_SCENE);
-     var c=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(CARRIER_FOLDER+"/WindwardMantisOriginalPresentation.prefab"),scene);c.name="forest/105719513/wind-machine-7338410049439587099";c.transform.position=new Vector3(254.5f,180.5f);
-     var m=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Game/Development/Windward/Mushrooms/WindwardMushroomUp.prefab"),scene);m.name="forest/1368918420/directional-mushroom-7376168520802427316";m.transform.position=new Vector3(265,172.75f);
+     var c=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(CARRIER_FOLDER+"/WindwardMantisOriginalPresentation.prefab")),scene);c.name="forest/105719513/wind-machine-7338410049439587099";c.transform.position=new Vector3(254.5f,180.5f);
+     var m=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/Game/Development/Windward/Mushrooms/WindwardMushroomUp.prefab")),scene);m.name="forest/1368918420/directional-mushroom-7376168520802427316";m.transform.position=new Vector3(265,172.75f);
      foreach(float x in new[]{247.5f,248.5f,249.5f,250.5f,277.5f,278.5f}){var g=new GameObject("SourceAboveOneWay");g.transform.position=new Vector3(x,176.25f);var b=g.AddComponent<BoxCollider2D>();b.size=new Vector2(1,.3f);b.offset=new Vector2(0,.35f);b.usedByEffector=true;var e=g.AddComponent<PlatformEffector2D>();e.useOneWay=true;e.surfaceArc=179.5f;e.sideArc=1;e.useSideFriction=false;e.useSideBounce=false;}
      EditorSceneManager.SaveScene(scene);
     }
-    if(!File.Exists(ABOVE_CONFIG)){AssetDatabase.CopyAsset(FlowerConfig("1490415776"),ABOVE_CONFIG);var cfg=AssetDatabase.LoadAssetAtPath<PlayerConfig>(ABOVE_CONFIG);using(var so=new SerializedObject(cfg)){so.FindProperty("_scene").stringValue="WindwardAboveMantis";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(cfg);}
+    if(!File.Exists(ABOVE_CONFIG)){AssetDatabase.CopyAsset(FlowerConfig("1490415776"),ABOVE_CONFIG);var cfg=AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ABOVE_CONFIG));using(var so=new SerializedObject(cfg)){so.FindProperty("_scene").stringValue="WindwardAboveMantis";so.ApplyModifiedPropertiesWithoutUndo();}AssetDatabase.SaveAssetIfDirty(cfg);}
     return "New original-room carrier/two flowers/up mushroom/six one-way candidate; no source changes";
    }finally{EditorSceneManager.OpenScene(old);}
   }

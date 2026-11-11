@@ -1,0 +1,36 @@
+// Historical single-mushroom tool. For the current multi-instance catalog use unity-native-mechanism-writeback.cs.txt.
+// Execute through the project's Unity MCP only. Payload data never grants save permission.
+// Keep false for candidate review; change only after the user explicitly adopts the layout.
+const bool saveToScene=false;
+const string inputPath=".utmp/mushroom-web-20261105/moves.json";
+const string reportPath="docs/implementation/evidence/mushroom-web-20261105/writeback-preview.json";
+var reason=Ember.Core.Editor.EmberProjectSetup.GetTemplateSkillExecutionBlockReason("ember-level-add-mechanism");if(!string.IsNullOrEmpty(reason))throw new Exception(reason);
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling||EditorApplication.isUpdating)throw new Exception("Editor not idle");
+for(int n=0;n<UnityEngine.SceneManagement.SceneManager.sceneCount;n++)if(UnityEngine.SceneManagement.SceneManager.GetSceneAt(n).isDirty)throw new Exception("Protect unsaved scene");
+var catalog=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText("docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/mechanisms.json"));
+var payload=Newtonsoft.Json.Linq.JObject.Parse(System.IO.File.ReadAllText(inputPath));var moves=payload["moves"]==null?payload["rooms"].Children<Newtonsoft.Json.Linq.JProperty>().SelectMany(r=>r.Value["unityMechanismMoves"]??new Newtonsoft.Json.Linq.JArray()).ToArray():payload["moves"].ToArray();
+Func<string,string> hash=text=>{using(var sha=System.Security.Cryptography.SHA256.Create())return string.Concat(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(text)).Select(b=>b.ToString("x2")));};
+var results=new List<object>();var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+foreach(var move in moves){
+ if((string)move["schema"]!="windward-native-mechanism-move/v1"||(string)move["kind"]!="mushroom")throw new Exception("Unsupported native move schema/kind");
+ var binding=catalog["items"].Single(b=>(string)b["roomId"]==(string)move["roomId"]&&(string)b["objectId"]==(string)move["objectId"]&&(string)b["kind"]=="mushroom");string scenePath=(string)binding["sourceScene"];
+ if((string)move["expectedSceneSha256"]!=(string)binding["sourceSceneSha256"]||(string)move["expectedBehaviorSha256"]!=(string)binding["sourceBehaviorSha256"]||!Newtonsoft.Json.Linq.JToken.DeepEquals(move["sourceWorldPosition"],binding["sourceWorldPosition"]))throw new Exception("Draft mechanism origin changed; rebase before writeback");
+ if((string)move["globalObjectId"]!=(string)binding["globalObjectId"]||(string)move["globalComponentId"]!=(string)binding["globalComponentId"])throw new Exception("Prefab instance identity changed");
+ if((string)move["scene"]!=scenePath||(string)move["componentId"]!=(string)binding["componentId"]||(string)move["stableId"]!=(string)binding["stableId"])throw new Exception("Native binding changed");
+ using(var sha=System.Security.Cryptography.SHA256.Create())if(string.Concat(sha.ComputeHash(System.IO.File.ReadAllBytes(scenePath)).Select(b=>b.ToString("x2")))!=(string)binding["sourceSceneSha256"])throw new Exception("Saved scene changed; rebase the draft first");
+ var delta=move["deltaWorld"].Values<float>().ToArray();if(delta.Length!=3||delta.Any(v=>float.IsNaN(v)||float.IsInfinity(v)||Math.Abs(v)>10000)||delta[2]!=0)throw new Exception("Only finite XY translation is allowed");
+ if(saveToScene&&UnityEngine.SceneManagement.SceneManager.GetSceneByPath(scenePath).isLoaded)throw new Exception("Protect the already-open target scene; use the active authoring session instead");
+ var s=saveToScene?UnityEditor.SceneManagement.EditorSceneManager.OpenScene(scenePath,UnityEditor.SceneManagement.OpenSceneMode.Additive):UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene(scenePath);
+ try{
+  var obj=s.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Transform>(true)).Single(t=>GlobalObjectId.GetGlobalObjectIdSlow(t.gameObject).ToString()==(string)binding["globalObjectId"]);var mushroom=obj.GetComponent<Game.WindwardPlayer.WindwardMushroom>();
+  if(mushroom==null||GlobalObjectId.GetGlobalObjectIdSlow(mushroom).ToString()!=(string)binding["globalComponentId"]||new SerializedObject(mushroom).FindProperty("_sourceId").stringValue!=(string)binding["stableId"])throw new Exception("Wrong original mushroom instance");
+  if(hash(EditorJsonUtility.ToJson(mushroom))!=(string)binding["sourceBehaviorSha256"])throw new Exception("Behavior parameters changed; do not overwrite");
+  var expected=binding["sourceWorldPosition"].Values<float>().ToArray();var before=obj.position;if(Vector3.Distance(before,new Vector3(expected[0],expected[1],expected[2]))>.0001f)throw new Exception("Native pose changed; rebase the draft first");
+  var components=obj.GetComponentsInChildren<Component>(true).Where(c=>c!=null&&!(c is Transform)).ToArray();var serialized=components.Select(c=>EditorJsonUtility.ToJson(c)).ToArray();var rotation=obj.rotation;var scale=obj.localScale;var ids=components.Select(c=>GlobalObjectId.GetGlobalObjectIdSlow(c).ToString()).ToArray();
+  obj.position=before+new Vector3(delta[0],delta[1],0);Physics2D.SyncTransforms();
+  if(obj.rotation!=rotation||obj.localScale!=scale||!components.Select(c=>EditorJsonUtility.ToJson(c)).SequenceEqual(serialized)||!components.Select(c=>GlobalObjectId.GetGlobalObjectIdSlow(c).ToString()).SequenceEqual(ids))throw new Exception("Unexpected identity/behavior/collider/animation mutation");
+  if(saveToScene){UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(obj);UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(s);if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(s))throw new Exception("Save failed");}
+  results.Add(new{roomId=(string)binding["roomId"],objectId=(string)binding["objectId"],from=new[]{before.x,before.y,before.z},to=new[]{obj.position.x,obj.position.y,obj.position.z},protectedComponents=components.Length,identityPreserved=true,behaviorPreserved=true,saved=saveToScene});
+ }finally{if(saveToScene)UnityEditor.SceneManagement.EditorSceneManager.CloseScene(s,true);else UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(s);if(active.IsValid()&&active.isLoaded)UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);}
+}
+System.IO.File.WriteAllText(reportPath,Newtonsoft.Json.JsonConvert.SerializeObject(results,Newtonsoft.Json.Formatting.Indented));return new{moves=results.Count,saved=saveToScene};

@@ -1,0 +1,62 @@
+{
+  "roomId": "wwr-forest-0af5b60b7abb823f",
+  "acceptedFile": "Windward-地形草稿-2026-11-02 (14).json",
+  "acceptedExportedAt": "2026-11-02T17:13:49.439Z",
+  "acceptedInputSha256": "928c9139973d099d259781bae7428d81324a8bf5b63950264437e29ff1595af2",
+  "acceptedPatchCanonicalSha256": "4d3278707af3595050cd0a3122ae8b6720e3bff59a7945f450891191237b6a88",
+  "sourceFingerprintBefore": "1e32deb4913f315a58b1c8043ca1c4b327e272187d97b5f1311fef668e2bbbd1",
+  "sceneSha256Before": "474a2598d32655b127eaf0f41981db505f3cfb4515d6ba3861f0dc70ff74b508",
+  "sceneSha256Current": "e272be31149f5c0ee43abe0d030958085b95c541ccec7c45b7a22a4068c70357",
+  "scene": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/FirstStep_Content.unity",
+  "sceneGuid": "c517315d981f4e68a26ffb4025f7c553",
+  "adoptOtherRooms": false,
+  "draftFrame": [
+    -21,
+    -9,
+    42,
+    24
+  ],
+  "appliedFrame": [
+    -21,
+    -9,
+    42,
+    24
+  ],
+  "worldPlacementDelta": [
+    0,
+    0
+  ],
+  "runtimeAcceptance": "static checks passed; D-to-forest chapter transition and final unified gameplay acceptance pending",
+  "hazardCells": 20,
+  "hazardRegions": 6,
+  "nativeOneWayCells": 2,
+  "productionReceipt": "docs/implementation/room-production/wwr-forest-0af5b60b7abb823f/20261102T1721520911811Z-handoff.json",
+  "currentEvidence": "docs/implementation/firststep-14-writeback-20261103.md",
+  "runtimeFixHistory": [
+    {
+      "source": "(14).json",
+      "previousAcceptedFile": "Windward-地形草稿-2026-11-02 (13).json",
+      "beforeSceneSha256": "474a2598d32655b127eaf0f41981db505f3cfb4515d6ba3861f0dc70ff74b508",
+      "afterSceneSha256": "6db92b457489173bdc4d61286b4d29e5955af93036c836b47a3e1b25902f92fb",
+      "scope": "FirstStep new visible layout, exact body collision and thorn coverage, native plank top alignment, remove disabled whitebox walls; no other room adopted"
+    },
+    {
+      "scope": "User requested omitted right-bottom fall hazard; add native 42x1 bottom-row death trigger, existing objects unchanged",
+      "beforeSceneSha256": "6db92b457489173bdc4d61286b4d29e5955af93036c836b47a3e1b25902f92fb",
+      "afterSceneSha256": "f17e9b62ff25f9f3f394225869e68950fa1d932544fa7bd53f70280e505e8855",
+      "evidence": "docs/implementation/firststep-fall-bottom-20261103.md"
+    },
+    {
+      "scope": "User corrected top-right cell to explicit interior Rule Tile; only body cell (20,14) tile asset changed, collision and all other scene objects unchanged",
+      "beforeSceneSha256": "f17e9b62ff25f9f3f394225869e68950fa1d932544fa7bd53f70280e505e8855",
+      "afterSceneSha256": "e272be31149f5c0ee43abe0d030958085b95c541ccec7c45b7a22a4068c70357",
+      "evidence": "docs/implementation/firststep-interior-rule-20261103.md"
+    }
+  ],
+  "fallDeathWorldRect": [
+    -21,
+    -9,
+    42,
+    1
+  ]
+}

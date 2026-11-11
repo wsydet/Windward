@@ -1,0 +1,279 @@
+# Windward 主体地形美术整理临时接续记录
+
+## 最新接续：rocktile2 两种主体表现（2026-11-04，候选素材及双端接入、修正版上线回读完成）
+
+继续遵守：**全部类别完成后，才尝试新规则修改关卡；当前不试铺任何关卡。** 本轮原图为 `Assets/GameResource/Levels/Mountain/Tile/rocktile2.png`，90×70、60张原生10×10切片、PPU10、中心Pivot。按实际像素分开整理两组，禁止跨组随机混图，全部60张保留。
+
+- **棕色实心土石 `earth-stone-29`**：原片0～23及26～30共29张；21张原生主形＋8张新增复合角，另8张原特殊过渡只手动指定，共37张可选图。原片4在内角用途下的(0,0)透明漏点仅在候选副本修为原内部棕色；原PNG／meta不改。
+- **黑底深棕土壁 `dark-earth-29`**：原片24、25及31～59共31张；20张原生主形＋1张新独立块＋8张新复合角，另11张同部位变体，共40张可选图。左壁42主选、24／31变体；右壁44主选、25／32变体；内部43主选、40／41／54／55／57／58／59变体。黑色是原生不透明填充，不能当透明装饰。逐像素复查已纠正窄条：十字39、竖中47、竖下56、横中50、横右49，原39不能误归竖中；新增的是四边封闭独立块。原错误映射素材包与发布仅留历史，不作为当前入口。
+- 两组均按29种共用图库语义：自动按连接形状稳定随机，手动固定同库图形／变体；额外特殊图不自动随机。29种仍不等于47种规范化邻域全覆盖。
+- 候选目录：[审阅入口](evidence/rocktile2-29-v1-20261104/index.html)。各组有完整29使用位置图、原片角色表、变体／特殊图、四向阶梯、L／T转折，以及22个真实PNG拼接图。44个离线图形缺形0、内部透明漏点0；不代表接缝色差／重复感已获美术确认，也不代表关卡实机验收。
+- 新图只组合本组原方向边纹／内角像素，保持原调色板；无旋转、镜像、模糊缩放。原图及meta备份、每张来源GUID/fileID、逐像素修整、切片坐标见各组manifest与CSV。
+- Unity只新增 `EarthStone29_20261104`／`DarkEarth29_20261104` 候选目录，通用选择器扩为四组；网页在已发布森林Ⅰ／装饰／森林岩石之后追加，保护旧索引。
+- [Unity验证](evidence/rocktile2-29-v1-20261104/unity-validation.json)：两组各64自动种子资产，手动37／40资产；32768次自动求值、19712次手动固定求值、3712组JS／C#稳定随机结果一致。PPU10、10×10、中心Pivot、Point均核对；代表Upsert保持ID/GUID。主动MCP编译后已加载MVID `1d67f583-7164-409e-af58-d4d81882ae2d`，编译／导入结束；Console无error，登记期间4条MCP WebSocket连接警告，连接已恢复。修正PNG后再次MCP资产刷新和土壁16384次求值通过，场景无脏标记。
+- [网页检查](evidence/rocktile2-29-v1-20261104/web-validation.json)：旧索引／旧套件输出不变，两组所有变体可达、跨套手动拒绝、保存回读稳定；隔离UI确认16＋1＋12、土石8张特殊图、土壁内部8款可选、指定40号切手动，未点画布／保存云端草稿。type:check、precommit、nest／vite生产构建通过。
+- [保护核对](evidence/rocktile2-29-v1-20261104/protected-files.json)：1118项包含既有三套资产、正式场景／冻结数据、原图／meta，变化0。[修正版素材上传](evidence/rocktile2-29-v1-20261104/upload.json)为79项（77可选＋2诊断），SHA256 `1579e3caf173b4781841165cefc349ade6cadcecfda03a24dab08849ae78d496`；原1896／92／34项包保留。
+- 修正版网站提交 `8fe5a795a5be3f062589aae91dd27f19ea8a44ca`，发布 `7704252082953850105` 已finished、commit匹配、error_logs空；[发布回执](evidence/rocktile2-29-v1-20261104/release.json)。线上回读确认两组16＋1＋12、土壁内部8款、土石额外8张、缺图0、浏览器error空，[线上验证](evidence/rocktile2-29-v1-20261104/online-validation.json)及[图库截图](evidence/rocktile2-29-v1-20261104/online-selector-top.jpg)。只选图／变体，没有画布绘制或保存云端草稿；现有公开入口及权限保持。前次发布 `7704250998588050707`／提交 `5659d70` 为窄条映射纠正前历史，不作为最终交接版本。没有提交或推送Unity主仓库。
+- 本轮候选制作与工具接入完成，**美术人工审阅仍待用户反馈**。29形不会自动近似替代其余18种邻域；原特殊图均保留。完整[像素素材／预览包](evidence/rocktile2-29-v1-20261104/rocktile2-29-v1.zip)，新增图、窄条重复感和接缝颜色差异可继续按反馈微调。
+
+下一类预定 `rocktile1.png`（25张），之后核对 `froest6.png`、`top1.png`、`top2.png` 及零散片段。不得因本轮制作而修改正式房间或冻结rooms.json。
+
+当前总计：**四组29形主体候选图库（森林Ⅰ、灰绿色森林岩石、棕色实心土石、黑底深棕土壁）及森林Ⅰ三套独立装饰均已接入网页／Unity。先完成所有瓦片类别，之后才尝试修改关卡。本轮没有关卡试铺或布局替换。**
+
+## 历史：上一类灰绿色森林岩石的完成记录（2026-11-04）
+
+用户最新要求：“继续下一类瓦片，我们完成所有瓦片后才会尝试使用新规则的瓦片来修改关卡”。此约束覆盖下方历史里逐类还原房间的计划。**全部主体类别、各自独立装饰／特殊片段完成前，不试铺、还原或替换任何网页／Unity关卡；本轮也不在Unity候选场景试铺。** 当前只做像素候选、离线拼接、图库／规则资产登记及编辑入口。
+
+下一类选定 **灰绿色森林岩石**，旧组 `5259c224`，真实来源 `Assets/GameResource/Levels/Mountain/Tile/froest6 1.png`（原生90×30，25个10×10切片，PPU10，alignment0有效中心Pivot）。旧登记20张，另5张未登记，但25张全保留。之所以没有照旧编号直接处理“森林地形2/3”，是因为原froest5只有6张细苔藓底边、forest9只有9张竖向片段；它们不构成完整基础地形，独立保留待后续整理，不合并进森林Ⅰ或本套。
+
+本套内容：
+
+- 29种主选 = **21张原片直接复用＋8张新增复合转角**。基础17（按图板顺序）对应原片 `1,2,3,0 / 10,11,12,9 / 19,20,21,18 / 22,23,24,8`，十字中心为原片17，100像素不透明，与内部填充原片11明确区分。
+- 4单内角原片 `14/13/5/4` 对应左上／右上／左下／右下缺斜角，不重新绘图。
+- 8复合转角从本套原方向边纹和原方向内角的石纹／阴影像素组合补绘，保留外露边最外2像素，不旋转或镜像图片、不新增颜色、不从森林Ⅰ借图。
+- 原片 `6/7/15/16` 是额外双内角，分别保留为手动特殊图（诊断mask63/207/111/159），不挤进29种自动规则。
+- 总可选图 **33张**，目前每个主选形状只有一款，没有已确认的同部位变体，不以不同连接部位冒充随机变体。自动仍保留稳定种子语义，未来可增加真实同部位变体。
+- [完整29使用位置索引](evidence/forest-rock-29-v1-20261104/previews/full-29-use-index.png)、[原25张](evidence/forest-rock-29-v1-20261104/previews/source-25.png)、[新增8张](evidence/forest-rock-29-v1-20261104/previews/new-8.png)、[4张额外手动图](evidence/forest-rock-29-v1-20261104/previews/manual-specials.png)。
+- [四向阶梯](evidence/forest-rock-29-v1-20261104/previews/stairs-four-directions.png)、[四向L转折](evidence/forest-rock-29-v1-20261104/previews/l-bend-four-directions.png)、[四向T转折](evidence/forest-rock-29-v1-20261104/previews/t-bend-four-directions.png)。22个离线图形均按真实邻域选PNG拼接，缺形0、内部透明漏点0；原边纹颜色变化作为诊断保留，不能据此声称所有接缝颜色完全一致或美术已人工通过。
+- [尚需审阅与待追加变体](evidence/forest-rock-29-v1-20261104/issues.md)：窄条只有原生单款，长条重复感及8张复合角观感留作美术审阅；不把规则求值通过等同关卡实机验收。
+- [审阅页](evidence/forest-rock-29-v1-20261104/index.html)、[原图到新图映射](evidence/forest-rock-29-v1-20261104/source-to-candidate.csv)、[29项切片映射](evidence/forest-rock-29-v1-20261104/manifest.json)、[原生PNG包](evidence/forest-rock-29-v1-20261104/forest-rock-29-v1.zip)。
+
+双端接入已完成并上线回读。图库ID `forest-rock-29`，版本 `forest-rock29-20261104-r1`，Unity目录 `Assets/Game/Development/Windward/ForestRock29_20261104`；通用窗口切换森林Ⅰ／森林岩石，两套同库自动／手动选择语义一致。网页新套件在已发布森林Ⅰ及三套装饰**之后**追加，避免改变已有新稿数字索引；同时保留稳定suite/shape/variant身份。新34项存储包含33张可选图＋红叉诊断，作为独立补充包，旧1896及92项包不变。
+
+验证入口：[Unity本轮编译](evidence/forest-rock-29-v1-20261104/compilation.json)与[资产求值](evidence/forest-rock-29-v1-20261104/unity-validation.json)，MVID `992d459b-4def-4090-ae12-602b056ada62` 已加载，非编译／导入状态后Console无error/warning；64自动资产×256=16384输入、33手动×256=8448固定输出均通过，代表资产Upsert保持ID/GUID。新33张Sprite全部10×10、PPU10、中心Pivot、Point。窗口 `Windward/关卡/森林岩石·29种瓦片` 已打开，场景绘制关闭。
+
+[网页多套兼容检查](evidence/forest-rock-29-v1-20261104/web-validation.json)：旧已发布地形／装饰数字索引保持，森林Ⅰ输出不变，跨套手动选择拒绝，新套件保存回读及特殊图固定通过；[本地UI](evidence/forest-rock-29-v1-20261104/ui-validation.json)确认16＋1＋12位置、4额外图和两套切换，图片缺失0、browser error空；只选图没有绘制。[保护检查](evidence/forest-rock-29-v1-20261104/protected-files.json)确认第一类资源和344项正式场景／冻结数据无变化。type:check、precommit及生产nest/vite构建通过。
+
+34项独立素材包已上传，[回执](evidence/forest-rock-29-v1-20261104/upload.json)，旧1896及92项包均保留；新增包SHA256 `108f661886d12707cbbc4123fc346b9bf7e4ddc01da78b6c01eca8cdcc707603`。后端只追加补充包，原包指纹与路径不变。
+
+网页独立仓库提交 `7888c857d0ebe8339ec7c1ad3d5e12b4c9767324`、发布 `7704243165444230421`，release-get返回finished、commit一致、error_logs空，[发布回执](evidence/forest-rock-29-v1-20261104/release.json)。线上已确认16＋十字1＋12转角、4额外手动图、无缺图，特殊图6号可切manual、浏览器error空：[线上验证](evidence/forest-rock-29-v1-20261104/online-validation.json)、[截图](evidence/forest-rock-29-v1-20261104/online-selector.jpg)。入口仍为 https://h5x3dy9zwd.feishu.link/app/app_17hb7jtcyk3 ，选择“森林岩石 · 29种（新版）”。只选图，没有绘制或保存云端草稿。
+
+线上初次载入曾等待较久，最终完成；相同生产构建在隔离本地读取1896＋92＋34三包及全部目录通过。此初载等待保留观察，没有把空日志当成功，也没有改框架加载逻辑。
+
+下一类默认先整理 `rocktile2.png` 的全部60张真实切片，区分主体、装饰与特殊图后再制作；**不改关卡**。森林岩石的8张复合角观感和单款窄条重复感仍可按用户反馈微调，不把资源接入当作美术最终采纳。
+
+本轮检查仅限：离线PNG拼接、多套目录和旧索引兼容、Unity编译及规则资产求值。**没有关卡试铺／碰撞现场改动／Play**。Unity和网页关卡应用验收按用户新顺序延后。
+
+后续类别跟踪（按真实素材套件判断，旧10组不等于10套完整基础材质）：
+
+| 来源 | 当前状态 |
+|---|---|
+| forest2.png | 森林Ⅰ及三套装饰已完成、双端已接入 |
+| froest6 1.png | 本轮灰绿色森林岩石：29＋4特殊图；双端接入及上线回读完成 |
+| rocktile2.png | 本轮已分两组完成29形候选及双端接入；60张原片全保留，见顶部最新接续 |
+| rocktile1.png | 待整理，25原始切片 |
+| froest6.png | 待独立核对25片与灰绿岩石的风格关系，不因旧仅登记1片而忽略 |
+| top1.png | 待整理，44原始切片 |
+| top2.png | 待区分主体／装饰／特殊图，78原始切片 |
+| froest5.png | 6张细苔藓底边，保留独立片段，待整理 |
+| forest9.png | 9张竖向岩壁片段，保留独立片段，待整理 |
+| forest8.png | 3张局部片段，待整理 |
+
+## 已完成：森林Ⅰ与三套装饰（历史接续）
+
+**CLI最新纠正：凭据没有缺失，也不需要重新扫码。** 在沙箱外执行同一profile的 `lark-cli auth status --json --verify` 后，bot/user均available且verified；原授权含spark:app:read/write、offline_access，允许自动刷新。之前沙箱读不到Windows凭据管理器，所以误报token_missing／missing client_secret。后续涉及CLI凭据的业务命令使用获准访问Windows凭据管理器的执行环境，不创建新应用、不切身份、不重置Secret、不把密钥写入日志。用户无需补配置或发Secret。
+
+92项素材包已上传成功，[回执](evidence/forest1-decorations-v2-20261104/upload.json)，bucket/path已填入后端。独立网站提交 `29822f9d722404051c01476a6d54d5e07dc6cbb7` 已推送sprint/default；发布 `7704236506596019456` 返回finished且commit匹配、error_logs空。[发布回执](evidence/forest1-decorations-v2-20261104/release.json)。Unity主仓库没有提交／推送。
+
+线上入口：https://h5x3dy9zwd.feishu.link/app/app_17hb7jtcyk3 。保持原公开免登录设置。独立浏览器回读确认基础16＋十字1、新增12目标、5个使用位置布局，三装饰24/6/5，图片缺失0，灰绿43号可选并切手动装饰，浏览器error空。[线上验证](evidence/forest1-decorations-v2-20261104/online-validation.json)、[线上截图](evidence/forest1-decorations-v2-20261104/online-decorations.jpg)。只选图和切模式，未在正式线上画布铺设或保存云端草稿。
+
+**当前阶段已完成：森林Ⅰ29图形套件＋17变体＋10手动特殊图＋三套35张装饰，以及网页／Unity编辑入口。** 后续如用户明确要求，再用它还原已有森林关卡并逐关做美术与实机验收；这次没有采用或重铺任何正式关卡。29图形覆盖范围仍按前轮说明，不等于47形状全覆盖。
+
+
+用户要求原35张装饰拆为亮绿、较暗绿碎苔、灰绿三套，仅手动放置，无自动规则。已完成网页上线和Unity接入；29种地形与三套装饰已一并发布并线上回读通过。
+
+- **亮绿色苔藓与叶纹：24张**。`forest2_2,14～36`，包含大块叶纹配套暗部，不能再把这些暗部拆成另一材质。
+- **绿色碎苔：6张**。`forest2_37～42`，原第一类下方的独立小苔藓。
+- **灰绿色悬垂碎片：5张**。`forest2_43,44,47～49`。
+- 合计35张，不增删、不重绘、不改色；从真实 `Assets/GameResource/Mechanisms/Windward/Secret/forest2.png` 和Sprite元信息核对，35张RGBA与原贴图对应矩形逐像素一致。10×10、PPU10、原有效中心Pivot；Unity直接引用原GUID/localFileID，不复制或改原贴图。
+- 共用目录schema `windward-forest-decorations/v1`，版本 `forest-decorations-20261104-r1`。权威映射 `Assets/Game/Development/Windward/ForestDecorations_20261104/catalog.json`，网页副本 `client/src/pages/terrain-studio/data/forest-decorations.json`。稳定setId为 `forest-moss-bright/forest-moss-fragments/forest-moss-grey`，各图ID仍用forest2原切片名。
+- Unity菜单 `Windward/关卡/森林Ⅰ·三套装饰`（29种窗口也有按钮）：三套独立选图，默认关闭场景放置，启用后单击放一张Sprite对象；无Collider、默认排序3，原比例、不旋转、不镜像。正式框架工作台也能发现35个Decoration材质。另有35个Collider.None的固定Tile，供网页装饰Tilemap写回明确引用。
+- Unity登记走正式guard及 `SaveMaterial/Configure`，Place/Duplicate/Delete/ConfigureRenderer用于候选验证。新目录Materials/Tiles稳定路径，不触碰旧资源GUID。回写可调用 `WindwardForestDecorations.ResolveTile(setId,variant)`；网页导出保留 `decorationSet/decorationVariant/unityDecorationTile/unityDecorationMaterial`，不能按新增数字索引直接查冻结旧目录。
+- 网页“森林Ⅰ · 三套装饰（仅手动）”独立选择区，24/6/5三组，选择后切手动装饰模式与装饰层；不加入任何terrainGroup，不追加自动规则，碰撞意图none。旧房和旧目录保留，不自动迁移旧稿。
+
+证据：
+
+- [三套对照图](evidence/forest1-decorations-v2-20261104/three-decoration-sets.png)、[真实切片和来源映射](evidence/forest1-decorations-v2-20261104/catalog.json)、[像素完整性](evidence/forest1-decorations-v2-20261104/integrity.json)。
+- [Unity登记与原GUID映射](evidence/forest1-decorations-v2-20261104/unity-assets.json)、[本轮编译及候选验证](evidence/forest1-decorations-v2-20261104/unity-validation.json)：新API/MVID `a82caf45-ec22-454c-9237-3b771612f2d4`已加载，非编译／导入状态，随后Console无error/warning；35张放置，无物理组件、Tile无碰撞；复制、删除撤销／重做36→35、禁止旋转、更新ID/GUID不变，保存重开35张及排序3保持。
+- [Unity相机实际截图](evidence/forest1-decorations-v2-20261104/unity-decoration-camera.png)：只在新候选Validation.unity放35张并拍摄，已关闭候选并恢复FrameworkScene，原场景无脏标记。不代表正式关卡中对玩家／机关的遮挡已经验收。
+- [网页逻辑验证](evidence/forest1-decorations-v2-20261104/web-validation.json)：35手动项可选，自动规则零增加，旧瓦片索引保持，分类及写回身份可保存。脚本 `.utmp/forest-decorations-20261104/verify.mjs`。
+- 网页隔离UI实际切换三组、选择37号自动转装饰模式／装饰层、放置1张新增后Undo回0，灰绿组5张，浏览器error空；[选择区截图](evidence/forest1-decorations-v2-20261104/web-decoration-selector.jpg)。只动8819隔离origin，不动用户原网页草稿或云端草稿。
+- 网页type:check/precommit通过，生产Vite构建按Windows方式执行；既有框架告警保留。未升级框架、未提交推送Unity主仓库、未改正式关卡。
+
+**本轮已上传包**为 `.utmp/forest-decorations-20261104/forest29-and-decor-assets.zip`，**92文件 = 地形56＋红叉诊断1＋装饰35**，SHA256 `a6f647d93b7f8705a794784f23ad994dfce8cd8cdd392d1bf211481749aac686`。旧57文件包仍保留，下面上一轮“上传57项”的步骤已被此92项包取代。后端 `forest29-assets.ts` 已按真实上传回执填入bucket/path及hash/files，已随本轮上线。原1896项素材包不变。
+
+用户原要求完成装饰后提供CLI授权二维码；实际检查发现原有授权已有效，因此无需再次发起device flow。已向用户解释沙箱凭据读取问题并直接完成原授权范围内的上传发布，不生成无效或多余二维码。后续CLI按本段纠正流程执行。
+
+## 历史：森林Ⅰ29种接入初稿（原阻塞已由上方本轮解决）
+
+用户最新授权：“可以，就按这个排布，把这套29种瓦片接入网页和Unity。自动铺设按连接形状选择并稳定随机变体，手动可以指定同一图库里的图形和变体，额外的特殊瓦片也能选。先不替换正式关卡，记得更新临时文档。”此授权覆盖此前“先不改代码”，不覆盖重铺或采用任何正式关卡。
+
+已完成：
+
+- 共用目录ID `forest1-29`，版本 `forest29-20261104-r1`。29主选＋17同部位变体＋9原特殊片段＋1十字上接局部过渡，共56张可选图。原生10×10、PPU10、中心Pivot、Point、无压缩。复制原v5 PNG，未重新绘图。
+- 新Unity目录 `Assets/Game/Development/Windward/Forest29_20261104`；64个自动种子规则资产、56个固定手动资产。通过正式 `EmberLevelAssetService.Upsert` 和 Configure 生成，没有改框架包。规则可在运行时由现有 EmberTerrainTile 求值。
+- Unity菜单 `Windward/关卡/森林Ⅰ·29种瓦片`：基础16＋十字、围孔4内角、四向阶梯8复合角、所选形状变体、额外特殊图。绘制默认关闭，可从所选主体自动绑定或明确指定主体和原碰撞层。左键铺设，Shift左键擦除，碰撞跟随、可撤销。当前窗口已打开，FrameworkScene无未保存修改。
+- 网页在原10种材质旁新增“森林Ⅰ · 29种（新版）”，采用同样的位置索引。选择图形或变体进入手动；切“自动边角”恢复自动。旧材质与既有房间不自动迁移。新增目录在内存追加瓦片索引，冻结rooms.json和原规则JSON均未改。
+- 稳定随机：每格显式种子0..63，种子与形状共同经UTF16 FNV-1a选择该形状的变体；刷新、JSON保存重开和移动保持种子。Unity用持久Tile资产代表种子，手动用持久固定资产。网页导出保留 `terrainSuite/terrainShape/terrainVariant/terrainSeed`；Unity ResolveDraftTile识别新图库并验证稳定身份。
+- 原特殊9张及十字上接伴片只进手动菜单，不参与自动随机。29并非47形状全覆盖；尚缺 `3,6,7,9,11,12,13,14,31,47,63,79,95,111,143,159,175,207`。自动遇到这些形状显示红叉诊断，导出带 terrainUnsupportedMask，Unity回写拒绝未处理的该类自动格；必须手动明确选择或后续追加美术，不近似兜底。
+
+验证及证据：
+
+- [Unity本轮编译回执](evidence/forest1-29-integration-20261104/compilation.json)：新API可调用、MVID `1e7564e9-24db-4524-9455-9128e51e319c`、编译／导入结束，Console无error/warning。无Play或长／全量测试。
+- [Unity候选验证](evidence/forest1-29-integration-20261104/unity-validation.json)：64×256=16384求值通过；绘制、擦除、Undo/Redo、手动固定、保存重开通过。只创建新目录中的 Validation.unity，检查后关闭并恢复原FrameworkScene。
+- [碰撞复核](evidence/forest1-29-integration-20261104/collision-validation.json)：原物理Tile为Sprite碰撞，9格各占1×1、总范围3×3、中心被覆盖，原物理资产未改。原验证的 solid=false 是特指Grid类型的过严断言，不代表无碰撞；保留原始记录并另附真实复核结果。
+- [重复登记检查](evidence/forest1-29-integration-20261104/upsert-validation.json)：自动／手动代表资产重复Upsert后GUID及ID不变，规则无错误。
+- [网页逻辑检查](evidence/forest1-29-integration-20261104/web-validation.json)：16384规则组合、1856个JS/C#变体结果逐一一致、56手动项、固定覆盖、保存／刷新／移动稳定，以及旧房items不变。脚本 `.utmp/forest29-integration-20261104/verify.mjs`。
+- [Unity Sprite及资产GUID映射](evidence/forest1-29-integration-20261104/unity-assets.json)；[344项正式场景／冻结基准指纹核对](evidence/forest1-29-integration-20261104/protected-files.json)，变化0项。
+- 网页type:check、precommit通过；Windows下直接设置NODE_ENV后分别运行nest build及vite build成功。原npm build:prod脚本使用POSIX环境变量语法，Windows cmd不能直接运行，未为此改框架或构建脚本。保留既有bundle体积等提示。最终重复Vite构建遇到Windows已有输出index.html的rename EPERM，已将该生成文件移至 `.utmp/forest29-integration-20261104/previous-build-index.html` 保留后重建成功；没有清理缓存或备份。
+- 隔离网页验证入口 `http://127.0.0.1:8819/`，从当前网页模块及同一PNG包构成，只用于本地UI验证；该独立origin不触及用户原站草稿。此入口没有云端后端，不要用于云端保存。截图 [位置与变体面板](evidence/forest1-29-integration-20261104/web-variants.jpg)。原8794本地服务未覆盖。
+
+尚未完成／下一轮必须继续：
+
+1. 最新阻塞：上传返回 token_missing；发起auth login又返回 `missing required parameter: client_secret`，所以本轮未生成授权链接／device_code。auth status确认当前飞书CLI应用 `cli_aa6341990378dd1a` 无可用用户令牌、未配置应用Secret。需用户在本机安全补齐该既有CLI应用凭据，不把Secret发到对话、不创建新应用、不改应用身份。修复后重新发起最小scope授权。随后用户完成飞书最小范围 `spark:app:write` 授权后，按本轮auth回执完成device-code登录。上传 `.utmp/forest29-integration-20261104/forest29-assets.zip`（57项，56张图＋诊断图）到现有 `app_17hb7jtcyk3`；保留原1896项基准素材包。
+2. 将真实上传回执bucket/path填到独立网站 `server/modules/terrain-drafts/forest29-assets.ts`。当前两字段故意留空，后端会明确拒绝该待发布版本的素材请求，防止漏素材上线；**不得在上传及填表前发布**。
+3. 客户端／共享契约／后端已实现supplemental素材包及SHA256/文件数量校验。填完后针对性验证双包，运行网站precommit和构建，独立网站仓库按既有流程提交并发布 `sprint/default`，轮询确认finished并线上回读。**Unity主仓库不提交推送**。现有公开免登录权限保持，不新建应用。
+4. 更新本段状态和发布回执。完成线上回读后，才可称“第一类图库与双端工具接入完成”；正式森林关卡还原、美术微调和实机验收另需后续用户明确指令。
+
+保留：Unity唯一基准 `unity-471018768bd2719d20b9`，旧GUID/Tile/Sprite/roomId/正式关卡布局、原碰撞与机关、用户草稿／缓存／备份均不清理。接入前文档完整备份为 [progress-before-integration.md](evidence/forest1-29-integration-20261104/progress-before-integration.md)。
+
+## 历史预览排布v5a：按实际使用位置查找新增12块
+
+用户反馈新增12张单独平铺不容易看出用途，希望像左侧基础17格一样便于找块。已仅重新安排预览，不改任何原生PNG、mask、shapeId或变体资格。
+
+- 4个内角嵌入一块带单孔的实际拼接地形，目标位置按金框编号1至4标出；名称仍按空缺斜角方向命名，因此目标块位于孔的相应对侧，不重命名或更改mask。
+- 8个复合转角嵌入四个方向的最小三阶梯，每个示例恰好含两个复合连接点，金框编号5至12对应它们。12个新增目标各只标一次。
+- 未编号地块是重复的拼接参照，不新增规则或素材。四个示例及内角环每格均从现有29项按真实邻域mask选取，不改图像来凑示意。
+- 完整29索引保留左侧基础17排布，新增内角环与四向阶梯位于旁边。网页审阅页有29个可点击目标，点击后打开原v5对应单块说明；百分比定位随图片缩放。
+- 编号、金框、文字和棋盘只在预览中，不进入实际素材。当前只是静态审阅图和本地HTML，不代表已改Unity／网页工作台的正式选择界面。
+
+当前预览入口：
+
+- [可点击的使用位置索引页](evidence/forest1-29-layout-v5a-20261104/index.html)。
+- [完整29种使用位置索引图](evidence/forest1-29-layout-v5a-20261104/full-29-use-index.png)。
+- [新增12块使用位置索引图](evidence/forest1-29-layout-v5a-20261104/new-12-use-index.png)。
+- [目标位置与原shapeId对应](evidence/forest1-29-layout-v5a-20261104/layout.json)。
+- [原素材未变及目标数检查](evidence/forest1-29-layout-v5a-20261104/verification.json)。
+
+候选素材仍为v5，原29张PNG的SHA256均未变。前轮文档已备份到[v5a更新前记录](evidence/forest1-29-layout-v5a-20261104/progress-before-v5a.md)。下一步用户通过此索引审阅和选图，后续实现时仍共用同一29图形目录。
+
+## 历史：接入前的美术制作授权边界
+
+用户最新要求：“那就按29种来，把4个内角和8个复合转角补齐，保持现在的像素风格，出完整对照图和四个方向的阶梯、转折拼接预览让我看看。自动和手动共用这套图形，记得更新临时文档，先不改代码和正式关卡。”
+
+- 当前核心为29种连接图形，不继续把21或25作为当前目标，不自行扩大到47种全量。
+- 用户此前已明确允许脚本按原调色板逐像素补绘，当前延续这种方法。新增12张均原生10×10，不把高分辨率生成图缩小当像素素材，不新增颜色，不旋转或镜像图片来凑方向。
+- 主体仍是一套，原上方／下方地块可以共同构成本套。绿叶、苔藓及灰绿悬垂碎片独立归档，不烘焙进主体。
+- 自动和手动共用同一图形与变体目录。自动依邻域选图；手动可从同目录指定图形或具体变体，固定覆盖自动结果；恢复自动后再参与规则求解。手动不是第二套规则。
+- 原9张特殊片段仅手动，不进入通用自动／随机池；v4c新增上接十字过渡也仅手动。当前没有擅自将它们改成自动形状。
+- 原有“先空着”已由后续补3张和本轮补12张的明确授权覆盖。没有对应形状的其他情况仍不得近似兜底。
+- 本轮只制作候选素材、映射、审阅图和文档；不改网页／Unity代码、C#/asmdef、现有规则资产或正式关卡。
+
+## 当前交付入口
+
+目录：`docs/implementation/evidence/forest1-29-v5-20261104/`。
+
+- [完整审阅页](evidence/forest1-29-v5-20261104/index.html)。
+- [完整29种对照图](evidence/forest1-29-v5-20261104/previews/full-29-board.png)。
+- [新增12张近看](evidence/forest1-29-v5-20261104/previews/new-12-board.png)。
+- [阶梯四方向实际拼接](evidence/forest1-29-v5-20261104/previews/stairs-four-directions.png)。
+- [L形转折四方向实际拼接](evidence/forest1-29-v5-20261104/previews/l-bend-four-directions.png)。
+- [T形转折四方向实际拼接](evidence/forest1-29-v5-20261104/previews/t-bend-four-directions.png)。
+- [原10类诊断重新拼接](evidence/forest1-29-v5-20261104/previews/baseline-ten-patterns.png)。
+- [29项及原生切片定义](evidence/forest1-29-v5-20261104/manifest.json)。
+- [同部位变体目录](evidence/forest1-29-v5-20261104/variant-groups.json)。
+- [全部56图样来源对应表](evidence/forest1-29-v5-20261104/all-56-mapping.csv)。
+- [原生PNG和映射打包](evidence/forest1-29-v5-20261104/forest1-29-v5.zip)。
+- [逐格拼接及像素检查记录](evidence/forest1-29-v5-20261104/verification.json)。
+
+29种各有单独审阅图，位于parts目录，审阅页表格逐项链接。核心图集80×40，按8列4行排29项，尾部3格是图集布局空位，不是缺少3个核心图形。原16格图集40×40仍保留。PPU意图为10、有效Pivot沿用Center；没有创建Unity导入器资产。
+
+## 29种构成和身份
+
+### 既有17种
+
+既有17张从v4c逐字节保留：左上7、上边9、右上4、左边53、内部0、右边52、左下3、下边66、右下5、竖条中段59、竖条下端62、横条左端68、横条中段69、横条右端74（数字均为forest2_后缀），以及此前补绘的竖条上端、独立块、十字中心。
+
+十字中心是mask15，100像素不透明，不扣角点；与mask255内部填充不同。v4c的左右接点色差修正保留。十字预览如使用紧贴上方一格的专用手动过渡，必须在逐格记录中说明，不能隐藏修改预览。
+
+### 新增4个单内凹角
+
+按空的对角方向命名，四个正交方向均连接，只有对应一个对角为空。
+
+| 图形 | mask |
+|---|---:|
+| 左上内凹角 | 223 |
+| 右上内凹角 | 239 |
+| 左下内凹角 | 191 |
+| 右下内凹角 | 127 |
+
+### 新增8个复合转角
+
+每种同时包含一条外露边和一个内凹角。39、139属于两种镜像手性，各自四向共8种，不能将它们仅画成4种。
+
+| 图形 | mask | 旋转轨道分组 |
+|---|---:|---|
+| 下边外露＋右上内凹 | 39 | 39组 |
+| 左边外露＋右下内凹 | 27 | 39组 |
+| 上边外露＋左下内凹 | 141 | 39组 |
+| 右边外露＋左上内凹 | 78 | 39组 |
+| 左边外露＋右上内凹 | 139 | 139组 |
+| 上边外露＋右下内凹 | 77 | 139组 |
+| 右边外露＋左下内凹 | 46 | 139组 |
+| 下边外露＋左上内凹 | 23 | 139组 |
+
+本轮只旋转测试布局，不旋转图像。各方向采用原本对应方向的顶边／侧壁／下边像素和原调色板进行补绘；复合图保留所用原外露边的完整边缘。新增12张内部全部不透明，不在内凹交点挖alpha缺口。
+
+## 变体与手动扩展延续
+
+已认可的17张同部位变化款继续保留：上边1／8／10／11，左边54／55，右边50／51，下边65／67，竖条中段60／61，竖条下端46，横条中段70至73。这里46是原Sprite后缀forest2_46，与新复合形状的mask46不是同一编号，必须用稳定shapeId／Sprite身份区分，不拿数字互相替代。
+
+原9张仅手动额外：forest2_6、12、13、45、56、57、58、63、64。v4c另有vertical-middle-cross-up专用手动过渡。它们仍在同一候选素材目录的扩展选择中，不擅自混入29种的普通随机池。
+
+当前独立图样总数56＝29主选＋17同部位变体＋9原仅手动项＋1十字上接手动过渡。新12种目前每种只有主选，无额外随机变化款。随机权重、网页菜单和Unity选择面板均未实现。
+
+## 实际检查结果与限制
+
+- 新增12张均10×10，仅使用原PNG调色板，alpha仅255；没有渐变、抗锯齿、模糊缩放或高分辨率细节。
+- 原17张文件与v4c字节一致；原forest2.png和.meta与备份字节一致。
+- 阶梯四向、L形四向、T形四向共12张测试：所有占格有精确canonicalMask来源，未映射数为0；全部自动按29项选择，手动覆盖数为0，不用近似兜底。
+- 连同原10类测试共22张图，内部接边非端点alpha采样漏点为0。每格的mask、shapeId、实际PNG路径、选择模式均在verification.json中记录。
+- 原十字测试延续v4c上方专用手动过渡，并显式记录。没有把这张手动过渡混入本轮阶梯／L／T预览。
+- 色差像素对另作诊断记录。使用原有纹理不意味着所有接边颜色逐点相同；目前只是缺图和alpha检查通过，美术的轮廓、色调及重复感待用户审阅，不能宣称全套无缝美术验收通过。
+- 29项只覆盖本轮选定连接形状。标准47拓扑中仍有18项不在目录：3、6、7、9、11、12、13、14、31、47、63、79、95、111、143、159、175、207。细L、多内角等遇到这些情况继续显式缺项，不假称任意布局全覆盖，不自行扩大本轮制作范围。
+- 仅离线图像组合和像素核对，没有Unity导入、碰撞、运行时或网页读写／双端一致性验证。
+
+## 历史后续顺序（已由“全部类别完成后改关”取代）
+
+1. 用户审阅v5完整29图形和四向拼接，按反馈修整新增12张；先不还原或替换正式关卡。
+2. 检查同形变化款的边缘兼容性，再设计稳定随机与手动固定覆盖。不能仅因是同shapeId就假定任意变化款可无缝随机混用。
+3. 用户确认样板后，按明确房间在独立候选中还原已有森林关卡；保持布局、接口、碰撞、机关身份，记录外观差异。
+4. 正式网页／Unity接入前列出明确资源与替换清单；两端共用同一套29图形、来源映射与手动覆盖语义。
+
+## 原始来源与保护规则
+
+接续先读[根AGENTS](../../AGENTS.md)、[17瓦片原规范](../design/editor/windward-terrain-17-tile-art-spec.md)、[写回最新状态](room-web-writeback-handoff-20261102.md)、[cross纠正入口](cross-tile-20261104.md)，再读本文件。17规范作为原布局语义来源，本任务新增的29范围以用户最新指令和本记录为准，不擅改原规范。
+
+- Unity是关卡唯一基准；当前本任务沿用已认可副本unity-471018768bd2719d20b9，正式操作前重新核对接续最新状态。
+- 不重新导出或覆盖冻结rooms.json；旧导出器不读取Tilemap每格矩阵，不能盲目回读已写回关卡。
+- 不覆盖原贴图、删除旧切片或现有变体，保留GUID、roomId、Tile/Sprite引用、机关、碰撞和布局；平台、危险、背景和装饰不转普通地形。
+- 不升级框架，不提交或推送Unity主仓库，不清网页草稿、缓存或备份，不自行全量或长测试。
+- 若后续操作Unity，先读相关技能、官方guard和当前包内完整验证规范，查询并保护未保存现场。修改C#/asmdef须主动Unity MCP请求并确认本轮编译／域重载完成，再读Console；人工Play遵守根AGENTS编译交接门槛。
+
+旧规则目录为docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/terrain-rules.json和Assets/Game/Development/Windward/TerrainRules20261102，旧187项分组不是新套件边界。[原始盘点](evidence/terrain-inventory-20261104/index.html)继续作为来源证据，不代表旧主体／装饰分类始终有效。
+
+## 历史与状态
+
+v0早期候选、v1两套拆分、v2统一17基础、v3部位变体、v4补3张、v4b取消透明角点、v4c接点色差修正均保留证据，当前以v5为主。完整前轮接续及用户决定保存在[v5更新前备份](evidence/forest1-29-v5-20261104/progress-before-v5.md)，不能重新将21／25提案当当前制作范围。
+
+| 事项 | 状态 |
+|---|---|
+| 主体为一套、装饰独立 | 用户已明确 |
+| v3原有部位与变体分类 | 用户已认可 |
+| v5新增4内角＋8复合转角 | 已出候选，待用户美术审阅 |
+| 完整29对照及四向阶梯／转折 | 已出图，22张诊断无缺图 |
+| 自动随机、手动覆盖UI | 未实现；只完成候选目录和语义定义 |
+| 正式关卡还原／替换 | 未开始 |
+| Unity／网页正式接入 | 未开始 |
+
+本轮仅新增候选PNG副本、映射、审阅图和文档，没有修改项目代码、正式资源或关卡，没有提交／推送。

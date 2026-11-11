@@ -1,0 +1,116 @@
+{
+  "basis": "User classification of remaining overview1, 2026-11-04",
+  "classifications": [
+    {
+      "number": 17,
+      "kind": "deprecated-decoration",
+      "futureUse": false,
+      "action": "Do not produce a new mushroom decoration family; remove its uses when levels are migrated later, not now. Existing PNG/meta and rooms remain.",
+      "scope": "Source17 mushroom.png decoration atlas only; no mechanism asset changes."
+    },
+    {
+      "number": 12,
+      "kind": "forest-body-fragment",
+      "action": "No exact duplicate found in forest2 or current seven main candidate libraries; retain all3 distinct slices as manual special fragments until source-specific roles are integrated."
+    },
+    {
+      "number": 26,
+      "kind": "existing-forest-body-reuse",
+      "action": "All9 slices match existing forest2 and current candidate PNGs exactly. Reuse canonical current resources; no extra selectable copies or random weights."
+    },
+    {
+      "number": 27,
+      "kind": "forest-body-bottom-fragment",
+      "action": "No exact duplicate found; retain all6 native bottom/moss fragments separately. Similarity alone is not a deletion criterion."
+    },
+    {
+      "number": 20,
+      "kind": "manual-decoration-layer",
+      "families": [
+        "stone",
+        "weeds",
+        "other"
+      ],
+      "relatedSources": [
+        4,
+        16
+      ],
+      "action": "Split stones from source20 and stone parts of4/16 into stone family; split weeds and remaining items by role. Keep whole objects, fragments and source mapping."
+    },
+    {
+      "number": 4,
+      "kind": "mixed-decoration-atlas",
+      "parts": {
+        "stones": "stone family shared with20/16",
+        "brightConnectedVegetation": "body-overlay decoration; body < overlay < player",
+        "independentWeeds": "manual weeds, preserve independent placement"
+      },
+      "collision": "none",
+      "automaticRuleIntent": "connected body-overlay portions use29-shape workflow; native fragment exceptions retained"
+    },
+    {
+      "number": 16,
+      "kind": "mixed-decoration-atlas",
+      "parts": {
+        "stones": "stone family shared with20/4",
+        "brightConnectedVegetation": "body-overlay decoration; body < overlay < player",
+        "independentWeeds": "manual weeds, preserve independent placement"
+      },
+      "collision": "none",
+      "automaticRuleIntent": "connected body-overlay portions use29-shape workflow; do not merge palette variants before source audit"
+    },
+    {
+      "number": 13,
+      "kind": "body-overlay-connected-decoration",
+      "shapeCount": 29,
+      "relativeOrder": "body < overlay < player",
+      "collision": "none",
+      "action": "Prepare independent29-shape connected overlay; transparent interiors remain decoration, do not fill with solid terrain."
+    },
+    {
+      "number": 11,
+      "kind": "background-manual-decoration",
+      "relativeToBody": "behind",
+      "collision": "none"
+    },
+    {
+      "number": 9,
+      "kind": "mixed-manual-decoration",
+      "parts": {
+        "leftVine": "foreground decoration",
+        "rest": "background decoration"
+      },
+      "foregroundSourceIndices": [
+        4,
+        6,
+        12,
+        14,
+        20
+      ],
+      "cutBoundariesStatus": "Source-sheet vine positions checked; complete-object bounds to be extracted during production",
+      "collision": "none"
+    },
+    {
+      "number": 10,
+      "kind": "mixed-background-and-body-extras",
+      "parts": {
+        "sourceIndices0To2": "body/other, manual specified, no29 rule",
+        "sourceIndices3To11": "background decoration"
+      },
+      "bodyExtraIndices": [
+        0,
+        1,
+        2
+      ],
+      "bodyExtraCollision": "not assigned by classification; preserve current behaviour pending explicit integration"
+    }
+  ],
+  "classificationCompleteForThisImage": true,
+  "productionComplete": false,
+  "unchangedUnclassifiedSourceNumbers": [],
+  "roomsModified": 0,
+  "artModified": false,
+  "codeModified": false,
+  "remainingSource25Decision": "walls21-classification.json",
+  "allSourceBroadRolesClassified": true
+}

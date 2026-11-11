@@ -1,0 +1,200 @@
+﻿using System;
+using System.Linq;
+using UnityEngine;
+
+namespace Game.WindwardFlow
+{
+    public enum WindwardRoomSide { Top, Bottom, Left, Right }
+    public enum WindwardRoomPortLayout { LegacyTwelve, ScreenPerimeter }
+    [Serializable]
+    public sealed class WindwardRoomEdgeSpan
+    {
+        public WindwardRoomSide side;
+        // Legacy spans cover the whole side. Screen-perimeter spans belong to one outer unit edge.
+        public int unit = -1;
+        public float min, max;
+    }
+    [Serializable]
+    public sealed class WindwardRoomPort
+    {
+        [NonSerialized] internal string openingId;
+        [NonSerialized] internal int openingSlots = 1;
+        public WindwardRoomSide side;
+        [Min(0)] public int slot;
+        public bool enabled;
+        public bool entrance = true, exit = true;
+        public Vector2 spawn;
+        public Vector2 triggerSize = new(1, 4);
+        public string Key => string.IsNullOrEmpty(openingId) ? side + "/" + slot : openingId;
+        public bool IsOpening => !string.IsNullOrEmpty(openingId);
+        public int CoveredSlotCount => IsOpening ? openingSlots : 1;
+        public Vector2 Anchor(Rect boundary)
+        {
+            float t = (slot + .5f) / 3;
+            return side switch {
+                WindwardRoomSide.Top => new(Mathf.Lerp(boundary.xMin, boundary.xMax, t), boundary.yMax),
+                WindwardRoomSide.Bottom => new(Mathf.Lerp(boundary.xMin, boundary.xMax, t), boundary.yMin),
+                WindwardRoomSide.Left => new(boundary.xMin, Mathf.Lerp(boundary.yMax, boundary.yMin, t)),
+                _ => new(boundary.xMax, Mathf.Lerp(boundary.yMax, boundary.yMin, t)) };
+        }
+    }
+
+    [Serializable]
+    public sealed class WindwardRoomOpening
+    {
+        public string id;
+        public WindwardRoomSide side;
+        [Min(0)] public int firstSlot;
+        [Min(1)] public int slotCount = 1;
+        public bool entrance = true, exit = true;
+        public float min, max;
+        [Min(.01f)] public float thickness = 1;
+        public Vector2 spawn;
+        public bool Contains(WindwardRoomPort slot) => slot.side == side && slot.slot >= firstSlot && slot.slot < firstSlot + slotCount;
+        internal WindwardRoomPort Endpoint() => new() {
+            openingId = id, openingSlots = slotCount, side = side, slot = firstSlot, enabled = true,
+            entrance = entrance, exit = exit, spawn = spawn,
+            triggerSize = side is WindwardRoomSide.Left or WindwardRoomSide.Right ? new(thickness, max - min) : new(max - min, thickness) };
+    }
+
+    /// <summary>运行与制作共用的小关身份。地图唯一数据仍是独立 Unity 内容场景。</summary>
+    [CreateAssetMenu(menuName = "Windward/Room Definition")]
+    public sealed class WindwardRoomDefinition : ScriptableObject
+    {
+        [SerializeField] private string _roomId, _contentScenePath, _contentSceneGuid;
+        [SerializeField] private WindwardRoomPortLayout _portLayout;
+        [SerializeField] private Vector2Int _portGridSize = Vector2Int.one;
+#if UNITY_EDITOR
+        [SerializeField] private UnityEditor.SceneAsset _contentScene;
+        [SerializeField] private string _authoringTitle;
+        [SerializeField] private Vector2Int _authoringSize = Vector2Int.one;
+        [SerializeField] private Texture2D _authoringScreenshot;
+        public string AuthoringTitle => string.IsNullOrWhiteSpace(_authoringTitle) ? name : _authoringTitle;
+        public Vector2Int AuthoringSize => UsesScreenPerimeter ? PortGridSize : new(Mathf.Max(1, _authoringSize.x), Mathf.Max(1, _authoringSize.y));
+        public Texture2D AuthoringScreenshot => _authoringScreenshot;
+#endif
+        [SerializeField] private string _sourceSceneGuid, _sourceCameraKey, _legacyLevelId;
+        [SerializeField] private Rect _connectionBoundary;
+        [SerializeField] private WindwardRoomPort[] _ports = Array.Empty<WindwardRoomPort>();
+        [SerializeField] private WindwardRoomEdgeSpan[] _edgeSpans = Array.Empty<WindwardRoomEdgeSpan>();
+        [SerializeField] private WindwardRoomOpening[] _openings = Array.Empty<WindwardRoomOpening>();
+        [SerializeField, TextArea] private string _challengeEvidence, _normalization;
+        [SerializeField] private string[] _requiredAbilities = Array.Empty<string>();
+        [SerializeField] private string[] _checkpointIds = Array.Empty<string>();
+        [SerializeField] private string[] _requiredRoomIds = Array.Empty<string>();
+        [SerializeField] private string _grade;
+        [SerializeField, TextArea] private string _validationStatus = "待验";
+        public string RoomId => _roomId;
+        public string ContentScenePath => _contentScenePath;
+        public string ContentSceneGuid => _contentSceneGuid;
+        public Rect ConnectionBoundary => _connectionBoundary;
+        public WindwardRoomPort[] Ports => _ports;
+        public bool UsesScreenPerimeter => _portLayout == WindwardRoomPortLayout.ScreenPerimeter;
+        // Runtime data: a Player build must resolve the same ports without editor-only metadata.
+        public Vector2Int PortGridSize => _portGridSize;
+        public int UnitCount(WindwardRoomSide side) => UsesScreenPerimeter ?
+            (side is WindwardRoomSide.Top or WindwardRoomSide.Bottom ? _portGridSize.x : _portGridSize.y) : 1;
+        public int SlotCount(WindwardRoomSide side) => checked(3 * UnitCount(side));
+        public int ExpectedPortCount => UsesScreenPerimeter ? checked(6 * (_portGridSize.x + _portGridSize.y)) : 12;
+        public WindwardRoomEdgeSpan[] EdgeSpans => _edgeSpans ?? Array.Empty<WindwardRoomEdgeSpan>();
+        public WindwardRoomOpening[] Openings => _openings ?? Array.Empty<WindwardRoomOpening>();
+        public WindwardRoomOpening OpeningForSlot(WindwardRoomPort slot) => Openings.SingleOrDefault(o => o.Contains(slot));
+        public System.Collections.Generic.IEnumerable<WindwardRoomPort> ActiveEndpoints =>
+            _ports.Where(p => p.enabled).Concat(Openings.Select(o => o.Endpoint()));
+        public string Grade => string.IsNullOrEmpty(_grade) ? "未评级" : _grade;
+        public string ChallengeEvidence => _challengeEvidence;
+        public string[] RequiredAbilities => _requiredAbilities;
+        public string[] CheckpointIds => _checkpointIds;
+        public string[] RequiredRoomIds => _requiredRoomIds;
+        public string LegacyLevelId => _legacyLevelId;
+        public string ValidationStatus => _validationStatus;
+        public WindwardRoomPort Port(string key)
+        {
+            var opening = Openings.SingleOrDefault(o => o.id == key);
+            return opening != null ? opening.Endpoint() : _ports.Single(p => p.Key == key && p.enabled);
+        }
+        public Vector2 Anchor(WindwardRoomPort port)
+        {
+            if (port == null) throw new ArgumentNullException(nameof(port));
+            if (port.IsOpening)
+            {
+                var opening = Openings.Single(o => o.id == port.Key);float center = (opening.min + opening.max) * .5f;
+                return opening.side switch {
+                    WindwardRoomSide.Left => new(_connectionBoundary.xMin, center),
+                    WindwardRoomSide.Right => new(_connectionBoundary.xMax, center),
+                    WindwardRoomSide.Top => new(center, _connectionBoundary.yMax),
+                    _ => new(center, _connectionBoundary.yMin) };
+            }
+            bool horizontal = port.side is WindwardRoomSide.Top or WindwardRoomSide.Bottom;
+            int unit = UsesScreenPerimeter ? port.slot / 3 : -1;
+            float min = horizontal ? _connectionBoundary.xMin : _connectionBoundary.yMin;
+            float max = horizontal ? _connectionBoundary.xMax : _connectionBoundary.yMax;
+            if (UsesScreenPerimeter)
+            {
+                float length = (max - min) / UnitCount(port.side);
+                if (horizontal) { min += unit * length; max = min + length; }
+                else { max -= unit * length; min = max - length; }
+            }
+            var span = EdgeSpans.FirstOrDefault(s => s != null && s.side == port.side && (!UsesScreenPerimeter || s.unit == unit));
+            if (span != null) { min = span.min; max = span.max; }
+            float t = ((UsesScreenPerimeter ? port.slot % 3 : port.slot) + .5f) / 3;
+            return port.side switch {
+                WindwardRoomSide.Top => new(Mathf.Lerp(min, max, t), _connectionBoundary.yMax),
+                WindwardRoomSide.Bottom => new(Mathf.Lerp(min, max, t), _connectionBoundary.yMin),
+                WindwardRoomSide.Left => new(_connectionBoundary.xMin, Mathf.Lerp(max, min, t)),
+                _ => new(_connectionBoundary.xMax, Mathf.Lerp(max, min, t)) };
+        }
+        public void Validate()
+        {
+            if (string.IsNullOrWhiteSpace(_roomId) || string.IsNullOrWhiteSpace(_contentScenePath) ||
+                string.IsNullOrWhiteSpace(_sourceCameraKey) || !float.IsFinite(_connectionBoundary.x) || !float.IsFinite(_connectionBoundary.y) ||
+                !float.IsFinite(_connectionBoundary.width) || !float.IsFinite(_connectionBoundary.height) || _connectionBoundary.width <= 0 || _connectionBoundary.height <= 0)
+                throw new InvalidOperationException(name + "：小关身份、来源、内容或连接边界缺失。");
+            if (!Enum.IsDefined(typeof(WindwardRoomPortLayout), _portLayout) || UsesScreenPerimeter && (_portGridSize.x < 1 || _portGridSize.y < 1))
+                throw new InvalidOperationException(name + "：外围接口版型必须为正整数宽×高。");
+            if (_ports == null || _ports.Any(p => p == null) || _ports.Length != ExpectedPortCount || _ports.Select(p => p.Key).Distinct().Count() != ExpectedPortCount ||
+                _ports.Any(p => !Enum.IsDefined(typeof(WindwardRoomSide), p.side) || p.slot < 0 || p.slot >= SlotCount(p.side)))
+                throw new InvalidOperationException(name + $"：必须声明不重复的 {ExpectedPortCount} 个外围槽，未使用槽保持禁用。");
+            if (EdgeSpans.Any(s => s == null || !Enum.IsDefined(typeof(WindwardRoomSide), s.side) || UsesScreenPerimeter && (s.unit < 0 || s.unit >= UnitCount(s.side))) ||
+                EdgeSpans.Select(s => (s.side, UsesScreenPerimeter ? s.unit : -1)).Distinct().Count() != EdgeSpans.Length)
+                throw new InvalidOperationException(name + "：固定对接区段的边/屏幕单元必须有效且不重复。");
+            foreach (var span in EdgeSpans)
+            {
+                bool horizontal = span.side is WindwardRoomSide.Top or WindwardRoomSide.Bottom;
+                float min = horizontal ? _connectionBoundary.xMin : _connectionBoundary.yMin;
+                float max = horizontal ? _connectionBoundary.xMax : _connectionBoundary.yMax;
+                if (UsesScreenPerimeter)
+                {
+                    float length = (max - min) / UnitCount(span.side);
+                    if (horizontal) { min += span.unit * length; max = min + length; }
+                    else { max -= span.unit * length; min = max - length; }
+                }
+                if (!float.IsFinite(span.min) || !float.IsFinite(span.max) || span.max <= span.min || span.min < min - .001f || span.max > max + .001f)
+                    throw new InvalidOperationException(name + "：固定对接区段必须在对应外围单元边内，且为有限正长度。");
+            }
+            foreach (var port in _ports.Where(p => p.enabled))
+                if (!float.IsFinite(port.spawn.x) || !float.IsFinite(port.spawn.y) || port.triggerSize.x <= 0 || port.triggerSize.y <= 0)
+                    throw new InvalidOperationException(name + "：接口参数非法。");
+            var occupied = new System.Collections.Generic.HashSet<string>();
+            foreach (var opening in Openings)
+            {
+                if (opening == null || string.IsNullOrWhiteSpace(opening.id) || _ports.Any(p => p.Key == opening.id) ||
+                    Openings.Count(o => o != null && o.id == opening.id) != 1 || !Enum.IsDefined(typeof(WindwardRoomSide), opening.side) ||
+                    opening.firstSlot < 0 || opening.slotCount < 1 || opening.firstSlot + opening.slotCount > SlotCount(opening.side) ||
+                    !opening.entrance && !opening.exit || !float.IsFinite(opening.min) || !float.IsFinite(opening.max) || opening.max <= opening.min ||
+                    !float.IsFinite(opening.thickness) || opening.thickness <= 0 || !float.IsFinite(opening.spawn.x) || !float.IsFinite(opening.spawn.y))
+                    throw new InvalidOperationException(name + "：连续通道口身份、槽组、方向或参数非法。");
+                bool horizontal = opening.side is WindwardRoomSide.Top or WindwardRoomSide.Bottom;
+                if (opening.min < (horizontal ? _connectionBoundary.xMin : _connectionBoundary.yMin) - .001f ||
+                    opening.max > (horizontal ? _connectionBoundary.xMax : _connectionBoundary.yMax) + .001f)
+                    throw new InvalidOperationException(name + "：连续通道口超出实际连接边界。");
+                foreach (var member in _ports.Where(opening.Contains))
+                    if (member.enabled || !occupied.Add(member.Key))
+                        throw new InvalidOperationException(name + "：连续通道口占用的槽不能重复启用或属于另一通道口。");
+            }
+            if (_checkpointIds.Any(string.IsNullOrWhiteSpace) || _checkpointIds.Distinct().Count() != _checkpointIds.Length ||
+                _requiredRoomIds.Any(string.IsNullOrWhiteSpace) || _requiredRoomIds.Distinct().Count() != _requiredRoomIds.Length)
+                throw new InvalidOperationException(name + "：检查点或内容依赖身份缺失/重复。");
+        }
+    }
+}

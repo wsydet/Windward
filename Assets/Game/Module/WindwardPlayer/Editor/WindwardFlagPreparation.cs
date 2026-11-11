@@ -34,7 +34,7 @@ namespace Game.WindwardPlayer.Editor
         }
         private static AnimationClip Clip(string name, string sheet, int count, float[] times)
         {
-            var frames = AssetDatabase.LoadAllAssetsAtPath("Assets/GameResource/Player/Windward/Sheets/" + sheet + ".png")
+            var frames = AssetDatabase.LoadAllAssetsAtPath(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/GameResource/Player/Windward/Sheets/" + sheet + ".png"))
                 .OfType<Sprite>().OrderBy(s => s.rect.x).Take(count).ToArray();
             if (frames.Length != count) throw new InvalidOperationException("挥旗切片缺失。");
             var clip = new AnimationClip { name = name, frameRate = 60 };
@@ -60,9 +60,9 @@ namespace Game.WindwardPlayer.Editor
                 var path = AssetDatabase.GetAssetPath(reference.objectReferenceValue);
                 if (!path.Contains("/Animations/Windward")) continue;
                 var destination = ROOT + "/" + Path.GetFileName(path);
-                if (AssetDatabase.LoadAssetAtPath<AnimationClip>(destination) == null && !AssetDatabase.CopyAsset(path, destination))
+                if (AssetDatabase.LoadAssetAtPath<AnimationClip>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(destination)) == null && !AssetDatabase.CopyAsset(path, destination))
                     throw new IOException("无法独立复制基础动画：" + path);
-                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(destination);
+                var clip = AssetDatabase.LoadAssetAtPath<AnimationClip>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(destination));
                 foreach (var axis in new[] { "x", "y", "z" })
                     AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve("Sprite", typeof(Transform), "m_LocalPosition." + axis),
                         AnimationCurve.Constant(0, clip.length, axis == "x" ? -.4f : axis == "y" ? .425f : 0));
@@ -93,11 +93,13 @@ namespace Game.WindwardPlayer.Editor
         #region 外部方法
         public static string UpgradeLifeAndCamera()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardFlagPreparation.UpgradeLifeAndCamera");
+
             string reason = EmberProjectSetup.GetTemplateSkillExecutionBlockReason("ember-platformer-add-state");
             if (!string.IsNullOrEmpty(reason)) throw new InvalidOperationException(reason);
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorSceneManager.GetActiveScene().isDirty)
                 throw new InvalidOperationException("要求编辑模式且当前场景已保存。");
-            var scheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(SCHEME);
+            var scheme = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(SCHEME));
             var graph = scheme.Graph;
             if (!graph.Nodes.Any(n => n.Id == "life.dead"))
             {
@@ -128,7 +130,7 @@ namespace Game.WindwardPlayer.Editor
             {
                 rootSo.FindProperty("_enableLife").boolValue = true; rootSo.ApplyModifiedPropertiesWithoutUndo();
             }
-            var lifeDefinition = AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GetAssetPath(graph)).OfType<PlayerLifeLocomotionStateDefinition>().FirstOrDefault();
+            var lifeDefinition = AssetDatabase.LoadAllAssetsAtPath(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(AssetDatabase.GetAssetPath(graph))).OfType<PlayerLifeLocomotionStateDefinition>().FirstOrDefault();
             if (lifeDefinition == null)
             {
                 lifeDefinition = ScriptableObject.CreateInstance<PlayerLifeLocomotionStateDefinition>();
@@ -177,6 +179,8 @@ namespace Game.WindwardPlayer.Editor
         }
         public static string Prepare()
         {
+            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardFlagPreparation.Prepare");
+
             foreach (string skill in new[] { "ember-platformer-add-state", "ember-platformer-replace-animation" })
             {
                 string reason = EmberProjectSetup.GetTemplateSkillExecutionBlockReason(skill);
@@ -193,7 +197,7 @@ namespace Game.WindwardPlayer.Editor
             var texture = new Texture2D(2, 2); texture.SetPixels(new[] { Color.white, Color.white, Color.white, Color.white }); texture.Apply();
             File.WriteAllBytes(ROOT + "/WindWhite.png", texture.EncodeToPNG()); UnityEngine.Object.DestroyImmediate(texture);
             AssetDatabase.ImportAsset(ROOT + "/WindWhite.png", ImportAssetOptions.ForceSynchronousImport);
-            var importer = (TextureImporter)AssetImporter.GetAtPath(ROOT + "/WindWhite.png");
+            var importer = (TextureImporter)AssetImporter.GetAtPath(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ROOT + "/WindWhite.png"));
             importer.textureType = TextureImporterType.Sprite; importer.spriteImportMode = SpriteImportMode.Single;
             importer.spritePixelsPerUnit = 2; importer.filterMode = FilterMode.Point; importer.mipmapEnabled = false;
             importer.textureCompression = TextureImporterCompression.Uncompressed; importer.SaveAndReimport();
@@ -203,18 +207,18 @@ namespace Game.WindwardPlayer.Editor
             {
                 fieldObject.AddComponent<BoxCollider2D>().size = new Vector2(14, 6);
                 fieldObject.GetComponent<BoxCollider2D>().isTrigger = true;
-                var view = fieldObject.AddComponent<SpriteRenderer>(); view.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ROOT + "/WindWhite.png");
+                var view = fieldObject.AddComponent<SpriteRenderer>(); view.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ROOT + "/WindWhite.png"));
                 view.drawMode = SpriteDrawMode.Sliced; view.size = new Vector2(14, 6); view.sortingOrder = -1;
                 fieldObject.AddComponent<WindwardWindField>();
                 prefab = PrefabUtility.SaveAsPrefabAsset(fieldObject, ROOT + "/WindwardSelfWind.prefab").GetComponent<WindwardWindField>();
             }
             finally { UnityEngine.Object.DestroyImmediate(fieldObject); }
-            var source = AssetDatabase.LoadAssetAtPath<PlayerScheme>("Assets/GameResource/Resources/Config/WindwardPlayer/WindwardScheme.asset");
+            var source = AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/GameResource/Resources/Config/WindwardPlayer/WindwardScheme.asset"));
             var scheme = PlayerSchemeStructureWorkflow.CopyIndependent(source, SCHEME, ROOT + "/WindwardFlagGraph.asset", ROOT + "/WindwardFlag.controller");
             var graph = scheme.Graph; string oldRoot = graph.EntryId;
             var originalRoot = graph.Nodes.First(n => n.Id == oldRoot);
             var tuning = ScriptableObject.CreateInstance<WindwardFlagSettings>(); tuning.name = "WindwardFlagSettings";
-            Reference(tuning, "_fieldPrefab", prefab); Reference(tuning, "_sound", AssetDatabase.LoadAssetAtPath<AudioClip>(AUDIO));
+            Reference(tuning, "_fieldPrefab", prefab); Reference(tuning, "_sound", AssetDatabase.LoadAssetAtPath<AudioClip>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(AUDIO)));
             var root = ScriptableObject.CreateInstance<WindwardSessionDefinition>(); root.name = "WindwardSession"; Reference(root, "_settings", tuning);
             var locomotion = ScriptableObject.CreateInstance<WindwardLocomotionDefinition>(); locomotion.name = "WindwardLocomotion";
             Reference(locomotion, "_baseDefinition", originalRoot.Definition);
@@ -238,7 +242,7 @@ namespace Game.WindwardPlayer.Editor
             CopyBaselineAnchors(scheme.Animation);
             AssetDatabase.SaveAssetIfDirty(graph); AssetDatabase.SaveAssetIfDirty(controller);
             PlayerSchemeWorkflow.Validate(scheme); PlayerSchemeWorkflow.Save(scheme);
-            var config = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<PlayerConfig>("Assets/Game/Development/Windward/WindwardWhiteboxConfig.asset"));
+            var config = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<PlayerConfig>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/Game/Development/Windward/WindwardWhiteboxConfig.asset")));
             config.name = "WindwardFlagWhiteboxConfig"; Reference(config, "_scheme", scheme);
             using (var so = new SerializedObject(config)) { so.FindProperty("_scene").stringValue = "WindwardFlagWhitebox"; so.ApplyModifiedPropertiesWithoutUndo(); }
             AssetDatabase.CreateAsset(config, CONFIG);

@@ -58,8 +58,8 @@ def main():
             "scriptEnabled": old["scriptEnabled"], "trigger": box,
             "presentation": {"sourceClip": c["mushClip"], "sourceAnimators":
                              [b for b in old["components"] if b["unityClassId"] == 95],
-                             "unityController": "Assets/GameResource/Mechanisms/Windward/Mushroom/mashroom_0.controller",
-                             "unitySound": "Assets/GameResource/Mechanisms/Windward/Mushroom/Mushroom1.wav",
+                             "unityController": "Assets/GameResource/Windward/Art/Mechanisms/Mushroom/mashroom_0.controller",
+                             "unitySound": "Assets/GameResource/Windward/Art/Mechanisms/Mushroom/Mushroom1.wav",
                              "volume": .5, "events": ["Down@0", "AudioMush@0"]},
         })
     assert len(items) == 19

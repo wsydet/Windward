@@ -1,0 +1,536 @@
+[
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Prologue/Prologue_Graph.asset",
+    "from": "PrologueA",
+    "fromPort": "web-prologue-a-right-0-2",
+    "to": "PrologueB",
+    "toPort": "web-prologue-b-left-0-2",
+    "variant": "original-Legacy-diagnostic",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/PrologueA-r95-web-right-B-web-left-forward-return.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/PrologueB-r94-web-left-A-web-right-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Prologue/Prologue_Graph.asset",
+    "from": "PrologueB",
+    "fromPort": "Right/0",
+    "to": "PrologueC",
+    "toPort": "Left/1",
+    "variant": "original-Legacy-diagnostic",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/PrologueB-r93-Right0-C-Left1-forward-return.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/PrologueC-r92-Left1-B-Right0-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Prologue/Prologue_Graph.asset",
+    "from": "PrologueC",
+    "fromPort": "Right/1",
+    "to": "PrologueD",
+    "toPort": "Left/1",
+    "variant": "original-Legacy-diagnostic",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/PrologueC-Right1-D-Left1-real-forward-r36.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/PrologueD-Left1-C-Right1-real-reverse-r36.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "FirstStep",
+    "fromPort": "Right/1",
+    "to": "BrokenRoad",
+    "toPort": "Left/2",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/FirstStep-Right1-BrokenRoad-Left2-corrected-roundtrip.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/FirstStep-Right1-BrokenRoad-Left2-corrected-roundtrip.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "BrokenRoad",
+    "fromPort": "Top/0",
+    "to": "JumpMushroom",
+    "toPort": "Bottom/0",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-08/BrokenRoad-exit.json"
+    ],
+    "reverseStatus": "attempted-failed-layout-conflict",
+    "reverseEvidence": [
+      "forest-start-20/Jump-r99-exact-declared-gap-real-walk.json",
+      "forest-start-20/Jump-r102-cause-verdict.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "JumpMushroom",
+    "fromPort": "Right/2",
+    "to": "MushroomForest",
+    "toPort": "Left/4",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/JumpMushroom-r52-Right2-MushroomForest-Left4.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/MushroomForest-r70-Left4-JumpMushroom-Right2-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "MushroomForest",
+    "fromPort": "Top/0",
+    "to": "StandOnMantis",
+    "toPort": "Bottom/0",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-14/MushroomForest-Top0-full-graph-up-StandOnMantis.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-14/frames.jsonl",
+      "forest-start-14/MushroomForest-Top0-FW-zigzag-return.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "MushroomForest",
+    "fromPort": "Top/3",
+    "to": "StandOnMantis",
+    "toPort": "Bottom/3",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/MushroomForest-r63-Top3-left-wall-follow.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/StandOnMantis-r64-bottom-gap-return-Mushroom-Top3.json",
+      "forest-start-20/MushroomForest-r65-return-safe-top-platform.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "StandOnMantis",
+    "fromPort": "Right/1",
+    "to": "BounceOtherWay",
+    "toPort": "Left/2",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/Stand-r83-Right1-Bounce-Left2-forward-return.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Bounce-r81-Left2-Stand-Right1-reverse.json",
+      "forest-start-20/Stand-r82-right-arrival-step-clearance.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "BounceOtherWay",
+    "fromPort": "Top/0",
+    "to": "StickerBehind",
+    "toPort": "Bottom/0",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-09/BounceOtherWay-Top0-stable.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-18/StickerBehind-Bottom0-Bounce-Top0-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "StickerBehind",
+    "fromPort": "Right/1",
+    "to": "FlyingMantis",
+    "toPort": "Left/0",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/Sticker-r85-Right1-Flying-Left0-forward-return.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Flying-r84-Left0-Sticker-Right1-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "FlyingMantis",
+    "fromPort": "Top/3",
+    "to": "LonelySticker",
+    "toPort": "Bottom/1",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-17/Lonely-port-roundtrip-verified.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-18/Lonely-Bottom1-postfix-return.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "FlyingMantis",
+    "fromPort": "Right/0",
+    "to": "DandelionBounce",
+    "toPort": "Left/0",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/Flying-r89-Right0-Dandelion-Left0-forward-return.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Dandelion-r86-Left0-Flying-Right0-reverse.json",
+      "forest-start-20/Flying-r88-right-stable-actual-landing.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "DandelionBounce",
+    "fromPort": "Top/4",
+    "to": "Rest",
+    "toPort": "Bottom/0",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-09/DandelionBounce-Top4-stable.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Rest-r90-Bottom0-Dandelion-Top4-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "Rest",
+    "fromPort": "Top/3",
+    "to": "Crossroad",
+    "toPort": "Bottom/3",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/Rest-r80-upper-wall-F-Crossroad-return.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Crossroad-r78-Bottom3-Rest-Top3-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "Crossroad",
+    "fromPort": "Right/8",
+    "to": "BetweenWallDandelion",
+    "toPort": "Left/2",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-09/Crossroad-Right8-arrived.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-09/BetweenWallDandelion-return-Crossroad.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "Crossroad",
+    "fromPort": "Right/5",
+    "to": "PlatformlessJump",
+    "toPort": "Left/2",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-10/Crossroad-Right5-PlatformlessJump.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-10/PlatformlessJump-Left1-return-Crossroad.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "Crossroad",
+    "fromPort": "Right/3",
+    "to": "PlatformlessJump",
+    "toPort": "Left/0",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/Crossroad-Right3-Platformless-Left0-forward-r41.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Platformless-Left0-Crossroad-Right3-return-r41.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "Crossroad",
+    "fromPort": "Right/2",
+    "to": "WindAboveMantis",
+    "toPort": "Left/2",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/Crossroad-r72-Right2-WindAbove-Left2-return.json",
+      "forest-start-20/WindAbove-r73-left-arrival-step-clearance.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/WindAbove-r71-Left2-Crossroad-Right2-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "WindAboveMantis",
+    "fromPort": "opening-east-passage",
+    "to": "EndOfForest",
+    "toPort": "opening-west-passage",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/WindAbove-r77-east-jump-End-west-return.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/End-r75-west-upper-clearance.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "Crossroad",
+    "fromPort": "Left/6",
+    "to": "TravelWithMantis",
+    "toPort": "Right/3",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/Crossroad-Left6-Travel-Right3-forward-r42.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Travel-Right3-Crossroad-Left6-return-r42.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "Crossroad",
+    "fromPort": "Left/5",
+    "to": "TravelWithMantis",
+    "toPort": "Right/2",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-20/Crossroad-r129-Left5-Travel-Right2-forward.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Travel-r130-Right2-Crossroad-Left5-return.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "Crossroad",
+    "fromPort": "Left/2",
+    "to": "Room",
+    "toPort": "Right/2",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-11/Crossroad-Left2-connector-arrival.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-12/FallingMantisApproach-Right2-Crossroad-return.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/ConnectionClosure20261031/Forest/Forest_Graph.asset",
+    "from": "Room",
+    "fromPort": "Left/2",
+    "to": "FallingMantis",
+    "toPort": "Right/3",
+    "variant": "adopted-Forest-test-graph",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "forest-start-11/FallingMantisApproach-Left2-FallingMantis.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-12/FallingMantis-Right3-connector-return.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/Passability20261107/SummitFwCandidate/Graph.asset",
+    "from": "MoveWithCloud",
+    "fromPort": "Right/0",
+    "to": "WallAndJump",
+    "toPort": "Left/2",
+    "variant": "isolated-Summit-FW-candidate",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "summit-start-15/MoveWithCloud-Right0-WallAndJump-Left2.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Summit-r96-R1-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/Passability20261107/SummitFwCandidate/Graph.asset",
+    "from": "WallAndJump",
+    "fromPort": "Right/2",
+    "to": "FromWallToCloud",
+    "toPort": "Left/2",
+    "variant": "isolated-Summit-FW-candidate",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "summit-start-15/WallAndJump-Right2-FromWallToCloud-Left2.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Summit-r96-R2-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/Passability20261107/SummitFwCandidate/Graph.asset",
+    "from": "FromWallToCloud",
+    "fromPort": "Right/0",
+    "to": "TwoCloud",
+    "toPort": "Left/2",
+    "variant": "isolated-Summit-FW-candidate",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "summit-start-15/FromWallToCloud-Right0-TwoCloud-Left2.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Summit-r96-R3-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/Passability20261107/SummitFwCandidate/Graph.asset",
+    "from": "TwoCloud",
+    "fromPort": "Right/0",
+    "to": "FollowCloud",
+    "toPort": "Left/3",
+    "variant": "isolated-Summit-FW-candidate",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "summit-start-15/TwoCloud-Right0-FollowCloud-Left3.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Summit-r96-R4-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/Passability20261107/SummitFwCandidate/Graph.asset",
+    "from": "FollowCloud",
+    "fromPort": "Right/2",
+    "to": "JumpToOtherSide",
+    "toPort": "Left/1",
+    "variant": "isolated-Summit-FW-candidate",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "summit-start-15/FollowCloud-Right2-JumpToOtherSide-Left1.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Summit-r96-R5-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/Passability20261107/SummitFwCandidate/Graph.asset",
+    "from": "JumpToOtherSide",
+    "fromPort": "Right/0",
+    "to": "FollowCloudToOtherSide",
+    "toPort": "Left/1",
+    "variant": "isolated-Summit-FW-candidate",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "summit-start-15/JumpToOtherSide-Right0-FollowCloudToOtherSide-Left1.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Summit-r96-R6-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/Passability20261107/SummitFwCandidate/Graph.asset",
+    "from": "FollowCloudToOtherSide",
+    "fromPort": "Right/0",
+    "to": "NearTop",
+    "toPort": "Left/2",
+    "variant": "isolated-Summit-FW-candidate",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "summit-start-15/FollowCloudToOtherSide-Right0-NearTop-Left2.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Summit-r96-R7-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/Passability20261107/SummitFwCandidate/Graph.asset",
+    "from": "NearTop",
+    "fromPort": "Top/4",
+    "to": "VeryClose",
+    "toPort": "Bottom/0",
+    "variant": "isolated-Summit-FW-candidate",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "summit-start-15/NearTop-Top4-VeryClose-Bottom0-actual-supported-arrival.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Summit-r96-R8-VeryClose-Bottom0-NearTop-Top4-reverse.json"
+    ]
+  },
+  {
+    "graph": "Assets/Game/Development/Windward/LevelAuthoring/Passability20261107/SummitFwCandidate/Graph.asset",
+    "from": "VeryClose",
+    "fromPort": "Right/0",
+    "to": "Top",
+    "toPort": "Left/1",
+    "variant": "isolated-Summit-FW-candidate",
+    "forwardStatus": "passed-local-interface",
+    "forwardEvidence": [
+      "summit-start-15/VeryClose-Right0-Top-Left1.json"
+    ],
+    "reverseStatus": "passed-local-interface",
+    "reverseEvidence": [
+      "forest-start-20/Summit-r96-R9-reverse.json"
+    ]
+  }
+]
