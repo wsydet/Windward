@@ -23,7 +23,7 @@ namespace Game.Player
         internal bool HasResidualMotion => _inertia;
         internal bool Gate => InTail && !TailFinished || InDash && _context.Dash.EndReason == PlayerDashEndReason.None &&
             _context.Dash.Elapsed >= _context.Feel.Attack.Dash.OpensAt &&
-            (_context.Dash.Direction > 0 ? _context.Sensors.RightWall == null : _context.Sensors.LeftWall == null) &&
+            (_context.Dash.Direction > 0 ? _context.Sensors.SolidRightWall == null : _context.Sensors.SolidLeftWall == null) &&
             _context.Dash.IsGroundDash == _context.JumpWindow.HasGroundSupport;
         internal string Target
         {
@@ -69,7 +69,7 @@ namespace Game.Player
         private void ApplyMotion(float dt)
         {
             float speed = _context.ExternalMotion.SelfVelocity.x, direction = _context.Input.Horizontal;
-            bool wall = speed > 0 ? _context.Sensors.RightWall != null : speed < 0 && _context.Sensors.LeftWall != null;
+            bool wall = speed > 0 ? _context.Sensors.SolidRightWall != null : speed < 0 && _context.Sensors.SolidLeftWall != null;
             if (wall) { _context.Motor.SetHorizontalVelocity(0); _inertia = false; if (!InTail) _context.MotionControl.Release(this); return; }
             float limit = _context.JumpWindow.HasGroundSupport ? _context.Feel.MoveSpeed : _context.Feel.EffectiveAirSpeed;
             float target = direction * limit;

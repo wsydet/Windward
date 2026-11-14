@@ -39,7 +39,8 @@ namespace Game.Entity
         #region 内部方法
         private static bool IsStaticSolid(Collider2D collider)
         {
-            if (collider == null || !collider.enabled || !collider.gameObject.activeInHierarchy || collider.isTrigger) return false;
+            if (collider == null || !collider.enabled || !collider.gameObject.activeInHierarchy || collider.isTrigger ||
+                !EntityWallSurface2D.AllowsWallActions(collider)) return false;
             var body = collider.attachedRigidbody;
             if (body != null && (!body.simulated || body.bodyType != RigidbodyType2D.Static)) return false;
             if (!collider.usedByEffector) return true;

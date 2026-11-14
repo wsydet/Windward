@@ -61,7 +61,7 @@ namespace Game.WindwardFlow.Editor
         }
         private static Sprite Whitebox()
         {
-            const string path=WindwardAuthoringAssets.Root+"/ProtectionResources/Whitebox.png";
+            string path=WindwardAuthoringAssets.ResolveResourcePath(WindwardAuthoringAssets.Root+"/ProtectionResources/Whitebox.png");
             if(!File.Exists(path))
             {
                 WindwardAuthoringAssets.EnsureFolder(Path.GetDirectoryName(path).Replace('\\','/'));
@@ -146,6 +146,10 @@ namespace Game.WindwardFlow.Editor
                 .Where(c=>c!=null&&c.enabled&&!c.isTrigger&&c.gameObject.scene==scene)
                 .Select(c=>new Rect(c.bounds.min,c.bounds.size)));
             var covers=SharedCovers(room,owner);
+            // Explicit adopted safety terrain owns its collision independently of the legacy whitebox root.
+            masks.AddRange(scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WindwardTransparentSafetyWall>(true))
+                .Where(w=>w.RoomId==room.RoomId&&w.gameObject.activeInHierarchy)
+                .SelectMany(w=>w.Cells.Select(w.CellRect)));
             foreach(var region in Regions(room))
             {
                 if(region.OneWay)
@@ -195,6 +199,7 @@ namespace Game.WindwardFlow.Editor
             if(EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("先停止试玩再生成白盒保护边。");
             if(room.PuzzleGeometryVersion<3)return;
             if(!scene.IsValid()||!scene.isLoaded||scene.path!=room.ContentScenePath)throw new ArgumentException("需要本房间已保存并加载的内容场景。");
+            if(WindwardSafetyWallAuthoring.Synchronize(room,scene)) return;
             var existing=scene.GetRootGameObjects().Where(g=>g.GetComponent<WindwardRoomProtectionPiece>() is {kind:WindwardRoomProtectionKind.Container} m&&m.roomId==room.RoomId).ToArray();
             if(existing.Length>1)throw new InvalidOperationException("保护边生成根重复。");
             var root=existing.SingleOrDefault();
@@ -229,7 +234,11 @@ namespace Game.WindwardFlow.Editor
                 else if(effector!=null)effector.enabled=false;
             }
             foreach(var child in root.transform.Cast<Transform>().Select(t=>t.gameObject).Where(g=>!retained.Contains(g)).ToArray())
-            {var marker=child.GetComponent<WindwardRoomProtectionPiece>();if(marker==null||marker.roomId!=room.RoomId||child.transform.childCount!=0)throw new InvalidOperationException("保护边包含人工内容，停止自动删除。");Undo.DestroyObjectImmediate(child);}
+            {
+                if(scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<WindwardTransparentSafetyWall>(true))
+                    .Any(w=>w.RoomId==room.RoomId&&w.SupersededPieces.Contains(child))) continue;
+                var marker=child.GetComponent<WindwardRoomProtectionPiece>();if(marker==null||marker.roomId!=room.RoomId||child.transform.childCount!=0)throw new InvalidOperationException("保护边包含人工内容，停止自动删除。");Undo.DestroyObjectImmediate(child);
+            }
             WindwardRoomProtectionPiece.RefreshSharedCoverage();
             EditorSceneManager.MarkSceneDirty(scene);WindwardRoomSceneGuides.Invalidate();
         }

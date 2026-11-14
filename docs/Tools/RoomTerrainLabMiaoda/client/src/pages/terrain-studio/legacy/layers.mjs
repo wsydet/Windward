@@ -4,6 +4,6 @@ export function focusLayerIds(room,id){let layer=room.current.layers.find(l=>l.i
 export function isEditableItem(item,layers,hidden){return !item.derivedPort&&!['reference','collision'].includes(item.role)&&layers.has(item.layer)&&!hidden.has(item.layer)}
 export function actorPreviewRect(room,items,actor,original=false){let base=room.current.items.find(i=>i.platformBinding?.actorId===actor.id);if(!base||original)return actor;let now=items.find(i=>i.id===base.id);return now?{...actor,x:actor.x+now.x-base.x,y:actor.y+now.y-base.y,layer:base.layer}:null}
 
-export const layerGroups=[['background','背景'],['body','主体'],['decoration','普通装饰'],['occlusion','玩家前遮挡'],['hazard','危险地形'],['pickup','拾取物'],['platform','单向平台'],['mechanism','机关'],['collision','实体碰撞'],['protection','保护边']];
+export const layerGroups=[['background','背景'],['body','主体'],['decoration','普通装饰'],['occlusion','玩家前遮挡'],['hazard','危险地形'],['pickup','拾取物'],['platform','单向平台'],['mechanism','机关'],['collision','实体碰撞'],['protection','保护边'],['safety-wall','透明安全墙']];
 export function layerGroup(layer){if(layer.visualRole==='ForegroundOcclusion')return 'occlusion';if(layer.decorationRenderRole)return layer.decorationRenderRole==='background'?'background':'decoration';return layer.role==='decoration'?(layer.order<0?'background':'decoration'):layer.role==='terrain'?'body':layer.role}
 export function groupLayerIds(room,group,linked=true){let ids=room.current.layers.filter(l=>l.role!=='collision'&&layerGroup(l)===group).map(l=>l.id);if(group==='protection')ids.push('generated');return new Set(ids)}

@@ -1,0 +1,5 @@
+// Native chapter transition metadata; separate from ordinary room adjacency.
+const prologueForest=Object.freeze({roomId:'wwr-prologue-51717eda4b6b2efa',sourceFingerprint:'42decc9ffe68fa1893a43601b95ad13035a0962e7e565bf5f69f25f7b2d99b3e',side:'Right',slot:0,count:1,direction:'exit',destinationChapter:'forest',label:'章节出口 → 森林',objectId:'154657326',routeId:'prologue-forest',validationStatus:'pending-forest-first-room',preserveNativeTransition:true});
+export function chapterExitInfo(room){return room?.id===prologueForest.roomId&&room.current?.fingerprint===prologueForest.sourceFingerprint?prologueForest:null}
+export function chapterExitAt(room,port){let exit=chapterExitInfo(room);return exit&&port.side===exit.side&&port.slot<exit.slot+exit.count&&port.slot+(port.count??1)>exit.slot?exit:null}
+export function drawChapterExit(context,room,scale){let exit=chapterExitInfo(room);if(!exit)return;context.save();context.fillStyle='#efc77f';context.font=`${11/scale}px sans-serif`;context.textAlign='right';context.fillText(exit.label,room.frame[2]-.4,1+14/scale);context.restore()}

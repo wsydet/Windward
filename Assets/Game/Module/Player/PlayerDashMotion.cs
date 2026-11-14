@@ -60,7 +60,7 @@ namespace Game.Player
             if (Elapsed + deltaTime < _spec.Duration - .000001f)
                 _context.Correction.TryDash(deltaTime, _spec.SpeedAt(Elapsed + deltaTime));
             // 环境中断优先于到期，边界同帧不生成正常结束语义。
-            if (Direction > 0 ? _context.Sensors.RightWall != null : _context.Sensors.LeftWall != null)
+            if (Direction > 0 ? _context.Sensors.SolidRightWall != null : _context.Sensors.SolidLeftWall != null)
                 EndReason = PlayerDashEndReason.Wall;
             else if (IsGroundDash && !_context.JumpWindow.HasGroundSupport) EndReason = PlayerDashEndReason.GroundLost;
             else if (!IsGroundDash && _context.JumpWindow.HasGroundSupport) EndReason = PlayerDashEndReason.Landed;

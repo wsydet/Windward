@@ -31,6 +31,9 @@ namespace Game.Entity
         public Collider2D Shape => _shape;
         public Collider2D LeftWall { get; private set; }
         public Collider2D RightWall { get; private set; }
+        /// <summary>Solid sides for dash/impact interruption, independent of wall-action eligibility.</summary>
+        public Collider2D SolidLeftWall { get; private set; }
+        public Collider2D SolidRightWall { get; private set; }
         public Vector2 LeftWallNormal { get; private set; }
         public Vector2 RightWallNormal { get; private set; }
         #endregion
@@ -52,20 +55,23 @@ namespace Game.Entity
             // 单向体采用上一次物理步的真实接触，普通实体地面仍保留原预测探测距离。
             return OneWayEffector(collider) == null || _shape.IsTouching(collider);
         }
-        private Collider2D SampleWall(Vector2 direction, out Vector2 normal)
+        private Collider2D SampleWall(Vector2 direction, out Vector2 normal, out Collider2D solid)
         {
             normal = Vector2.zero;
+            solid = null;
             var filter = new ContactFilter2D { useTriggers = false };
             filter.SetLayerMask(_wallLayers);
             _shape.Cast(direction, filter, _hits, _wallDistance, true);
             Collider2D nearest = null;
             float distance = float.PositiveInfinity;
+            float solidDistance = float.PositiveInfinity;
             foreach (var hit in _hits)
             {
-                if (!Detectable(hit.collider) ||
-                    Vector2.Dot(hit.normal, -direction) < _minimumWallNormal || hit.distance >= distance) continue;
+                if (!Detectable(hit.collider) || Vector2.Dot(hit.normal, -direction) < _minimumWallNormal) continue;
                 // 初始重叠时 Cast 的反向法线并非真实墙面法线；不把卡入几何体当作有效墙面。
                 if (hit.distance == 0 && _shape.Distance(hit.collider).isOverlapped) continue;
+                if (hit.distance < solidDistance) { solid = hit.collider; solidDistance = hit.distance; }
+                if (!EntityWallSurface2D.AllowsWallActions(hit.collider) || hit.distance >= distance) continue;
                 nearest = hit.collider; distance = hit.distance; normal = hit.normal;
             }
             return nearest;
@@ -98,6 +104,7 @@ namespace Game.Entity
             IsGrounded = false;
             GroundContact = default;
             LeftWall = null; RightWall = null;
+            SolidLeftWall = null; SolidRightWall = null;
             LeftWallNormal = Vector2.zero; RightWallNormal = Vector2.zero;
             if (_shape == null || !_shape.enabled || !_shape.gameObject.activeInHierarchy) return;
             var filter = new ContactFilter2D { useTriggers = false };
@@ -132,8 +139,9 @@ namespace Game.Entity
                 IsGrounded = true;
                 OneWayGround = OneWayEffector(Ground) != null ? Ground : null;
             }
-            LeftWall = SampleWall(Vector2.left, out var leftNormal);
-            RightWall = SampleWall(Vector2.right, out var rightNormal);
+            LeftWall = SampleWall(Vector2.left, out var leftNormal, out var solidLeft);
+            RightWall = SampleWall(Vector2.right, out var rightNormal, out var solidRight);
+            SolidLeftWall = solidLeft; SolidRightWall = solidRight;
             LeftWallNormal = leftNormal; RightWallNormal = rightNormal;
         }
         #endregion

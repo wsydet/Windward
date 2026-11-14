@@ -1,0 +1,58 @@
+var checks = new List<object>();
+foreach (var entry in new[] {new[] {"Prologue", "PrologueA"},new[] {"Summit", "MoveWithCloud"}})
+{
+    var path = "Assets/Game/Levels/Windward/" + entry[0] + "/" + entry[1] + "_Content.unity";
+    var preview = UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene(path);
+    var isolated = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+    try
+    {
+        var source = preview.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Game.WindwardFlow.WindwardTransparentSafetyWall>(true)).Single();
+        var clone = UnityEngine.Object.Instantiate(source.gameObject);
+        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(clone, isolated);
+        var wall = clone.GetComponent<BoxCollider2D>();
+        var actor = new GameObject("IsolatedEntityProbe");
+        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(actor, isolated);
+        var entity = actor.AddComponent<Game.Entity.Entity2D>();
+        var body = actor.AddComponent<Rigidbody2D>(); body.freezeRotation = true; body.gravityScale = 0; body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        var shape = actor.AddComponent<BoxCollider2D>(); shape.size = new Vector2(1, 1.75f);
+        var sensors = actor.AddComponent<Game.Entity.EntitySensors2D>(); sensors.Configure(shape, 1); sensors.ConfigureWalls(1); sensors.Bind(entity);
+        var motor = actor.AddComponent<Game.Entity.EntityMotor2D>();
+        var physics = isolated.GetPhysicsScene2D();
+        var bounds = source.Frame;
+        body.position = new Vector2(-20.48f, bounds.yMax - 4); Physics2D.SyncTransforms(); sensors.Sample();
+        bool excluded = sensors.LeftWall == null && sensors.RightWall == null; bool solidDetected = sensors.SolidLeftWall == wall;
+        clone.GetComponent<Game.Entity.EntityWallSurface2D>().Configure(true); sensors.Sample(); bool ordinary = sensors.LeftWall != null;
+        clone.GetComponent<Game.Entity.EntityWallSurface2D>().Configure(false);
+        body.position = new Vector2(-18, bounds.yMax - 4); Physics2D.SyncTransforms(); motor.BeginStep();
+        Vector2 allowed; bool swept = motor.SetSweptDisplacement(new Vector2(-10, 0), .02f, 1, .01f, out allowed);
+        bool sweepBlocks = !swept && allowed.x > -3;
+        int blockedCells = 0;
+        foreach (var cell in source.Cells)
+        {
+            var rect = source.CellRect(cell); body.position = new Vector2(-18, rect.center.y); Physics2D.SyncTransforms(); motor.BeginStep();
+            if (!motor.SetSweptDisplacement(new Vector2(-10, 0), .02f, 1, .01f, out allowed) && allowed.x > -3) blockedCells++;
+        }
+        var ledge = new Game.Entity.EntityLedgeProbe2D(entity, shape);
+        body.position = new Vector2(-20.48f, bounds.yMax - .7f); Physics2D.SyncTransforms();
+        Game.Entity.EntityLedgeProbe2D.Candidate candidate;
+        bool safeLedge = ledge.TryFind(-1, 1, .25f, 1, .2f, .02f, out candidate);
+        clone.GetComponent<Game.Entity.EntityWallSurface2D>().Configure(true);
+        bool normalLedge = ledge.TryFind(-1, 1, .25f, 1, .2f, .02f, out candidate);
+        clone.GetComponent<Game.Entity.EntityWallSurface2D>().Configure(false);
+        body.position = new Vector2(-19.5f, bounds.yMax - 4); body.gravityScale = 1; body.linearVelocity = Vector2.zero; Physics2D.SyncTransforms();
+        float minX = body.position.x, startY = body.position.y;
+        for (int i = 0; i < 50; i++) { body.linearVelocity = new Vector2(-50, body.linearVelocity.y); physics.Simulate(.02f); minX = Mathf.Min(minX, body.position.x); }
+        bool fastBlocks = minX >= -20.55f, falls = body.position.y < startY - 3 && body.linearVelocity.y < -5;
+        var row = new {room=entry[1], excluded, solidDetected, ordinary, sweepBlocks, blockedCells, cellCount=source.Cells.Length, safeLedge, normalLedge, fastBlocks, falls, minX, finalY=body.position.y, finalVy=body.linearVelocity.y};
+        checks.Add(row);
+        if (!excluded || !solidDetected || !ordinary || !sweepBlocks || blockedCells != source.Cells.Length || safeLedge || !normalLedge || !fastBlocks || !falls)
+            throw new InvalidOperationException(Newtonsoft.Json.JsonConvert.SerializeObject(row));
+    }
+    finally
+    {
+        UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(isolated);
+        UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview);
+    }
+}
+System.IO.File.WriteAllText("docs/implementation/transparent-safety-wall-20261111/physics-check.json", Newtonsoft.Json.JsonConvert.SerializeObject(checks, Newtonsoft.Json.Formatting.Indented));
+return checks;
