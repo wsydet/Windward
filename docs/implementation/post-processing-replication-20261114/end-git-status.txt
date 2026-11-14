@@ -1,0 +1,313 @@
+ M .agents/ember-ai-skills.json
+ M .agents/skills/ember-solution-design/SKILL.md
+ M .agents/skills/ember-solution-design/agents/openai.yaml
+ D .agents/skills/windward-create-room/SKILL.md
+ M AGENTS.md
+ M Assets/Editor/EmberDeployedTemplates.json
+ M Assets/Game/Documentation/base/DefaultUILibrary.md
+ M Assets/Game/Levels/Windward/Forest/ForestHost.unity
+ M Assets/Game/Levels/Windward/Forest/Forest_Graph.asset
+ M Assets/Game/Levels/Windward/Prologue/PrologueA_Content.unity
+ M Assets/Game/Levels/Windward/Prologue/PrologueHost.unity
+ M Assets/Game/Levels/Windward/Prologue/Prologue_Graph.asset
+ M Assets/Game/Levels/Windward/Summit/MoveWithCloud_Content.unity
+ M Assets/Game/Levels/Windward/Summit/SummitHost.unity
+ M Assets/Game/Levels/Windward/Summit/Summit_Graph.asset
+ M Assets/Game/Module/Entity/EntityLedgeProbe2D.cs
+ M Assets/Game/Module/Entity/EntitySensors2D.cs
+ M Assets/Game/Module/Player/PlayerCombatDashMotion.cs
+ M Assets/Game/Module/Player/PlayerDashMotion.cs
+ M Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardPassabilityProbe.cs
+ M Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomAuthoring.cs
+ M Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomBoard.cs
+ M Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomGraphWindow.cs
+ M Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomPlacement.cs
+ M Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomProtectionBuilder.cs
+ M Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomPuzzleAssembly.cs
+ M Assets/Game/Module/WindwardFlow/WindwardAuthoringBuildProbe.cs
+ M Assets/Game/Module/WindwardFlow/WindwardCheckpoint.cs
+ M Assets/Game/Module/WindwardFlow/WindwardEnding.cs
+ M Assets/Game/Module/WindwardFlow/WindwardFlowModule.cs
+ M Assets/Game/Module/WindwardFlow/WindwardLevel.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRoomAbilityRoute.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRoomChapterParticipant.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRoomContent.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRoomDefinition.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRoomGraph.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRoomProtectionPiece.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRoomTrial.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRun.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRunCommands.cs
+ M Assets/Game/Module/WindwardPlayer/Editor/WindwardArchivedMapInputs.cs
+ M Assets/Game/Module/WindwardStickers/Editor/WindwardFlagEditorSetup.cs
+ M Assets/Game/Module/WindwardStickers/WindwardStickerPickup.cs
+ M Assets/Game/Scenes/FrameworkScene.unity
+ M Assets/Game/UI/Editor/UIFoundation/DefaultUILibraryBuilder.cs
+ M Assets/Game/UI/Editor/UIFoundation/DynamicUIBuilder.cs
+ M Assets/Game/UI/Editor/UIFoundation/ExpandedUILibraryBuilder.cs
+ D Assets/Game/UI/Runtime/UIFoundation/Item.meta
+ D Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs
+ D Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs.meta
+ D Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.cs
+ D Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.cs.meta
+ D Assets/Game/UI/Runtime/UIFoundation/Page.meta
+ D Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs
+ D Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs.meta
+ D Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.cs
+ D Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.cs.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/Background.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/Background.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Back.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Back.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Checkmark.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Checkmark.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Chevron.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Chevron.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Close.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Close.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/EmptyState.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/EmptyState.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Help.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Help.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Lock.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Lock.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Minus.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Minus.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Plus.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Plus.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Search.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Search.png.meta
+ M Assets/GameResource/Resources/UI/Common/Fonts/DefaultLight/DefaultLightSans.asset
+ M "Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/410e2504c5fcf9f43a3d390f5cacdbd9/NovelSerif SDF.asset"
+ M "Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/a32ba8ab7d4aa814e8b5f0a267b29b42/DingTalk-JinBuTi SDF.asset"
+ D Assets/GameResource/Resources/UI/Common/Textures.meta
+ D Assets/GameResource/Resources/UI/Common/Textures/DefaultLight.meta
+ D Assets/GameResource/Resources/UI/Common/Textures/DefaultLight/Background.png
+ D Assets/GameResource/Resources/UI/Common/Textures/DefaultLight/Background.png.meta
+ D Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/RowBackground.png
+ D Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/RowBackground.png.meta
+ D Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Track.png
+ D Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Track.png.meta
+ M Assets/GameResource/Resources/UI/Module/UIFoundation/Prefabs/EUIOwnershipExamplePage.prefab
+ M Assets/GameResource/Resources/UI/Module/UIFoundation/Prefabs/EUIOwnershipLeafItem.prefab
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/0-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/0-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/0-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/0-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/1-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/1-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/1-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/1-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/10-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/10-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/10-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/10-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/11-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/11-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/11-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/11-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/12-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/12-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/12-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/12-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/13-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/13-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/13-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/13-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/3-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/3-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/3-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/3-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/4-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/4-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/4-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/4-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/5-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/5-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/5-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/5-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/6-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/6-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/6-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/6-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/7-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/7-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/7-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/7-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/8-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/8-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/8-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/8-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/9-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/9-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/9-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/9-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/Flag-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/Flag-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/back.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/back.png.meta
+ M Assets/GameResource/Windward/Shared/PlayerScheme/807358c2/Scheme.asset
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-33-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-left.p5000_5000-A10000_10000.asset
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-33-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-left.p5000_5000-A10000_10000.asset.meta
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-right.p5000_5000-A10000_10000.asset
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-right.p5000_5000-A10000_10000.asset.meta
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-right.p5000_5000.asset
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-right.p5000_5000.asset.meta
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/StandOnMantis/Manual-dark-forest-background-29.interior-MushroomAdopt-A5000_7500-dark-forest-background-29.dark-forest-background-29.interior.p5000_5000-A0_2500.asset
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/StandOnMantis/Manual-dark-forest-background-29.interior-MushroomAdopt-A5000_7500-dark-forest-background-29.dark-forest-background-29.interior.p5000_5000-A0_2500.asset.meta
+ M CLAUDE.md
+ M Migration/Mountain/s5-flag-editor-plan.json
+ M Packages/manifest.json
+ M Packages/packages-lock.json
+ M ProjectSettings/EditorBuildSettings.asset
+ M ProjectSettings/EmberExtensions.json
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/base/DefaultUILibrary.md
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Editor/UIFoundation/DefaultUILibraryBuilder.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Editor/UIFoundation/DynamicUIBuilder.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Editor/UIFoundation/ExpandedUILibraryBuilder.cs
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.cs
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.cs.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.cs
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.cs.meta
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Player/Block.png
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Player/Combat/SlashSheet.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/Background.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/Background.png.meta
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/Surface.png
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiSettings/CloseBackground.png
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiSettings/Increment/CloseBackground.png
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiSettings/Surface.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Back.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Back.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Checkmark.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Checkmark.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Chevron.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Chevron.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Close.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Close.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/EmptyState.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/EmptyState.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Help.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Help.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Lock.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Lock.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Minus.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Minus.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Plus.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Plus.png.meta
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/RoundedSurface.png
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/RoundedSurfaceHiDPI.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Search.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Search.png.meta
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/OverlayGradient.png
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Fonts/DefaultLight/LiberationSans.ttf
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Textures.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Textures/DefaultLight.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Textures/DefaultLight/Background.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Textures/DefaultLight/Background.png.meta
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Checkmark.png
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Progress.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/RowBackground.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/RowBackground.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Track.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Track.png.meta
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Prefabs/EUIOwnershipExamplePage.prefab
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Prefabs/EUIOwnershipLeafItem.prefab
+ M ProjectSettings/EmberTemplateBaseline~/template.json
+ M ProjectSettings/ProjectSettings.asset
+ M docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/mechanisms.json
+ M docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/unity-baseline.json
+ M docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/app.js
+ M docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/core.mjs
+ M docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/eyedropper.mjs
+ M docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/layers.mjs
+ M docs/implementation/README.md
+ M docs/implementation/current-state.md
+ M docs/implementation/stage-history-and-open-items.md
+?? .agents/skills/ember-ui-normalize/
+?? Assets/Game/Development/Windward/Builds.meta
+?? Assets/Game/Development/Windward/Builds/
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement.meta
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/
+?? Assets/Game/Module/Entity/EntityWallSurface2D.cs
+?? Assets/Game/Module/Entity/EntityWallSurface2D.cs.meta
+?? Assets/Game/Module/Player/Tests/PlayerSafetyWallTests.cs
+?? Assets/Game/Module/Player/Tests/PlayerSafetyWallTests.cs.meta
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomGraphEditor.cs
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomGraphEditor.cs.meta
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomLayoutAcceptance.cs
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomLayoutAcceptance.cs.meta
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardSafetyWallAcceptance.cs
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardSafetyWallAcceptance.cs.meta
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardSafetyWallAuthoring.cs
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardSafetyWallAuthoring.cs.meta
+?? Assets/Game/Module/WindwardFlow/Editor/WindwardPostProcessingSetup.cs
+?? Assets/Game/Module/WindwardFlow/Editor/WindwardPostProcessingSetup.cs.meta
+?? Assets/Game/Module/WindwardFlow/WindwardPlaytestAbilities.cs
+?? Assets/Game/Module/WindwardFlow/WindwardPlaytestAbilities.cs.meta
+?? Assets/Game/Module/WindwardFlow/WindwardPostProcessingParticipant.cs
+?? Assets/Game/Module/WindwardFlow/WindwardPostProcessingParticipant.cs.meta
+?? Assets/Game/Module/WindwardFlow/WindwardPostProcessingValidation.cs
+?? Assets/Game/Module/WindwardFlow/WindwardPostProcessingValidation.cs.meta
+?? Assets/Game/Module/WindwardFlow/WindwardRoomContentPlacement.cs
+?? Assets/Game/Module/WindwardFlow/WindwardRoomContentPlacement.cs.meta
+?? Assets/Game/Module/WindwardFlow/WindwardRoomLayout.cs
+?? Assets/Game/Module/WindwardFlow/WindwardRoomLayout.cs.meta
+?? Assets/Game/Module/WindwardFlow/WindwardRoomSavePlacement.cs
+?? Assets/Game/Module/WindwardFlow/WindwardRoomSavePlacement.cs.meta
+?? Assets/Game/Module/WindwardFlow/WindwardTransparentSafetyWall.cs
+?? Assets/Game/Module/WindwardFlow/WindwardTransparentSafetyWall.cs.meta
+?? Assets/Game/UI/Runtime/Module/UIFoundation/Item.meta
+?? Assets/Game/UI/Runtime/Module/UIFoundation/Item/
+?? Assets/Game/UI/Runtime/Module/UIFoundation/Page.meta
+?? Assets/Game/UI/Runtime/Module/UIFoundation/Page/
+?? Assets/GameResource/Resources/UI/Common/StaticTexture.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/
+?? Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture.meta
+?? Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/StaticTexture.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/StaticTexture/
+?? Assets/GameResource/Resources/UI/Module/模板/DynamicTexture.meta
+?? Assets/GameResource/Resources/UI/Module/模板/StaticTexture.meta
+?? Assets/GameResource/Windward/Rendering.meta
+?? Assets/GameResource/Windward/Rendering/
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-33-inner-top-left-A10000_10000-545ea844.asset
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-33-inner-top-left-A10000_10000-545ea844.asset.meta
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-inner-top-right-A10000_10000-47b5c940.asset
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-inner-top-right-A10000_10000-47b5c940.asset.meta
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-inner-top-right-p5000_5000-a46b30e9.asset
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-inner-top-right-p5000_5000-a46b30e9.asset.meta
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/StandOnMantis/Manual-dark-forest-interior-A0_2500-f4a27f68.asset
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/StandOnMantis/Manual-dark-forest-interior-A0_2500-f4a27f68.asset.meta
+?? Assets/GameResource/Windward/Terrain/TransparentSafetyWall.meta
+?? Assets/GameResource/Windward/Terrain/TransparentSafetyWall/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Item.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Item/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Page.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Page/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/模板/DynamicTexture.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/模板/StaticTexture.meta
+?? docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/safety-walls.mjs
+?? docs/Tools/RoomTerrainLabMiaoda/tools/check-safety-walls.mjs
+?? docs/Tools/RoomTerrainLabMiaoda/tools/safety-wall-preview.mjs
+?? docs/design/planning/blueprint-room-placement-20261113/
+?? docs/design/planning/editor-performance-20261113/
+?? docs/design/planning/post-processing-replication-20261114/
+?? docs/implementation/blueprint-room-placement-20261113/
+?? docs/implementation/post-processing-replication-20261114/
+?? docs/implementation/resource-path-shortening-20261111/
+?? docs/implementation/transparent-safety-wall-20261111/
+?? docs/implementation/trial33-all-abilities-20261113/
+?? docs/implementation/ui-image-classification-20261113/

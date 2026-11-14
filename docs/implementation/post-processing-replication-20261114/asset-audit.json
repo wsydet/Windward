@@ -1,0 +1,1822 @@
+{
+  "profiles": {
+    "Prologue": {
+      "path": "Assets\\GameResource\\Windward\\Rendering\\PostProcessing\\ProloguePostProcess.asset",
+      "sha256": "644b94c4fabeb281a38e36b8bf664f2cd67dc30cbb90950468dbb49fd7f46ae0",
+      "components": {
+        "LiftGammaGain": {
+          "active": true,
+          "parameters": {
+            "lift": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "gamma": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "gain": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            }
+          }
+        },
+        "Tonemapping": {
+          "active": true,
+          "parameters": {
+            "mode": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "neutralHDRRangeReductionMode": {
+              "override": true,
+              "serializedValue": "2"
+            },
+            "acesPreset": {
+              "override": true,
+              "serializedValue": "3"
+            },
+            "hueShiftAmount": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "detectPaperWhite": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "paperWhite": {
+              "override": true,
+              "serializedValue": "300"
+            },
+            "detectBrightnessLimits": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "minNits": {
+              "override": true,
+              "serializedValue": "0.005"
+            },
+            "maxNits": {
+              "override": true,
+              "serializedValue": "1000"
+            }
+          }
+        },
+        "SplitToning": {
+          "active": true,
+          "parameters": {
+            "shadows": {
+              "override": true,
+              "serializedValue": "{r: 0.5, g: 0.5, b: 0.5, a: 1}"
+            },
+            "highlights": {
+              "override": true,
+              "serializedValue": "{r: 0.5, g: 0.5, b: 0.5, a: 1}"
+            },
+            "balance": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "ChromaticAberration": {
+          "active": true,
+          "parameters": {
+            "intensity": {
+              "override": true,
+              "serializedValue": "0.05"
+            }
+          }
+        },
+        "ColorLookup": {
+          "active": true,
+          "parameters": {
+            "texture": {
+              "override": true,
+              "serializedValue": "{fileID: 0}"
+            },
+            "contribution": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "ColorAdjustments": {
+          "active": true,
+          "parameters": {
+            "postExposure": {
+              "override": true,
+              "serializedValue": "0.2"
+            },
+            "contrast": {
+              "override": true,
+              "serializedValue": "-1"
+            },
+            "colorFilter": {
+              "override": true,
+              "serializedValue": "{r: 1, g: 1, b: 1, a: 1}"
+            },
+            "hueShift": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "saturation": {
+              "override": true,
+              "serializedValue": "4"
+            }
+          }
+        },
+        "PaniniProjection": {
+          "active": true,
+          "parameters": {
+            "distance": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "cropToFit": {
+              "override": true,
+              "serializedValue": "1"
+            }
+          }
+        },
+        "ChannelMixer": {
+          "active": true,
+          "parameters": {
+            "redOutRedIn": {
+              "override": true,
+              "serializedValue": "100"
+            },
+            "redOutGreenIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "redOutBlueIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "greenOutRedIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "greenOutGreenIn": {
+              "override": true,
+              "serializedValue": "100"
+            },
+            "greenOutBlueIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "blueOutRedIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "blueOutGreenIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "blueOutBlueIn": {
+              "override": true,
+              "serializedValue": "100"
+            }
+          }
+        },
+        "MotionBlur": {
+          "active": true,
+          "parameters": {
+            "mode": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "quality": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "intensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "clamp": {
+              "override": true,
+              "serializedValue": "0.05"
+            }
+          }
+        },
+        "Bloom": {
+          "active": true,
+          "parameters": {
+            "skipIterations": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "threshold": {
+              "override": true,
+              "serializedValue": "0.7"
+            },
+            "intensity": {
+              "override": true,
+              "serializedValue": "0.43"
+            },
+            "scatter": {
+              "override": true,
+              "serializedValue": "0.7"
+            },
+            "clamp": {
+              "override": true,
+              "serializedValue": "65472.28"
+            },
+            "tint": {
+              "override": true,
+              "serializedValue": "{r: 0.9811321, g: 0.9138348, b: 0.44891423, a: 1}"
+            },
+            "highQualityFiltering": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "filter": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "downscale": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "maxIterations": {
+              "override": true,
+              "serializedValue": "6"
+            },
+            "dirtTexture": {
+              "override": true,
+              "serializedValue": "{fileID: 2800000, guid: 221039e3cf12c8d4eb6b372910d7c6a0, type: 3}"
+            },
+            "dirtIntensity": {
+              "override": true,
+              "serializedValue": "3.73"
+            }
+          }
+        },
+        "WhiteBalance": {
+          "active": true,
+          "parameters": {
+            "temperature": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "tint": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "ColorCurves": {
+          "active": true,
+          "parameters": {}
+        },
+        "Vignette": {
+          "active": true,
+          "parameters": {
+            "color": {
+              "override": true,
+              "serializedValue": "{r: 0.21698111, g: 0.12505701, b: 0.046057317, a: 1}"
+            },
+            "center": {
+              "override": true,
+              "serializedValue": "{x: 0.5, y: 0.5}"
+            },
+            "intensity": {
+              "override": true,
+              "serializedValue": "0.4"
+            },
+            "smoothness": {
+              "override": true,
+              "serializedValue": "0.16"
+            },
+            "rounded": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "LensDistortion": {
+          "active": true,
+          "parameters": {
+            "intensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "xMultiplier": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "yMultiplier": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "center": {
+              "override": true,
+              "serializedValue": "{x: 0.5, y: 0.5}"
+            },
+            "scale": {
+              "override": true,
+              "serializedValue": "1"
+            }
+          }
+        },
+        "DepthOfField": {
+          "active": true,
+          "parameters": {
+            "mode": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "gaussianStart": {
+              "override": true,
+              "serializedValue": "10"
+            },
+            "gaussianEnd": {
+              "override": true,
+              "serializedValue": "30"
+            },
+            "gaussianMaxRadius": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "highQualitySampling": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "focusDistance": {
+              "override": true,
+              "serializedValue": "10"
+            },
+            "aperture": {
+              "override": true,
+              "serializedValue": "5.6"
+            },
+            "focalLength": {
+              "override": true,
+              "serializedValue": "50"
+            },
+            "bladeCount": {
+              "override": true,
+              "serializedValue": "5"
+            },
+            "bladeCurvature": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "bladeRotation": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "ScreenSpaceLensFlare": {
+          "active": true,
+          "parameters": {
+            "intensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "tintColor": {
+              "override": true,
+              "serializedValue": "{r: 1, g: 1, b: 1, a: 1}"
+            },
+            "bloomMip": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "firstFlareIntensity": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "secondaryFlareIntensity": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "warpedFlareIntensity": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "warpedFlareScale": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1}"
+            },
+            "samples": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "sampleDimmer": {
+              "override": true,
+              "serializedValue": "0.5"
+            },
+            "vignetteEffect": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "startingPosition": {
+              "override": true,
+              "serializedValue": "1.25"
+            },
+            "scale": {
+              "override": true,
+              "serializedValue": "1.5"
+            },
+            "streaksIntensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "streaksLength": {
+              "override": true,
+              "serializedValue": "0.5"
+            },
+            "streaksOrientation": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "streaksThreshold": {
+              "override": true,
+              "serializedValue": "0.25"
+            },
+            "resolution": {
+              "override": true,
+              "serializedValue": "4"
+            },
+            "chromaticAbberationIntensity": {
+              "override": true,
+              "serializedValue": "0.5"
+            }
+          }
+        },
+        "ShadowsMidtonesHighlights": {
+          "active": true,
+          "parameters": {
+            "shadows": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "midtones": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "highlights": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "shadowsStart": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "shadowsEnd": {
+              "override": true,
+              "serializedValue": "0.3"
+            },
+            "highlightsStart": {
+              "override": true,
+              "serializedValue": "0.55"
+            },
+            "highlightsEnd": {
+              "override": true,
+              "serializedValue": "1"
+            }
+          }
+        },
+        "FilmGrain": {
+          "active": true,
+          "parameters": {
+            "type": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "intensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "response": {
+              "override": true,
+              "serializedValue": "0.8"
+            },
+            "texture": {
+              "override": true,
+              "serializedValue": "{fileID: 0}"
+            }
+          }
+        }
+      }
+    },
+    "Forest": {
+      "path": "Assets\\GameResource\\Windward\\Rendering\\PostProcessing\\ForestPostProcess.asset",
+      "sha256": "c54a9a23d354722f71d484d6b6e2dcef01ee04034a4330adf56ecac7c26ef571",
+      "components": {
+        "LensDistortion": {
+          "active": true,
+          "parameters": {
+            "intensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "xMultiplier": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "yMultiplier": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "center": {
+              "override": true,
+              "serializedValue": "{x: 0.5, y: 0.5}"
+            },
+            "scale": {
+              "override": true,
+              "serializedValue": "1"
+            }
+          }
+        },
+        "Vignette": {
+          "active": true,
+          "parameters": {
+            "color": {
+              "override": true,
+              "serializedValue": "{r: 0.11764706, g: 0.18039216, b: 0.121427335, a: 1}"
+            },
+            "center": {
+              "override": true,
+              "serializedValue": "{x: 0.5, y: 0.5}"
+            },
+            "intensity": {
+              "override": true,
+              "serializedValue": "0.38"
+            },
+            "smoothness": {
+              "override": true,
+              "serializedValue": "0.17"
+            },
+            "rounded": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "LiftGammaGain": {
+          "active": true,
+          "parameters": {
+            "lift": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "gamma": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "gain": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            }
+          }
+        },
+        "FilmGrain": {
+          "active": true,
+          "parameters": {
+            "type": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "intensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "response": {
+              "override": true,
+              "serializedValue": "0.8"
+            },
+            "texture": {
+              "override": true,
+              "serializedValue": "{fileID: 0}"
+            }
+          }
+        },
+        "WhiteBalance": {
+          "active": true,
+          "parameters": {
+            "temperature": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "tint": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "Tonemapping": {
+          "active": true,
+          "parameters": {
+            "mode": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "neutralHDRRangeReductionMode": {
+              "override": true,
+              "serializedValue": "2"
+            },
+            "acesPreset": {
+              "override": true,
+              "serializedValue": "3"
+            },
+            "hueShiftAmount": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "detectPaperWhite": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "paperWhite": {
+              "override": true,
+              "serializedValue": "300"
+            },
+            "detectBrightnessLimits": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "minNits": {
+              "override": true,
+              "serializedValue": "0.005"
+            },
+            "maxNits": {
+              "override": true,
+              "serializedValue": "1000"
+            }
+          }
+        },
+        "ShadowsMidtonesHighlights": {
+          "active": true,
+          "parameters": {
+            "shadows": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "midtones": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "highlights": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "shadowsStart": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "shadowsEnd": {
+              "override": true,
+              "serializedValue": "0.3"
+            },
+            "highlightsStart": {
+              "override": true,
+              "serializedValue": "0.55"
+            },
+            "highlightsEnd": {
+              "override": true,
+              "serializedValue": "1"
+            }
+          }
+        },
+        "ColorLookup": {
+          "active": true,
+          "parameters": {
+            "texture": {
+              "override": true,
+              "serializedValue": "{fileID: 0}"
+            },
+            "contribution": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "MotionBlur": {
+          "active": true,
+          "parameters": {
+            "mode": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "quality": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "intensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "clamp": {
+              "override": true,
+              "serializedValue": "0.05"
+            }
+          }
+        },
+        "Bloom": {
+          "active": true,
+          "parameters": {
+            "skipIterations": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "threshold": {
+              "override": true,
+              "serializedValue": "0.72"
+            },
+            "intensity": {
+              "override": true,
+              "serializedValue": "0.45"
+            },
+            "scatter": {
+              "override": true,
+              "serializedValue": "0.32"
+            },
+            "clamp": {
+              "override": true,
+              "serializedValue": "65472"
+            },
+            "tint": {
+              "override": true,
+              "serializedValue": "{r: 0.6625705, g: 0.8773585, b: 0.39315593, a: 1}"
+            },
+            "highQualityFiltering": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "filter": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "downscale": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "maxIterations": {
+              "override": true,
+              "serializedValue": "6"
+            },
+            "dirtTexture": {
+              "override": true,
+              "serializedValue": "{fileID: 2800000, guid: a80618658d24e0344a31059bc4afd2d7, type: 3}"
+            },
+            "dirtIntensity": {
+              "override": true,
+              "serializedValue": "2.83"
+            }
+          }
+        },
+        "SplitToning": {
+          "active": true,
+          "parameters": {
+            "shadows": {
+              "override": true,
+              "serializedValue": "{r: 0.5, g: 0.5, b: 0.5, a: 1}"
+            },
+            "highlights": {
+              "override": true,
+              "serializedValue": "{r: 0.5, g: 0.5, b: 0.5, a: 1}"
+            },
+            "balance": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "ColorCurves": {
+          "active": true,
+          "parameters": {}
+        },
+        "PaniniProjection": {
+          "active": true,
+          "parameters": {
+            "distance": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "cropToFit": {
+              "override": true,
+              "serializedValue": "1"
+            }
+          }
+        },
+        "ChromaticAberration": {
+          "active": true,
+          "parameters": {
+            "intensity": {
+              "override": true,
+              "serializedValue": "0.03"
+            }
+          }
+        },
+        "ScreenSpaceLensFlare": {
+          "active": true,
+          "parameters": {
+            "intensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "tintColor": {
+              "override": true,
+              "serializedValue": "{r: 1, g: 1, b: 1, a: 1}"
+            },
+            "bloomMip": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "firstFlareIntensity": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "secondaryFlareIntensity": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "warpedFlareIntensity": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "warpedFlareScale": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1}"
+            },
+            "samples": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "sampleDimmer": {
+              "override": true,
+              "serializedValue": "0.5"
+            },
+            "vignetteEffect": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "startingPosition": {
+              "override": true,
+              "serializedValue": "1.25"
+            },
+            "scale": {
+              "override": true,
+              "serializedValue": "1.5"
+            },
+            "streaksIntensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "streaksLength": {
+              "override": true,
+              "serializedValue": "0.5"
+            },
+            "streaksOrientation": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "streaksThreshold": {
+              "override": true,
+              "serializedValue": "0.25"
+            },
+            "resolution": {
+              "override": true,
+              "serializedValue": "4"
+            },
+            "chromaticAbberationIntensity": {
+              "override": true,
+              "serializedValue": "0.5"
+            }
+          }
+        },
+        "DepthOfField": {
+          "active": true,
+          "parameters": {
+            "mode": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "gaussianStart": {
+              "override": true,
+              "serializedValue": "10"
+            },
+            "gaussianEnd": {
+              "override": true,
+              "serializedValue": "30"
+            },
+            "gaussianMaxRadius": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "highQualitySampling": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "focusDistance": {
+              "override": true,
+              "serializedValue": "10"
+            },
+            "aperture": {
+              "override": true,
+              "serializedValue": "5.6"
+            },
+            "focalLength": {
+              "override": true,
+              "serializedValue": "50"
+            },
+            "bladeCount": {
+              "override": true,
+              "serializedValue": "5"
+            },
+            "bladeCurvature": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "bladeRotation": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "ChannelMixer": {
+          "active": true,
+          "parameters": {
+            "redOutRedIn": {
+              "override": true,
+              "serializedValue": "100"
+            },
+            "redOutGreenIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "redOutBlueIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "greenOutRedIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "greenOutGreenIn": {
+              "override": true,
+              "serializedValue": "100"
+            },
+            "greenOutBlueIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "blueOutRedIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "blueOutGreenIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "blueOutBlueIn": {
+              "override": true,
+              "serializedValue": "100"
+            }
+          }
+        },
+        "ColorAdjustments": {
+          "active": true,
+          "parameters": {
+            "postExposure": {
+              "override": true,
+              "serializedValue": "0.59"
+            },
+            "contrast": {
+              "override": true,
+              "serializedValue": "-4"
+            },
+            "colorFilter": {
+              "override": true,
+              "serializedValue": "{r: 1, g: 1, b: 1, a: 1}"
+            },
+            "hueShift": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "saturation": {
+              "override": true,
+              "serializedValue": "5"
+            }
+          }
+        }
+      }
+    },
+    "Summit": {
+      "path": "Assets\\GameResource\\Windward\\Rendering\\PostProcessing\\SummitPostProcess.asset",
+      "sha256": "2148f7a560be98e7eea00b360cb02e597472dbeacdf9ef4a345b2fba4d03fdd2",
+      "components": {
+        "SplitToning": {
+          "active": true,
+          "parameters": {
+            "shadows": {
+              "override": true,
+              "serializedValue": "{r: 0.5, g: 0.5, b: 0.5, a: 1}"
+            },
+            "highlights": {
+              "override": true,
+              "serializedValue": "{r: 0.5, g: 0.5, b: 0.5, a: 1}"
+            },
+            "balance": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "Vignette": {
+          "active": true,
+          "parameters": {
+            "color": {
+              "override": true,
+              "serializedValue": "{r: 0.1509434, g: 0.070487715, b: 0.13265799, a: 1}"
+            },
+            "center": {
+              "override": true,
+              "serializedValue": "{x: 0.5, y: 0.5}"
+            },
+            "intensity": {
+              "override": true,
+              "serializedValue": "0.44"
+            },
+            "smoothness": {
+              "override": true,
+              "serializedValue": "0.19"
+            },
+            "rounded": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "ChannelMixer": {
+          "active": true,
+          "parameters": {
+            "redOutRedIn": {
+              "override": true,
+              "serializedValue": "100"
+            },
+            "redOutGreenIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "redOutBlueIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "greenOutRedIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "greenOutGreenIn": {
+              "override": true,
+              "serializedValue": "100"
+            },
+            "greenOutBlueIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "blueOutRedIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "blueOutGreenIn": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "blueOutBlueIn": {
+              "override": true,
+              "serializedValue": "100"
+            }
+          }
+        },
+        "Tonemapping": {
+          "active": true,
+          "parameters": {
+            "mode": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "neutralHDRRangeReductionMode": {
+              "override": true,
+              "serializedValue": "2"
+            },
+            "acesPreset": {
+              "override": true,
+              "serializedValue": "3"
+            },
+            "hueShiftAmount": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "detectPaperWhite": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "paperWhite": {
+              "override": true,
+              "serializedValue": "300"
+            },
+            "detectBrightnessLimits": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "minNits": {
+              "override": true,
+              "serializedValue": "0.005"
+            },
+            "maxNits": {
+              "override": true,
+              "serializedValue": "1000"
+            }
+          }
+        },
+        "WhiteBalance": {
+          "active": true,
+          "parameters": {
+            "temperature": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "tint": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "ColorLookup": {
+          "active": true,
+          "parameters": {
+            "texture": {
+              "override": true,
+              "serializedValue": "{fileID: 0}"
+            },
+            "contribution": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "DepthOfField": {
+          "active": true,
+          "parameters": {
+            "mode": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "gaussianStart": {
+              "override": true,
+              "serializedValue": "10"
+            },
+            "gaussianEnd": {
+              "override": true,
+              "serializedValue": "30"
+            },
+            "gaussianMaxRadius": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "highQualitySampling": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "focusDistance": {
+              "override": true,
+              "serializedValue": "10"
+            },
+            "aperture": {
+              "override": true,
+              "serializedValue": "5.6"
+            },
+            "focalLength": {
+              "override": true,
+              "serializedValue": "50"
+            },
+            "bladeCount": {
+              "override": true,
+              "serializedValue": "5"
+            },
+            "bladeCurvature": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "bladeRotation": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "ShadowsMidtonesHighlights": {
+          "active": true,
+          "parameters": {
+            "shadows": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "midtones": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "highlights": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "shadowsStart": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "shadowsEnd": {
+              "override": true,
+              "serializedValue": "0.3"
+            },
+            "highlightsStart": {
+              "override": true,
+              "serializedValue": "0.55"
+            },
+            "highlightsEnd": {
+              "override": true,
+              "serializedValue": "1"
+            }
+          }
+        },
+        "ScreenSpaceLensFlare": {
+          "active": true,
+          "parameters": {
+            "intensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "tintColor": {
+              "override": true,
+              "serializedValue": "{r: 1, g: 1, b: 1, a: 1}"
+            },
+            "bloomMip": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "firstFlareIntensity": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "secondaryFlareIntensity": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "warpedFlareIntensity": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "warpedFlareScale": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1}"
+            },
+            "samples": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "sampleDimmer": {
+              "override": true,
+              "serializedValue": "0.5"
+            },
+            "vignetteEffect": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "startingPosition": {
+              "override": true,
+              "serializedValue": "1.25"
+            },
+            "scale": {
+              "override": true,
+              "serializedValue": "1.5"
+            },
+            "streaksIntensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "streaksLength": {
+              "override": true,
+              "serializedValue": "0.5"
+            },
+            "streaksOrientation": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "streaksThreshold": {
+              "override": true,
+              "serializedValue": "0.25"
+            },
+            "resolution": {
+              "override": true,
+              "serializedValue": "4"
+            },
+            "chromaticAbberationIntensity": {
+              "override": true,
+              "serializedValue": "0.5"
+            }
+          }
+        },
+        "ColorCurves": {
+          "active": true,
+          "parameters": {}
+        },
+        "LensDistortion": {
+          "active": true,
+          "parameters": {
+            "intensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "xMultiplier": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "yMultiplier": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "center": {
+              "override": true,
+              "serializedValue": "{x: 0.5, y: 0.5}"
+            },
+            "scale": {
+              "override": true,
+              "serializedValue": "1"
+            }
+          }
+        },
+        "ChromaticAberration": {
+          "active": true,
+          "parameters": {
+            "intensity": {
+              "override": true,
+              "serializedValue": "0"
+            }
+          }
+        },
+        "LiftGammaGain": {
+          "active": true,
+          "parameters": {
+            "lift": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "gamma": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            },
+            "gain": {
+              "override": true,
+              "serializedValue": "{x: 1, y: 1, z: 1, w: 0}"
+            }
+          }
+        },
+        "MotionBlur": {
+          "active": true,
+          "parameters": {
+            "mode": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "quality": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "intensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "clamp": {
+              "override": true,
+              "serializedValue": "0.05"
+            }
+          }
+        },
+        "Bloom": {
+          "active": true,
+          "parameters": {
+            "skipIterations": {
+              "override": true,
+              "serializedValue": "1"
+            },
+            "threshold": {
+              "override": true,
+              "serializedValue": "0.74"
+            },
+            "intensity": {
+              "override": true,
+              "serializedValue": "0.37"
+            },
+            "scatter": {
+              "override": true,
+              "serializedValue": "0.31"
+            },
+            "clamp": {
+              "override": true,
+              "serializedValue": "65472"
+            },
+            "tint": {
+              "override": true,
+              "serializedValue": "{r: 0.93333334, g: 0.61435926, b: 0.2705882, a: 1}"
+            },
+            "highQualityFiltering": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "filter": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "downscale": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "maxIterations": {
+              "override": true,
+              "serializedValue": "6"
+            },
+            "dirtTexture": {
+              "override": true,
+              "serializedValue": "{fileID: 2800000, guid: a80618658d24e0344a31059bc4afd2d7, type: 3}"
+            },
+            "dirtIntensity": {
+              "override": true,
+              "serializedValue": "2.38"
+            }
+          }
+        },
+        "PaniniProjection": {
+          "active": true,
+          "parameters": {
+            "distance": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "cropToFit": {
+              "override": true,
+              "serializedValue": "1"
+            }
+          }
+        },
+        "ColorAdjustments": {
+          "active": true,
+          "parameters": {
+            "postExposure": {
+              "override": true,
+              "serializedValue": "0.34"
+            },
+            "contrast": {
+              "override": true,
+              "serializedValue": "2"
+            },
+            "colorFilter": {
+              "override": true,
+              "serializedValue": "{r: 1, g: 1, b: 1, a: 1}"
+            },
+            "hueShift": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "saturation": {
+              "override": true,
+              "serializedValue": "2"
+            }
+          }
+        },
+        "FilmGrain": {
+          "active": true,
+          "parameters": {
+            "type": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "intensity": {
+              "override": true,
+              "serializedValue": "0"
+            },
+            "response": {
+              "override": true,
+              "serializedValue": "0.8"
+            },
+            "texture": {
+              "override": true,
+              "serializedValue": "{fileID: 0}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "sourceParameterDifferences": [
+    {
+      "chapter": "Prologue",
+      "component": "Bloom",
+      "parameter": "skipIterations",
+      "source": {
+        "override": true,
+        "serializedValue": "2"
+      },
+      "current": {
+        "override": true,
+        "serializedValue": "1"
+      }
+    },
+    {
+      "chapter": "Prologue",
+      "component": "ColorAdjustments",
+      "parameter": "colorFilter",
+      "source": {
+        "override": false,
+        "serializedValue": "{r: 1, g: 1, b: 1, a: 1}"
+      },
+      "current": {
+        "override": true,
+        "serializedValue": "{r: 1, g: 1, b: 1, a: 1}"
+      }
+    },
+    {
+      "chapter": "Forest",
+      "component": "ColorAdjustments",
+      "parameter": "colorFilter",
+      "source": {
+        "override": false,
+        "serializedValue": "{r: 1, g: 1, b: 1, a: 1}"
+      },
+      "current": {
+        "override": true,
+        "serializedValue": "{r: 1, g: 1, b: 1, a: 1}"
+      }
+    },
+    {
+      "chapter": "Forest",
+      "component": "Bloom",
+      "parameter": "skipIterations",
+      "source": {
+        "override": true,
+        "serializedValue": "2"
+      },
+      "current": {
+        "override": true,
+        "serializedValue": "1"
+      }
+    },
+    {
+      "chapter": "Summit",
+      "component": "Bloom",
+      "parameter": "skipIterations",
+      "source": {
+        "override": true,
+        "serializedValue": "2"
+      },
+      "current": {
+        "override": true,
+        "serializedValue": "1"
+      }
+    },
+    {
+      "chapter": "Summit",
+      "component": "ColorAdjustments",
+      "parameter": "colorFilter",
+      "source": {
+        "override": false,
+        "serializedValue": "{r: 1, g: 1, b: 1, a: 1}"
+      },
+      "current": {
+        "override": true,
+        "serializedValue": "{r: 1, g: 1, b: 1, a: 1}"
+      }
+    }
+  ],
+  "protectedSources": [
+    {
+      "path": "C:\\Users\\wuyu\\My\\Mountain\\ProjectSettings\\ProjectVersion.txt",
+      "expected": "63975b132f0f3e3a5432f00e54ec98bf2915a86f5962d879891ca7030bf589b8",
+      "actual": "63975b132f0f3e3a5432f00e54ec98bf2915a86f5962d879891ca7030bf589b8",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Mountain\\Packages\\manifest.json",
+      "expected": "94059a3d3f24176b7cda46d9d6f13ef7b3686e8cb80b52b1cf44677747b18244",
+      "actual": "94059a3d3f24176b7cda46d9d6f13ef7b3686e8cb80b52b1cf44677747b18244",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Mountain\\Packages\\packages-lock.json",
+      "expected": "7b5bd55bd54eeefaf93339c0d93b47e681279469405869870e617b6b2d8e7bd8",
+      "actual": "7b5bd55bd54eeefaf93339c0d93b47e681279469405869870e617b6b2d8e7bd8",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Mountain\\ProjectSettings\\ProjectSettings.asset",
+      "expected": "c90cd1f87adca5b8d4684f52cee15028a196f5df655180b8eac982e156e39dda",
+      "actual": "c90cd1f87adca5b8d4684f52cee15028a196f5df655180b8eac982e156e39dda",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Mountain\\ProjectSettings\\QualitySettings.asset",
+      "expected": "f7bc5382b33183af9fa11a7728f2b235f7c35e980e4715927bc1c07945527e43",
+      "actual": "f7bc5382b33183af9fa11a7728f2b235f7c35e980e4715927bc1c07945527e43",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Mountain\\ProjectSettings\\GraphicsSettings.asset",
+      "expected": "496d04db31cc42fb33e9027dbd435fe488fe13a531a906c775ac59cbaabb9a70",
+      "actual": "496d04db31cc42fb33e9027dbd435fe488fe13a531a906c775ac59cbaabb9a70",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Mountain\\ProjectSettings\\EditorBuildSettings.asset",
+      "expected": "5a79acf43a30dbd52fe3646d1d0ac689289210247b862a2c1e7e79c358767f33",
+      "actual": "5a79acf43a30dbd52fe3646d1d0ac689289210247b862a2c1e7e79c358767f33",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Mountain\\Assets\\render\\New Universal Render Pipeline Asset.asset",
+      "expected": "27dbd7fd7ed95224dc0dea95ecb86cc86ebab92ed01371dacdab98c418f9f6c2",
+      "actual": "27dbd7fd7ed95224dc0dea95ecb86cc86ebab92ed01371dacdab98c418f9f6c2",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Mountain\\Assets\\render\\New Universal Render Pipeline Asset_Renderer.asset",
+      "expected": "84d5d0f77e08c076e16999e5f4872a9b5da75634c8d2994d92a95b33fba7fb81",
+      "actual": "84d5d0f77e08c076e16999e5f4872a9b5da75634c8d2994d92a95b33fba7fb81",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Mountain\\Assets\\render\\lensDirt7.png",
+      "expected": "bbfedbbb1ee903f208d52cff5b38dbd93e72a8ef5970904e91591be8998011c6",
+      "actual": "bbfedbbb1ee903f208d52cff5b38dbd93e72a8ef5970904e91591be8998011c6",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Mountain\\Assets\\render\\lensDirt7.png.meta",
+      "expected": "1844998d3d0a2e252ce6043c9a487c874bff9812c42c59d93dbf3e24f55ef2f1",
+      "actual": "1844998d3d0a2e252ce6043c9a487c874bff9812c42c59d93dbf3e24f55ef2f1",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Mountain\\Assets\\render\\lensDirt8.png",
+      "expected": "6eba248c1077780057a30004110b2e133dd3ddfe5b1b1b7af7b3aac10a0df14b",
+      "actual": "6eba248c1077780057a30004110b2e133dd3ddfe5b1b1b7af7b3aac10a0df14b",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Mountain\\Assets\\render\\lensDirt8.png.meta",
+      "expected": "7f77bb7a37b57475652bb3bda7fe4a0c234c03aeeef571ac29dd6baf69b71d9d",
+      "actual": "7f77bb7a37b57475652bb3bda7fe4a0c234c03aeeef571ac29dd6baf69b71d9d",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\ProjectSettings\\ProjectVersion.txt",
+      "expected": "dc39b76877cad51588645e7b18e8c1c90e462ddcec948e3d9e60214dee3c09fc",
+      "actual": "dc39b76877cad51588645e7b18e8c1c90e462ddcec948e3d9e60214dee3c09fc",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Packages\\manifest.json",
+      "expected": "ea75efa1b6656db1a6781051937de7e859374761adb19d75673d9101b0737b79",
+      "actual": "ea75efa1b6656db1a6781051937de7e859374761adb19d75673d9101b0737b79",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Packages\\packages-lock.json",
+      "expected": "b21a84f885fbaa10d4eba904a671d072cb4df4ff1a83aa5dfc865d3a5d558a5a",
+      "actual": "b21a84f885fbaa10d4eba904a671d072cb4df4ff1a83aa5dfc865d3a5d558a5a",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\ProjectSettings\\GraphicsSettings.asset",
+      "expected": "101ea822449c98696825b169f771a3a79affd72bfdd3d4b89d6ccd979ac34523",
+      "actual": "101ea822449c98696825b169f771a3a79affd72bfdd3d4b89d6ccd979ac34523",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\ProjectSettings\\QualitySettings.asset",
+      "expected": "e174097fc4262801ba256b5aa4cb448192c78f64ae46903f3f742fadc3a4803c",
+      "actual": "e174097fc4262801ba256b5aa4cb448192c78f64ae46903f3f742fadc3a4803c",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\ProjectSettings\\ProjectSettings.asset",
+      "expected": "339fdb83aee91a2f055361ad2d96c2eb91b87b3dd8fa0ba9b49111a646270453",
+      "actual": "339fdb83aee91a2f055361ad2d96c2eb91b87b3dd8fa0ba9b49111a646270453",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Assets\\Settings\\PC_RPAsset.asset",
+      "expected": "03c8b650082f3cd08eb020eb8f224ba131a2c882f850abf72e2d64869d952c75",
+      "actual": "03c8b650082f3cd08eb020eb8f224ba131a2c882f850abf72e2d64869d952c75",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Assets\\Settings\\PC_Renderer.asset",
+      "expected": "3d0b01d8ded3327263b6690be128a3de58d17c514943ae42fe743a3e084a9c79",
+      "actual": "3d0b01d8ded3327263b6690be128a3de58d17c514943ae42fe743a3e084a9c79",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Assets\\Settings\\Mobile_RPAsset.asset",
+      "expected": "01eaeb6435b5f6ad53d822f627890597bf68899ba79af2be69e16693e75bc2a3",
+      "actual": "01eaeb6435b5f6ad53d822f627890597bf68899ba79af2be69e16693e75bc2a3",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Assets\\Settings\\SampleSceneProfile.asset",
+      "expected": "a8677d4bac051d24caa11cd622e39f968155ee277bfce132274f1de225692fe9",
+      "actual": "a8677d4bac051d24caa11cd622e39f968155ee277bfce132274f1de225692fe9",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Assets\\Settings\\DefaultVolumeProfile.asset",
+      "expected": "463776c51ae49d4fef980e8fd268081b2f505610d79315003faae1acff8f4115",
+      "actual": "463776c51ae49d4fef980e8fd268081b2f505610d79315003faae1acff8f4115",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Assets\\Settings\\UniversalRenderPipelineGlobalSettings.asset",
+      "expected": "b87c33066d27962e92ddc44897310a3784093ceb99f5ac11b253eb20993cde14",
+      "actual": "b87c33066d27962e92ddc44897310a3784093ceb99f5ac11b253eb20993cde14",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\WindwardRoomPresentation.cs",
+      "expected": "98933dfd8e8bd69bc5eb7a0c5864504d87773f36be4cd5dfa9d18405cab2cf99",
+      "actual": "98933dfd8e8bd69bc5eb7a0c5864504d87773f36be4cd5dfa9d18405cab2cf99",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\WindwardRoomChapterParticipant.cs",
+      "expected": "354817ca47f9ad9aff4f124def77b145c8cb408f329251924f8ce5afdabff6a7",
+      "actual": "354817ca47f9ad9aff4f124def77b145c8cb408f329251924f8ce5afdabff6a7",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\SceneFlow\\GameSceneScope.cs",
+      "expected": "d545c6b7eb0b59c424b0c83809d17d4623f91f859d550e389c78168b091905a2",
+      "actual": "d545c6b7eb0b59c424b0c83809d17d4623f91f859d550e389c78168b091905a2",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\SceneFlow\\GameSceneSession.cs",
+      "expected": "2768184bdefe51253dc4fb52212dd339e76dc0d2cc20b0be24008b10be0fc405",
+      "actual": "2768184bdefe51253dc4fb52212dd339e76dc0d2cc20b0be24008b10be0fc405",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Library\\PackageCache\\com.unity.render-pipelines.universal@e38be786c41e\\package.json",
+      "expected": "cba551fe10d07d487ec66b4df208976fc6325a390cd9b4e87211bfeb5e983a6e",
+      "actual": "cba551fe10d07d487ec66b4df208976fc6325a390cd9b4e87211bfeb5e983a6e",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Library\\PackageCache\\com.unity.render-pipelines.universal@e38be786c41e\\Runtime\\Overrides\\Bloom.cs",
+      "expected": "af847bd2047aa7cb20ae9df3bde48e1f7cf377976f90113a1c96848e206a8a04",
+      "actual": "af847bd2047aa7cb20ae9df3bde48e1f7cf377976f90113a1c96848e206a8a04",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Library\\PackageCache\\com.unity.render-pipelines.universal@e38be786c41e\\Runtime\\Overrides\\Tonemapping.cs",
+      "expected": "645b97a86555c9f8aaf72dd07927f08c397171cff5a0e57287b5a6d864f11a4b",
+      "actual": "645b97a86555c9f8aaf72dd07927f08c397171cff5a0e57287b5a6d864f11a4b",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Library\\PackageCache\\com.unity.render-pipelines.universal@e38be786c41e\\Runtime\\Passes\\PostProcess\\BloomPostProcessPass.cs",
+      "expected": "7fe16e9cc063f4e94539d17de4f3f25726265f869fc1e546c41f763bf7430233",
+      "actual": "7fe16e9cc063f4e94539d17de4f3f25726265f869fc1e546c41f763bf7430233",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Library\\PackageCache\\com.unity.render-pipelines.universal@e38be786c41e\\Runtime\\UniversalRendererRenderGraph.cs",
+      "expected": "5d6659cfc62f2b8a3c845d728be485f6add0e9421a9d6ad401075804972e7cc3",
+      "actual": "5d6659cfc62f2b8a3c845d728be485f6add0e9421a9d6ad401075804972e7cc3",
+      "unchanged": true
+    },
+    {
+      "path": "C:\\Users\\wuyu\\My\\Windward\\Library\\PackageCache\\com.unity.render-pipelines.universal@e38be786c41e\\Runtime\\UniversalRenderPipeline.cs",
+      "expected": "6690d8286ddd46eed0d0bf03bb37713610394c0fe99b8c1def16e1cf3d0a419c",
+      "actual": "6690d8286ddd46eed0d0bf03bb37713610394c0fe99b8c1def16e1cf3d0a419c",
+      "unchanged": true
+    }
+  ],
+  "hosts": {
+    "Prologue": {
+      "path": "Assets\\Game\\Levels\\Windward\\Prologue\\PrologueHost.unity",
+      "sha256": "c805c1543d102110ae3c6ad2c3810a11d89109ad10410ea8661d5f5c752a8090",
+      "participantCount": 1
+    },
+    "Forest": {
+      "path": "Assets\\Game\\Levels\\Windward\\Forest\\ForestHost.unity",
+      "sha256": "5d59c3c90f5cc061ba4f9e6054e31464f72c2e368230b13244f36edff1ff43ab",
+      "participantCount": 1
+    },
+    "Summit": {
+      "path": "Assets\\Game\\Levels\\Windward\\Summit\\SummitHost.unity",
+      "sha256": "631aad8928c1f9236e51d1afd5dfd844d696ac778ba8ab12f7371c2a79eb86ca",
+      "participantCount": 1
+    }
+  }
+}

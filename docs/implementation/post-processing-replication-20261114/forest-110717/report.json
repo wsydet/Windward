@@ -1,0 +1,132 @@
+{
+  "status": "failed",
+  "failure": "System.InvalidOperationException: post-processing changes the actual Game output\r\n  at Game.WindwardFlow.WindwardPostProcessingValidation.Check (System.Boolean ok, System.String label, System.Object detail) [0x0001d] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\WindwardPostProcessingValidation.cs:43 \r\n  at Game.WindwardFlow.WindwardPostProcessingValidation.Swatches () [0x004ea] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\WindwardPostProcessingValidation.cs:163 \r\n  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\\Library\\PackageCache\\com.ember@ad7f89f5ad0c\\UniTask\\Runtime\\CompilerServices\\StateMachineRunner.cs:218 \r\n  at Game.WindwardFlow.WindwardPostProcessingValidation.Forest () [0x0017c] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\WindwardPostProcessingValidation.cs:178 \r\n  at Cysharp.Threading.Tasks.CompilerServices.AsyncUniTask`1[TStateMachine].GetResult (System.Int16 token) [0x00000] in .\\Library\\PackageCache\\com.ember@ad7f89f5ad0c\\UniTask\\Runtime\\CompilerServices\\StateMachineRunner.cs:218 \r\n  at Game.WindwardFlow.WindwardPostProcessingValidation.Run () [0x00128] in C:\\Users\\wuyu\\My\\Windward\\Assets\\Game\\Module\\WindwardFlow\\WindwardPostProcessingValidation.cs:100 ",
+  "checks": [
+    {
+      "ok": true,
+      "label": "isolated product session is running",
+      "detail": null
+    },
+    {
+      "ok": true,
+      "label": "real Ember MainCamera runs post-processing",
+      "detail": null
+    },
+    {
+      "ok": true,
+      "label": "UI remains on the existing Overlay without post-processing",
+      "detail": null
+    },
+    {
+      "ok": true,
+      "label": "unique committed Forest filter",
+      "detail": null
+    },
+    {
+      "ok": true,
+      "label": "only one chapter Volume is active",
+      "detail": [
+        "Windward Chapter Post Processing"
+      ]
+    },
+    {
+      "ok": true,
+      "label": "rendered stack consumes chapter values and texture",
+      "detail": null
+    },
+    {
+      "ok": true,
+      "label": "Forest explicit tonemapping",
+      "detail": null
+    },
+    {
+      "ok": true,
+      "label": "Forest explicit chromatic aberration",
+      "detail": null
+    },
+    {
+      "ok": true,
+      "label": "non-target defaults explicitly neutralized",
+      "detail": null
+    },
+    {
+      "ok": true,
+      "label": "disabled chapter falls back to preserved sample/default Bloom",
+      "detail": null
+    },
+    {
+      "ok": false,
+      "label": "post-processing changes the actual Game output",
+      "detail": {
+        "changed": 0,
+        "pixels": 8294400
+      }
+    }
+  ],
+  "frames": [
+    {
+      "frame": 1071,
+      "camera": "CinemachineBrain",
+      "bloom": 0.45,
+      "threshold": 0.72,
+      "scatter": 0.32,
+      "dirt": "lensDirt8",
+      "dirtIntensity": 2.83,
+      "exposure": 0.59,
+      "vignette": 0.38,
+      "tone": "Neutral",
+      "chromatic": 0.03
+    },
+    {
+      "frame": 1072,
+      "camera": "CinemachineBrain",
+      "bloom": 0.45,
+      "threshold": 0.72,
+      "scatter": 0.32,
+      "dirt": "lensDirt8",
+      "dirtIntensity": 2.83,
+      "exposure": 0.59,
+      "vignette": 0.38,
+      "tone": "Neutral",
+      "chromatic": 0.03
+    },
+    {
+      "frame": 1073,
+      "camera": "CinemachineBrain",
+      "bloom": 0.45,
+      "threshold": 0.72,
+      "scatter": 0.32,
+      "dirt": "lensDirt8",
+      "dirtIntensity": 2.83,
+      "exposure": 0.59,
+      "vignette": 0.38,
+      "tone": "Neutral",
+      "chromatic": 0.03
+    },
+    {
+      "frame": 1074,
+      "camera": "CinemachineBrain",
+      "bloom": 0.45,
+      "threshold": 0.72,
+      "scatter": 0.32,
+      "dirt": "lensDirt8",
+      "dirtIntensity": 2.83,
+      "exposure": 0.59,
+      "vignette": 0.38,
+      "tone": "Neutral",
+      "chromatic": 0.03
+    }
+  ],
+  "errors": [
+    "NullReferenceException: Object reference not set to an instance of an object.\nUnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) (at <0ce87f9710ab4aa994e7b9ccfb3ea0fb>:0)\nUnityEngine.Object.GetName () (at <0ce87f9710ab4aa994e7b9ccfb3ea0fb>:0)\nUnityEngine.Object.get_name () (at <0ce87f9710ab4aa994e7b9ccfb3ea0fb>:0)\nGame.WindwardFlow.WindwardPostProcessingValidation.EndCamera (UnityEngine.Rendering.ScriptableRenderContext context, UnityEngine.Camera camera) (at Assets/Game/Module/WindwardFlow/WindwardPostProcessingValidation.cs:64)\nUnityEngine.Rendering.RenderPipelineManager.EndCameraRendering (UnityEngine.Rendering.ScriptableRenderContext context, UnityEngine.Camera camera) (at <0ce87f9710ab4aa994e7b9ccfb3ea0fb>:0)\nUnityEngine.Rendering.RenderPipeline.EndCameraRendering (UnityEngine.Rendering.ScriptableRenderContext context, UnityEngine.Camera camera) (at <0ce87f9710ab4aa994e7b9ccfb3ea0fb>:0)\nUnityEngine.Rendering.Universal.UniversalRenderPipeline+CameraRenderingScope.Dispose () (at ./Library/PackageCache/com.unity.render-pipelines.universal@e38be786c41e/Runtime/UniversalRenderPipeline.cs:520)\nUnityEngine.Rendering.Universal.UniversalRenderPipeline.RenderCameraStack (UnityEngine.Rendering.ScriptableRenderContext context, UnityEngine.Camera baseCamera, System.Boolean isLastBaseCamera) (at ./Library/PackageCache/com.unity.render-pipelines.universal@e38be786c41e/Runtime/UniversalRenderPipeline.cs:1208)\nUnityEngine.Rendering.Universal.UniversalRenderPipeline.Render (UnityEngine.Rendering.ScriptableRenderContext renderContext, System.Collections.Generic.List`1[T] cameras) (at ./Library/PackageCache/com.unity.render-pipelines.universal@e38be786c41e/Runtime/UniversalRenderPipeline.cs:611)\nUnityEngine.Rendering.RenderPipeline.InternalRender (UnityEngine.Rendering.ScriptableRenderContext context, System.Collections.Generic.List`1[T] cameras) (at <0ce87f9710ab4aa994e7b9ccfb3ea0fb>:0)\nUnityEngine.Rendering.RenderPipelineManager.DoRenderLoop_Internal (UnityEngine.Rendering.RenderPipelineAsset pipelineAsset, System.IntPtr loopPtr, System.Object renderRequest, Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle safety) (at <0ce87f9710ab4aa994e7b9ccfb3ea0fb>:0)\nUnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&)\n",
+    "NullReferenceException: Object reference not set to an instance of an object.\nUnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) (at <0ce87f9710ab4aa994e7b9ccfb3ea0fb>:0)\nUnityEngine.Object.GetName () (at <0ce87f9710ab4aa994e7b9ccfb3ea0fb>:0)\nUnityEngine.Object.get_name () (at <0ce87f9710ab4aa994e7b9ccfb3ea0fb>:0)\nGame.WindwardFlow.WindwardPostProcessingValidation.EndCamera (UnityEngine.Rendering.ScriptableRenderContext context, UnityEngine.Camera camera) (at Assets/Game/Module/WindwardFlow/WindwardPostProcessingValidation.cs:64)\nUnityEngine.Rendering.RenderPipelineManager.EndCameraRendering (UnityEngine.Rendering.ScriptableRenderContext context, UnityEngine.Camera camera) (at <0ce87f9710ab4aa994e7b9ccfb3ea0fb>:0)\nUnityEngine.Rendering.RenderPipeline.EndCameraRendering (UnityEngine.Rendering.ScriptableRenderContext context, UnityEngine.Camera camera) (at <0ce87f9710ab4aa994e7b9ccfb3ea0fb>:0)\nUnityEngine.Rendering.Universal.UniversalRenderPipeline+CameraRenderingScope.Dispose () (at ./Library/PackageCache/com.unity.render-pipelines.universal@e38be786c41e/Runtime/UniversalRenderPipeline.cs:520)\nUnityEngine.Rendering.Universal.UniversalRenderPipeline.RenderCameraStack (UnityEngine.Rendering.ScriptableRenderContext context, UnityEngine.Camera baseCamera, System.Boolean isLastBaseCamera) (at ./Library/PackageCache/com.unity.render-pipelines.universal@e38be786c41e/Runtime/UniversalRenderPipeline.cs:1208)\nUnityEngine.Rendering.Universal.UniversalRenderPipeline.Render (UnityEngine.Rendering.ScriptableRenderContext renderContext, System.Collections.Generic.List`1[T] cameras) (at ./Library/PackageCache/com.unity.render-pipelines.universal@e38be786c41e/Runtime/UniversalRenderPipeline.cs:611)\nUnityEngine.Rendering.RenderPipeline.InternalRender (UnityEngine.Rendering.ScriptableRenderContext context, System.Collections.Generic.List`1[T] cameras) (at <0ce87f9710ab4aa994e7b9ccfb3ea0fb>:0)\nUnityEngine.Rendering.RenderPipelineManager.DoRenderLoop_Internal (UnityEngine.Rendering.RenderPipelineAsset pipelineAsset, System.IntPtr loopPtr, System.Object renderRequest, Unity.Collections.LowLevel.Unsafe.AtomicSafetyHandle safety) (at <0ce87f9710ab4aa994e7b9ccfb3ea0fb>:0)\nUnityEditor.GUIView:ProcessEvent(EntityId, IntPtr, Boolean&)\n"
+  ],
+  "storage": "C:\\Users\\wuyu\\My\\Windward\\Library\\PlayerFormalAcceptance\\42c315f5ba494ede82b1990a27652f14",
+  "frameSize": [
+    3840,
+    2160
+  ],
+  "quality": "PC",
+  "colorSpace": "Linear",
+  "runtimeMvid": "5329168e-4a11-4e7b-904a-bf1de084ba5a"
+}

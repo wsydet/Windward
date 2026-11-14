@@ -103167,6 +103167,7 @@ GameObject:
   - component: {fileID: 831453689}
   - component: {fileID: 831453691}
   - component: {fileID: 831453692}
+  - component: {fileID: 831453693}
   m_Layer: 0
   m_Name: WindwardSceneScope
   m_TagString: Untagged
@@ -103203,6 +103204,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.SceneFlow.Runtime::Game.SceneFlow.GameSceneScope
   _participants:
   - {fileID: 831453692}
+  - {fileID: 831453693}
   - {fileID: 831453686}
   - {fileID: 831453691}
   - {fileID: 796292882}
@@ -103284,6 +103286,19 @@ MonoBehaviour:
   _life: {fileID: 796292887}
   _cacheDelay: 8
   _cacheCapacity: 3
+--- !u!114 &831453693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 831453685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0b4fb4f54d11e24aaee2bd6705e178d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.WindwardFlow.WindwardPostProcessingParticipant
+  _profile: {fileID: 11400000, guid: 403085c7fe83c304e8557b4b7a7433c7, type: 2}
 --- !u!1 &1180825909
 GameObject:
   m_ObjectHideFlags: 0
