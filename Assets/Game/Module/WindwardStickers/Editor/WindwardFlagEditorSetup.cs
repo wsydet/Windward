@@ -32,7 +32,8 @@ namespace Game.WindwardStickers.Editor
                 ClassPath = "Module/WindwardStickers", Role = EUIBindingRole.Item };
             foreach (var request in new[] { pageRequest, itemRequest })
                 if (!EUICreationService.TryBuildPlan(request, out _, out var preflight)) throw new InvalidOperationException(preflight.Error);
-            foreach (string file in Directory.GetFiles(ROOT + "/Atlas", "*.png"))
+            foreach (string file in new[] { "Atlas", "StaticTexture", "DynamicTexture" }
+                .SelectMany(category => Directory.GetFiles(ROOT + "/" + category, "*.png")))
             {
                 string path = file.Replace('\\', '/'); AssetDatabase.ImportAsset(path);
                 var importer = (TextureImporter)AssetImporter.GetAtPath(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(path));
@@ -83,7 +84,12 @@ namespace Game.WindwardStickers.Editor
             Assemble(PAGE, true); Assemble(ITEM, false); AssetDatabase.SaveAssets();
             return "Created through EUICreationService; saved, validated and regenerated both bindings.";
         }
-        private static Sprite Sprite(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ROOT + "/Atlas/" + name + ".png"));
+        private static Sprite Sprite(string name)
+        {
+            string category = name == "Cursor" ? "Atlas" :
+                name == "back" || name == "Flag-big" ? "StaticTexture" : "DynamicTexture";
+            return AssetDatabase.LoadAssetAtPath<Sprite>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ROOT + "/" + category + "/" + name + ".png"));
+        }
         private static RectTransform Rect(string name, Transform parent, Vector2 size, Vector2 pos = default)
         {
             var go = new GameObject(name, typeof(RectTransform)); go.layer = LayerMask.NameToLayer("UI");
