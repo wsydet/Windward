@@ -256,6 +256,18 @@ namespace Game.WindwardPlayer.Editor
             return RelocateCurrent(path);
         }
         public const string CurrentLayoutRevision = "development-layout-20261110";
+        // 2026-11-11: keep frozen catalog paths valid after shortening adopted terrain filenames.
+        private static readonly Dictionary<string, string> ShortenedTerrainPaths = new(StringComparer.Ordinal)
+        {
+            { "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-33-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-left.p5000_5000-A10000_10000.asset", "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-33-inner-top-left-A10000_10000-545ea844.asset" },
+            { "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-right.p5000_5000-A10000_10000.asset", "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-inner-top-right-A10000_10000-47b5c940.asset" },
+            { "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-right.p5000_5000.asset", "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-inner-top-right-p5000_5000-a46b30e9.asset" },
+            { "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/StandOnMantis/Manual-dark-forest-background-29.interior-MushroomAdopt-A5000_7500-dark-forest-background-29.dark-forest-background-29.interior.p5000_5000-A0_2500.asset", "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/StandOnMantis/Manual-dark-forest-interior-A0_2500-f4a27f68.asset" },
+        };
+
+        private static string ResolveShortenedTerrainPath(string path)
+            => ShortenedTerrainPaths.TryGetValue(path, out var shortened) ? shortened : path;
+
         public static string RelocateCurrent(string path)
         {
             if (string.IsNullOrEmpty(path)) return path;
@@ -281,8 +293,8 @@ namespace Game.WindwardPlayer.Editor
             };
             for (int i = 0; i < roots.GetLength(0); i++)
                 if (path == roots[i, 0] || path.StartsWith(roots[i, 0] + "/", StringComparison.Ordinal))
-                    return roots[i, 1] + path.Substring(roots[i, 0].Length);
-            return path;
+                    return ResolveShortenedTerrainPath(roots[i, 1] + path.Substring(roots[i, 0].Length));
+            return ResolveShortenedTerrainPath(path);
         }
         public static void Require(string operation)
             => throw new InvalidOperationException(operation + ": 历史关卡输入已按确认清单归档，入口已退役。请使用当前32房与保留Approach的工作台入口；历史复现先按docs/implementation/level-cleanup-execution-20261110恢复对应输入和工具备份。");
