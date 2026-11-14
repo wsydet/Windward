@@ -28,6 +28,12 @@ namespace Game.WindwardFlow
         {
             if (!Enum.IsDefined(typeof(WindwardAbilityTrialMode), abilityMode))
                 throw new InvalidOperationException("未知能力试玩模式。");
+            if (WindwardPlaytestAbilities.Enabled)
+            {
+                if (graph == null) throw new InvalidOperationException("缺少小关图。");
+                var playtest = WindwardPlaytestAbilities.Capture(powers);
+                return graph.nodes.ToDictionary(n => n.room.RoomId, n => new WindwardRoomAbilityRoute(playtest), StringComparer.Ordinal);
+            }
             if (abilityMode == WindwardAbilityTrialMode.LegacyDiagnostic) return null;
             if (graph == null) throw new InvalidOperationException("缺少小关图。");
             if (powers == null) throw new InvalidOperationException("Profile试玩需要明确的实际玩家装配，不能仅按能力名称放行。");

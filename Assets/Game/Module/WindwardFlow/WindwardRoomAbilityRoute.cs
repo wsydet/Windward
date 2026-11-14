@@ -13,6 +13,13 @@ namespace Game.WindwardFlow
         private readonly HashSet<string> _grants, _afterPorts;
         public bool IsUnlock => GrantId != null;
         public string[] Grants => _grants.OrderBy(x => x, StringComparer.Ordinal).ToArray();
+        // 试玩冻结为同一允许集合；无需训练牌事件，房间制作数据保留原样。
+        internal WindwardRoomAbilityRoute(WindwardAbilityPlan playtest)
+        {
+            Before = After = playtest ?? throw new ArgumentNullException(nameof(playtest));
+            _grants = new HashSet<string>(StringComparer.Ordinal);
+            _afterPorts = new HashSet<string>(StringComparer.Ordinal);
+        }
         public WindwardRoomAbilityRoute(WindwardRoomDefinition room, PlayerPowerConfig config = null)
         {
             WindwardAbilityPlan Capture(WindwardAbilityProfile p) => config == null ? p.Describe() : p.Capture(config);

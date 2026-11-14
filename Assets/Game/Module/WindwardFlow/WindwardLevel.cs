@@ -27,7 +27,8 @@ namespace Game.WindwardFlow
             try
             {
                 _chapterRoute?.Validate();
-                var initialAbilities = _chapterRoute?.first == this
+                var initialAbilities = WindwardPlaytestAbilities.Enabled
+                    ? WindwardPlaytestAbilities.Capture(_playerConfig.Powers) : _chapterRoute?.first == this
                     ? _chapterRoute.startingProfile?.Capture(_playerConfig.Powers) : null;
                 roomPlan=_roomTrial?.Capture(_playerConfig.Powers, _entrySpawnId, initialAbilities);
                 if (roomPlan != null && snapshot == null)
