@@ -23,14 +23,16 @@ namespace Game.WindwardFlow
         public WindwardCompletionRecord endingPrevious;
         public string completedRunId;
         public WindwardAbilityProgress roomAbilities;
-        public bool AbilityMigrationPending => schemaVersion < 3;
+        public string checkpointRoomId;
+        public Vector2 checkpointSourcePosition;
+        public bool AbilityMigrationPending => schemaVersion < 3 || roomAbilities == null;
 
         public WindwardProgress Copy()
         {
             Validate();
             var copy = new WindwardProgress
             {
-                schemaVersion = schemaVersion, challengeSeconds = challengeSeconds, deaths = deaths,
+                schemaVersion = schemaVersion, checkpointRoomId = checkpointRoomId, checkpointSourcePosition = checkpointSourcePosition, challengeSeconds = challengeSeconds, deaths = deaths,
                 collectedPickupIds = (string[])collectedPickupIds.Clone(),
                 bag = new WindwardBagItem[bag.Length], flag = new WindwardFlagPlacement[flag.Length],
                 lastCompleted = lastCompleted?.Copy(), endingPrevious = endingPrevious?.Copy(), completedRunId = completedRunId,
@@ -46,11 +48,13 @@ namespace Game.WindwardFlow
 
         public void Validate()
         {
-            if (schemaVersion is not (2 or 3) || !double.IsFinite(challengeSeconds) || challengeSeconds < 0 || deaths < 0 ||
+            if (schemaVersion is not (2 or 3 or 4) || !double.IsFinite(challengeSeconds) || challengeSeconds < 0 || deaths < 0 ||
                 collectedPickupIds == null || bag == null || flag == null)
                 throw new ArgumentException("Windward 进度格式或统计无效。");
             if (schemaVersion == 3 && roomAbilities == null || schemaVersion == 2 && roomAbilities != null)
                 throw new ArgumentException("能力进度与schema声明不一致；不能隐式迁移旧档。");
+            if (schemaVersion == 4 && (string.IsNullOrWhiteSpace(checkpointRoomId) || !float.IsFinite(checkpointSourcePosition.x) || !float.IsFinite(checkpointSourcePosition.y)))
+                throw new ArgumentException("布局存档缺少检查点源空间身份。");
             roomAbilities?.Validate();
             lastCompleted?.Copy(); endingPrevious?.Copy();
             if (!string.IsNullOrEmpty(completedRunId))
@@ -109,7 +113,7 @@ namespace Game.WindwardFlow
         }
         public DecodeResult<WindwardProgress> Decode(ReadOnlyMemory<byte> bytes, int version)
         {
-            if (version != 1 && version != 2 && version != 3) return new DecodeResult<WindwardProgress>(DecodeStatus.DataVersionUnsupported);
+            if (version != 1 && version != 2 && version != 3 && version != 4) return new DecodeResult<WindwardProgress>(DecodeStatus.DataVersionUnsupported);
             try
             {
                 var envelope = JsonUtility.FromJson<Envelope>(new UTF8Encoding(false, true).GetString(bytes.Span));
@@ -121,7 +125,11 @@ namespace Game.WindwardFlow
                     if (envelope.hasRoomAbilities) throw new ArgumentException("旧schema不能声明能力进度。");
                     value.roomAbilities = null; // JsonUtility may create empty inline objects for missing fields.
                 }
-                else if (!envelope.hasRoomAbilities) throw new ArgumentException("schema3缺少明确能力进度。");
+                else if (!envelope.hasRoomAbilities)
+                {
+                    if (version == 3) throw new ArgumentException("schema3缺少明确能力进度。");
+                    value.roomAbilities = null; // Spatial schema4 preserves legacy diagnostic qualification explicitly.
+                }
                 if (version == 1)
                 {
                     value.schemaVersion = 2; value.lastCompleted = value.endingPrevious = null; value.completedRunId = null;

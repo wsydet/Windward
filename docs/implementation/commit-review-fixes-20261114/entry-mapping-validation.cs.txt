@@ -1,0 +1,38 @@
+var checks=new System.Collections.Generic.List<string>();
+System.Action<bool,string> check=(ok,message)=>{if(!ok)throw new System.Exception(message);checks.Add(message);};
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var type=typeof(Game.WindwardFlow.WindwardRoomChapterParticipant);
+var scene=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+var go=new UnityEngine.GameObject("Entry save isolated probe");go.SetActive(false);UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go,scene);
+var component=go.AddComponent<Game.WindwardFlow.WindwardRoomChapterParticipant>();
+try {
+foreach(var chapter in new[]{"Prologue","Forest","Summit"}) {
+var level=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardLevel>("Assets/Game/Levels/Windward/Chapters/"+chapter+"Chapter.asset");
+using(var entry=level.CreateEntry())
+using(var plan=entry.TakeScenePreparation<Game.WindwardFlow.WindwardRoomPlan>()) {
+type.GetField("_plan",flags).SetValue(component,plan);
+try {
+var owner=type.GetMethod("CheckpointOwner",flags);
+check((string)owner.Invoke(component,new object[]{level.EntrySpawnId})==plan.StartRoom,chapter+" declared chapter entry belongs to frozen start room");
+check(owner.Invoke(component,new object[]{"unregistered-entry-probe"})==null,chapter+" unknown checkpoint stays rejected");
+check((string)owner.Invoke(component,new object[]{plan.Graph.Room(plan.StartRoom).LegacyLevelId+"/entry"})==plan.StartRoom,chapter+" legacy entry remains supported");
+var snapshot=(Game.Player.PlatformerSnapshot)typeof(Game.Player.PlayerEntryRequest).GetProperty("Snapshot",flags).GetValue(entry,null);
+var checkpoint=new Game.Player.PlayerCheckpointRecord(level.EntrySpawnId,snapshot,new Game.Entity.WorldStateRecord2D[0]);
+var progress=new Game.WindwardFlow.WindwardProgress();
+type.GetMethod("CaptureSavePlacement",flags).Invoke(component,new object[]{progress,checkpoint});
+progress.Validate();
+check(progress.schemaVersion==4&&progress.checkpointRoomId==plan.StartRoom,chapter+" declared entry captured as spatial schema4");
+var saved=new Game.Player.CheckpointProgress<Game.WindwardFlow.WindwardProgress>("entry-save-probe",level.LevelId,checkpoint,progress);
+var restored=Game.WindwardFlow.WindwardRoomSavePlacement.Restore(saved,level.RoomTrial,level.EntrySpawnId);
+check(restored.Checkpoint.CheckpointId==level.EntrySpawnId&&UnityEngine.Vector2.Distance(restored.Checkpoint.Player.Position,snapshot.Position)<.001f,chapter+" declared entry restore preserves identity and position");
+var graph=UnityEngine.Object.Instantiate(level.RoomTrial.graph);var trial=UnityEngine.Object.Instantiate(level.RoomTrial);
+try {
+graph.layoutRoots=graph.layoutRoots.Select(r=>new Game.WindwardFlow.WindwardRoomLayoutRoot{roomId=r.roomId,center=r.center+new UnityEngine.Vector2(17,9)}).ToArray();trial.graph=graph;
+var shifted=Game.WindwardFlow.WindwardRoomSavePlacement.Restore(saved,trial,level.EntrySpawnId);
+check(UnityEngine.Vector2.Distance(shifted.Checkpoint.Player.Position,snapshot.Position+new UnityEngine.Vector2(17,9))<.001f,chapter+" entry restore projects into changed layout");
+} finally {UnityEngine.Object.DestroyImmediate(trial);UnityEngine.Object.DestroyImmediate(graph);}
+} finally {type.GetField("_plan",flags).SetValue(component,null);}
+}}
+} finally {UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);}
+var result=new {passed=true,checks=checks.ToArray(),scope="Three formal chapter assets, frozen ownership, schema4 capture/restore and changed layout; no Play or disk save in this phase.",mvid=type.Assembly.ManifestModule.ModuleVersionId.ToString()};
+System.IO.File.WriteAllText("docs/implementation/commit-review-fixes-20261114/entry-mapping-validation.json",Newtonsoft.Json.JsonConvert.SerializeObject(result,Newtonsoft.Json.Formatting.Indented));return result;

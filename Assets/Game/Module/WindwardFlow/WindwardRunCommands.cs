@@ -98,12 +98,25 @@ namespace Game.WindwardFlow
             var lifetime = _frameworkLifetime;
             if (!OwnsSession(lifetime)) return false;
             if (Active == null || _transitioning || _restarting || ReturnPending || _writes == null || Level == null || !GameLauncher.Instance.Fsm.Is<GameplayState>()) return false;
+            // Freeze the save record before taking ownership of the exit. A capture failure must leave gameplay usable.
+            CheckpointProgress<WindwardProgress> record;
+            try
+            {
+                Clock.Advance(Now);
+                var product = _progress.Copy(); product.challengeSeconds = Clock.Seconds; product.deaths = Clock.Deaths;
+                record = new CheckpointProgress<WindwardProgress>(RunId, Level.LevelId, Active.Recovery.Checkpoint, CaptureLayoutProgress(product));
+            }
+            catch (Exception error)
+            {
+                LastSaveSucceeded = false; LastError = LastSaveFailure = error.Message;
+                RunCommandMessage = "无法准备退出存档，当前游戏已保留。\n" + error.Message;
+                return false;
+            }
             _quitAfterReturn = quitApplication;
             Active.GetComponent<Game.WindwardStickers.WindwardFlagEditor>()?.Close();
             _returnPhase = Clock.Phase;
             Clock.SetPhase(WindwardRunPhase.Exiting, Now);
-            var product = _progress.Copy(); product.challengeSeconds = Clock.Seconds; product.deaths = Clock.Deaths;
-            _returnRecord = new CheckpointProgress<WindwardProgress>(RunId, Level.LevelId, Active.Recovery.Checkpoint, product);
+            _returnRecord = record;
             _transitioning = true; _returnPause = PlayerModule.Instance.Pause(); AcceptedReturnCommands++;
             return await RetryReturnAsync();
         }

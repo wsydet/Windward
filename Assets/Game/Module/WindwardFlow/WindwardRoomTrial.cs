@@ -42,7 +42,7 @@ namespace Game.WindwardFlow
         [Range(0, 1)] public int waveUses = 1;
         [Min(.001f)] public float initialHealth = 1;
         [TextArea] public string worldConditions = "已有机关初始状态；无临时风；零初速";
-        public Vector2 StartSpawn => graph.Room(startRoom).StartSpawn(startPort);
+        public Vector2 StartSpawn => WindwardRoomLayout.Solve(graph)[startRoom].Place(graph.Room(startRoom).StartSpawn(startPort));
         public WindwardRoomPlan Capture(PlayerPowerConfig powers = null, string entryCheckpointId = null, WindwardAbilityPlan initialAbilities = null)
         {
             if (graph == null) throw new InvalidOperationException("缺少小关图。");
@@ -61,18 +61,21 @@ namespace Game.WindwardFlow
             if (routes != null && includeNeighbors && !authoringReview) WindwardRoomAbilityRoute.Analyze(graph, routes, startRoom, startPort, after);
             var abilities = routes == null ? null : after ? routes[startRoom].After : routes[startRoom].AtPort(startPort);
             // Unity序列化复制可变字段；资源引用在下面逐个转换为独立副本。
+            var layout = WindwardRoomLayout.Solve(graph);
             var copy = Instantiate(graph); copy.hideFlags = HideFlags.DontSave;
             copy.nodes = Array.ConvertAll(graph.nodes, n => new WindwardRoomNode {
                 room = Instantiate(n.room), graphPosition = n.graphPosition, authoredWorldOrigin = n.authoredWorldOrigin });
-            foreach (var n in copy.nodes) n.room.hideFlags = HideFlags.DontSave;
+            foreach (var n in copy.nodes) { n.room.hideFlags = HideFlags.DontSave; n.room.ApplyPlacement(layout[n.room.RoomId]); }
+            copy.layoutMode = WindwardRoomLayoutMode.AuthoredWorld; // projected runtime view; never solve it twice
             return new WindwardRoomPlan(copy, startRoom, startPort, includeNeighbors,
-                abilities?.WaveAllowed ?? waveUnlocked, waveUses, initialHealth, abilities, routes, after, entryCheckpointId, authoringReview, initialAbilities);
+                abilities?.WaveAllowed ?? waveUnlocked, waveUses, initialHealth, abilities, routes, after, entryCheckpointId, authoringReview, initialAbilities, layout);
         }
     }
     public enum WindwardAbilityTrialMode { LegacyDiagnostic, Profile, AfterUnlockDiagnostic }
     public sealed class WindwardRoomPlan : IDisposable
     {
         public readonly WindwardRoomGraph Graph;
+        public readonly WindwardRoomLayout Layout;
         public readonly WindwardAbilityPlan Abilities;
         public readonly WindwardAbilityPlan InitialAbilities;
         public readonly IReadOnlyDictionary<string, WindwardRoomAbilityRoute> Routes;
@@ -87,8 +90,9 @@ namespace Game.WindwardFlow
         private readonly Dictionary<string, string> _contentHashes;
 #endif
         internal WindwardRoomPlan(WindwardRoomGraph graph, string room, string port, bool neighbors, bool unlocked, int uses, float health,
-            WindwardAbilityPlan abilities, IReadOnlyDictionary<string, WindwardRoomAbilityRoute> routes, bool after, string entryCheckpointId = null, bool authoringReview = false, WindwardAbilityPlan initialAbilities = null)
+            WindwardAbilityPlan abilities, IReadOnlyDictionary<string, WindwardRoomAbilityRoute> routes, bool after, string entryCheckpointId = null, bool authoringReview = false, WindwardAbilityPlan initialAbilities = null, WindwardRoomLayout layout = null)
         {
+            Layout = layout ?? WindwardRoomLayout.Solve(graph);
             EntryCheckpointId = entryCheckpointId; AuthoringReview = authoringReview;
             InitialAbilities = initialAbilities;
             Routes = routes; AfterUnlockDiagnostic = after;

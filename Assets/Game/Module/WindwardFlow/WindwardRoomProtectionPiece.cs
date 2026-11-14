@@ -16,6 +16,10 @@ namespace Game.WindwardFlow
         public Collider2D[] originalLandingSupports = Array.Empty<Collider2D>();
         public WindwardRoomGraph sharedGraph;
         public string[] nativeCoverRooms = Array.Empty<string>(), sharedWallRooms = Array.Empty<string>();
+        [NonSerialized] private WindwardRoomGraph _runtimeGraph;
+        [NonSerialized] private WindwardRoomPlacement _placement;
+        internal void BindPlacement(WindwardRoomGraph graph, WindwardRoomPlacement placement)
+        { _runtimeGraph = graph; _placement = placement; }
         private static bool _eventsRegistered, _refreshing;
         private void OnEnable()
         {
@@ -34,18 +38,24 @@ namespace Game.WindwardFlow
             {
                 var roots=source.Where(s=>s.IsValid()&&s.isLoaded).SelectMany(s=>s.GetRootGameObjects()).ToArray();
                 var active=roots.SelectMany(g=>g.GetComponentsInChildren<WindwardRoomContent>(true)).Where(c=>c.gameObject.activeInHierarchy).Select(c=>c.roomId).ToHashSet();
-                foreach(var piece in roots.SelectMany(g=>g.GetComponentsInChildren<WindwardRoomProtectionPiece>(true)))
+                var pieces=roots.SelectMany(g=>g.GetComponentsInChildren<WindwardRoomProtectionPiece>(true)).ToArray();
+                var placements=pieces.Where(p=>p.kind==WindwardRoomProtectionKind.Container).ToLookup(p=>p.roomId);
+                foreach(var piece in pieces)
                 {
                     if(piece.kind!=WindwardRoomProtectionKind.Wall)continue;
                     var native=piece.nativeCoverRooms??Array.Empty<string>();var shared=piece.sharedWallRooms??Array.Empty<string>();
                     if(native.Length==0&&shared.Length==0&&string.IsNullOrEmpty(piece.coveredByRoomId))continue;
+                    // Shared source coverage is valid only when both source rooms retain their relative placement.
+                    bool Covers(string id) => active.Contains(id) && (piece._runtimeGraph == null ||
+                        placements[id].Any(p => p._runtimeGraph == piece._runtimeGraph &&
+                            Vector2.Distance(p._placement.Delta, piece._placement.Delta) <= WindwardRoomPuzzleStandard.Tolerance));
                     bool visible;
-                    if(native.Length==0&&shared.Length==0)visible=!active.Contains(piece.coveredByRoomId);
+                    if(native.Length==0&&shared.Length==0)visible=!Covers(piece.coveredByRoomId);
                     else
                     {
                         // 在当前实际活跃的房间中选唯一墙体；对角房未加载/已休眠时也不能同时留下多份回退墙。
-                        string winner=shared.Append(piece.roomId).Where(active.Contains).OrderBy(id=>id,StringComparer.Ordinal).FirstOrDefault();
-                        visible=!native.Any(active.Contains)&&(winner==null||winner==piece.roomId);
+                        string winner=shared.Append(piece.roomId).Where(Covers).OrderBy(id=>id,StringComparer.Ordinal).FirstOrDefault();
+                        visible=!native.Any(Covers)&&(winner==null||winner==piece.roomId);
                     }
                     if(piece.GetComponent<BoxCollider2D>() is { } shape)shape.enabled=visible;
                     if(piece.GetComponent<SpriteRenderer>() is { } renderer)renderer.enabled=visible;

@@ -185,7 +185,9 @@ namespace Game.WindwardFlow.Editor
                 var bodySize=Vector2.Scale(hostShape.size,new Vector2(Mathf.Abs(scale.x),Mathf.Abs(scale.y)));var bodyOffset=Vector2.Scale(hostShape.offset,scale);
                 void CheckStart(Vector2 point,string label,UnityEngine.Object target,bool diagnostic=false)
                 {
-                    var check=WindwardRoomPlacement.CheckPoint(contentScenes,point,bodySize,bodyOffset);
+                    var owner = target as WindwardRoomDefinition ?? run.graph.Room(run.startRoom);
+                    var sourceScenes = contentScenes.Where(scene => scene.path == owner.ContentScenePath);
+                    var check=WindwardRoomPlacement.CheckPoint(sourceScenes,point,bodySize,bodyOffset);
                     void Issue(string message,UnityEngine.Object obj) { if(diagnostic)GeometryIssue(message,obj);else Error(message,obj); }
                     foreach(var blocked in check.blocked)Issue(label+"与实际内容实体碰撞重叠。",blocked);
                     foreach(var hazard in check.hazards)Issue(label+"位于启用的危险区内。",hazard);
@@ -198,7 +200,7 @@ namespace Game.WindwardFlow.Editor
                     if (WindwardRoomPuzzleStandard.HasStandardEndpoints(room))
                         foreach (var endpoint in room.ActiveEndpoints.Where(p => WindwardRoomPuzzleStandard.IsStandardVersion(WindwardRoomPuzzleStandard.VersionFor(room,p))))
                         {
-                            foreach (var obstacle in WindwardRoomPlacement.ReservationObstacles(contentScenes, room, endpoint))
+                            foreach (var obstacle in WindwardRoomPlacement.ReservationObstacles(contentScenes.Where(s=>s.path==room.ContentScenePath), room, endpoint))
                                 GeometryIssue("实际阻挡/危险区侵入白色接口留空区：" + endpoint.Key, obstacle);
                             if (endpoint.entrance) CheckStart(endpoint.spawn, "入口到达点 " + endpoint.Key, room,true);
                         }
@@ -206,19 +208,19 @@ namespace Game.WindwardFlow.Editor
                     {
                         float minimum=opening.side is WindwardRoomSide.Left or WindwardRoomSide.Right?bodySize.y:bodySize.x;
                         if(opening.max-opening.min<minimum+.2f)GeometryIssue("连续通道口净空小于完整玩家形状。",room);
-                        else foreach(var obstacle in WindwardRoomPlacement.OpeningObstacles(contentScenes,room,opening,bodySize,run.graph))GeometryIssue("实际地形或危险区侵入接口预留净空："+opening.id,obstacle);
+                        else foreach(var obstacle in WindwardRoomPlacement.OpeningObstacles(contentScenes.Where(s=>s.path==room.ContentScenePath),room,opening,bodySize,run.graph))GeometryIssue("实际地形或危险区侵入接口预留净空："+opening.id,obstacle);
                     }
                 }
                 if (trial != null)
                 {
-                    Vector2 point = trial.mode == EmberLevelStartMode.Entrance ? run.StartSpawn : trial.position;
+                    Vector2 point = trial.mode == EmberLevelStartMode.Entrance ? run.graph.Room(run.startRoom).StartSpawn(run.startPort) : WindwardRoomLayout.Solve(run.graph)[run.startRoom].Source(trial.position);
                     if (trial.mode == EmberLevelStartMode.Checkpoint)
                     {
                         var checkpoint = contentScenes.SelectMany(WindwardLevelAuthoringAdapter.Components<WindwardCheckpoint>)
                             .Single(c => c.CheckpointId == trial.checkpointId);
                         if (checkpoint.gameObject.scene.path != run.graph.Room(run.startRoom).ContentScenePath)
                             Error("检查点不属于所选小关，请选择对应节点的试玩预设。", checkpoint);
-                        point = trial.position = checkpoint.RecoveryPosition;
+                        point = checkpoint.RecoveryPosition; trial.position = WindwardRoomLayout.Solve(run.graph)[run.startRoom].Place(point);
                     }
                     CheckStart(point,"试玩起点",run);
                 }

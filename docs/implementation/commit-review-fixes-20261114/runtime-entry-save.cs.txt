@@ -1,0 +1,42 @@
+if(!UnityEditor.EditorApplication.isPlaying || !Game.WindwardFlow.WindwardFlowModule.IsValid)throw new System.InvalidOperationException("Wait for isolated Prologue to be ready.");
+var storage=Game.Player.Editor.PlayerDevelopmentEnvironment.StorageRoot;
+if(!System.IO.Path.GetFullPath(storage).StartsWith(System.IO.Path.GetFullPath("Library/PlayerFormalAcceptance")+System.IO.Path.DirectorySeparatorChar,System.StringComparison.OrdinalIgnoreCase))throw new System.InvalidOperationException("Isolated storage required.");
+var flow=Game.WindwardFlow.WindwardFlowModule.Instance;
+if(flow.Active==null||!Game.Player.PlayerModule.Instance.Controller.IsRunning)throw new System.InvalidOperationException("Trial not ready.");
+var checks=new System.Collections.Generic.List<string>();
+System.Action<bool,string> check=(ok,label)=>{if(!ok)throw new System.Exception(label);checks.Add(label);};
+System.Func<System.Threading.Tasks.Task> run=async()=>{
+string failure=null;var recovery=flow.Active.Recovery;var original=recovery.Checkpoint;
+var pause=Game.Player.PlayerModule.Instance.Pause();bool returned=false;
+try {
+var checkpoint=original;
+if(checkpoint.CheckpointId!=flow.Level.EntrySpawnId) {
+using(var entry=flow.Level.CreateEntry()){
+var snapshot=(Game.Player.PlatformerSnapshot)typeof(Game.Player.PlayerEntryRequest).GetProperty("Snapshot",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(entry,null);
+checkpoint=new Game.Player.PlayerCheckpointRecord(flow.Level.EntrySpawnId,snapshot,original.CopyWorld());
+recovery.SetBaseline(checkpoint);
+}}
+check(await flow.SaveAsync(),"actual isolated disk save accepts formal chapter entry: "+flow.LastError);
+var saved=await flow.ReadAsync();
+check(saved.Project.schemaVersion==4&&saved.Checkpoint.CheckpointId==flow.Level.EntrySpawnId&&saved.Project.checkpointRoomId==flow.Level.RoomTrial.startRoom,"disk read contains entry identity, start room and schema4");
+var beforePhase=flow.Clock.Phase;var beforeCommands=flow.AcceptedReturnCommands;
+recovery.SetBaseline(new Game.Player.PlayerCheckpointRecord("unknown-entry-negative-probe",checkpoint.Player,checkpoint.CopyWorld()));
+try {
+check(!await flow.RequestReturnAsync(true),"unowned checkpoint returns false instead of escaping with an exception");
+check(flow.Clock.Phase==beforePhase&&!flow.ReturnPending&&!flow.QuitPending&&flow.Active!=null,"failed capture preserves gameplay phase, active session and pending flags");
+check(flow.AcceptedReturnCommands==beforeCommands&&!flow.RunCommandBusy,"failed capture takes no exit command ownership");
+var preserved=await flow.ReadAsync();
+check(preserved.Checkpoint.CheckpointId==saved.Checkpoint.CheckpointId&&preserved.RunId==saved.RunId,"failed capture preserves last successful disk record");
+} finally {recovery.SetBaseline(checkpoint);}
+pause.Dispose();pause=null;
+check(await flow.RequestReturnAsync(),"retry with restored entry baseline saves and returns: "+flow.LastError);
+returned=true;
+check(flow.Active==null&&!flow.ReturnPending&&!flow.QuitPending,"successful retry releases host and return ownership");
+} catch(System.Exception e){failure=e.ToString();}
+finally {
+if(pause!=null)pause.Dispose();
+if(!returned&&flow.Active!=null)recovery.SetBaseline(original);
+System.IO.File.WriteAllText("docs/implementation/commit-review-fixes-20261114/runtime-entry-save.json",Newtonsoft.Json.JsonConvert.SerializeObject(new {passed=failure==null,failure,checks=checks.ToArray(),storage,observedCheckpoint=original.CheckpointId,scope="One isolated formal Prologue session, entry disk save/read, rejected capture preserving state and disk, successful retry/return. No route gameplay or visual recalibration."},Newtonsoft.Json.Formatting.Indented));
+}
+};
+var task=run();return "Bounded save regression running; result will be written to runtime-entry-save.json";

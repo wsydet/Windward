@@ -1,0 +1,3612 @@
+{
+  "summary": [
+    {
+      "group": "01",
+      "title": "框架、模板采用及基础 UI 规范",
+      "added": 91,
+      "modified": 21,
+      "deleted": 80
+    },
+    {
+      "group": "02",
+      "title": "性能调研与消费验证证据",
+      "added": 89,
+      "modified": 1,
+      "deleted": 0
+    },
+    {
+      "group": "03",
+      "title": "方案设计技能",
+      "added": 0,
+      "modified": 2,
+      "deleted": 0
+    },
+    {
+      "group": "04",
+      "title": "资源长路径缩短",
+      "added": 16,
+      "modified": 1,
+      "deleted": 8
+    },
+    {
+      "group": "05",
+      "title": "透明安全墙闭环",
+      "added": 115,
+      "modified": 12,
+      "deleted": 0
+    },
+    {
+      "group": "06",
+      "title": "蓝图定位与一跳加载",
+      "added": 132,
+      "modified": 21,
+      "deleted": 0
+    },
+    {
+      "group": "07",
+      "title": "全能力临时试玩",
+      "added": 9,
+      "modified": 3,
+      "deleted": 0
+    },
+    {
+      "group": "08",
+      "title": "三章后处理与增强泛光",
+      "added": 120,
+      "modified": 3,
+      "deleted": 0
+    },
+    {
+      "group": "09",
+      "title": "贴纸图片分类迁移",
+      "added": 60,
+      "modified": 2,
+      "deleted": 56
+    },
+    {
+      "group": "10",
+      "title": "Windows 试玩构建证据与引导场景",
+      "added": 16,
+      "modified": 0,
+      "deleted": 0
+    },
+    {
+      "group": "11",
+      "title": "当前状态与实施导航",
+      "added": 0,
+      "modified": 3,
+      "deleted": 0
+    },
+    {
+      "group": "12",
+      "title": "需要按差异块拆分的共享源码",
+      "added": 0,
+      "modified": 2,
+      "deleted": 0
+    },
+    {
+      "group": "13",
+      "title": "保留不动且排除暂存的字体缓存与场景/项目设置",
+      "added": 0,
+      "modified": 6,
+      "deleted": 0
+    },
+    {
+      "group": "14",
+      "title": "应排除的 Python 缓存",
+      "added": 1,
+      "modified": 0,
+      "deleted": 0
+    }
+  ],
+  "files": {
+    "01": [
+      {
+        "status": " M",
+        "path": ".agents/ember-ai-skills.json"
+      },
+      {
+        "status": " M",
+        "path": "AGENTS.md"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Editor/EmberDeployedTemplates.json"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Documentation/base/DefaultUILibrary.md"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/UI/Editor/UIFoundation/DefaultUILibraryBuilder.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/UI/Editor/UIFoundation/DynamicUIBuilder.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/UI/Editor/UIFoundation/ExpandedUILibraryBuilder.cs"
+      },
+      {
+        "status": " D",
+        "path": "Assets/Game/UI/Runtime/UIFoundation/Item.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs"
+      },
+      {
+        "status": " D",
+        "path": "Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.cs"
+      },
+      {
+        "status": " D",
+        "path": "Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.cs.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/Game/UI/Runtime/UIFoundation/Page.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs"
+      },
+      {
+        "status": " D",
+        "path": "Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.cs"
+      },
+      {
+        "status": " D",
+        "path": "Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.cs.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/Background.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/Background.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Back.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Back.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Checkmark.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Checkmark.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Chevron.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Chevron.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Close.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Close.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/EmptyState.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/EmptyState.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Help.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Help.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Lock.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Lock.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Minus.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Minus.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Plus.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Plus.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Search.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Search.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Textures.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Textures/DefaultLight.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Textures/DefaultLight/Background.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Common/Textures/DefaultLight/Background.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/RowBackground.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/RowBackground.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Track.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Track.png.meta"
+      },
+      {
+        "status": " M",
+        "path": "Assets/GameResource/Resources/UI/Module/UIFoundation/Prefabs/EUIOwnershipExamplePage.prefab"
+      },
+      {
+        "status": " M",
+        "path": "Assets/GameResource/Resources/UI/Module/UIFoundation/Prefabs/EUIOwnershipLeafItem.prefab"
+      },
+      {
+        "status": " M",
+        "path": "CLAUDE.md"
+      },
+      {
+        "status": " M",
+        "path": "Packages/manifest.json"
+      },
+      {
+        "status": " M",
+        "path": "Packages/packages-lock.json"
+      },
+      {
+        "status": " M",
+        "path": "ProjectSettings/EmberExtensions.json"
+      },
+      {
+        "status": " M",
+        "path": "ProjectSettings/EmberProjectSkills/catalog.json"
+      },
+      {
+        "status": " M",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/base/DefaultUILibrary.md"
+      },
+      {
+        "status": " M",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Editor/UIFoundation/DefaultUILibraryBuilder.cs"
+      },
+      {
+        "status": " M",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Editor/UIFoundation/DynamicUIBuilder.cs"
+      },
+      {
+        "status": " M",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Editor/UIFoundation/ExpandedUILibraryBuilder.cs"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.cs"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.cs.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.cs"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.cs.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/Background.png"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/Background.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Back.png"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Back.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Checkmark.png"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Checkmark.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Chevron.png"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Chevron.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Close.png"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Close.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/EmptyState.png"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/EmptyState.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Help.png"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Help.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Lock.png"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Lock.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Minus.png"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Minus.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Plus.png"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Plus.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Search.png"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Search.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Textures.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Textures/DefaultLight.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Textures/DefaultLight/Background.png"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Textures/DefaultLight/Background.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/RowBackground.png"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/RowBackground.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Track.png"
+      },
+      {
+        "status": " D",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Track.png.meta"
+      },
+      {
+        "status": " M",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Prefabs/EUIOwnershipExamplePage.prefab"
+      },
+      {
+        "status": " M",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Prefabs/EUIOwnershipLeafItem.prefab"
+      },
+      {
+        "status": " M",
+        "path": "ProjectSettings/EmberTemplateBaseline~/template.json"
+      },
+      {
+        "status": "??",
+        "path": ".agents/skills/ember-ui-normalize/SKILL.md"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/UI/Runtime/Module/UIFoundation/Item.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/UI/Runtime/Module/UIFoundation/Page.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/BuiPilot.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/BuiPilot/Background.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/BuiPilot/Background.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Back.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Back.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Background.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Background.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Checkmark.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Checkmark.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Chevron.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Chevron.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Close.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Close.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/EmptyState.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/EmptyState.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Help.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Help.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Lock.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Lock.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Minus.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Minus.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Plus.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Plus.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Search.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Search.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/RowBackground.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/RowBackground.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/Track.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/Track.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/模板/DynamicTexture.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/模板/StaticTexture.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Item.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.cs"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Page.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.cs"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/BuiPilot.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/BuiPilot/Background.png"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/BuiPilot/Background.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Back.png"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Back.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Background.png"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Background.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Checkmark.png"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Checkmark.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Chevron.png"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Chevron.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Close.png"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Close.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/EmptyState.png"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/EmptyState.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Help.png"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Help.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Lock.png"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Lock.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Minus.png"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Minus.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Plus.png"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Plus.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Search.png"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Search.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/RowBackground.png"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/RowBackground.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/Track.png"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/Track.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/模板/DynamicTexture.meta"
+      },
+      {
+        "status": "??",
+        "path": "ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/模板/StaticTexture.meta"
+      }
+    ],
+    "02": [
+      {
+        "status": " M",
+        "path": ".gitattributes"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/analyze-baseline.py"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/baseline-summary.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/capture-bounded.cs.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/consumer-input-fingerprints.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/consumer-inputs-unchanged.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/editor-api-timing.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/final-console.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/final-state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/framework-fix-prompt.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/framework-title-refresh-prompt.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/framework-workspace-status.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/implementation.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/ordinary-closed-valid.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/ordinary-closed-valid.raw"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/ordinary-closed.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/ordinary-closed.raw"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/ordinary-open.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/baseline-summary.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/capture-bounded.cs.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/capture-trial-open-editor-active.cs.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/capture-trial-open-foreground.cs.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/compare.py"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/comparison.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/compile-console.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/compile-loaded.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/compile-request.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/environment-before.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/final-console.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/final-state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/functional-ordinary.cs.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/functional-ordinary.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/loaded-before-compile.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/ordinary-closed.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/ordinary-open.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/protected-after.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/protected-before.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/slowest-frame-diagnostics.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/slowest-ordinary-frames.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/summary-before-foreground-retry.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/trial-closed.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/trial-open-background.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/trial-open-game-unfocused.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/trial-open.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/trial-start.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/trial-stop-request.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/workspace-after.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-title-upgrade/workspace-before.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/EmberExtensions.before.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/api-timing.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/baseline-summary.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/binding-preview.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/binding-saved.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/capture-bounded.cs.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/compare.py"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/comparison.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/compile-console.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/compile-loaded.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/compile-request.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/ember-ai-skills.before.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/environment-before-play.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/final-console.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/final-state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/functional-ordinary.cs.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/functional-ordinary.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/ordinary-closed.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/ordinary-open.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/protected-inputs-after.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/protected-inputs-before.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/skill-directories-after.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/skill-directories-before.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/slowest-frame-diagnostics.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/title-preexisting-check.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/title-refresh-hotspot.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/trial-before-retry.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/trial-closed.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/trial-invalidation-request.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/trial-invalidation-result.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/trial-open.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/trial-retry.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/trial-start.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/workspace-after.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/post-upgrade/workspace-before.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/sampling-environment.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/trial-closed.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/trial-open.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/editor-performance-20261113/windward-workspace-status.txt"
+      }
+    ],
+    "03": [
+      {
+        "status": " M",
+        "path": ".agents/skills/ember-solution-design/SKILL.md"
+      },
+      {
+        "status": " M",
+        "path": ".agents/skills/ember-solution-design/agents/openai.yaml"
+      }
+    ],
+    "04": [
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardPlayer/Editor/WindwardArchivedMapInputs.cs"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-33-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-left.p5000_5000-A10000_10000.asset"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-33-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-left.p5000_5000-A10000_10000.asset.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-right.p5000_5000-A10000_10000.asset"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-right.p5000_5000-A10000_10000.asset.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-right.p5000_5000.asset"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-right.p5000_5000.asset.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/StandOnMantis/Manual-dark-forest-background-29.interior-MushroomAdopt-A5000_7500-dark-forest-background-29.dark-forest-background-29.interior.p5000_5000-A0_2500.asset"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/StandOnMantis/Manual-dark-forest-background-29.interior-MushroomAdopt-A5000_7500-dark-forest-background-29.dark-forest-background-29.interior.p5000_5000-A0_2500.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-33-inner-top-left-A10000_10000-545ea844.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-33-inner-top-left-A10000_10000-545ea844.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-inner-top-right-A10000_10000-47b5c940.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-inner-top-right-A10000_10000-47b5c940.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-inner-top-right-p5000_5000-a46b30e9.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-inner-top-right-p5000_5000-a46b30e9.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/StandOnMantis/Manual-dark-forest-interior-A0_2500-f4a27f68.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/StandOnMantis/Manual-dark-forest-interior-A0_2500-f4a27f68.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/resource-path-shortening-20261111/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/resource-path-shortening-20261111/alias-validation.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/resource-path-shortening-20261111/guid-references-before.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/resource-path-shortening-20261111/historical-path-references.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/resource-path-shortening-20261111/rename-map.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/resource-path-shortening-20261111/static-verification.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/resource-path-shortening-20261111/unity-after.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/resource-path-shortening-20261111/unity-before.json"
+      }
+    ],
+    "05": [
+      {
+        "status": " M",
+        "path": "Assets/Game/Levels/Windward/Prologue/PrologueA_Content.unity"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Levels/Windward/Summit/MoveWithCloud_Content.unity"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/Entity/EntityLedgeProbe2D.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/Entity/EntitySensors2D.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/Player/PlayerCombatDashMotion.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/Player/PlayerDashMotion.cs"
+      },
+      {
+        "status": " M",
+        "path": "docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/mechanisms.json"
+      },
+      {
+        "status": " M",
+        "path": "docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/unity-baseline.json"
+      },
+      {
+        "status": " M",
+        "path": "docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/app.js"
+      },
+      {
+        "status": " M",
+        "path": "docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/core.mjs"
+      },
+      {
+        "status": " M",
+        "path": "docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/eyedropper.mjs"
+      },
+      {
+        "status": " M",
+        "path": "docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/layers.mjs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/Entity/EntityWallSurface2D.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/Entity/EntityWallSurface2D.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/Player/Tests/PlayerSafetyWallTests.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/Player/Tests/PlayerSafetyWallTests.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardSafetyWallAcceptance.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardSafetyWallAcceptance.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardSafetyWallAuthoring.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardSafetyWallAuthoring.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardTransparentSafetyWall.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardTransparentSafetyWall.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/TransparentSafetyWall.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Frictionless.physicsMaterial2D"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Frictionless.physicsMaterial2D.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Material.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Material.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Size.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Size.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Terrain.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Terrain.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/safety-walls.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/Tools/RoomTerrainLabMiaoda/tools/check-safety-walls.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/Tools/RoomTerrainLabMiaoda/tools/safety-wall-preview.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardTransparentSafetyWall.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/adoption-preview.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/adoption-saved.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Prologue/PrologueA.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Prologue/PrologueA.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Prologue/PrologueA_Content.unity"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Prologue/PrologueA_Content.unity.meta"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Summit/MoveWithCloud.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Summit/MoveWithCloud.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Summit/MoveWithCloud_Content.unity"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Summit/MoveWithCloud_Content.unity.meta"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Module/Entity/EntityLedgeProbe2D.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Module/Entity/EntitySensors2D.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Module/Player/PlayerCombatDashMotion.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Module/Player/PlayerDashMotion.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomProtectionBuilder.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/mechanisms.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/rooms.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/unity-baseline.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/app.js"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/calibration.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/camera.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/canonical-art.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/chapter-exits.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/cloud-baseline.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/cloud-drafts.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/core.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/decorations.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/editing.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/eyedropper.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/fall-death.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/forest-decorations.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/forest29.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/hazards.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/layered-decorations.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/layers.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/mechanism-authoring.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/mechanisms.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/pickups.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/port-guides.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/protection-view.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/room-actions.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/saved-unity.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/shape.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/style.css"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/terrain-board.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/terrain-placement.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/terrain-policy.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/terrain-rules.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/unity-progress.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/workspace.mjs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/docs/implementation/current-state.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/backup/manifest.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/baseline-format-preservation.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/baseline-update.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/browser-export-check.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/browser-two-room-export.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/design-candidate.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/final-file-verification.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/final-incidental-verification.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/final-incremental-check.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/final-unity-state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/implementation.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/incidental-observed/Assets/GameResource/Resources/UI/Common/Fonts/DefaultLight/DefaultLightSans.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/incidental-observed/Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/410e2504c5fcf9f43a3d390f5cacdbd9/NovelSerif SDF.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/incidental-observed/Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/a32ba8ab7d4aa814e8b5f0a267b29b42/DingTalk-JinBuTi SDF.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/incidental-observed/ProjectSettings/EditorBuildSettings.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/incidental-observed/ProjectSettings/EditorSettings.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/incidental-original/Assets/GameResource/Resources/UI/Common/Fonts/DefaultLight/DefaultLightSans.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/incidental-original/Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/410e2504c5fcf9f43a3d390f5cacdbd9/NovelSerif SDF.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/incidental-original/Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/a32ba8ab7d4aa814e8b5f0a267b29b42/DingTalk-JinBuTi SDF.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/incidental-original/ProjectSettings/EditorBuildSettings.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/incidental-original/ProjectSettings/EditorSettings.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/incidental-restore.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/input-MoveWithCloud-exit.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/input-MoveWithCloud.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/input-PrologueA-exit.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/input-PrologueA.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/negative-frame-export.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/new-runtime-assets.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/normal-wall-dash-tests.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/physics-check.cs.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/physics-check.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/protection-sync.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/readonly-audit.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/safety-wall-dash-test.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/saved-reopen.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/scene-original-content-comparison.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/temporary-folder-metas/GameResource.meta"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/temporary-folder-metas/Terrain.meta"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/temporary-folder-metas/Windward.meta"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/transparent-safety-wall-20261111/web-local.png"
+      }
+    ],
+    "06": [
+      {
+        "status": " M",
+        "path": "Assets/Game/Levels/Windward/Forest/Forest_Graph.asset"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Levels/Windward/Prologue/Prologue_Graph.asset"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Levels/Windward/Summit/Summit_Graph.asset"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardPassabilityProbe.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomAuthoring.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomBoard.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomGraphWindow.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomPlacement.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomPuzzleAssembly.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardAuthoringBuildProbe.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardCheckpoint.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardEnding.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardFlowModule.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRoomChapterParticipant.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRoomContent.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRoomDefinition.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRoomGraph.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRoomProtectionPiece.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRun.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRunCommands.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardStickers/WindwardStickerPickup.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/BrokenRoad_Content.unity"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/BrokenRoad_Content.unity.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/BrokenRoad_Room.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/BrokenRoad_Room.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/BrokenRoad_Room_568105584918880212_Catalog.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/BrokenRoad_Room_568105584918880212_Catalog.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/FirstStep_Content.unity"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/FirstStep_Content.unity.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/FirstStep_Room.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/FirstStep_Room.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/Sample_Graph.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/Sample_Graph.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/Sample_Level.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/Sample_Level.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/Sample_Trial.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Reviews/BlueprintPlacement/Sample_Trial.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomGraphEditor.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomGraphEditor.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomLayoutAcceptance.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomLayoutAcceptance.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRoomContentPlacement.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRoomContentPlacement.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRoomLayout.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRoomLayout.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRoomSavePlacement.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRoomSavePlacement.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/blueprint-room-placement-20261113/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/blueprint-room-placement-20261113/audit_graphs.py"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/blueprint-room-placement-20261113/graph-audit.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/baseline-csharp.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/baseline-git-status.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/baseline-sha256.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/cancel-result.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/changed-baseline-files.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/compile-evidence.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/content-script-inventory.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/coordinate-inventory.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/editor-transactions.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/EmberExtensions.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/ember-ai-skills.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-add-font/SKILL.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-add-font/agents/openai.yaml"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-add-font/references/font-wiring.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-commit-review/SKILL.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-commit-review/agents/openai.yaml"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-doc-maintenance/SKILL.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-doc-maintenance/agents/openai.yaml"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-doc-maintenance/scripts/audit_docs.py"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-eui-build/SKILL.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-eui-build/agents/openai.yaml"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-eui-build/assets/EmberEuiSkillAdapter.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-eui-build/references/artwork-workflow.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-eui-build/references/editor-api.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-generate-doc/SKILL.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-generate-doc/agents/openai.yaml"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-generate-doc/references/api-documentation.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-odin-capture-style/SKILL.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-odin-capture-style/agents/openai.yaml"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-odin-inspector/SKILL.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-odin-inspector/agents/openai.yaml"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-odin-inspector/references/inspector-review.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-package-scan/SKILL.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-package-scan/agents/openai.yaml"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-region-organizer/SKILL.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-region-organizer/agents/openai.yaml"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-solution-design/SKILL.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-solution-design/agents/openai.yaml"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-template-conflict-recovery/SKILL.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-template-conflict-recovery/agents/openai.yaml"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-template-conflict-recovery/references/large-project-recovery.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-template-conflict-recovery/scripts/recovery_snapshot.py"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-template-conflict-recovery/scripts/test_recovery_snapshot.py"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-ui-normalize/SKILL.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-rebind.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/extension-skill-sync-files.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/final-unity-state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/formal-adoption.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/formal-frozen-entry.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/formal-graph-backup/Forest_Graph.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/formal-graph-backup/Prologue_Graph.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/formal-graph-backup/Summit_Graph.asset"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/freeze-sample.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/host-crossing.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/host-death-recovery.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/host-sample-ready.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/host-save-restore-attempt1.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/host-save-restore.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/legacy-spatial-codec.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/manual-prologue-release-console.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/manual-prologue-release.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/manual-prologue-session.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/nonzero-content-play-attempt1-incomplete.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/nonzero-content-play.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/overlapping-source-content-play.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/save-codec-tests.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/solver-tests.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/Editor/LevelAuthoring/WindwardRoomBoard.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/Editor/LevelAuthoring/WindwardRoomPuzzleAssembly.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardCheckpoint.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardEnding.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardFlowModule.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRoomChapterParticipant.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRoomContent.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRoomDefinition.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRoomGraph.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRoomProtectionBuilder.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRoomProtectionPiece.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRoomTrial.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRun.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRunCommands.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardStickerPickup.cs"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/compile-and-guards.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/entry-mapping-validation.cs.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/entry-mapping-validation.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/final-console.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/final-editor-state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/final-git-status.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/final-unity-state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/lfs-validation.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/protected-after.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/protected-before.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/protected-current.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/review-groups.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/review-groups.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/runtime-entry-save.cs.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/runtime-entry-save.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/skill-preview.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/skill-sync-progress.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/commit-review-fixes-20261114/skill-sync.json"
+      }
+    ],
+    "07": [
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardLevel.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRoomAbilityRoute.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/GameResource/Windward/Shared/PlayerScheme/807358c2/Scheme.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardPlaytestAbilities.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardPlaytestAbilities.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-all-abilities-20261113/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-all-abilities-20261113/build-result.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-all-abilities-20261113/build-scenes.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-all-abilities-20261113/config-verification.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-all-abilities-20261113/package-manifest.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-all-abilities-20261113/prologue-b-runtime.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-all-abilities-20261113/source-hashes.json"
+      }
+    ],
+    "08": [
+      {
+        "status": " M",
+        "path": "Assets/Game/Levels/Windward/Forest/ForestHost.unity"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Levels/Windward/Prologue/PrologueHost.unity"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Levels/Windward/Summit/SummitHost.unity"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/WindwardPostProcessingSetup.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/WindwardPostProcessingSetup.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardPostProcessingParticipant.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardPostProcessingParticipant.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardPostProcessingValidation.cs"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardPostProcessingValidation.cs.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Rendering.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Rendering/PostProcessing.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Rendering/PostProcessing/ForestPostProcess.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Rendering/PostProcessing/ForestPostProcess.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Rendering/PostProcessing/ProloguePostProcess.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Rendering/PostProcessing/ProloguePostProcess.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Rendering/PostProcessing/SummitPostProcess.asset"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Rendering/PostProcessing/SummitPostProcess.asset.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Rendering/PostProcessing/Textures.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Rendering/PostProcessing/Textures/lensDirt7.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Rendering/PostProcessing/Textures/lensDirt7.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Rendering/PostProcessing/Textures/lensDirt8.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Windward/Rendering/PostProcessing/Textures/lensDirt8.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/post-processing-replication-20261114/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/post-processing-replication-20261114/collect-evidence.py"
+      },
+      {
+        "status": "??",
+        "path": "docs/design/planning/post-processing-replication-20261114/evidence.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/asset-audit.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/audit-result.py"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/applied-values.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/asset-delta.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/backup/ForestPostProcess.asset.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/backup/ProloguePostProcess.asset.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/backup/SummitPostProcess.asset.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/before-hashes.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/before-state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/closeout-state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/compile.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/final-compile.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/final-protection-check.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/final-state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/protection-check.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120142/forest-bloom-off-background-on.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120142/forest-enhanced-background-on.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120142/preview.jpg"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120142/prologue-bloom-off-background-on.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120142/prologue-capture.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120142/prologue-enhanced-background-on.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120142/report.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/forest-bloom-off-background-on.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/forest-capture.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/forest-enhanced-background-on.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/forest-off-ui-swatches.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/forest-on-ui-swatches.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/prologue-bloom-off-background-on.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/prologue-capture.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/prologue-enhanced-background-on.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/prologue-off-ui-swatches.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/prologue-on-ui-swatches.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/report.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/summit-bloom-off-background-on.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/summit-capture.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/summit-enhanced-background-on.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/summit-off-ui-swatches.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/summit-on-ui-swatches.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/calibration-v2/run-120653/three-chapters-preview.jpg"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/check-and-copy-sources.py"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/delivered-file-hashes.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/end-git-status.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/attachment-comparison.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/bloom-only-comparison.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/final-diagnostic-state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/forest-bloom-baseline.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/forest-bloom-diagnostic.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/forest-bloom-off.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/preserved-forest-state.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/summit-background-off.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/summit-bloom-baseline.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/summit-bloom-candidate.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/summit-camera.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/summit-edge-collision.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/summit-entry.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/feedback-20261114/summit-observed.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/final-compile.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/forest-110717/forest-off-ui-swatches.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/forest-110717/forest-on-ui-swatches.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/forest-110717/report.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/forest-111023/forest-death-covered.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/forest-111023/forest-off-ui-swatches.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/forest-111023/forest-on-ui-swatches.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/forest-111023/forest-pause.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/forest-111023/forest-recovered.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/forest-111023/report.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/manual-forest-rest.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/manual-handoff.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/manual-preflight.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/settled-entry-save.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/source-recheck.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/start-git-status.txt"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/texture-copy.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/three-112211/forest-baseline.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/three-112211/menu-restored.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/three-112211/prologue-baseline.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/three-112211/report.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/three-112211/summit-baseline.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/three-113300/forest-baseline.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/three-113300/menu-restored.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/three-113300/prologue-baseline.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/three-113300/report.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/three-113300/summit-baseline.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/ui-111430/forest-flag-off.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/ui-111430/forest-flag-on.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/ui-111430/report.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/ui-111848/flag-interior-comparison.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/ui-111848/forest-baseline-max6.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/ui-111848/forest-candidate-max7.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/ui-111848/forest-flag-off.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/ui-111848/forest-flag-on.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/ui-111848/forest-settings-paused.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/ui-111848/image-comparison.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/ui-111848/menu-restored.png"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/post-processing-replication-20261114/ui-111848/report.json"
+      }
+    ],
+    "09": [
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardStickers/Editor/WindwardFlagEditorSetup.cs"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/0-big.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/0-big.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/0-little.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/0-little.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/1-big.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/1-big.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/1-little.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/1-little.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/10-big.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/10-big.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/10-little.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/10-little.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/11-big.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/11-big.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/11-little.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/11-little.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/12-big.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/12-big.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/12-little.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/12-little.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/13-big.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/13-big.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/13-little.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/13-little.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/3-big.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/3-big.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/3-little.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/3-little.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/4-big.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/4-big.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/4-little.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/4-little.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/5-big.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/5-big.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/5-little.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/5-little.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/6-big.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/6-big.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/6-little.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/6-little.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/7-big.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/7-big.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/7-little.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/7-little.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/8-big.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/8-big.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/8-little.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/8-little.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/9-big.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/9-big.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/9-little.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/9-little.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/Flag-big.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/Flag-big.png.meta"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/back.png"
+      },
+      {
+        "status": " D",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/back.png.meta"
+      },
+      {
+        "status": " M",
+        "path": "Migration/Mountain/s5-flag-editor-plan.json"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/0-big.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/0-big.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/0-little.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/0-little.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/1-big.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/1-big.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/1-little.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/1-little.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/10-big.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/10-big.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/10-little.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/10-little.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/11-big.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/11-big.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/11-little.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/11-little.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/12-big.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/12-big.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/12-little.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/12-little.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/13-big.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/13-big.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/13-little.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/13-little.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/3-big.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/3-big.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/3-little.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/3-little.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/4-big.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/4-big.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/4-little.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/4-little.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/5-big.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/5-big.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/5-little.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/5-little.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/6-big.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/6-big.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/6-little.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/6-little.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/7-big.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/7-big.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/7-little.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/7-little.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/8-big.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/8-big.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/8-little.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/8-little.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/9-big.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/9-big.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/9-little.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/9-little.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/StaticTexture.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/StaticTexture/Flag-big.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/StaticTexture/Flag-big.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/StaticTexture/back.png"
+      },
+      {
+        "status": "??",
+        "path": "Assets/GameResource/Resources/UI/Module/WindwardStickers/StaticTexture/back.png.meta"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/ui-image-classification-20261113/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/ui-image-classification-20261113/moves.csv"
+      }
+    ],
+    "10": [
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Builds.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Builds/Trial20261113.meta"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Builds/Trial20261113/FrameworkScene.unity"
+      },
+      {
+        "status": "??",
+        "path": "Assets/Game/Development/Windward/Builds/Trial20261113/FrameworkScene.unity.meta"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-fullscreen-20261114/README.md"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-fullscreen-20261114/build-result.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-fullscreen-20261114/build-scenes.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-fullscreen-20261114/compile-and-settings.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-fullscreen-20261114/desktop-copy.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-fullscreen-20261114/package-manifest.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-fullscreen-20261114/smoke-capture-failed.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-fullscreen-20261114/smoke-menu.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-fullscreen-20261114/smoke-prologue.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-fullscreen-20261114/smoke-result.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-fullscreen-20261114/source-hashes.json"
+      },
+      {
+        "status": "??",
+        "path": "docs/implementation/trial33-fullscreen-20261114/source-protection-after-build.json"
+      }
+    ],
+    "11": [
+      {
+        "status": " M",
+        "path": "docs/implementation/README.md"
+      },
+      {
+        "status": " M",
+        "path": "docs/implementation/current-state.md"
+      },
+      {
+        "status": " M",
+        "path": "docs/implementation/stage-history-and-open-items.md"
+      }
+    ],
+    "12": [
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomProtectionBuilder.cs"
+      },
+      {
+        "status": " M",
+        "path": "Assets/Game/Module/WindwardFlow/WindwardRoomTrial.cs"
+      }
+    ],
+    "13": [
+      {
+        "status": " M",
+        "path": "Assets/Game/Scenes/FrameworkScene.unity"
+      },
+      {
+        "status": " M",
+        "path": "Assets/GameResource/Resources/UI/Common/Fonts/DefaultLight/DefaultLightSans.asset"
+      },
+      {
+        "status": " M",
+        "path": "Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/410e2504c5fcf9f43a3d390f5cacdbd9/NovelSerif SDF.asset"
+      },
+      {
+        "status": " M",
+        "path": "Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/a32ba8ab7d4aa814e8b5f0a267b29b42/DingTalk-JinBuTi SDF.asset"
+      },
+      {
+        "status": " M",
+        "path": "ProjectSettings/EditorBuildSettings.asset"
+      },
+      {
+        "status": " M",
+        "path": "ProjectSettings/ProjectSettings.asset"
+      }
+    ],
+    "14": [
+      {
+        "status": "??",
+        "path": "docs/design/planning/blueprint-room-placement-20261113/__pycache__/audit_graphs.cpython-314.pyc"
+      }
+    ]
+  }
+}

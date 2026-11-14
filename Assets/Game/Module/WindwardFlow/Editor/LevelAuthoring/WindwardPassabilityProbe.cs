@@ -159,7 +159,7 @@ namespace Game.WindwardFlow.Editor
             }
             catch (Exception error)
             {
-                File.AppendAllText(output + "/failure.txt", error + "\n"); Stop(); Debug.LogException(error);
+                File.AppendAllText(output + "/failure.txt", error + "\n"); Stop(); Ember.Basic.EmberDebug.LogError(nameof(WindwardPassabilityProbe), error.ToString());
             }
         }
     }

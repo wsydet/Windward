@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Cysharp.Threading.Tasks;
 using Ember.Basic;
 using Ember.Core;
@@ -90,7 +91,7 @@ namespace Game.WindwardFlow
             {
                 // Validate before publishing; caller statistics never replace the authoritative clock.
                 var next = new WindwardProgress { schemaVersion = _progress.schemaVersion,
-                    roomAbilities = _progress.roomAbilities,
+                    roomAbilities = _progress.roomAbilities, checkpointRoomId = _progress.checkpointRoomId, checkpointSourcePosition = _progress.checkpointSourcePosition,
                     collectedPickupIds = snapshot.Progress.collectedPickupIds,
                     bag = snapshot.Progress.bag, flag = snapshot.Progress.flag,
                     lastCompleted = _progress.lastCompleted, endingPrevious = _progress.endingPrevious,
@@ -161,7 +162,7 @@ namespace Game.WindwardFlow
         public async UniTask<bool> StartNewAsync(WindwardLevel first)
             => await StartNewCore(first, null);
 
-#if UNITY_EDITOR
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         /// <summary>工作台专用；调用方须在 Init 前安装隔离存储，入口仍经过产品事务。</summary>
         public UniTask<bool> StartAuthoringAsync(WindwardLevel level, PlayerEntryRequest frozenEntry)
         {
@@ -206,6 +207,7 @@ namespace Game.WindwardFlow
             _transitioning = true; Clock.SetPhase(WindwardRunPhase.Loading, Now);
             try
             {
+                if (saved != null && target.RoomTrial != null) saved = WindwardRoomSavePlacement.Restore(saved, target.RoomTrial, target.EntrySpawnId);
                 using var entry = frozenEntry ?? target.CreateEntry(saved?.Checkpoint.Player);
                 if (_isolatedAuthoringSession) entry.DeclareIsolatedAuthoring();
                 _pending.Add(entry, saved);
@@ -247,6 +249,14 @@ namespace Game.WindwardFlow
                 }
             }
         }
+        private WindwardProgress CaptureLayoutProgress(WindwardProgress progress)
+        {
+            var copy = progress.Copy();
+            if (Active != null)
+                Active.gameObject.scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<WindwardRoomChapterParticipant>(true))
+                    .SingleOrDefault()?.CaptureSavePlacement(copy, Active.Recovery.Checkpoint);
+            return copy;
+        }
         public async UniTask<bool> SaveAsync()
         {
             var lifetime = _frameworkLifetime;
@@ -258,7 +268,7 @@ namespace Game.WindwardFlow
             try
             {
                 var result = await _writes.Save(RunId, 0, Level.LevelId, Active.Recovery.Checkpoint,
-                    _progress, new SaveSummary("风径检查点续玩"), lifetime.Cancellation).Completion;
+                    CaptureLayoutProgress(_progress), new SaveSummary("风径检查点续玩"), lifetime.Cancellation).Completion;
                 if (!OwnsSession(lifetime)) return false;
                 LastSaveSucceeded = result.Succeeded;
                 if (result.Succeeded)

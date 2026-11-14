@@ -35,7 +35,14 @@ namespace Game.WindwardFlow
                 double until=Time.realtimeSinceStartupAsDouble+45;
                 while(GameLauncher.CurrentLifetime==null||GameLauncher.Instance.Fsm==null||!GameLauncher.Instance.Fsm.Is<MainState>()||GameLauncher.Instance.Fsm.IsTransitioning)
                 { if(Time.realtimeSinceStartupAsDouble>until)throw new TimeoutException("构建Main超时。");await UniTask.NextFrame(this.GetCancellationTokenOnDestroy()); }
-                if(!await WindwardFlowModule.Instance.StartNewAsync(_level))throw new InvalidOperationException(WindwardFlowModule.Instance.LastError);
+                bool entered;
+                if (_level.RoomTrial?.authoringReview == true)
+                {
+                    using var entry = _level.CreateEntry();
+                    entered = await WindwardFlowModule.Instance.StartAuthoringAsync(_level, entry);
+                }
+                else entered = await WindwardFlowModule.Instance.StartNewAsync(_level);
+                if(!entered)throw new InvalidOperationException(WindwardFlowModule.Instance.LastError);
                 if(WindwardFlowModule.Instance.Active==null)throw new InvalidOperationException("构建未激活产品参与者。");
             }
             catch(Exception error){failure=error.ToString();}

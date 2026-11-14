@@ -9,7 +9,7 @@ namespace Game.WindwardFlow
     {
         public WindwardRoomDefinition room;
         public Vector2 graphPosition;
-        // 内容已保存于这套世界坐标；排版操作不能修改它或运行时搬动根对象。
+        // 源制作坐标的历史 min；排版不改它，Blueprint 使用 ConnectionBoundary.center 解算。
         public Vector2 authoredWorldOrigin;
     }
     [Serializable] public sealed class WindwardRoomConnection
@@ -20,6 +20,8 @@ namespace Game.WindwardFlow
     [CreateAssetMenu(menuName = "Windward/Room Graph")]
     public sealed class WindwardRoomGraph : ScriptableObject
     {
+        public WindwardRoomLayoutMode layoutMode;
+        public WindwardRoomLayoutRoot[] layoutRoots = Array.Empty<WindwardRoomLayoutRoot>();
         public WindwardRoomNode[] nodes = Array.Empty<WindwardRoomNode>();
         public WindwardRoomConnection[] connections = Array.Empty<WindwardRoomConnection>();
         public string[] abilityEntrances = Array.Empty<string>();
@@ -42,9 +44,21 @@ namespace Game.WindwardFlow
         /// <summary>物理相邻不受通行方向或能力门禁影响；只供预加载，不替代 Target。</summary>
         public IEnumerable<string> PhysicalNeighbors(string id) => connections.Where(c=>c.fromRoom==id||c.toRoom==id)
             .Select(c=>c.fromRoom==id?c.toRoom:c.fromRoom).Distinct();
+        /// <summary>One physical hop plus explicit retention, followed by dependency closure. Call on the frozen graph.</summary>
+        public HashSet<string> ResidencyRooms(string current, string checkpoint, bool neighbors, IEnumerable<string> retained)
+        {
+            var result = new HashSet<string> { current };
+            if (neighbors) result.UnionWith(PhysicalNeighbors(current));
+            if (!string.IsNullOrEmpty(checkpoint)) { result.Add(checkpoint); if (neighbors) result.UnionWith(PhysicalNeighbors(checkpoint)); }
+            result.UnionWith(retained ?? Array.Empty<string>());
+            var queue = new Queue<string>(result);
+            while (queue.Count > 0) foreach (var dependency in Room(queue.Dequeue()).RequiredRoomIds)
+                if (result.Add(dependency)) queue.Enqueue(dependency);
+            return result;
+        }
         public string Target(string id, string port) => connections.Where(c => c.fromRoom == id && c.fromPort == port ||
             c.bidirectional && c.toRoom == id && c.toPort == port).Select(c => c.fromRoom == id ? c.toRoom : c.fromRoom).SingleOrDefault();
-        public static string OpeningProblem(WindwardRoomDefinition a, WindwardRoomPort ap, WindwardRoomDefinition b, WindwardRoomPort bp)
+        public static string OpeningProblem(WindwardRoomDefinition a, WindwardRoomPort ap, WindwardRoomDefinition b, WindwardRoomPort bp, bool alignByTranslation = false)
         {
             string standardProblem = WindwardRoomPuzzleStandard.MatchProblem(a, ap, b, bp);
             if (standardProblem != null) return standardProblem;
@@ -55,10 +69,27 @@ namespace Game.WindwardFlow
                     (WindwardRoomSide.Bottom, WindwardRoomSide.Top)))
                 return "连续通道口必须以同宽槽组对接相对边，不能静默接窄口。";
             var ao = a.Openings.Single(o => o.id == ap.Key);var bo = b.Openings.Single(o => o.id == bp.Key);
-            return Mathf.Abs(ao.min - bo.min) > .01f || Mathf.Abs(ao.max - bo.max) > .01f ? "连续通道口实际可通行范围未对齐。" : null;
+            float shift = alignByTranslation ? (ap.side is WindwardRoomSide.Left or WindwardRoomSide.Right ? a.Anchor(ap).y - b.Anchor(bp).y : a.Anchor(ap).x - b.Anchor(bp).x) : 0;
+            return Mathf.Abs(ao.min - bo.min - shift) > .01f || Mathf.Abs(ao.max - bo.max - shift) > .01f ? "连续通道口实际可通行范围未对齐。" : null;
         }
         public void Validate()
         {
+            if (!Enum.IsDefined(typeof(WindwardRoomLayoutMode), layoutMode)) throw new InvalidOperationException("未知空间布局模式。");
+            if (layoutMode == WindwardRoomLayoutMode.Blueprint)
+            {
+                foreach (var n in nodes) { if (n?.room == null) throw new InvalidOperationException("蓝图节点缺失。"); n.room.Validate(); }
+                var layout = WindwardRoomLayout.Solve(this);
+                var probe = Instantiate(this); probe.layoutMode = WindwardRoomLayoutMode.AuthoredWorld;
+                probe.nodes = Array.Empty<WindwardRoomNode>();
+                try
+                {
+                    probe.nodes = nodes.Select(n => new WindwardRoomNode { room = Instantiate(n.room), graphPosition = n.graphPosition, authoredWorldOrigin = n.authoredWorldOrigin }).ToArray();
+                    foreach (var n in probe.nodes) n.room.ApplyPlacement(layout[n.room.RoomId]);
+                    probe.Validate();
+                }
+                finally { foreach (var n in probe.nodes) if (n.room != null) DestroyImmediate(n.room); DestroyImmediate(probe); }
+                return;
+            }
             if (nodes.Length == 0 || nodes.Any(n => n.room == null) || nodes.Select(n => n.room.RoomId).Distinct().Count() != nodes.Length ||
                 nodes.Select(n => n.room.ContentScenePath).Distinct().Count() != nodes.Length)
                 throw new InvalidOperationException("编排节点缺失、roomId或内容场景重复。");

@@ -87,16 +87,17 @@ namespace Game.WindwardFlow
         public string UnlockTriggerPlan => _unlockTriggerPlan;
         [SerializeField] private Vector2Int _authoringSize = Vector2Int.one;
         [SerializeField] private Texture2D _authoringScreenshot;
-        [SerializeField] private Vector2 _authoringFootprint = new(1, 1.75f);
         [SerializeField] private WindwardRoomDefinition _authoringCameraTemplate;
         [SerializeField] private WindwardLevel _authoringGameplayTemplate;
         public string AuthoringTitle => string.IsNullOrWhiteSpace(_authoringTitle) ? name : _authoringTitle;
         public Vector2Int AuthoringSize => UsesScreenPerimeter ? PortGridSize : new(Mathf.Max(1, _authoringSize.x), Mathf.Max(1, _authoringSize.y));
         public Texture2D AuthoringScreenshot => _authoringScreenshot;
-        public Vector2 AuthoringFootprint => _authoringFootprint;
         public WindwardRoomDefinition AuthoringCameraTemplate => _authoringCameraTemplate;
         public WindwardLevel AuthoringGameplayTemplate => _authoringGameplayTemplate;
 #endif
+        // Runtime geometry validation uses the same footprint as the authoring tools.
+        [SerializeField] private Vector2 _authoringFootprint = new(1, 1.75f);
+        public Vector2 AuthoringFootprint => _authoringFootprint;
         [SerializeField] private string _sourceSceneGuid, _sourceCameraKey, _legacyLevelId;
         [SerializeField] private Rect _connectionBoundary;
         [SerializeField] private WindwardRoomPort[] _ports = Array.Empty<WindwardRoomPort>();
@@ -215,6 +216,26 @@ namespace Game.WindwardFlow
                 WindwardRoomSide.Bottom => new(Mathf.Lerp(min, max, t), _connectionBoundary.yMin),
                 WindwardRoomSide.Left => new(_connectionBoundary.xMin, Mathf.Lerp(max, min, t)),
                 _ => new(_connectionBoundary.xMax, Mathf.Lerp(max, min, t)) };
+        }
+        // Only call on a session-owned clone. Source assets remain in authoring space.
+        [NonSerialized] private bool _placementApplied;
+        internal void ApplyPlacement(WindwardRoomPlacement placement)
+        {
+            if (_placementApplied) throw new InvalidOperationException("Room placement already applied.");
+            _placementApplied = true;
+            var delta = placement.Delta;
+            _connectionBoundary.position += delta; _defaultSpawn += delta;
+            foreach (var p in _ports) p.spawn += delta;
+            foreach (var o in Openings)
+            {
+                o.spawn += delta; float tangent = o.side is WindwardRoomSide.Left or WindwardRoomSide.Right ? delta.y : delta.x;
+                o.min += tangent; o.max += tangent;
+            }
+            foreach (var span in EdgeSpans)
+            {
+                float tangent = span.side is WindwardRoomSide.Left or WindwardRoomSide.Right ? delta.y : delta.x;
+                span.min += tangent; span.max += tangent;
+            }
         }
         public void Validate()
         {

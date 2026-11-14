@@ -11,6 +11,7 @@ namespace Game.WindwardFlow
         [SerializeField] private Vector2 _recoveryPosition;
         public string CheckpointId => _checkpointId;
         public Vector2 RecoveryPosition => _recoveryPosition;
+        internal void ApplyPlacement(Vector2 delta) => _recoveryPosition += delta;
         private void OnTriggerStay2D(Collider2D other)
         {
             var actor = other.GetComponentInParent<WindwardLife>();

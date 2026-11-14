@@ -217,6 +217,17 @@ namespace Game.WindwardFlow.Editor
         /// <summary>按端口在图上对接，回环不强行改变已有节点；不写世界原点。</summary>
         public static void Arrange(WindwardRoomGraph graph)
         {
+            if (graph.layoutMode == WindwardRoomLayoutMode.Blueprint)
+            {
+                graph.Validate(); var layout = WindwardRoomLayout.Solve(graph);
+                Undo.RecordObject(graph, "按蓝图空间排版");
+                foreach (var n in graph.nodes)
+                {
+                    var p = layout[n.room.RoomId].Center - n.room.ConnectionBoundary.size * .5f;
+                    n.graphPosition = Vector2.Scale(new Vector2(p.x, -p.y - n.room.ConnectionBoundary.height), ProjectionScaleFor(n.room.PuzzleGeometryVersion));
+                }
+                EditorUtility.SetDirty(graph); return;
+            }
             Undo.RecordObject(graph, "按端口对接排版"); var visited = new HashSet<string>(); float componentX = 60;
             foreach (var seed in graph.nodes.Where(n => n.room != null))
             {
@@ -256,7 +267,7 @@ namespace Game.WindwardFlow.Editor
                 var a = _graph.Room(fromRoom); var b = _graph.Room(toRoom); var ap = a.Port(fromPort); var bp = b.Port(toPort);
                 if (!ap.exit || !bp.entrance || bidirectional && (!bp.exit || !ap.entrance)) return "入口/出口方向与连线模式不符。";
                 if (Normal(ap.side) != -Normal(bp.side)) return "请选择相对的边：左↔右或上↔下。";
-                string openingProblem=WindwardRoomGraph.OpeningProblem(a,ap,b,bp);if(openingProblem!=null)return openingProblem;
+                string openingProblem=WindwardRoomGraph.OpeningProblem(a,ap,b,bp,_graph.layoutMode == WindwardRoomLayoutMode.Blueprint);if(openingProblem!=null)return openingProblem;
                 if (_graph.HasAbilityRules)
                 {
                     var before = new WindwardRoomAbilityRoute(a); var after = new WindwardRoomAbilityRoute(b);
@@ -264,7 +275,13 @@ namespace Game.WindwardFlow.Editor
                 }
                 if (Occupied(fromRoom, fromPort) || Occupied(toRoom, toPort)) return "此槽位已有连接，请先选中旧连线删除；不会自动替换。";
                 float distance = Vector2.Distance(a.Anchor(ap), b.Anchor(bp));
-                if (distance > .01f) return $"实际锚点相差 {distance:0.###}，请先调整内容接口；图上排版不会移动地图。";
+                if (_graph.layoutMode == WindwardRoomLayoutMode.AuthoredWorld && distance > .01f) return $"实际锚点相差 {distance:0.###}，请先调整内容接口；图上排版不会移动地图。";
+                if (_graph.layoutMode == WindwardRoomLayoutMode.Blueprint)
+                {
+                    var probe = UnityEngine.Object.Instantiate(_graph);
+                    try { probe.connections = _graph.connections.Append(new WindwardRoomConnection { fromRoom=fromRoom, fromPort=fromPort, toRoom=toRoom, toPort=toPort, bidirectional=bidirectional }).ToArray(); probe.Validate(); }
+                    finally { UnityEngine.Object.DestroyImmediate(probe); }
+                }
                 return null;
             }
             catch (Exception error) { return error.Message; }

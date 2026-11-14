@@ -54,6 +54,13 @@ namespace Game.WindwardFlow
             _life.Recovery.SetBaseline(new PlayerCheckpointRecord(_plan.EntryCheckpointId, baseline.Player, baseline.CopyWorld()));
             UpdateCheckpointOwner(_plan.EntryCheckpointId);
         }
+        internal void CaptureSavePlacement(WindwardProgress progress, PlayerCheckpointRecord checkpoint)
+        {
+            if (_plan == null) return;
+            string owner = CheckpointOwner(checkpoint.CheckpointId) ?? throw new InvalidOperationException("检查点不属于冻结房图；禁止猜测保存位置。");
+            progress.schemaVersion = 4; progress.checkpointRoomId = owner;
+            progress.checkpointSourcePosition = _plan.Layout[owner].Source(checkpoint.Player.Position);
+        }
         public int Crossings { get; private set; }
         /// <summary>Emitted once at the committed physical boundary crossing, before asynchronous retention refresh.</summary>
         public event Action<WindwardRoomCrossing> Crossed;
@@ -68,9 +75,9 @@ namespace Game.WindwardFlow
             if (string.IsNullOrEmpty(id)) return null;
             var known = _plan.Graph.nodes.SingleOrDefault(n => n.room.CheckpointIds.Contains(id) ||
                 n.room.HasDefaultSpawn && id == n.room.RoomId + ".default" ||
-                n.room.ActiveEndpoints.Any(p => p.entrance && id == n.room.TrialEntryCheckpointId(p.Key)));
-            return known?.room.RoomId ?? _loaded.FirstOrDefault(p => p.Value.Checkpoints?.Contains(id) == true).Key ??
-                (id == _plan.Graph.Room(_plan.StartRoom).LegacyLevelId + "/entry" ? _plan.StartRoom : null);
+                n.room.ActiveEndpoints.Any(p => p.entrance && id == n.room.TrialEntryCheckpointId(p.Key)) ||
+                n.room.RoomId == _plan.StartRoom && (id == _plan.EntryCheckpointId || id == n.room.LegacyLevelId + "/entry"));
+            return known?.room.RoomId ?? _loaded.FirstOrDefault(p => p.Value.Checkpoints?.Contains(id) == true).Key;
         }
         private void UpdateCheckpointOwner(string id) => _checkpointRoom = CheckpointOwner(id);
         private async UniTask Load(string id)
@@ -84,6 +91,7 @@ namespace Game.WindwardFlow
             var definition = _plan.Graph.Room(id); _plan.ValidateContentUnchanged(definition);
             if (SceneManager.GetSceneByPath(definition.ContentScenePath).isLoaded)
                 throw new InvalidOperationException("内容场景已有其他所有者：" + definition.ContentScenePath);
+            using var placementLease = WindwardRoomContentPlacement.Expect(definition.ContentScenePath, id, _plan.Layout[id], _plan.Graph);
             AsyncOperation operation;
 #if UNITY_EDITOR
             operation = UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(definition.ContentScenePath,
@@ -102,6 +110,7 @@ namespace Game.WindwardFlow
             if (content.roomId != id || content.cameraTrigger == null || Components<PlayerController>(scene).Any() ||
                 Components<GameSceneScope>(scene).Any() || Components<GameSceneParticipant>(scene).Any())
                 throw new InvalidOperationException("内容身份/镜头缺失或包含重复宿主参与者。");
+            if (!content.PlacementApplied) throw new InvalidOperationException("内容未在 Awake 前完成空间安置：" + id);
             item.Content = content;
             content.cameraTrigger.ConfigureRoom(definition);
             item.Checkpoints = Components<WindwardCheckpoint>(scene).Select(c => c.CheckpointId).ToArray();
@@ -128,21 +137,8 @@ namespace Game.WindwardFlow
                     m.Launch.IsLaunching || m.StrongBits != 0 || m.WeakBits != 0 || m.Support.Velocity.sqrMagnitude > .0001f))) == true;
         private HashSet<string> Desired()
         {
-            var result = new HashSet<string> { CurrentRoom };
-            if (_plan.IncludeNeighbors) result.UnionWith(_plan.Graph.PhysicalNeighbors(CurrentRoom));
-            if (_checkpointRoom != null)
-            {
-                result.Add(_checkpointRoom);
-                if (_plan.IncludeNeighbors) result.UnionWith(_plan.Graph.PhysicalNeighbors(_checkpointRoom));
-            }
-            foreach (var pair in _loaded)
-                if (!pair.Value.Dormant && (HasActiveCarrier(pair.Value) || HasMovingBody(pair.Value))) result.Add(pair.Key);
-            // 显式跨关内容依赖可成环；身份去重，不根据距离猜测依赖。
-            var queue = new Queue<string>(result);
-            while (queue.Count > 0)
-                foreach (var id in _plan.Graph.Room(queue.Dequeue()).RequiredRoomIds)
-                    if (result.Add(id)) queue.Enqueue(id);
-            return result;
+            var retained = _loaded.Where(pair => !pair.Value.Dormant && (HasActiveCarrier(pair.Value) || HasMovingBody(pair.Value))).Select(pair => pair.Key);
+            return _plan.Graph.ResidencyRooms(CurrentRoom, _checkpointRoom, _plan.IncludeNeighbors, retained);
         }
         private async UniTask RefreshContents()
         {

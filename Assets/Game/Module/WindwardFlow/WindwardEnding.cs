@@ -66,7 +66,7 @@ namespace Game.WindwardFlow
             try
             {
                 var completed = WindwardCompletion.Prepare(RunId, frozen);
-                _endingRecord = new CheckpointProgress<WindwardProgress>(RunId, Level.LevelId, Active.Recovery.Checkpoint, completed);
+                _endingRecord = new CheckpointProgress<WindwardProgress>(RunId, Level.LevelId, Active.Recovery.Checkpoint, CaptureLayoutProgress(completed));
                 _transitioning = true; _endingCommitted = false;
                 _endingPause = PlayerModule.Instance.Pause();
             }

@@ -18,6 +18,8 @@ namespace Game.WindwardFlow.Editor
             public bool Valid => problem == null && added.Length > 0;
             public string Message => problem ?? $"松手拼接：{added.Length}个接口，断开{removed.Length}条旧连接；可撤销";
         }
+        public static string Fingerprint(WindwardRoomGraph graph) => EditorJsonUtility.ToJson(graph) +
+            string.Join("|", graph.nodes.Select(n => n.room == null ? "missing" : EditorJsonUtility.ToJson(n.room)));
         public static Vector2 Size(WindwardRoomDefinition room) => WindwardRoomBoard.Size(room);
         private static bool Incident(WindwardRoomConnection c, string id) => c.fromRoom == id || c.toRoom == id;
         private static bool Used(IEnumerable<WindwardRoomConnection> edges, string id, string port) => edges.Any(c =>
@@ -30,12 +32,12 @@ namespace Game.WindwardFlow.Editor
             if ((ap.side, bp.side) is not ((WindwardRoomSide.Left, WindwardRoomSide.Right) or
                 (WindwardRoomSide.Right, WindwardRoomSide.Left) or (WindwardRoomSide.Top, WindwardRoomSide.Bottom) or
                 (WindwardRoomSide.Bottom, WindwardRoomSide.Top))) return "接口必须位于相对边。";
-            string problem = WindwardRoomGraph.OpeningProblem(a, ap, b, bp);
+            string problem = WindwardRoomGraph.OpeningProblem(a, ap, b, bp, graph.layoutMode == WindwardRoomLayoutMode.Blueprint);
             if (problem != null) return problem;
             if (Used(edges, a.RoomId, ap.Key) || Used(edges, b.RoomId, bp.Key)) return "此接口已被其他连接占用。";
             if (graph.HasAbilityRules && !new WindwardRoomAbilityRoute(a).AtPort(ap.Key).SameAs(new WindwardRoomAbilityRoute(b).AtPort(bp.Key)))
                 return "接口能力阶段不兼容；需经过对应的解锁房间。";
-            if (Vector2.Distance(a.Anchor(ap), b.Anchor(bp)) > WindwardRoomPuzzleStandard.Tolerance)
+            if (graph.layoutMode == WindwardRoomLayoutMode.AuthoredWorld && Vector2.Distance(a.Anchor(ap), b.Anchor(bp)) > WindwardRoomPuzzleStandard.Tolerance)
                 return "真实接口锚点未对齐；请先按标准规范接口。图上吸附不会搬动内容场景。";
             return null;
         }
@@ -45,7 +47,7 @@ namespace Game.WindwardFlow.Editor
             try
             {
                 if (graph == null || !float.IsFinite(proposed.x) || !float.IsFinite(proposed.y)) throw new ArgumentException("请选择有效编排与有限位置。");
-                result.fingerprint = EditorJsonUtility.ToJson(graph);
+                result.fingerprint = Fingerprint(graph);
                 var moving = graph.nodes.Single(n => n.room.RoomId == id);
                 result.removed = graph.connections.Where(c => Incident(c, id)).ToArray();
                 var kept = graph.connections.Except(result.removed).ToList();
@@ -96,7 +98,7 @@ namespace Game.WindwardFlow.Editor
             problem = preview?.problem;
             if (EditorApplication.isPlayingOrWillChangePlaymode) { problem = "请先停止试玩。"; return false; }
             if (graph == null || preview == null || !preview.Valid) { problem ??= "没有可提交的拼接。"; return false; }
-            if (EditorJsonUtility.ToJson(graph) != preview.fingerprint) { problem = "编排已变化，请重新拖动以确认连接。"; return false; }
+            if (Fingerprint(graph) != preview.fingerprint) { problem = "编排已变化，请重新拖动以确认连接。"; return false; }
             var node = graph.nodes.Single(n => n.room.RoomId == preview.roomId);
             var old = graph.connections; var position = node.graphPosition;
             // 提交前再次验证，避免预览后接口资产变化。

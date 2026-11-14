@@ -57,9 +57,10 @@ namespace Game.WindwardFlow.Editor
             var picker = new ObjectField { objectType=typeof(WindwardRoomGraph),value=_graph,allowSceneObjects=false }; picker.style.width=235;toolbar.Add(picker);
             _graphPicker = picker;
             picker.RegisterValueChangedCallback(evt=>SelectGraph(evt.newValue as WindwardRoomGraph));
-            toolbar.Add(new ToolbarButton(()=>{if(_graph==null)return;WindwardRoomBoard.Arrange(_graph);RefreshBoard();_board.schedule.Execute(_board.FrameRooms).ExecuteLater(60);Report("已按房块凹凸接口对接排版；仅改变图位置，未闭合回环仍需检查。");}){text="对接排版"});
+            toolbar.Add(new ToolbarButton(()=>{if(_graph==null)return;WindwardRoomBoard.Arrange(_graph);RefreshBoard();_board.schedule.Execute(_board.FrameRooms).ExecuteLater(60);Report(_graph.layoutMode==WindwardRoomLayoutMode.Blueprint?"已从蓝图求解结果投影排版；回环约束已检查，未修改源场景。":"已按接口排版；请检查连接。");}){text="对接排版"});
             toolbar.Add(new ToolbarButton(()=>{try{_graph?.Validate();Report("连接校验通过；实际通行以正式试玩验收为准。");}catch(Exception error){Report(error.Message,true);}}){text="检查连接"});
             toolbar.Add(new ToolbarButton(()=>{try{if(_graph==null)return;int states=_graph.ValidateAbilityEntrances();Report("正式入口能力状态分析通过："+states+"个状态；实际事件和通行另行试玩。");}catch(Exception error){Report(error.Message,true);}}){text="检查解锁路线"});
+            toolbar.Add(new ToolbarButton(()=>{Selection.activeObject=_graph;Report("在 Inspector 配置布局模式和空间根；修改后重新启动会话。布局拖动只排版，连接约束决定世界中心。");}){text="空间配置"});
             toolbar.Add(new ToolbarButton(Save){text="保存"});
             toolbar.Add(new ToolbarButton(()=>WindwardRoomCreationWindow.Open(_graph)){text="新建小关"});
             var chapters=new ToolbarMenu{text="主题"};

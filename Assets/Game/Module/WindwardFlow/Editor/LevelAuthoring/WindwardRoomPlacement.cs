@@ -61,7 +61,7 @@ namespace Game.WindwardFlow.Editor
             {
                 peer=graph.nodes.SingleOrDefault(n=>n.room!=null&&n.room.RoomId==opening.pairedRoomId)?.room;
                 peerPort=peer?.ActiveEndpoints.SingleOrDefault(p=>p.Key==opening.pairedPort);
-                if(peerPort==null||WindwardRoomGraph.OpeningProblem(room,ownPort,peer,peerPort)!=null)
+                if(peerPort==null||WindwardRoomGraph.OpeningProblem(room,ownPort,peer,peerPort,graph.layoutMode == WindwardRoomLayoutMode.Blueprint)!=null)
                 {peer=null;peerPort=null;}
             }
             bool Permitted(Collider2D shape)=>WindwardRoomProtectionBuilder.IsPermittedLanding(shape,room,ownPort)||

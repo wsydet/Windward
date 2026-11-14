@@ -55,7 +55,7 @@ namespace Game.WindwardStickers
             if (_catalog == null) throw new InvalidOperationException("拾取缺少正式目录。");
             _catalog.Validate();
             if (!_catalog.TryResolve(_pickupId, out _levelId, out _typeId, out var position) ||
-                _catalog.RequiresFixedPlacement && Vector3.Distance(transform.position, position) > .01f || !_area.isTrigger)
+                _catalog.RequiresFixedPlacement && Vector3.Distance(WindwardRoomContentPlacement.SourcePoint(this, transform.position), position) > .01f || !_area.isTrigger)
                 throw new InvalidOperationException("拾取身份、原位置或触发器配置无效。");
         }
         private void SetVisible(bool visible)

@@ -101,7 +101,10 @@ namespace Game.WindwardFlow.Editor
         {
             var result=new List<Cover>();var graph=owner.sharedGraph;
             if(room.PuzzleGeometryVersion<4||graph==null)return result;
-            foreach(var peer in graph.nodes.Select(n=>n.room).Where(r=>r!=room&&r!=null&&r.PuzzleGeometryVersion>=4&&r.HasContentScene&&r.ConnectionBoundary.Overlaps(room.ConnectionBoundary)))
+            var layout = graph.layoutMode == WindwardRoomLayoutMode.Blueprint ? WindwardRoomLayout.Solve(graph) : null;
+            Vector2 Offset(WindwardRoomDefinition peer) => layout == null ? Vector2.zero : layout[peer.RoomId].Delta - layout[room.RoomId].Delta;
+            Rect InSource(Rect rect, WindwardRoomDefinition peer) { rect.position += Offset(peer); return rect; }
+            foreach(var peer in graph.nodes.Select(n=>n.room).Where(r=>r!=room&&r!=null&&r.PuzzleGeometryVersion>=4&&r.HasContentScene&&InSource(r.ConnectionBoundary,r).Overlaps(room.ConnectionBoundary)))
             {
                 var scene=SceneManager.GetSceneByPath(peer.ContentScenePath);bool preview=!scene.IsValid()||!scene.isLoaded;
                 if(preview)scene=EditorSceneManager.OpenPreviewScene(peer.ContentScenePath);
@@ -112,12 +115,12 @@ namespace Game.WindwardFlow.Editor
                         peerOwner==null||peerOwner.originalTerrain.Length==0?roots.SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)):
                         Enumerable.Empty<UnityEngine.Tilemaps.Tilemap>()).Distinct();
                     foreach(var map in maps.Where(m=>m!=null&&m.gameObject.activeInHierarchy&&m.GetComponent<UnityEngine.Tilemaps.TilemapCollider2D>() is {enabled:true,isTrigger:false,usedByEffector:false}&&!m.transform.root.name.Contains("secret-wall")))
-                        result.AddRange(SolidCells(map).Where(r=>r.Overlaps(room.ConnectionBoundary)).Select(r=>new Cover(r,peer.RoomId)));
+                        result.AddRange(SolidCells(map).Select(r=>InSource(r,peer)).Where(r=>r.Overlaps(room.ConnectionBoundary)).Select(r=>new Cover(r,peer.RoomId)));
                     result.AddRange(roots.SelectMany(g=>g.GetComponentsInChildren<WindwardRoomProtectionPiece>(true)).Where(m=>m.kind==WindwardRoomProtectionKind.RetainedOriginalTerrain)
-                        .Select(m=>m.GetComponent<BoxCollider2D>()).Where(c=>c!=null&&c.enabled&&!c.isTrigger).Select(c=>new Cover(new Rect(c.bounds.min,c.bounds.size),peer.RoomId)));
+                        .Select(m=>m.GetComponent<BoxCollider2D>()).Where(c=>c!=null&&c.enabled&&!c.isTrigger).Select(c=>new Cover(InSource(new Rect(c.bounds.min,c.bounds.size),peer),peer.RoomId)));
                     // 新墙互相覆盖时按稳定roomId保留一方；原静态地形优先，避免两边互相停用留下空洞。
                     if(peerOwner!=null)
-                        result.AddRange(Regions(peer).Where(r=>!r.OneWay).Select(r=>new Cover(r.Rect,peer.RoomId,false)));
+                        result.AddRange(Regions(peer).Where(r=>!r.OneWay).Select(r=>new Cover(InSource(r.Rect,peer),peer.RoomId,false)));
                 }
                 finally{if(preview)EditorSceneManager.ClosePreviewScene(scene);}
             }
