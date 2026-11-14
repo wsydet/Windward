@@ -1,0 +1,77 @@
+if(!UnityEditor.EditorApplication.isPlaying||Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Active)throw new System.InvalidOperationException("Need ordinary isolated Play");
+var output="docs/design/planning/editor-performance-20261113/post-upgrade/functional-ordinary.json";
+var checks=new System.Collections.Generic.List<object>();
+var states=new System.Collections.Generic.List<object>();
+string failure=null;
+var flow=Game.WindwardFlow.WindwardFlowModule.Instance;
+var level=flow.Level;
+var root=Game.Player.Editor.PlayerDevelopmentEnvironment.StorageRoot;
+var player=Game.Player.PlayerModule.Instance.Controller;
+var chapter=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomChapterParticipant>();
+var presentation=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomPresentation>();
+var plan=(Game.WindwardFlow.WindwardRoomPlan)chapter.GetType().GetField("_plan",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(chapter);
+System.Action<bool,string> check=(pass,msg)=>{checks.Add(new{pass,msg});if(!pass)throw new System.InvalidOperationException(msg);};
+System.Func<System.Func<bool>,double,System.Threading.Tasks.Task> wait=async(pred,seconds)=>{double until=UnityEditor.EditorApplication.timeSinceStartup+seconds;while(!pred()){if(!UnityEditor.EditorApplication.isPlaying||UnityEditor.EditorApplication.timeSinceStartup>until)throw new System.TimeoutException("Functional wait exceeded "+seconds);await System.Threading.Tasks.Task.Delay(25);}};
+System.Func<object> sample=()=>new{room=chapter.CurrentRoom,checkpointRoom=chapter.CheckpointRoom,chapter.Crossings,active=chapter.ActiveRoomIds,loaded=chapter.LoadedRoomIds,chapter.LastError,cameraMatches=presentation.Current!=null&&presentation.Current.Camera==Ember.Camera.EmberCameraManager.Instance.ActiveCamera,allowed=chapter.ExpectedAllowedAbilities,events=flow.ReadRoomAbilityProgress().Events,position=new[]{player.Context.Motor.Position.x,player.Context.Motor.Position.y}};
+System.Action run=async()=>{
+ try{
+ check(System.IO.Path.GetFullPath(root).StartsWith(System.IO.Path.GetFullPath("Library/PlayerFormalAcceptance")+System.IO.Path.DirectorySeparatorChar,System.StringComparison.OrdinalIgnoreCase),"isolated store required");
+ check(plan.IncludeNeighbors&&!plan.AuthoringReview,"formal frozen one-hop Profile plan");
+ check(plan.Graph.nodes.Length==level.RoomTrial.graph.nodes.Length,"frozen graph keeps formal node count");
+ var expected=plan.Graph.ResidencyRooms(chapter.CurrentRoom,chapter.CheckpointRoom,true,System.Array.Empty<string>());
+ check(expected.SetEquals(chapter.ActiveRoomIds),"initial current/checkpoint physical one-hop closure matches");
+ check(presentation.Current!=null&&presentation.Current.Camera==Ember.Camera.EmberCameraManager.Instance.ActiveCamera,"initial camera ownership");
+ states.Add(sample());
+ var edge=plan.Graph.connections.First(e=>e.fromRoom==chapter.CurrentRoom&&e.bidirectional);
+ string first=chapter.CurrentRoom;
+ string target=edge.toRoom;
+ int crossings=chapter.Crossings;
+ foreach(int direction in new[]{0,1}){
+ string room=direction==0?first:target;
+ string port=direction==0?edge.fromPort:edge.toPort;
+ string destination=direction==0?target:first;
+ var portal=UnityEngine.Object.FindObjectsByType<Game.WindwardFlow.WindwardRoomPortal>(UnityEngine.FindObjectsSortMode.None).Single(p=>p.content.owner==chapter&&p.content.roomId==room&&p.portKey==port);
+ float sign=portal.side==Game.WindwardFlow.WindwardRoomSide.Right?1:-1;
+ var point=new UnityEngine.Vector2(portal.anchor.x+sign*.12f,(portal.apertureMin+portal.apertureMax)/2);
+ var motor=player.Context.Motor;motor.Freeze();motor.Apply(point,UnityEngine.Vector2.zero,motor.Body.gravityScale);motor.Resume();UnityEngine.Physics2D.SyncTransforms();
+ await wait(()=>chapter.CurrentRoom==destination,6);
+ check(chapter.Crossings==crossings+direction+1,"physical portal commits "+room+" -> "+destination);
+ await wait(()=>plan.Graph.ResidencyRooms(chapter.CurrentRoom,chapter.CheckpointRoom,true,System.Array.Empty<string>()).IsSubsetOf(chapter.ActiveRoomIds),6);
+ check(chapter.LastError==null,"one-hop refresh without room error");
+ check(presentation.Current!=null&&presentation.Current.Camera==Ember.Camera.EmberCameraManager.Instance.ActiveCamera,"crossing camera owner matches");
+ check(plan.Graph.nodes.All(n=>n.room.AbilityProfile!=null),"formal room ability profiles retained");
+ states.Add(sample());
+ }
+ var life=flow.Active;int recoveries=life.CompletedRecoveries;int deaths=flow.Clock.Deaths;
+ string checkpoint=life.Recovery.Checkpoint.CheckpointId;
+ var sceneHandle=player.gameObject.scene.handle;
+ check(player.RequestEnvironmentalDeath(),"public environmental death accepted");
+ await wait(()=>life.CompletedRecoveries==recoveries+1&&!life.IsDying&&!life.IsRebirthing&&player.IsRunning,20);
+ check(flow.Clock.Deaths==deaths+1,"death counted exactly once");
+ check(player.gameObject.scene.handle==sceneHandle&&life.Recovery.Checkpoint.CheckpointId==checkpoint,"in-place death recovery keeps host and checkpoint");
+ check(presentation.Current!=null&&presentation.Current.Camera==Ember.Camera.EmberCameraManager.Instance.ActiveCamera,"recovery camera owner matches");
+ states.Add(sample());
+ check(await flow.SaveAsync(),"isolated checkpoint saved");
+ var saved=await flow.ReadAsync();
+ string runId=flow.RunId;
+ string savedCheckpoint=saved.Checkpoint.CheckpointId;
+ var savedPosition=saved.Checkpoint.Player.Position;
+ int savedDeaths=saved.Project.deaths;
+ check(saved.Project.schemaVersion==4,"saved schema4 retained");
+ check(await flow.RequestReturnAsync(),"normal save-return request succeeded");
+ await wait(()=>flow.Active==null&&!Game.Player.PlayerModule.Instance.HasSession,20);
+ check(!UnityEngine.Object.FindObjectsByType<Game.WindwardFlow.WindwardRoomContent>(UnityEngine.FindObjectsSortMode.None).Any(),"return releases all loaded room content");
+ check(root==Game.Player.Editor.PlayerDevelopmentEnvironment.StorageRoot,"return keeps same isolated store");
+ var button=UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Button>(UnityEngine.FindObjectsSortMode.None).Single(b=>b.name=="m_Btn_Continue"&&b.gameObject.activeInHierarchy);
+ button.onClick.Invoke();
+ await wait(()=>flow.Active!=null&&Game.Player.PlayerModule.Instance.HasSession&&Game.Player.PlayerModule.Instance.Controller.IsRunning,20);
+ check(flow.RunId==runId&&flow.Clock.Deaths==savedDeaths,"menu Continue preserves run and deaths");
+ check(flow.Active.Recovery.Checkpoint.CheckpointId==savedCheckpoint&&UnityEngine.Vector2.Distance(flow.Active.Recovery.Checkpoint.Player.Position,savedPosition)<.02f,"Continue restores same checkpoint and position");
+ check(root==Game.Player.Editor.PlayerDevelopmentEnvironment.StorageRoot,"Continue uses same isolated store");
+ check(await flow.RequestReturnAsync(),"continued session save-return succeeds");
+ await wait(()=>flow.Active==null&&!Game.Player.PlayerModule.Instance.HasSession,20);
+ check(!UnityEngine.Object.FindObjectsByType<Game.WindwardFlow.WindwardRoomContent>(UnityEngine.FindObjectsSortMode.None).Any(),"continued return releases all content");
+ }catch(System.Exception e){failure=e.ToString();}
+ finally{System.IO.File.WriteAllText(output,Newtonsoft.Json.JsonConvert.SerializeObject(new{utc=System.DateTime.UtcNow.ToString("o"),failure,checks,states,storage=root,scope="formal ordinary entry; controlled placement at existing physical A/B portal, public environmental death, real save-return and menu Continue; not natural room route signoff"},Newtonsoft.Json.Formatting.Indented));}
+};
+run();return "Started bounded ordinary lifecycle regression";

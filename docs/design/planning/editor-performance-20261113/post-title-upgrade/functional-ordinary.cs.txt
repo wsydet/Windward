@@ -1,0 +1,32 @@
+var flow=Game.WindwardFlow.WindwardFlowModule.Instance;
+var level=flow.Level;
+var store=Game.Player.Editor.PlayerDevelopmentEnvironment.StorageRoot;
+var checks=new System.Collections.Generic.List<object>();
+string failure=null;
+System.Action<bool,string> check=(ok,message)=>{checks.Add(new{ok,message});if(!ok)throw new System.InvalidOperationException(message);};
+System.Func<System.Func<bool>,double,System.Threading.Tasks.Task> wait=async(predicate,seconds)=>{double end=UnityEditor.EditorApplication.timeSinceStartup+seconds;while(!predicate()){if(!UnityEditor.EditorApplication.isPlaying||UnityEditor.EditorApplication.timeSinceStartup>end)throw new System.TimeoutException("Limited lifecycle wait");await System.Threading.Tasks.Task.Delay(25);}};
+System.Action run=async()=>{
+ try{
+  check(UnityEditor.EditorApplication.isPlaying&&!Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Active,"ordinary Play, no active trial");
+  check(System.IO.Path.GetFullPath(store).StartsWith(System.IO.Path.GetFullPath("Library/PlayerFormalAcceptance")+System.IO.Path.DirectorySeparatorChar,System.StringComparison.OrdinalIgnoreCase),"new isolated store");
+  var chapter=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomChapterParticipant>();
+  check(chapter.ExpectedAllowedAbilities.OrderBy(x=>x).SequenceEqual(chapter.ActualAllowedAbilities.OrderBy(x=>x)),"formal ability qualification retained");
+  check(await flow.SaveAsync(),"isolated save succeeds");
+  var saved=await flow.ReadAsync();
+  check(saved.Project.schemaVersion==4,"schema4 preserved");
+  string runId=flow.RunId,checkpoint=saved.Checkpoint.CheckpointId;
+  check(await flow.RequestReturnAsync(),"normal save-return succeeds");
+  await wait(()=>flow.Active==null&&!Game.Player.PlayerModule.Instance.HasSession,20);
+  check(!UnityEngine.Object.FindObjectsByType<Game.WindwardFlow.WindwardRoomContent>(UnityEngine.FindObjectsSortMode.None).Any(),"return releases room content");
+  UnityEngine.Object.FindObjectsByType<UnityEngine.UI.Button>(UnityEngine.FindObjectsSortMode.None).Single(b=>b.name=="m_Btn_Continue"&&b.gameObject.activeInHierarchy).onClick.Invoke();
+  await wait(()=>flow.Active!=null&&Game.Player.PlayerModule.Instance.HasSession&&Game.Player.PlayerModule.Instance.Controller.IsRunning,20);
+  check(flow.RunId==runId&&flow.Level==level,"menu Continue preserves run and level");
+  check(flow.Active.Recovery.Checkpoint.CheckpointId==checkpoint&&store==Game.Player.Editor.PlayerDevelopmentEnvironment.StorageRoot,"Continue restores checkpoint in same isolated store");
+  var presentation=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomPresentation>();
+  check(presentation.Current!=null&&presentation.Current.Camera==Ember.Camera.EmberCameraManager.Instance.ActiveCamera,"continued camera ownership");
+  check(await flow.RequestReturnAsync(),"continued save-return succeeds");
+  await wait(()=>flow.Active==null&&!Game.Player.PlayerModule.Instance.HasSession,20);
+  check(!UnityEngine.Object.FindObjectsByType<Game.WindwardFlow.WindwardRoomContent>(UnityEngine.FindObjectsSortMode.None).Any(),"continued return releases room content");
+ }catch(System.Exception e){failure=e.ToString();}
+ finally{System.IO.File.WriteAllText("docs/design/planning/editor-performance-20261113/post-title-upgrade/functional-ordinary.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{utc=System.DateTime.UtcNow.ToString("o"),failure,checks,storage=store},Newtonsoft.Json.Formatting.Indented));}
+};run();return "Started limited ordinary save-return/Continue regression";

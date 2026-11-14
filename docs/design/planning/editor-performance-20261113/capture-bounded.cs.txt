@@ -1,0 +1,38 @@
+if (!UnityEditor.EditorApplication.isPlaying || !Game.Player.PlayerModule.Instance.HasSession) throw new System.InvalidOperationException("Need stable game");
+var outRoot=System.IO.Path.GetFullPath("docs/design/planning/editor-performance-20261113");
+var oldEnabled=UnityEngine.Profiling.Profiler.enabled;
+var oldEditor=UnityEditorInternal.ProfilerDriver.profileEditor;
+var oldDeep=UnityEditorInternal.ProfilerDriver.deepProfiling;
+var oldCpu=UnityEditorInternal.ProfilerDriver.IsAreaEnabled(UnityEngine.Profiling.ProfilerArea.CPU);
+var label="trial-open";
+var observations=new System.Collections.Generic.List<object>();
+int lastFrame=-1, firstProfile=-1, phase=0, phaseCount=0;
+double started=UnityEditor.EditorApplication.timeSinceStartup, phaseAt=started;
+UnityEditorInternal.ProfilerDriver.enabled=false;UnityEngine.Profiling.Profiler.enabled=false;
+UnityEditor.EditorWindow.GetWindow(typeof(UnityEditor.EditorWindow).Assembly.GetType("UnityEditor.GameView")).Focus();
+UnityEditor.EditorApplication.CallbackFunction tick=null;
+tick=()=>{
+ try {
+ var now=UnityEditor.EditorApplication.timeSinceStartup;
+ if(UnityEngine.Time.frameCount!=lastFrame){lastFrame=UnityEngine.Time.frameCount;phaseCount++;observations.Add(new {phase,frame=lastFrame,at=now,dt=UnityEngine.Time.unscaledDeltaTime*1000,focused=UnityEngine.Application.isFocused,window=UnityEditor.EditorWindow.focusedWindow==null?null:UnityEditor.EditorWindow.focusedWindow.GetType().FullName});}
+ if(now-phaseAt<12 || phaseCount<320 && now-phaseAt<30) return;
+ if(phase==0){ phase=1;phaseCount=0;phaseAt=now;UnityEditorInternal.ProfilerDriver.deepProfiling=false;UnityEditorInternal.ProfilerDriver.profileEditor=true;UnityEditorInternal.ProfilerDriver.SetAreaEnabled(UnityEngine.Profiling.ProfilerArea.CPU,true);firstProfile=UnityEditorInternal.ProfilerDriver.lastFrameIndex+1;UnityEditorInternal.ProfilerDriver.enabled=true;UnityEngine.Profiling.Profiler.enabled=true; return; }
+ UnityEditorInternal.ProfilerDriver.enabled=false;UnityEngine.Profiling.Profiler.enabled=false;
+ var frames=new System.Collections.Generic.List<object>();
+ int end=UnityEditorInternal.ProfilerDriver.lastFrameIndex;
+ for(int f=System.Math.Max(firstProfile,UnityEditorInternal.ProfilerDriver.firstFrameIndex);f<=end;f++){
+ using(var view=UnityEditorInternal.ProfilerDriver.GetRawFrameDataView(f,0)){
+ if(!view.valid)continue;
+ var samples=new System.Collections.Generic.List<object>();
+ for(int s=0;s<view.sampleCount;s++){string n=view.GetSampleName(s);float ms=view.GetSampleTimeMs(s);if(ms>=1 || n.Contains("EmberLevelTrialSession.Tick") || n.Contains("EmberConditionalMenu.Update") || n.Contains("EmberSetupWindow") || n.Contains("Physics2D") || n=="GC.Collect")samples.Add(new {index=s,name=n,ms,children=view.GetSampleChildrenCount(s)});}
+ frames.Add(new {frame=f,ms=view.frameTimeMs,gpu=view.frameGpuTimeMs,thread=view.threadName,samples});
+ }}
+ var path=System.IO.Path.Combine(outRoot,label+".json");
+ System.IO.File.WriteAllText(path,Newtonsoft.Json.JsonConvert.SerializeObject(new {label,started,ended=now,firstProfile,end,trial=Ember.LevelAuthoring.Editor.EmberLevelTrialSession.Active,storage=Game.Player.Editor.PlayerDevelopmentEnvironment.StorageRoot,level=Game.WindwardFlow.WindwardFlowModule.Instance.Level.LevelId,room=UnityEngine.Object.FindAnyObjectByType<Game.WindwardFlow.WindwardRoomChapterParticipant>().CurrentRoom,position=new[]{Game.Player.PlayerModule.Instance.Controller.transform.position.x,Game.Player.PlayerModule.Instance.Controller.transform.position.y},target=UnityEngine.Application.targetFrameRate,vsync=UnityEngine.QualitySettings.vSyncCount,timeScale=UnityEngine.Time.timeScale,observations,frames},Newtonsoft.Json.Formatting.Indented));
+
+ UnityEditor.EditorApplication.update-=tick;UnityEditorInternal.ProfilerDriver.profileEditor=oldEditor;UnityEditorInternal.ProfilerDriver.deepProfiling=oldDeep;UnityEditorInternal.ProfilerDriver.SetAreaEnabled(UnityEngine.Profiling.ProfilerArea.CPU,oldCpu);UnityEditorInternal.ProfilerDriver.enabled=oldEnabled;UnityEngine.Profiling.Profiler.enabled=oldEnabled;
+ UnityEditor.SessionState.SetString("Windward.Performance.Result",path);
+ }catch(System.Exception e){UnityEditor.EditorApplication.update-=tick;UnityEditorInternal.ProfilerDriver.enabled=oldEnabled;UnityEngine.Profiling.Profiler.enabled=oldEnabled;UnityEditorInternal.ProfilerDriver.profileEditor=oldEditor;UnityEditorInternal.ProfilerDriver.deepProfiling=oldDeep;UnityEditorInternal.ProfilerDriver.SetAreaEnabled(UnityEngine.Profiling.ProfilerArea.CPU,oldCpu);UnityEditor.SessionState.SetString("Windward.Performance.Result",e.ToString());}
+};
+UnityEditor.EditorApplication.update+=tick;
+return new {label,started,profile=oldEnabled,editor=oldEditor,deep=oldDeep,cpu=oldCpu};

@@ -1,0 +1,678 @@
+ M .agents/ember-ai-skills.json
+ M .agents/skills/ember-solution-design/SKILL.md
+ M .agents/skills/ember-solution-design/agents/openai.yaml
+ D .agents/skills/windward-create-room/SKILL.md
+ M AGENTS.md
+ M Assets/Editor/EmberDeployedTemplates.json
+ M Assets/Game/Documentation/base/DefaultUILibrary.md
+ M Assets/Game/Levels/Windward/Forest/Forest_Graph.asset
+ M Assets/Game/Levels/Windward/Prologue/PrologueA_Content.unity
+ M Assets/Game/Levels/Windward/Prologue/Prologue_Graph.asset
+ M Assets/Game/Levels/Windward/Summit/MoveWithCloud_Content.unity
+ M Assets/Game/Levels/Windward/Summit/Summit_Graph.asset
+ M Assets/Game/Module/Entity/EntityLedgeProbe2D.cs
+ M Assets/Game/Module/Entity/EntitySensors2D.cs
+ M Assets/Game/Module/Player/PlayerCombatDashMotion.cs
+ M Assets/Game/Module/Player/PlayerDashMotion.cs
+ M Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardPassabilityProbe.cs
+ M Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomAuthoring.cs
+ M Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomBoard.cs
+ M Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomGraphWindow.cs
+ M Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomPlacement.cs
+ M Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomProtectionBuilder.cs
+ M Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomPuzzleAssembly.cs
+ M Assets/Game/Module/WindwardFlow/WindwardCheckpoint.cs
+ M Assets/Game/Module/WindwardFlow/WindwardEnding.cs
+ M Assets/Game/Module/WindwardFlow/WindwardFlowModule.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRoomChapterParticipant.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRoomContent.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRoomDefinition.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRoomGraph.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRoomProtectionPiece.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRoomTrial.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRun.cs
+ M Assets/Game/Module/WindwardFlow/WindwardRunCommands.cs
+ M Assets/Game/Module/WindwardPlayer/Editor/WindwardArchivedMapInputs.cs
+ M Assets/Game/Module/WindwardStickers/Editor/WindwardFlagEditorSetup.cs
+ M Assets/Game/Module/WindwardStickers/WindwardStickerPickup.cs
+ M Assets/Game/Scenes/FrameworkScene.unity
+ M Assets/Game/UI/Editor/UIFoundation/DefaultUILibraryBuilder.cs
+ M Assets/Game/UI/Editor/UIFoundation/DynamicUIBuilder.cs
+ M Assets/Game/UI/Editor/UIFoundation/ExpandedUILibraryBuilder.cs
+ D Assets/Game/UI/Runtime/UIFoundation/Item.meta
+ D Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs
+ D Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs.meta
+ D Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.cs
+ D Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.cs.meta
+ D Assets/Game/UI/Runtime/UIFoundation/Page.meta
+ D Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs
+ D Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs.meta
+ D Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.cs
+ D Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.cs.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/Background.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/Background.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Back.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Back.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Checkmark.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Checkmark.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Chevron.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Chevron.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Close.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Close.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/EmptyState.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/EmptyState.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Help.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Help.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Lock.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Lock.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Minus.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Minus.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Plus.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Plus.png.meta
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Search.png
+ D Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Search.png.meta
+ M Assets/GameResource/Resources/UI/Common/Fonts/DefaultLight/DefaultLightSans.asset
+ M "Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/410e2504c5fcf9f43a3d390f5cacdbd9/NovelSerif SDF.asset"
+ M "Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/a32ba8ab7d4aa814e8b5f0a267b29b42/DingTalk-JinBuTi SDF.asset"
+ D Assets/GameResource/Resources/UI/Common/Textures.meta
+ D Assets/GameResource/Resources/UI/Common/Textures/DefaultLight.meta
+ D Assets/GameResource/Resources/UI/Common/Textures/DefaultLight/Background.png
+ D Assets/GameResource/Resources/UI/Common/Textures/DefaultLight/Background.png.meta
+ D Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/RowBackground.png
+ D Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/RowBackground.png.meta
+ D Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Track.png
+ D Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Track.png.meta
+ M Assets/GameResource/Resources/UI/Module/UIFoundation/Prefabs/EUIOwnershipExamplePage.prefab
+ M Assets/GameResource/Resources/UI/Module/UIFoundation/Prefabs/EUIOwnershipLeafItem.prefab
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/0-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/0-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/0-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/0-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/1-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/1-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/1-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/1-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/10-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/10-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/10-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/10-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/11-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/11-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/11-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/11-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/12-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/12-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/12-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/12-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/13-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/13-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/13-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/13-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/3-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/3-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/3-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/3-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/4-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/4-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/4-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/4-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/5-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/5-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/5-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/5-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/6-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/6-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/6-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/6-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/7-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/7-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/7-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/7-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/8-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/8-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/8-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/8-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/9-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/9-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/9-little.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/9-little.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/Flag-big.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/Flag-big.png.meta
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/back.png
+ D Assets/GameResource/Resources/UI/Module/WindwardStickers/Atlas/back.png.meta
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-33-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-left.p5000_5000-A10000_10000.asset
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-33-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-left.p5000_5000-A10000_10000.asset.meta
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-right.p5000_5000-A10000_10000.asset
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-right.p5000_5000-A10000_10000.asset.meta
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-right.p5000_5000.asset
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-quiet-V0-MushroomAdopt-A5000_5000-JoinLegacy-MushroomAdopt-A5000_7500-forest1-29.forest1.generated.v5.inner-top-right.p5000_5000.asset.meta
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/StandOnMantis/Manual-dark-forest-background-29.interior-MushroomAdopt-A5000_7500-dark-forest-background-29.dark-forest-background-29.interior.p5000_5000-A0_2500.asset
+ D Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/StandOnMantis/Manual-dark-forest-background-29.interior-MushroomAdopt-A5000_7500-dark-forest-background-29.dark-forest-background-29.interior.p5000_5000-A0_2500.asset.meta
+ M CLAUDE.md
+ M Migration/Mountain/s5-flag-editor-plan.json
+ M Packages/manifest.json
+ M Packages/packages-lock.json
+ M ProjectSettings/EditorBuildSettings.asset
+ M ProjectSettings/EmberExtensions.json
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/Documentation/base/DefaultUILibrary.md
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Editor/UIFoundation/DefaultUILibraryBuilder.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Editor/UIFoundation/DynamicUIBuilder.cs
+ M ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Editor/UIFoundation/ExpandedUILibraryBuilder.cs
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.cs
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Item/EUIOwnershipLeafItem.cs.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.cs
+ D ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/UIFoundation/Page/EUIOwnershipExamplePage.cs.meta
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Player/Block.png
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Player/Combat/SlashSheet.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/Background.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/Background.png.meta
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiPilot/Surface.png
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiSettings/CloseBackground.png
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiSettings/Increment/CloseBackground.png
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/BuiSettings/Surface.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Back.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Back.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Checkmark.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Checkmark.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Chevron.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Chevron.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Close.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Close.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/EmptyState.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/EmptyState.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Help.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Help.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Lock.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Lock.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Minus.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Minus.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Plus.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Plus.png.meta
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/RoundedSurface.png
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/RoundedSurfaceHiDPI.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Search.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/DefaultLight/Search.png.meta
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Atlas/OverlayGradient.png
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Fonts/DefaultLight/LiberationSans.ttf
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Textures.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Textures/DefaultLight.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Textures/DefaultLight/Background.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/Textures/DefaultLight/Background.png.meta
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Checkmark.png
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Progress.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/RowBackground.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/RowBackground.png.meta
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Track.png
+ D ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Atlas/BuiPilot/Track.png.meta
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Prefabs/EUIOwnershipExamplePage.prefab
+ M ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/Prefabs/EUIOwnershipLeafItem.prefab
+ M ProjectSettings/EmberTemplateBaseline~/template.json
+ M docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/mechanisms.json
+ M docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/unity-baseline.json
+ M docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/app.js
+ M docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/core.mjs
+ M docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/eyedropper.mjs
+ M docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/layers.mjs
+ M docs/implementation/README.md
+ M docs/implementation/current-state.md
+?? .agents/skills/ember-ui-normalize/SKILL.md
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement.meta
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/BrokenRoad_Content.unity
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/BrokenRoad_Content.unity.meta
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/BrokenRoad_Room.asset
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/BrokenRoad_Room.asset.meta
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/BrokenRoad_Room_568105584918880212_Catalog.asset
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/BrokenRoad_Room_568105584918880212_Catalog.asset.meta
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/FirstStep_Content.unity
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/FirstStep_Content.unity.meta
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/FirstStep_Room.asset
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/FirstStep_Room.asset.meta
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/Sample_Graph.asset
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/Sample_Graph.asset.meta
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/Sample_Level.asset
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/Sample_Level.asset.meta
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/Sample_Trial.asset
+?? Assets/Game/Development/Windward/Reviews/BlueprintPlacement/Sample_Trial.asset.meta
+?? Assets/Game/Module/Entity/EntityWallSurface2D.cs
+?? Assets/Game/Module/Entity/EntityWallSurface2D.cs.meta
+?? Assets/Game/Module/Player/Tests/PlayerSafetyWallTests.cs
+?? Assets/Game/Module/Player/Tests/PlayerSafetyWallTests.cs.meta
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomGraphEditor.cs
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomGraphEditor.cs.meta
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomLayoutAcceptance.cs
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomLayoutAcceptance.cs.meta
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardSafetyWallAcceptance.cs
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardSafetyWallAcceptance.cs.meta
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardSafetyWallAuthoring.cs
+?? Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardSafetyWallAuthoring.cs.meta
+?? Assets/Game/Module/WindwardFlow/WindwardRoomContentPlacement.cs
+?? Assets/Game/Module/WindwardFlow/WindwardRoomContentPlacement.cs.meta
+?? Assets/Game/Module/WindwardFlow/WindwardRoomLayout.cs
+?? Assets/Game/Module/WindwardFlow/WindwardRoomLayout.cs.meta
+?? Assets/Game/Module/WindwardFlow/WindwardRoomSavePlacement.cs
+?? Assets/Game/Module/WindwardFlow/WindwardRoomSavePlacement.cs.meta
+?? Assets/Game/Module/WindwardFlow/WindwardTransparentSafetyWall.cs
+?? Assets/Game/Module/WindwardFlow/WindwardTransparentSafetyWall.cs.meta
+?? Assets/Game/UI/Runtime/Module/UIFoundation/Item.meta
+?? Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs
+?? Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs.meta
+?? Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.cs
+?? Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.cs.meta
+?? Assets/Game/UI/Runtime/Module/UIFoundation/Page.meta
+?? Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs
+?? Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs.meta
+?? Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.cs
+?? Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.cs.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/BuiPilot.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/BuiPilot/Background.png
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/BuiPilot/Background.png.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Back.png
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Back.png.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Background.png
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Background.png.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Checkmark.png
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Checkmark.png.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Chevron.png
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Chevron.png.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Close.png
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Close.png.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/EmptyState.png
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/EmptyState.png.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Help.png
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Help.png.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Lock.png
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Lock.png.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Minus.png
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Minus.png.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Plus.png
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Plus.png.meta
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Search.png
+?? Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Search.png.meta
+?? Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture.meta
+?? Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot.meta
+?? Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/RowBackground.png
+?? Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/RowBackground.png.meta
+?? Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/Track.png
+?? Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/Track.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/0-big.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/0-big.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/0-little.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/0-little.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/1-big.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/1-big.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/1-little.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/1-little.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/10-big.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/10-big.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/10-little.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/10-little.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/11-big.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/11-big.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/11-little.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/11-little.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/12-big.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/12-big.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/12-little.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/12-little.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/13-big.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/13-big.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/13-little.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/13-little.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/3-big.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/3-big.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/3-little.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/3-little.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/4-big.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/4-big.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/4-little.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/4-little.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/5-big.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/5-big.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/5-little.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/5-little.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/6-big.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/6-big.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/6-little.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/6-little.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/7-big.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/7-big.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/7-little.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/7-little.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/8-big.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/8-big.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/8-little.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/8-little.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/9-big.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/9-big.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/9-little.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/DynamicTexture/9-little.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/StaticTexture.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/StaticTexture/Flag-big.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/StaticTexture/Flag-big.png.meta
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/StaticTexture/back.png
+?? Assets/GameResource/Resources/UI/Module/WindwardStickers/StaticTexture/back.png.meta
+?? Assets/GameResource/Resources/UI/Module/模板/DynamicTexture.meta
+?? Assets/GameResource/Resources/UI/Module/模板/StaticTexture.meta
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-33-inner-top-left-A10000_10000-545ea844.asset
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-33-inner-top-left-A10000_10000-545ea844.asset.meta
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-inner-top-right-A10000_10000-47b5c940.asset
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-inner-top-right-A10000_10000-47b5c940.asset.meta
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-inner-top-right-p5000_5000-a46b30e9.asset
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/MushroomForest/Auto-56-inner-top-right-p5000_5000-a46b30e9.asset.meta
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/StandOnMantis/Manual-dark-forest-interior-A0_2500-f4a27f68.asset
+?? Assets/GameResource/Windward/Terrain/Adopted/Batch20261107/StandOnMantis/Manual-dark-forest-interior-A0_2500-f4a27f68.asset.meta
+?? Assets/GameResource/Windward/Terrain/TransparentSafetyWall.meta
+?? Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Frictionless.physicsMaterial2D
+?? Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Frictionless.physicsMaterial2D.meta
+?? Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Material.asset
+?? Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Material.asset.meta
+?? Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Size.asset
+?? Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Size.asset.meta
+?? Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Terrain.asset
+?? Assets/GameResource/Windward/Terrain/TransparentSafetyWall/Terrain.asset.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Item.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.Binding.cs.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.cs
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Item/EUIOwnershipLeafItem.cs.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Page.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.Binding.cs.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.cs
+?? ProjectSettings/EmberTemplateBaseline~/Assets/Game/UI/Runtime/Module/UIFoundation/Page/EUIOwnershipExamplePage.cs.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/BuiPilot.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/BuiPilot/Background.png
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/BuiPilot/Background.png.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Back.png
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Back.png.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Background.png
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Background.png.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Checkmark.png
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Checkmark.png.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Chevron.png
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Chevron.png.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Close.png
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Close.png.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/EmptyState.png
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/EmptyState.png.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Help.png
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Help.png.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Lock.png
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Lock.png.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Minus.png
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Minus.png.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Plus.png
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Plus.png.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Search.png
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Common/StaticTexture/DefaultLight/Search.png.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/RowBackground.png
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/RowBackground.png.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/Track.png
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/UIFoundation/StaticTexture/BuiPilot/Track.png.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/模板/DynamicTexture.meta
+?? ProjectSettings/EmberTemplateBaseline~/Assets/GameResource/Resources/UI/Module/模板/StaticTexture.meta
+?? docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/safety-walls.mjs
+?? docs/Tools/RoomTerrainLabMiaoda/tools/check-safety-walls.mjs
+?? docs/Tools/RoomTerrainLabMiaoda/tools/safety-wall-preview.mjs
+?? docs/design/planning/blueprint-room-placement-20261113/README.md
+?? docs/design/planning/blueprint-room-placement-20261113/__pycache__/audit_graphs.cpython-314.pyc
+?? docs/design/planning/blueprint-room-placement-20261113/audit_graphs.py
+?? docs/design/planning/blueprint-room-placement-20261113/graph-audit.json
+?? docs/design/planning/editor-performance-20261113/README.md
+?? docs/design/planning/editor-performance-20261113/analyze-baseline.py
+?? docs/design/planning/editor-performance-20261113/baseline-summary.json
+?? docs/design/planning/editor-performance-20261113/capture-bounded.cs.txt
+?? docs/design/planning/editor-performance-20261113/consumer-input-fingerprints.json
+?? docs/design/planning/editor-performance-20261113/consumer-inputs-unchanged.json
+?? docs/design/planning/editor-performance-20261113/editor-api-timing.json
+?? docs/design/planning/editor-performance-20261113/final-console.json
+?? docs/design/planning/editor-performance-20261113/final-state.json
+?? docs/design/planning/editor-performance-20261113/framework-fix-prompt.md
+?? docs/design/planning/editor-performance-20261113/framework-title-refresh-prompt.md
+?? docs/design/planning/editor-performance-20261113/framework-workspace-status.txt
+?? docs/design/planning/editor-performance-20261113/implementation.md
+?? docs/design/planning/editor-performance-20261113/ordinary-closed-valid.json
+?? docs/design/planning/editor-performance-20261113/ordinary-closed-valid.raw
+?? docs/design/planning/editor-performance-20261113/ordinary-closed.json
+?? docs/design/planning/editor-performance-20261113/ordinary-closed.raw
+?? docs/design/planning/editor-performance-20261113/ordinary-open.json
+?? docs/design/planning/editor-performance-20261113/post-title-upgrade/protected-before.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/EmberExtensions.before.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/README.md
+?? docs/design/planning/editor-performance-20261113/post-upgrade/api-timing.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/baseline-summary.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/binding-preview.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/binding-saved.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/capture-bounded.cs.txt
+?? docs/design/planning/editor-performance-20261113/post-upgrade/compare.py
+?? docs/design/planning/editor-performance-20261113/post-upgrade/comparison.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/compile-console.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/compile-loaded.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/compile-request.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/ember-ai-skills.before.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/environment-before-play.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/final-console.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/final-state.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/functional-ordinary.cs.txt
+?? docs/design/planning/editor-performance-20261113/post-upgrade/functional-ordinary.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/ordinary-closed.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/ordinary-open.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/protected-inputs-after.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/protected-inputs-before.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/skill-directories-after.txt
+?? docs/design/planning/editor-performance-20261113/post-upgrade/skill-directories-before.txt
+?? docs/design/planning/editor-performance-20261113/post-upgrade/slowest-frame-diagnostics.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/title-preexisting-check.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/title-refresh-hotspot.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/trial-before-retry.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/trial-closed.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/trial-invalidation-request.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/trial-invalidation-result.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/trial-open.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/trial-retry.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/trial-start.json
+?? docs/design/planning/editor-performance-20261113/post-upgrade/workspace-after.txt
+?? docs/design/planning/editor-performance-20261113/post-upgrade/workspace-before.txt
+?? docs/design/planning/editor-performance-20261113/sampling-environment.json
+?? docs/design/planning/editor-performance-20261113/trial-closed.json
+?? docs/design/planning/editor-performance-20261113/trial-open.json
+?? docs/design/planning/editor-performance-20261113/windward-workspace-status.txt
+?? docs/implementation/blueprint-room-placement-20261113/README.md
+?? docs/implementation/blueprint-room-placement-20261113/baseline-csharp.json
+?? docs/implementation/blueprint-room-placement-20261113/baseline-git-status.txt
+?? docs/implementation/blueprint-room-placement-20261113/baseline-sha256.json
+?? docs/implementation/blueprint-room-placement-20261113/cancel-result.txt
+?? docs/implementation/blueprint-room-placement-20261113/changed-baseline-files.json
+?? docs/implementation/blueprint-room-placement-20261113/compile-evidence.json
+?? docs/implementation/blueprint-room-placement-20261113/content-script-inventory.json
+?? docs/implementation/blueprint-room-placement-20261113/coordinate-inventory.md
+?? docs/implementation/blueprint-room-placement-20261113/editor-transactions.json
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/EmberExtensions.json
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/ember-ai-skills.json
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-add-font/SKILL.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-add-font/agents/openai.yaml
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-add-font/references/font-wiring.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-commit-review/SKILL.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-commit-review/agents/openai.yaml
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-doc-maintenance/SKILL.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-doc-maintenance/agents/openai.yaml
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-doc-maintenance/scripts/audit_docs.py
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-eui-build/SKILL.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-eui-build/agents/openai.yaml
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-eui-build/assets/EmberEuiSkillAdapter.cs
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-eui-build/references/artwork-workflow.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-eui-build/references/editor-api.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-generate-doc/SKILL.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-generate-doc/agents/openai.yaml
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-generate-doc/references/api-documentation.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-odin-capture-style/SKILL.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-odin-capture-style/agents/openai.yaml
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-odin-inspector/SKILL.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-odin-inspector/agents/openai.yaml
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-odin-inspector/references/inspector-review.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-package-scan/SKILL.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-package-scan/agents/openai.yaml
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-region-organizer/SKILL.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-region-organizer/agents/openai.yaml
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-solution-design/SKILL.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-solution-design/agents/openai.yaml
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-template-conflict-recovery/SKILL.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-template-conflict-recovery/agents/openai.yaml
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-template-conflict-recovery/references/large-project-recovery.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-template-conflict-recovery/scripts/recovery_snapshot.py
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-template-conflict-recovery/scripts/test_recovery_snapshot.py
+?? docs/implementation/blueprint-room-placement-20261113/extension-backup/agents/skills/ember-ui-normalize/SKILL.md
+?? docs/implementation/blueprint-room-placement-20261113/extension-rebind.json
+?? docs/implementation/blueprint-room-placement-20261113/extension-skill-sync-files.json
+?? docs/implementation/blueprint-room-placement-20261113/final-unity-state.json
+?? docs/implementation/blueprint-room-placement-20261113/formal-adoption.json
+?? docs/implementation/blueprint-room-placement-20261113/formal-frozen-entry.json
+?? docs/implementation/blueprint-room-placement-20261113/formal-graph-backup/Forest_Graph.asset
+?? docs/implementation/blueprint-room-placement-20261113/formal-graph-backup/Prologue_Graph.asset
+?? docs/implementation/blueprint-room-placement-20261113/formal-graph-backup/Summit_Graph.asset
+?? docs/implementation/blueprint-room-placement-20261113/freeze-sample.json
+?? docs/implementation/blueprint-room-placement-20261113/host-crossing.json
+?? docs/implementation/blueprint-room-placement-20261113/host-death-recovery.json
+?? docs/implementation/blueprint-room-placement-20261113/host-sample-ready.json
+?? docs/implementation/blueprint-room-placement-20261113/host-save-restore-attempt1.json
+?? docs/implementation/blueprint-room-placement-20261113/host-save-restore.json
+?? docs/implementation/blueprint-room-placement-20261113/legacy-spatial-codec.json
+?? docs/implementation/blueprint-room-placement-20261113/manual-prologue-release-console.json
+?? docs/implementation/blueprint-room-placement-20261113/manual-prologue-release.json
+?? docs/implementation/blueprint-room-placement-20261113/manual-prologue-session.json
+?? docs/implementation/blueprint-room-placement-20261113/nonzero-content-play-attempt1-incomplete.json
+?? docs/implementation/blueprint-room-placement-20261113/nonzero-content-play.json
+?? docs/implementation/blueprint-room-placement-20261113/overlapping-source-content-play.json
+?? docs/implementation/blueprint-room-placement-20261113/save-codec-tests.json
+?? docs/implementation/blueprint-room-placement-20261113/solver-tests.json
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/Editor/LevelAuthoring/WindwardRoomBoard.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/Editor/LevelAuthoring/WindwardRoomPuzzleAssembly.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardCheckpoint.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardEnding.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardFlowModule.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRoomChapterParticipant.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRoomContent.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRoomDefinition.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRoomGraph.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRoomProtectionBuilder.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRoomProtectionPiece.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRoomTrial.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRun.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardRunCommands.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardStickerPickup.cs
+?? docs/implementation/blueprint-room-placement-20261113/source-backup/WindwardTransparentSafetyWall.cs
+?? docs/implementation/resource-path-shortening-20261111/README.md
+?? docs/implementation/resource-path-shortening-20261111/alias-validation.json
+?? docs/implementation/resource-path-shortening-20261111/guid-references-before.json
+?? docs/implementation/resource-path-shortening-20261111/historical-path-references.json
+?? docs/implementation/resource-path-shortening-20261111/rename-map.json
+?? docs/implementation/resource-path-shortening-20261111/static-verification.json
+?? docs/implementation/resource-path-shortening-20261111/unity-after.json
+?? docs/implementation/resource-path-shortening-20261111/unity-before.json
+?? docs/implementation/transparent-safety-wall-20261111/README.md
+?? docs/implementation/transparent-safety-wall-20261111/adoption-preview.json
+?? docs/implementation/transparent-safety-wall-20261111/adoption-saved.json
+?? docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Prologue/PrologueA.asset
+?? docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Prologue/PrologueA.asset.meta
+?? docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Prologue/PrologueA_Content.unity
+?? docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Prologue/PrologueA_Content.unity.meta
+?? docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Summit/MoveWithCloud.asset
+?? docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Summit/MoveWithCloud.asset.meta
+?? docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Summit/MoveWithCloud_Content.unity
+?? docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Levels/Windward/Summit/MoveWithCloud_Content.unity.meta
+?? docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Module/Entity/EntityLedgeProbe2D.cs
+?? docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Module/Entity/EntitySensors2D.cs
+?? docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Module/Player/PlayerCombatDashMotion.cs
+?? docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Module/Player/PlayerDashMotion.cs
+?? docs/implementation/transparent-safety-wall-20261111/backup/Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardRoomProtectionBuilder.cs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/mechanisms.json
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/rooms.json
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/unity-baseline.json
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/app.js
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/calibration.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/camera.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/canonical-art.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/chapter-exits.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/cloud-baseline.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/cloud-drafts.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/core.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/decorations.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/editing.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/eyedropper.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/fall-death.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/forest-decorations.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/forest29.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/hazards.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/layered-decorations.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/layers.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/mechanism-authoring.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/mechanisms.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/pickups.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/port-guides.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/protection-view.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/room-actions.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/saved-unity.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/shape.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/style.css
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/terrain-board.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/terrain-placement.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/terrain-policy.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/terrain-rules.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/unity-progress.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/legacy/workspace.mjs
+?? docs/implementation/transparent-safety-wall-20261111/backup/docs/implementation/current-state.md
+?? docs/implementation/transparent-safety-wall-20261111/backup/manifest.json
+?? docs/implementation/transparent-safety-wall-20261111/baseline-format-preservation.json
+?? docs/implementation/transparent-safety-wall-20261111/baseline-update.json
+?? docs/implementation/transparent-safety-wall-20261111/browser-export-check.json
+?? docs/implementation/transparent-safety-wall-20261111/browser-two-room-export.json
+?? docs/implementation/transparent-safety-wall-20261111/design-candidate.json
+?? docs/implementation/transparent-safety-wall-20261111/final-file-verification.json
+?? docs/implementation/transparent-safety-wall-20261111/final-incidental-verification.json
+?? docs/implementation/transparent-safety-wall-20261111/final-incremental-check.json
+?? docs/implementation/transparent-safety-wall-20261111/final-unity-state.json
+?? docs/implementation/transparent-safety-wall-20261111/implementation.md
+?? docs/implementation/transparent-safety-wall-20261111/incidental-observed/Assets/GameResource/Resources/UI/Common/Fonts/DefaultLight/DefaultLightSans.asset
+?? "docs/implementation/transparent-safety-wall-20261111/incidental-observed/Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/410e2504c5fcf9f43a3d390f5cacdbd9/NovelSerif SDF.asset"
+?? "docs/implementation/transparent-safety-wall-20261111/incidental-observed/Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/a32ba8ab7d4aa814e8b5f0a267b29b42/DingTalk-JinBuTi SDF.asset"
+?? docs/implementation/transparent-safety-wall-20261111/incidental-observed/ProjectSettings/EditorBuildSettings.asset
+?? docs/implementation/transparent-safety-wall-20261111/incidental-observed/ProjectSettings/EditorSettings.asset
+?? docs/implementation/transparent-safety-wall-20261111/incidental-original/Assets/GameResource/Resources/UI/Common/Fonts/DefaultLight/DefaultLightSans.asset
+?? "docs/implementation/transparent-safety-wall-20261111/incidental-original/Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/410e2504c5fcf9f43a3d390f5cacdbd9/NovelSerif SDF.asset"
+?? "docs/implementation/transparent-safety-wall-20261111/incidental-original/Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/a32ba8ab7d4aa814e8b5f0a267b29b42/DingTalk-JinBuTi SDF.asset"
+?? docs/implementation/transparent-safety-wall-20261111/incidental-original/ProjectSettings/EditorBuildSettings.asset
+?? docs/implementation/transparent-safety-wall-20261111/incidental-original/ProjectSettings/EditorSettings.asset
+?? docs/implementation/transparent-safety-wall-20261111/incidental-restore.json
+?? docs/implementation/transparent-safety-wall-20261111/input-MoveWithCloud-exit.json
+?? docs/implementation/transparent-safety-wall-20261111/input-MoveWithCloud.json
+?? docs/implementation/transparent-safety-wall-20261111/input-PrologueA-exit.json
+?? docs/implementation/transparent-safety-wall-20261111/input-PrologueA.json
+?? docs/implementation/transparent-safety-wall-20261111/negative-frame-export.json
+?? docs/implementation/transparent-safety-wall-20261111/new-runtime-assets.json
+?? docs/implementation/transparent-safety-wall-20261111/normal-wall-dash-tests.json
+?? docs/implementation/transparent-safety-wall-20261111/physics-check.cs.txt
+?? docs/implementation/transparent-safety-wall-20261111/physics-check.json
+?? docs/implementation/transparent-safety-wall-20261111/protection-sync.json
+?? docs/implementation/transparent-safety-wall-20261111/readonly-audit.json
+?? docs/implementation/transparent-safety-wall-20261111/safety-wall-dash-test.json
+?? docs/implementation/transparent-safety-wall-20261111/saved-reopen.json
+?? docs/implementation/transparent-safety-wall-20261111/scene-original-content-comparison.json
+?? docs/implementation/transparent-safety-wall-20261111/temporary-folder-metas/GameResource.meta
+?? docs/implementation/transparent-safety-wall-20261111/temporary-folder-metas/Terrain.meta
+?? docs/implementation/transparent-safety-wall-20261111/temporary-folder-metas/Windward.meta
+?? docs/implementation/transparent-safety-wall-20261111/web-local.png
+?? docs/implementation/ui-image-classification-20261113/README.md
+?? docs/implementation/ui-image-classification-20261113/moves.csv

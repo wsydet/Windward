@@ -1,0 +1,395 @@
+{
+  "kind": "read-only-editor-api-timing",
+  "note": "2026-11-13 本轮无 Play、无 Profiler 录制、无业务修改。每个 API 在同一编辑器回调调用6次，第一次标记 warmup，其余5次仅是小样本 API 墙钟耗时，不能替代游戏帧时间、前台 FPS、CPU 自耗时或生产性能基线。先后两批结果不能相加推算帧率。",
+  "core": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "utc": "2026-11-13T02:56:52.0574905Z",
+        "method": "single editor callback; first call per API marked warmup; not a frame profile",
+        "playing": false,
+        "trialActive": false,
+        "samples": [
+          {
+            "name": "GetTemplates",
+            "iteration": 0,
+            "warmup": true,
+            "elapsedMs": 34.2894,
+            "value": 7
+          },
+          {
+            "name": "GetTemplates",
+            "iteration": 1,
+            "warmup": false,
+            "elapsedMs": 34.0535,
+            "value": 7
+          },
+          {
+            "name": "GetTemplates",
+            "iteration": 2,
+            "warmup": false,
+            "elapsedMs": 31.8579,
+            "value": 7
+          },
+          {
+            "name": "GetTemplates",
+            "iteration": 3,
+            "warmup": false,
+            "elapsedMs": 30.244,
+            "value": 7
+          },
+          {
+            "name": "GetTemplates",
+            "iteration": 4,
+            "warmup": false,
+            "elapsedMs": 30.265900000000002,
+            "value": 7
+          },
+          {
+            "name": "GetTemplates",
+            "iteration": 5,
+            "warmup": false,
+            "elapsedMs": 32.4786,
+            "value": 7
+          },
+          {
+            "name": "CurrentTemplateId",
+            "iteration": 0,
+            "warmup": true,
+            "elapsedMs": 37.3994,
+            "value": "platformer-2d"
+          },
+          {
+            "name": "CurrentTemplateId",
+            "iteration": 1,
+            "warmup": false,
+            "elapsedMs": 35.5428,
+            "value": "platformer-2d"
+          },
+          {
+            "name": "CurrentTemplateId",
+            "iteration": 2,
+            "warmup": false,
+            "elapsedMs": 44.6569,
+            "value": "platformer-2d"
+          },
+          {
+            "name": "CurrentTemplateId",
+            "iteration": 3,
+            "warmup": false,
+            "elapsedMs": 50.2545,
+            "value": "platformer-2d"
+          },
+          {
+            "name": "CurrentTemplateId",
+            "iteration": 4,
+            "warmup": false,
+            "elapsedMs": 55.747800000000005,
+            "value": "platformer-2d"
+          },
+          {
+            "name": "CurrentTemplateId",
+            "iteration": 5,
+            "warmup": false,
+            "elapsedMs": 50.7747,
+            "value": "platformer-2d"
+          },
+          {
+            "name": "Resolve",
+            "iteration": 0,
+            "warmup": true,
+            "elapsedMs": 106.96170000000001,
+            "value": {
+              "trialEnabled": true,
+              "problems": 0
+            }
+          },
+          {
+            "name": "Resolve",
+            "iteration": 1,
+            "warmup": false,
+            "elapsedMs": 108.07900000000001,
+            "value": {
+              "trialEnabled": true,
+              "problems": 0
+            }
+          },
+          {
+            "name": "Resolve",
+            "iteration": 2,
+            "warmup": false,
+            "elapsedMs": 99.0254,
+            "value": {
+              "trialEnabled": true,
+              "problems": 0
+            }
+          },
+          {
+            "name": "Resolve",
+            "iteration": 3,
+            "warmup": false,
+            "elapsedMs": 93.9149,
+            "value": {
+              "trialEnabled": true,
+              "problems": 0
+            }
+          },
+          {
+            "name": "Resolve",
+            "iteration": 4,
+            "warmup": false,
+            "elapsedMs": 86.2419,
+            "value": {
+              "trialEnabled": true,
+              "problems": 0
+            }
+          },
+          {
+            "name": "Resolve",
+            "iteration": 5,
+            "warmup": false,
+            "elapsedMs": 74.5103,
+            "value": {
+              "trialEnabled": true,
+              "problems": 0
+            }
+          },
+          {
+            "name": "IsEnabled_LevelTrial",
+            "iteration": 0,
+            "warmup": true,
+            "elapsedMs": 79.7074,
+            "value": true
+          },
+          {
+            "name": "IsEnabled_LevelTrial",
+            "iteration": 1,
+            "warmup": false,
+            "elapsedMs": 97.2316,
+            "value": true
+          },
+          {
+            "name": "IsEnabled_LevelTrial",
+            "iteration": 2,
+            "warmup": false,
+            "elapsedMs": 91.8636,
+            "value": true
+          },
+          {
+            "name": "IsEnabled_LevelTrial",
+            "iteration": 3,
+            "warmup": false,
+            "elapsedMs": 81.10050000000001,
+            "value": true
+          },
+          {
+            "name": "IsEnabled_LevelTrial",
+            "iteration": 4,
+            "warmup": false,
+            "elapsedMs": 65.8537,
+            "value": true
+          },
+          {
+            "name": "IsEnabled_LevelTrial",
+            "iteration": 5,
+            "warmup": false,
+            "elapsedMs": 61.404300000000006,
+            "value": true
+          }
+        ]
+      },
+      "compiler": "codedom"
+    }
+  },
+  "nested": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "utc": "2026-11-13T02:57:55.847578Z",
+        "method": "single editor callback; isolated API elapsed timings; not frame profile",
+        "playing": false,
+        "trialActive": false,
+        "conditionalMenuPaths": [
+          "Ember/FSM/蓝图观察器",
+          "Ember/Level/房间地图组合",
+          "Ember/Level/2D 关卡工作台",
+          "Ember/Player/玩家开发工具",
+          "Ember/Level/2D 关卡制作工作台"
+        ],
+        "samples": [
+          {
+            "name": "PackageInfo.FindForPackageName",
+            "iteration": 0,
+            "warmup": true,
+            "elapsedMs": 0.16110000000000002,
+            "value": "0.25.3"
+          },
+          {
+            "name": "PackageInfo.FindForPackageName",
+            "iteration": 1,
+            "warmup": false,
+            "elapsedMs": 0.0555,
+            "value": "0.25.3"
+          },
+          {
+            "name": "PackageInfo.FindForPackageName",
+            "iteration": 2,
+            "warmup": false,
+            "elapsedMs": 0.0357,
+            "value": "0.25.3"
+          },
+          {
+            "name": "PackageInfo.FindForPackageName",
+            "iteration": 3,
+            "warmup": false,
+            "elapsedMs": 0.033800000000000004,
+            "value": "0.25.3"
+          },
+          {
+            "name": "PackageInfo.FindForPackageName",
+            "iteration": 4,
+            "warmup": false,
+            "elapsedMs": 0.035,
+            "value": "0.25.3"
+          },
+          {
+            "name": "PackageInfo.FindForPackageName",
+            "iteration": 5,
+            "warmup": false,
+            "elapsedMs": 0.0309,
+            "value": "0.25.3"
+          },
+          {
+            "name": "IsEmbeddedPackage",
+            "iteration": 0,
+            "warmup": true,
+            "elapsedMs": 0.0887,
+            "value": false
+          },
+          {
+            "name": "IsEmbeddedPackage",
+            "iteration": 1,
+            "warmup": false,
+            "elapsedMs": 0.0334,
+            "value": false
+          },
+          {
+            "name": "IsEmbeddedPackage",
+            "iteration": 2,
+            "warmup": false,
+            "elapsedMs": 0.029300000000000003,
+            "value": false
+          },
+          {
+            "name": "IsEmbeddedPackage",
+            "iteration": 3,
+            "warmup": false,
+            "elapsedMs": 0.0347,
+            "value": false
+          },
+          {
+            "name": "IsEmbeddedPackage",
+            "iteration": 4,
+            "warmup": false,
+            "elapsedMs": 0.0297,
+            "value": false
+          },
+          {
+            "name": "IsEmbeddedPackage",
+            "iteration": 5,
+            "warmup": false,
+            "elapsedMs": 0.0303,
+            "value": false
+          },
+          {
+            "name": "IsTemplateActive_platformer",
+            "iteration": 0,
+            "warmup": true,
+            "elapsedMs": 29.7478,
+            "value": true
+          },
+          {
+            "name": "IsTemplateActive_platformer",
+            "iteration": 1,
+            "warmup": false,
+            "elapsedMs": 33.7708,
+            "value": true
+          },
+          {
+            "name": "IsTemplateActive_platformer",
+            "iteration": 2,
+            "warmup": false,
+            "elapsedMs": 34.4208,
+            "value": true
+          },
+          {
+            "name": "IsTemplateActive_platformer",
+            "iteration": 3,
+            "warmup": false,
+            "elapsedMs": 35.893100000000004,
+            "value": true
+          },
+          {
+            "name": "IsTemplateActive_platformer",
+            "iteration": 4,
+            "warmup": false,
+            "elapsedMs": 34.9147,
+            "value": true
+          },
+          {
+            "name": "IsTemplateActive_platformer",
+            "iteration": 5,
+            "warmup": false,
+            "elapsedMs": 31.0101,
+            "value": true
+          },
+          {
+            "name": "AdapterIsAvailable_windward",
+            "iteration": 0,
+            "warmup": true,
+            "elapsedMs": 213.23780000000002,
+            "value": true
+          },
+          {
+            "name": "AdapterIsAvailable_windward",
+            "iteration": 1,
+            "warmup": false,
+            "elapsedMs": 204.1079,
+            "value": true
+          },
+          {
+            "name": "AdapterIsAvailable_windward",
+            "iteration": 2,
+            "warmup": false,
+            "elapsedMs": 199.2885,
+            "value": true
+          },
+          {
+            "name": "AdapterIsAvailable_windward",
+            "iteration": 3,
+            "warmup": false,
+            "elapsedMs": 210.455,
+            "value": true
+          },
+          {
+            "name": "AdapterIsAvailable_windward",
+            "iteration": 4,
+            "warmup": false,
+            "elapsedMs": 185.0958,
+            "value": true
+          },
+          {
+            "name": "AdapterIsAvailable_windward",
+            "iteration": 5,
+            "warmup": false,
+            "elapsedMs": 198.64190000000002,
+            "value": true
+          }
+        ]
+      },
+      "compiler": "codedom"
+    }
+  }
+}
