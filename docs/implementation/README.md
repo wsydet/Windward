@@ -4,13 +4,15 @@
 
 # Windward 实施与接续索引
 
-更新：2026-11-11。本页只放当前阅读入口，旧首页逐次叠加的进度已完整保留在[历史进度索引](historical-progress-index-20261111.md)。旧S阶段/候选通过率、早期pending和旧路径不能覆盖最新采用、清理与用户决定。
+更新：2026-11-13。本页只放当前阅读入口，旧首页逐次叠加的进度已完整保留在[历史进度索引](historical-progress-index-20261111.md)。旧S阶段/候选通过率、早期pending和旧路径不能覆盖最新采用、清理与用户决定。
 
 ## 当前先读
 
 |需要回答的问题|当前入口|
 |---|---|
+|提交前发现的技能、LFS 和入口保存问题|[三项修复与定向验证](commit-review-fixes-20261114/README.md)、[更新后的提交分组](commit-review-fixes-20261114/review-groups.md)|
 |现在是什么版本，哪些事仍未完成|[当前状态与验收边界](current-state.md)|
+|蓝图房间定位与一跳加载的最终状态|[实施与验收完成回执](blueprint-room-placement-20261113/README.md)：功能已收束，后续问题单独处理|
 |文件与资源在哪里|[当前文件夹地图](project-folder-map-20261111/README.md)|
 |当前Room、Scene、Graph、Profile路径/GUID|[现行稳定身份清单](development-layout-execution-20261110/current-roots.json)|
 |从哪里编辑、运行和查看关卡|[目录迁移执行及入口](development-layout-execution-20261110/README.md)|
