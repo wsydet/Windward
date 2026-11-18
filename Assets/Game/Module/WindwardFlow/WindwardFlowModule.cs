@@ -127,6 +127,7 @@ namespace Game.WindwardFlow
 
         void IEmberModule.OnInit()
         {
+            WindwardFramePacing.Apply();
             Clock = new WindwardRunClock();
             _frameworkLifetime = GameLauncher.CurrentLifetime;
             _frameworkAbort = _frameworkLifetime.RegisterAbort(AbortFrameworkSession);

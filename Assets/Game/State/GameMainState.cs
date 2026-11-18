@@ -42,6 +42,7 @@ namespace Game.State
         // [EmberManaged:end]
         {
             EUIManager.Instance.ClosePageByDef(GamePages.EUIMainPage);
+            // Windward shows the lobby backdrop only in Main. The UI camera overlays the room camera.
             EUIManager.Instance.ClearBackground();
         }
 

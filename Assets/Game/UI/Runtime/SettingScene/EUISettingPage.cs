@@ -71,7 +71,7 @@ namespace Game.UI
         /// <summary>用户初始化钩子：框架 OnInit 结束时调用。</summary>
         private void OnInitUser()
         {
-            // 在此初始化业务数据和事件绑定
+            InitializeFramePacing();
         }
 
         /// <summary>用户打开钩子：框架 OnOpen 结束时调用。</summary>
@@ -83,7 +83,7 @@ namespace Game.UI
         /// <summary>用户显示钩子：框架 OnShow 结束时调用。</summary>
         private void OnShowUser()
         {
-            // 页面变为可见
+            RefreshFramePacing();
         }
 
         /// <summary>用户隐藏钩子：框架 OnHide 结束时调用。</summary>
@@ -101,7 +101,7 @@ namespace Game.UI
         /// <summary>用户释放钩子：框架 OnDispose 结束时调用。</summary>
         private void OnDisposeUser()
         {
-            // 清理事件与引用
+            DisposeFramePacing();
         }
     }
 }
