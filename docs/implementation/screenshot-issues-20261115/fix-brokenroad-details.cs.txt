@@ -1,0 +1,23 @@
+Game.WindwardFlow.Editor.WindwardSafetyWallAuthoring.RequireExecution();
+var path="Assets/Game/Levels/Windward/Forest/BrokenRoad_Content.unity";var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+try{
+ var maps=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).ToArray();
+ var visual=maps.Single(m=>m.transform.parent.name.Contains("9201271789905852344")&&m.name=="Tiles");var collision=maps.Single(m=>m.transform.parent.name.Contains("6271823670962273789"));
+ var style=visual.GetTile(new Vector3Int(-17,-11,0)) as Ember.LevelAuthoring.EmberTerrainTile;if(style==null)throw new System.Exception("Expected native ground under flower row");
+ var go=new GameObject("SurfaceDetails",typeof(UnityEngine.Tilemaps.Tilemap),typeof(UnityEngine.Tilemaps.TilemapRenderer));UnityEditor.Undo.RegisterCreatedObjectUndo(go,"Separate surface flowers from solid terrain");go.transform.SetParent(visual.transform.parent,false);go.transform.localPosition=visual.transform.localPosition;var details=go.GetComponent<UnityEngine.Tilemaps.Tilemap>();details.tileAnchor=visual.tileAnchor;var renderer=go.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>();renderer.sharedMaterial=visual.GetComponent<Renderer>().sharedMaterial;renderer.sortingLayerName="WW_TerrainDecor";renderer.sortingOrder=3;
+ var changes=new System.Collections.Generic.List<object>();
+ foreach(var first in new[]{new Vector3Int(-17,-10,0),new Vector3Int(-11,-8,0),new Vector3Int(-14,3,0)})for(int i=0;i<4;i++){
+  var cell=first+new Vector3Int(i,0,0);var tile=visual.GetTile(cell);if(tile==null||!UnityEditor.AssetDatabase.GetAssetPath(tile).Contains("/BrokenRoad/Tiles/Body-02"))throw new System.Exception("Unexpected detail source "+cell);
+  var matrix=visual.GetTransformMatrix(cell);var color=visual.GetColor(cell);details.SetTile(cell,tile);details.SetTileFlags(cell,UnityEngine.Tilemaps.TileFlags.None);details.SetTransformMatrix(cell,matrix);details.SetColor(cell,color);
+  Ember.LevelAuthoring.Editor.EmberTerrainEditing.Paint(visual,new BoundsInt(cell,Vector3Int.one),style,true);
+  UnityEditor.Undo.RecordObject(collision,"Remove flower's solid grid cell");collision.SetTile(cell,null);Ember.LevelAuthoring.Editor.EmberTerrainEditing.Refresh(collision,new BoundsInt(cell,Vector3Int.one));
+  changes.Add(new{cell=new[]{cell.x,cell.y,cell.z},world=visual.CellToWorld(cell).ToString(),tile=UnityEditor.AssetDatabase.GetAssetPath(tile)});
+ }
+ var checkpoint=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)).Single(c=>c.CheckpointId=="forest/427226069/checkpoint-9025530827235013759");var so=new UnityEditor.SerializedObject(checkpoint);so.FindProperty("_recoveryPosition").vector2Value=new Vector2(17.5f,4.41f);so.ApplyModifiedProperties();
+ visual.RefreshAllTiles();collision.RefreshAllTiles();details.RefreshAllTiles();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+ System.IO.File.WriteAllText("docs/implementation/screenshot-issues-20261115/brokenroad-details-adopted.json",Newtonsoft.Json.JsonConvert.SerializeObject(changes,Newtonsoft.Json.Formatting.Indented));
+}finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);}
+var room=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomDefinition>("Assets/Game/Levels/Windward/Forest/BrokenRoad.asset");var outRoot="docs/implementation/screenshot-issues-20261115/backup/";System.Action<string> backup=p=>{if(!System.IO.File.Exists(outRoot+p)){System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(outRoot+p));System.IO.File.Copy(p,outRoot+p);}};
+backup(UnityEditor.AssetDatabase.GetAssetPath(room));var roomSo=new UnityEditor.SerializedObject(room);roomSo.FindProperty("_defaultSpawn").vector2Value=new Vector2(17.5f,4.41f);roomSo.ApplyModifiedProperties();UnityEditor.AssetDatabase.SaveAssetIfDirty(room);
+foreach(var guid in UnityEditor.AssetDatabase.FindAssets("t:PlayerConfig",new[]{"Assets/Game"})){var p=UnityEditor.AssetDatabase.GUIDToAssetPath(guid);if(!p.Contains("BrokenRoad"))continue;var config=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.Player.PlayerConfig>(p);if(config.Spawn!=new Vector2(17.5f,5.41f))continue;backup(p);config.Configure(config.Graph,new Vector2(17.5f,4.41f));UnityEditor.EditorUtility.SetDirty(config);UnityEditor.AssetDatabase.SaveAssetIfDirty(config);}
+return "12 flower cells moved to non-colliding detail layer; upper checkpoint grounded";

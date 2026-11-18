@@ -1,0 +1,67 @@
+﻿{
+    "pid":  335232,
+    "entry":  "READY",
+    "forward":  {
+                    "time":  8.3146788038548749,
+                    "frame":  20803,
+                    "dt":  0.266099781,
+                    "x":  57.35998,
+                    "y":  -3.11001635,
+                    "ground":  true,
+                    "error":  null,
+                    "roomError":  null,
+                    "room":  "wwr-prologue-80db955d83d136f9",
+                    "crossings":  1,
+                    "loads":  4,
+                    "priority":  "Low"
+                },
+    "back":  {
+                 "time":  10.083349903854881,
+                 "frame":  25475,
+                 "dt":  0.5519983,
+                 "x":  64.9,
+                 "y":  -3.10997963,
+                 "ground":  true,
+                 "error":  null,
+                 "roomError":  null,
+                 "room":  "wwr-prologue-4731e58e3d55a12c",
+                 "crossings":  2,
+                 "loads":  4,
+                 "priority":  "Low"
+             },
+    "errors":  [
+
+               ],
+    "warnings":  [
+                     {
+                         "utc":  "2026-11-15T17:42:59.1705245Z",
+                         "type":  "Warning",
+                         "message":  "Ran out of Graphics Ring Buffer space. Consider using the -gfx-ring-buffer-size command line option to increase the size.",
+                         "stack":  ""
+                     },
+                     {
+                         "utc":  "2026-11-15T17:43:04.1994768Z",
+                         "type":  "Warning",
+                         "message":  "Stopping profiler. Profiler is not able to send data to the Unity Editor or a file fast enough!\nPlease reduce frame rate using VSync Quality Settings or Application.targetFrameRate api. Use wired connection to a device.\nBuffered 134250496 bytes while maximum allowed value by Profiler.maxUsedMemory is 134217728 bytes.",
+                         "stack":  ""
+                     },
+                     {
+                         "utc":  "2026-11-15T17:43:04.2020543Z",
+                         "type":  "Warning",
+                         "message":  "Releasing render texture that is set to be RenderTexture.active!",
+                         "stack":  ""
+                     },
+                     {
+                         "utc":  "2026-11-15T17:43:05.2625633Z",
+                         "type":  "Warning",
+                         "message":  "Releasing render texture that is set to be RenderTexture.active!",
+                         "stack":  "UnityEngine.StackTraceUtility:ExtractStackTrace ()\nGame.WindwardFlow.WindwardS8DeltaDriver/\u003cRun\u003ed__19:MoveNext () (at C:/Users/wuyu/My/Windward/Assets/Game/Module/WindwardFlow/WindwardS8DeltaDriver.cs:80)\nCysharp.Threading.Tasks.CompilerServices.AsyncUniTaskVoidMethodBuilder:Start\u003cGame.WindwardFlow.WindwardS8DeltaDriver/\u003cRun\u003ed__19\u003e (Game.WindwardFlow.WindwardS8DeltaDriver/\u003cRun\u003ed__19\u0026) (at ./Library/PackageCache/com.ember@ad7f89f5ad0c/UniTask/Runtime/CompilerServices/AsyncUniTaskVoidMethodBuilder.cs:110)\nGame.WindwardFlow.WindwardS8DeltaDriver:Run (Newtonsoft.Json.Linq.JObject,string)\nGame.WindwardFlow.WindwardS8DeltaDriver:Update () (at C:/Users/wuyu/My/Windward/Assets/Game/Module/WindwardFlow/WindwardS8DeltaDriver.cs:58)\n"
+                     },
+                     {
+                         "utc":  "2026-11-15T17:43:05.8285701Z",
+                         "type":  "Warning",
+                         "message":  "Releasing render texture that is set to be RenderTexture.active!",
+                         "stack":  ""
+                     }
+                 ]
+}

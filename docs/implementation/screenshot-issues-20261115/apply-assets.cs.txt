@@ -1,0 +1,70 @@
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating) throw new System.InvalidOperationException("Editor must be idle");
+Game.WindwardFlow.Editor.WindwardSafetyWallAuthoring.RequireExecution();
+var output="docs/implementation/screenshot-issues-20261115";
+var changes=new System.Collections.Generic.List<object>();
+System.Action<string> backup=path=>{var target=output+"/backup/"+path;if(!System.IO.File.Exists(target)){System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(target));System.IO.File.Copy(path,target);}};
+System.Action<string,System.Action<UnityEngine.SceneManagement.Scene>> edit=(path,apply)=>{
+ backup(path);var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();var s=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+ try{apply(s);UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(s);if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(s))throw new System.Exception("Save failed: "+path);}
+ finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(s,true);UnityEngine.SceneManagement.SceneManager.SetActiveScene(active);}
+};
+edit("Assets/Game/Levels/Windward/Prologue/PrologueA_Content.unity",s=>{
+ var root=s.GetRootGameObjects().Single(g=>g.name=="__V6LocalMouths");
+ foreach(var n in new[]{"RetainedPhysics_0","RetainedPhysics_1","RetainedPhysics_4"}){var t=root.transform.Find(n);if(t==null)throw new System.Exception("Missing "+n);UnityEditor.Undo.RecordObject(t.gameObject,"Remove orphan collision");t.gameObject.SetActive(false);changes.Add(new{kind="orphan-disabled",name=n});}
+});
+edit("Assets/Game/Levels/Windward/Prologue/PrologueC_Content.unity",s=>{
+ var maps=s.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).ToArray();
+ var visual=maps.Single(m=>m.transform.parent.name.Contains("9201271789905852344")&&m.name=="Tiles");
+ var collision=maps.Single(m=>m.transform.parent.name.Contains("6271823670962273789"));
+ var style=visual.GetTile(new Vector3Int(-19,-12,0)) as Ember.LevelAuthoring.EmberTerrainTile;
+ if(style==null)throw new System.Exception("Expected existing rule terrain");
+ for(int x=-20;x<=-17;x++)Game.WindwardFlow.Editor.WindwardRuleTerrainAuthoring.Paint(visual,collision,new Vector3Int(x,-11,0),style,collision.GetTile(new Vector3Int(x,-12,0)),Matrix4x4.identity,false);
+ foreach(var map in maps.Where(m=>m!=visual&&m!=collision)){
+  if(!map.transform.parent.name.Contains("6514720500152962715")&&!map.transform.parent.name.Contains("7340362269519508359"))continue;
+  var cells=new System.Collections.Generic.List<Vector3Int>();foreach(var c in map.cellBounds.allPositionsWithin)if(c.x>=-20&&c.x<=-17&&c.y>=-12&&map.HasTile(c))cells.Add(c);
+  UnityEditor.Undo.RecordObject(map,"Lift seam decorations");
+  foreach(var c in cells.OrderByDescending(c=>c.y)){var tile=map.GetTile(c);var matrix=map.GetTransformMatrix(c);var color=map.GetColor(c);map.SetTile(c,null);map.SetTile(c+Vector3Int.up,tile);map.SetTransformMatrix(c+Vector3Int.up,matrix);map.SetColor(c+Vector3Int.up,color);}
+ }
+ var checkpoint=s.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)).Single();
+ var cp=new UnityEditor.SerializedObject(checkpoint);cp.FindProperty("_recoveryPosition").vector2Value+=Vector2.up;cp.ApplyModifiedProperties();
+ UnityEditor.Undo.RecordObject(checkpoint.transform,"Lift seam checkpoint");checkpoint.transform.position+=Vector3.up;
+ collision.RefreshAllTiles();visual.RefreshAllTiles();
+ changes.Add(new{kind="seam",room="PrologueC",columns=new[]{62,63,64,65},before=-5,after=-4});
+});
+var cRoom=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomDefinition>("Assets/Game/Levels/Windward/Prologue/PrologueC.asset");
+backup(UnityEditor.AssetDatabase.GetAssetPath(cRoom));var cSo=new UnityEditor.SerializedObject(cRoom);
+cSo.FindProperty("_defaultSpawn").vector2Value+=Vector2.up;
+var ports=cSo.FindProperty("_ports");for(int i=0;i<ports.arraySize;i++){var p=ports.GetArrayElementAtIndex(i);if(p.FindPropertyRelative("enabled").boolValue&&p.FindPropertyRelative("side").enumValueIndex==2)p.FindPropertyRelative("spawn").vector2Value+=Vector2.up;}
+cSo.ApplyModifiedProperties();UnityEditor.AssetDatabase.SaveAssetIfDirty(cRoom);
+edit("Assets/Game/Levels/Windward/Forest/ForestHost.unity",s=>{
+ var map=s.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).Single();UnityEditor.Undo.RecordObject(map,"Clear obsolete FirstStep backdrop strip");
+ int count=0;for(int y=-14;y<=-13;y++)for(int x=-27;x<=0;x++){var c=new Vector3Int(x,y,0);if(map.HasTile(c)){map.SetTile(c,null);count++;}}
+ changes.Add(new{kind="host-backdrop",removed=count});
+});
+edit("Assets/Game/Levels/Windward/Forest/FirstStep_Content.unity",s=>{
+ var roots=s.GetRootGameObjects();var map=roots.SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).Single(m=>m.transform.parent.name.Contains("4591252622724466816"));
+ var traps=roots.SelectMany(g=>g.GetComponentsInChildren<Game.Entity.EntityContactTrap>(true)).Where(t=>!t.StableId.EndsWith("fall-bottom-row")).ToArray();
+ var oldBounds=traps.Select(t=>t.Shape.bounds).ToArray();var paths=traps.Select(t=>new System.Collections.Generic.List<Vector2[]>()).ToArray();
+ foreach(var c in map.cellBounds.allPositionsWithin){if(!map.HasTile(c))continue;var sprite=map.GetSprite(c);if(sprite==null)throw new System.Exception("Missing thorn sprite");
+  var center=map.transform.TransformPoint(map.CellToLocalInterpolated((Vector3)c+map.tileAnchor));
+  int owner=Enumerable.Range(0,traps.Length).OrderBy(i=>oldBounds[i].SqrDistance(center)).ThenBy(i=>Vector2.SqrMagnitude((Vector2)oldBounds[i].center-(Vector2)center)).First();
+  var matrix=map.GetTransformMatrix(c);var localCenter=map.CellToLocalInterpolated((Vector3)c+map.tileAnchor);
+  for(int p=0;p<sprite.GetPhysicsShapeCount();p++){var shape=new System.Collections.Generic.List<Vector2>();sprite.GetPhysicsShape(p,shape);if(shape.Count<3)continue;paths[owner].Add(shape.Select(v=>(Vector2)traps[owner].transform.InverseTransformPoint(map.transform.TransformPoint(localCenter+matrix.MultiplyPoint3x4(v))+Vector3.up)).ToArray());}
+ }
+ UnityEditor.Undo.RecordObject(map.transform,"Expose thorns by one grid unit");map.transform.position+=Vector3.up;
+ for(int i=0;i<traps.Length;i++){var trap=traps[i];UnityEditor.Undo.RecordObject(trap.Shape,"Replace thorn box by visible contour");trap.Shape.enabled=false;
+  if(paths[i].Count==0){UnityEditor.Undo.RecordObject(trap,"Disable empty buried thorn region");trap.enabled=false;changes.Add(new{kind="thorn-empty-region",id=trap.StableId});continue;}
+  var polygon=UnityEditor.Undo.AddComponent<PolygonCollider2D>(trap.gameObject);polygon.isTrigger=true;polygon.pathCount=paths[i].Count;for(int p=0;p<paths[i].Count;p++)polygon.SetPath(p,paths[i][p]);
+  var so=new UnityEditor.SerializedObject(trap);so.FindProperty("_shape").objectReferenceValue=polygon;so.ApplyModifiedProperties();changes.Add(new{kind="thorn-contour",id=trap.StableId,paths=polygon.pathCount});
+ }
+});
+var room=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomDefinition>("Assets/Game/Levels/Windward/Forest/FirstStep.asset");
+backup(UnityEditor.AssetDatabase.GetAssetPath(room));var soRoom=new UnityEditor.SerializedObject(room);soRoom.FindProperty("_defaultSpawn").vector2Value=new Vector2(-25,-12.59f);soRoom.ApplyModifiedProperties();UnityEditor.AssetDatabase.SaveAssetIfDirty(room);
+foreach(var guid in UnityEditor.AssetDatabase.FindAssets("t:PlayerConfig",new[]{"Assets/Game"})){var path=UnityEditor.AssetDatabase.GUIDToAssetPath(guid);if(!path.Contains("FirstStep")&&!path.EndsWith("ForestChapterConfig.asset"))continue;var config=UnityEditor.AssetDatabase.LoadAssetAtPath<Game.Player.PlayerConfig>(path);if(config.Spawn!=new Vector2(7.75f,-8.59f))continue;backup(path);config.Configure(config.Graph,new Vector2(-25,-12.59f));UnityEditor.EditorUtility.SetDirty(config);UnityEditor.AssetDatabase.SaveAssetIfDirty(config);changes.Add(new{kind="firststep-config",path=path});}
+edit("Assets/Game/Levels/Windward/Forest/BrokenRoad_Content.unity",s=>{
+ var boards=s.GetRootGameObjects().Single(g=>g.name=="__FRouteRepair_20261107").GetComponentsInChildren<SpriteRenderer>(true);
+ foreach(var board in boards){UnityEditor.Undo.RecordObject(board.transform,"Restore native board pixel proportions");var scale=board.transform.localScale;scale.y=1;board.transform.localScale=scale;var p=board.transform.localPosition;p.y=-.4f;board.transform.localPosition=p;}
+ changes.Add(new{kind="board-visuals",count=boards.Length,scaleY=1,localY=-.4});
+});
+System.IO.File.WriteAllText(output+"/asset-changes.json",Newtonsoft.Json.JsonConvert.SerializeObject(changes,Newtonsoft.Json.Formatting.Indented));
+return changes;

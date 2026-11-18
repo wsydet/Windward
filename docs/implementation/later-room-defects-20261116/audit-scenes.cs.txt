@@ -1,0 +1,29 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode)throw new System.Exception("Require edit mode");
+var inventory=Newtonsoft.Json.Linq.JArray.Parse(System.IO.File.ReadAllText("docs/implementation/later-room-defects-20261116/room-inventory.json"));
+var old=UnityEngine.SceneManagement.SceneManager.GetActiveScene();var output=new System.Collections.Generic.List<object>();
+var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/GameResource/Player/Windward/WindwardPlayer.prefab");var shape=prefab.GetComponent<BoxCollider2D>();
+for(int ri=START;ri<System.Math.Min(START+5,inventory.Count);ri++){
+ string path=(string)inventory[ri]["scene"];var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path,UnityEditor.SceneManagement.OpenSceneMode.Additive);
+ try{
+  var roots=scene.GetRootGameObjects();var all=roots.SelectMany(g=>g.GetComponentsInChildren<Transform>(true)).ToArray();var maps=roots.SelectMany(g=>g.GetComponentsInChildren<UnityEngine.Tilemaps.Tilemap>(true)).ToArray();
+  var room=AssetDatabase.LoadAssetAtPath<Game.WindwardFlow.WindwardRoomDefinition>((string)inventory[ri]["asset"]);var spawn=new SerializedObject(room).FindProperty("_defaultSpawn").vector2Value;
+  System.Func<Vector2,object> check=p=>{var q=Game.WindwardFlow.Editor.WindwardRoomPlacement.CheckPoint(new[]{scene},p,shape.size,shape.offset);return new{position=new[]{p.x,p.y},safe=q.Safe,supported=q.supported,blocked=q.blocked.Select(c=>UnityEditor.AnimationUtility.CalculateTransformPath(c.transform,null)).ToArray(),hazards=q.hazards.Select(c=>c.name).ToArray()};};
+  var points=new System.Collections.Generic.List<object>();points.Add(new{kind="default",id=room.RoomId,result=check(spawn)});
+  foreach(var cp in roots.SelectMany(g=>g.GetComponentsInChildren<Game.WindwardFlow.WindwardCheckpoint>(true)))if(cp.gameObject.activeInHierarchy)points.Add(new{kind="checkpoint",id=cp.CheckpointId,result=check(cp.RecoveryPosition)});
+  var cells=new System.Collections.Generic.List<object>();var unique=new System.Collections.Generic.Dictionary<string,object>();var mapData=new System.Collections.Generic.List<object>();var physicalMaps=new System.Collections.Generic.List<object>();
+  foreach(var map in maps){var renderer=map.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>();bool visible=map.gameObject.activeInHierarchy&&renderer!=null&&renderer.enabled;
+   var coll=map.GetComponent<UnityEngine.Tilemaps.TilemapCollider2D>();mapData.Add(new{path=UnityEditor.AnimationUtility.CalculateTransformPath(map.transform,null),visible=visible,layer=renderer==null?null:renderer.sortingLayerName,uniqueTileAssets=map.GetUsedTilesCount(),collider=coll!=null&&coll.enabled});
+   if(coll!=null&&coll.enabled&&map.gameObject.activeInHierarchy){var occupied=new System.Collections.Generic.List<float[]>();foreach(var pos in map.cellBounds.allPositionsWithin)if(map.HasTile(pos)){var at=map.GetCellCenterWorld(pos);occupied.Add(new[]{at.x,at.y});}physicalMaps.Add(new{path=UnityEditor.AnimationUtility.CalculateTransformPath(map.transform,null),cells=occupied});}
+   if(!visible||renderer.sortingLayerName!="WW_Terrain")continue;
+   foreach(var cell in map.cellBounds.allPositionsWithin){if(!map.HasTile(cell))continue;var sprite=map.GetSprite(cell);if(sprite==null){cells.Add(new{map=UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(map).targetObjectId.ToString(),cell=new[]{cell.x,cell.y,cell.z},sprite=(string)null});continue;}
+    var texture=sprite.texture;var uv=sprite.uv;var rect=new[]{uv.Min(v=>v.x)*texture.width,uv.Min(v=>v.y)*texture.height,uv.Max(v=>v.x)*texture.width,uv.Max(v=>v.y)*texture.height};var texturePath=AssetDatabase.GetAssetPath(texture);string key=texturePath+"|"+string.Join(",",rect.Select(v=>v.ToString("F3",System.Globalization.CultureInfo.InvariantCulture)).ToArray());
+    if(!unique.ContainsKey(key))unique[key]=new{texture=texturePath,rect=rect,sprite=sprite.name};var tile=map.GetTile(cell) as Ember.LevelAuthoring.EmberTerrainTile;
+    var center=map.GetCellCenterWorld(cell);cells.Add(new{map=UnityEditor.GlobalObjectId.GetGlobalObjectIdSlow(map).targetObjectId.ToString(),path=UnityEditor.AnimationUtility.CalculateTransformPath(map.transform,null),cell=new[]{cell.x,cell.y,cell.z},source=key,tile=AssetDatabase.GetAssetPath(map.GetTile(cell)),world=new[]{center.x,center.y},physics=tile==null?null:new SerializedObject(tile).FindProperty("_physics").intValue.ToString()});
+   }
+  }
+  var boards=all.Where(t=>t.gameObject.activeInHierarchy&&t.GetComponent<SpriteRenderer>()!=null&&(t.name.Contains("Board")||t.GetComponentInParent<PlatformEffector2D>()!=null)).Select(t=>new{path=UnityEditor.AnimationUtility.CalculateTransformPath(t,null),scaleY=t.lossyScale.y,sprite=t.GetComponent<SpriteRenderer>().sprite==null?null:t.GetComponent<SpriteRenderer>().sprite.name}).ToArray();
+  var colliders=roots.SelectMany(g=>g.GetComponentsInChildren<Collider2D>(true)).Where(c=>c.gameObject.activeInHierarchy&&c.enabled&&!c.isTrigger).Select(c=>new{path=UnityEditor.AnimationUtility.CalculateTransformPath(c.transform,null),type=c.GetType().Name,effector=c.usedByEffector,bounds=new[]{c.bounds.min.x,c.bounds.min.y,c.bounds.size.x,c.bounds.size.y}}).ToArray();
+  output.Add(new{name=room.name,scene=path,points=points,maps=mapData,sources=unique,cells=cells,boards=boards,physicalMaps=physicalMaps,colliders=colliders});
+ }finally{UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene,true);UnityEngine.SceneManagement.SceneManager.SetActiveScene(old);}
+}
+System.IO.File.WriteAllText("docs/implementation/later-room-defects-20261116/audit-START.json",Newtonsoft.Json.JsonConvert.SerializeObject(output));return output.Select(x=>x.GetType().GetProperty("name").GetValue(x,null)).ToArray();
