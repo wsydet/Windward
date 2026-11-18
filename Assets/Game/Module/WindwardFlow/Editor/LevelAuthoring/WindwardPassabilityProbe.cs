@@ -42,7 +42,7 @@ namespace Game.WindwardFlow.Editor
             }
         }
 
-        public static string Start(string levelPath, string output)
+        public static string Start(string levelPath, string output, Vector2? diagnosticPoint = null)
         {
             var guard = Ember.Core.Editor.EmberProjectSetup.GetTemplateSkillExecutionBlockReason("windward-create-room");
             if (!string.IsNullOrEmpty(guard)) throw new InvalidOperationException(guard);
@@ -51,14 +51,17 @@ namespace Game.WindwardFlow.Editor
             if (!Path.GetFullPath(output).StartsWith(Path.GetFullPath("docs/implementation/evidence/passability-20261107") + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
                 throw new ArgumentException("Use this run's evidence directory.");
             var level = AssetDatabase.LoadAssetAtPath<WindwardLevel>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(levelPath));
-            if (level == null || level.RoomTrial == null || level.RoomTrial.authoringReview || level.RoomTrial.abilityMode == WindwardAbilityTrialMode.AfterUnlockDiagnostic)
+            bool interfaceReview = diagnosticPoint.HasValue && level != null && level.RoomTrial != null &&
+                level.RoomTrial.authoringReview && level.RoomTrial.allowIncompleteInterfaceReview;
+            if (level == null || level.RoomTrial == null || level.RoomTrial.authoringReview && !interfaceReview ||
+                diagnosticPoint.HasValue && !interfaceReview || level.RoomTrial.abilityMode == WindwardAbilityTrialMode.AfterUnlockDiagnostic)
                 throw new ArgumentException("Require explicit non-review trial without seeded events.");
             var descriptor = WindwardLevelAuthoringAdapter.Instance.Discover().Single(d => d.configuration == level);
             Directory.CreateDirectory(output);
             SessionState.SetString(Key, output);
             SessionState.SetString(Key + ".Since", EditorApplication.timeSinceStartup.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
-            File.WriteAllText(output + "/request.json", Newtonsoft.Json.JsonConvert.SerializeObject(new { levelPath, mode = level.RoomTrial.abilityMode.ToString(), level.RoomTrial.startRoom, level.RoomTrial.startPort, spawn = new[] { level.RoomTrial.StartSpawn.x, level.RoomTrial.StartSpawn.y }, level.RoomTrial.worldConditions }, Newtonsoft.Json.Formatting.Indented));
-            try { EmberLevelTrialSession.Start(descriptor, EmberLevelStartMode.Entrance, Vector2.zero); }
+            File.WriteAllText(output + "/request.json", Newtonsoft.Json.JsonConvert.SerializeObject(new { levelPath, mode = level.RoomTrial.abilityMode.ToString(), level.RoomTrial.startRoom, level.RoomTrial.startPort, spawn = new[] { (diagnosticPoint ?? level.RoomTrial.StartSpawn).x, (diagnosticPoint ?? level.RoomTrial.StartSpawn).y }, interfaceReview, qualification = interfaceReview ? "interface diagnosis only; actual start still requires safe support" : "declared trial", level.RoomTrial.worldConditions }, Newtonsoft.Json.Formatting.Indented));
+            try { EmberLevelTrialSession.Start(descriptor, interfaceReview ? EmberLevelStartMode.Position : EmberLevelStartMode.Entrance, diagnosticPoint ?? Vector2.zero); }
             catch { SessionState.EraseString(Key); throw; }
             return output;
         }
@@ -100,9 +103,10 @@ namespace Game.WindwardFlow.Editor
             _actions.devices = new InputDevice[] { _keyboard };
             SessionState.SetBool(Key + ".Background", Application.runInBackground);
             SessionState.SetInt(Key + ".Fps", Application.targetFrameRate);
+            SessionState.SetInt(Key + ".VSync", QualitySettings.vSyncCount);
             SessionState.SetInt(Key + ".InputBackground", (int)InputSystem.settings.backgroundBehavior);
             SessionState.SetInt(Key + ".EditorInput", (int)InputSystem.settings.editorInputBehaviorInPlayMode);
-            Application.runInBackground = true; Application.targetFrameRate = 60;
+            Application.runInBackground = true; QualitySettings.vSyncCount = 0; Application.targetFrameRate = 60;
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
             InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
             _bound = true; EditorApplication.isPaused = true;
@@ -123,6 +127,7 @@ namespace Game.WindwardFlow.Editor
             if (_bound)
             {
                 Application.runInBackground = SessionState.GetBool(Key + ".Background", false); Application.targetFrameRate = SessionState.GetInt(Key + ".Fps", -1);
+                QualitySettings.vSyncCount = SessionState.GetInt(Key + ".VSync", 0);
                 InputSystem.settings.backgroundBehavior = (InputSettings.BackgroundBehavior)SessionState.GetInt(Key + ".InputBackground", 0);
                 InputSystem.settings.editorInputBehaviorInPlayMode = (InputSettings.EditorInputBehaviorInPlayMode)SessionState.GetInt(Key + ".EditorInput", 0);
             }

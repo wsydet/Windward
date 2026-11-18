@@ -54,7 +54,8 @@ namespace Game.Player
             var feel = _context.Feel;
             if (Sliding)
             {
-                _context.Motor.SetHorizontalVelocity(0);
+                _context.Motor.SetHorizontalVelocity(_context.Sensors.WallApproachSpeed(
+                    _context.ContactWall, _step, feel.EffectiveAirSpeed));
                 _context.Motor.SetVerticalVelocity(-(_context.Input.Vertical < 0 ? feel.WallFastSlideSpeed : feel.WallSlideSpeed));
                 _context.VerticalMotion.OverrideGravity(0);
                 return;

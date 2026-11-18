@@ -67,7 +67,9 @@ namespace Game.Entity
             float solidDistance = float.PositiveInfinity;
             foreach (var hit in _hits)
             {
-                if (!Detectable(hit.collider) || Vector2.Dot(hit.normal, -direction) < _minimumWallNormal) continue;
+                // 单向平台只提供顶面支撑。顶面接触不能让侧向 Cast 冒充实体墙。
+                if (!Detectable(hit.collider) || OneWayEffector(hit.collider) != null ||
+                    Vector2.Dot(hit.normal, -direction) < _minimumWallNormal) continue;
                 // 初始重叠时 Cast 的反向法线并非真实墙面法线；不把卡入几何体当作有效墙面。
                 if (hit.distance == 0 && _shape.Distance(hit.collider).isOverlapped) continue;
                 if (hit.distance < solidDistance) { solid = hit.collider; solidDistance = hit.distance; }
@@ -82,6 +84,16 @@ namespace Game.Entity
         #region 外部方法
         public void Configure(Collider2D shape, LayerMask groundLayers)
         { _shape = shape; _groundLayers = groundLayers; }
+
+        /// <summary>以本步速度贴靠已探测到的墙，交由物理解算阻挡，不瞬移或扩大碰撞体。</summary>
+        public float WallApproachSpeed(int direction, float deltaTime, float maximumSpeed)
+        {
+            var wall = direction < 0 ? LeftWall : direction > 0 ? RightWall : null;
+            if (_shape == null || wall == null || deltaTime <= 0 || maximumSpeed <= 0) return 0;
+            var separation = _shape.Distance(wall);
+            return separation.isValid && !separation.isOverlapped
+                ? direction * Mathf.Min(maximumSpeed, Mathf.Max(0, separation.distance) / deltaTime) : 0;
+        }
 
         public void ConfigureWalls(LayerMask layers, float distance = 0.06f, float minimumNormal = 0.9f)
         {

@@ -88,6 +88,19 @@ namespace Game.Entity.Tests
             }
             Assert.That(body.position.y, Is.GreaterThan(1));
         }
+        [TestCase(-1)]
+        [TestCase(1)]
+        public void LandingAtPlatformEdgeNeverTurnsTopContactIntoWall(int direction)
+        {
+            var platform = Platform();
+            var actor = Actor(direction * 4.25f);
+            Step(100); actor.Sample();
+            Assert.That(actor.OneWayGround, Is.SameAs(platform));
+            Assert.That(actor.LeftWall, Is.Null);
+            Assert.That(actor.RightWall, Is.Null);
+            Assert.That(actor.SolidLeftWall, Is.Null);
+            Assert.That(actor.SolidRightWall, Is.Null);
+        }
         [Test]
         public void PairExclusionDropsOnlyOwnerAndRestoresLandingAfterRelease()
         {
