@@ -37,6 +37,7 @@ namespace Game.WindwardFlow
         private string _checkpointRoom, _entryLevelId;
         private CancellationTokenSource _lifetime;
         private IDisposable _stopRegistration;
+        private IDisposable _loadingBudget;
         private bool _started, _closing, _updating, _refreshRequested, _preparing;
         private Task _closeTask;
         private UniTaskCompletionSource _updateFinished, _prepareFinished;
@@ -269,6 +270,7 @@ namespace Game.WindwardFlow
             public Prepared(WindwardRoomChapterParticipant owner) => _owner = owner;
             public void Start()
             {
+                _owner._loadingBudget = WindwardRoomLoadingBudget.Acquire();
                 _owner._started = true;
                 PlayerModule.Instance.SessionCommitted += _owner.Committed;
                 _owner._life.CheckpointActivated += _owner.CheckpointActivated;
@@ -313,6 +315,8 @@ namespace Game.WindwardFlow
         public Task CloseAsync() => _closeTask ??= Close().AsTask();
         private async UniTask Close()
         {
+            try
+            {
             _closing = true; _started = false; _lifetime?.Cancel();
             if (_life != null) _life.CheckpointActivated -= CheckpointActivated;
             if (_preparing) await _prepareFinished.Task;
@@ -322,6 +326,8 @@ namespace Game.WindwardFlow
             _abilityGates.Clear(); _abilityRun = null;
             _plan?.Dispose(); _plan = null; _lifetime?.Dispose(); _lifetime = null;
             _stopRegistration?.Dispose(); _stopRegistration = null;
+            }
+            finally { _loadingBudget?.Dispose(); _loadingBudget = null; }
         }
     }
 }

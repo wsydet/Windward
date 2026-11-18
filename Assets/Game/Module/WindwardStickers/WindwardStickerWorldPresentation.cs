@@ -38,12 +38,14 @@ namespace Game.WindwardStickers
             if (_pickup.Ready && !_pickup.Collected)
             {
                 _idleElapsed = (_idleElapsed + Time.deltaTime) % IdleDuration;
-                _visual.sprite = Sample(_idleFrames, _idleTimes, _idleElapsed);
+                var next = Sample(_idleFrames, _idleTimes, _idleElapsed);
+                if (_visual.sprite != next) _visual.sprite = next;
             }
             if (_effect == null) return;
             _effectElapsed += Time.deltaTime;
             if (_effectElapsed >= EffectDuration) { ClearEffect(); return; }
-            _effect.sprite = Sample(_effectFrames, _effectTimes, _effectElapsed);
+            var effectFrame = Sample(_effectFrames, _effectTimes, _effectElapsed);
+            if (_effect.sprite != effectFrame) _effect.sprite = effectFrame;
         }
         // Called only after a successful new progress commit, never during restore or save retry.
         public void PresentCollected()

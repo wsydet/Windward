@@ -22,6 +22,7 @@ namespace Game.WindwardFlow.Editor
 
         private static void QueueRestore()
         {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
             EditorApplication.update -= RestoreLoadedTerrain;
             EditorApplication.update += RestoreLoadedTerrain;
         }
@@ -30,6 +31,9 @@ namespace Game.WindwardFlow.Editor
         {
             if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
             EditorApplication.update -= RestoreLoadedTerrain;
+            // Preview repair belongs to the editing scene. Room streaming emits hierarchyChanged
+            // too; refreshing every resident rule map here adds a second full terrain evaluation.
+            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
             foreach (var map in Resources.FindObjectsOfTypeAll<Tilemap>())
             {
                 var scene = map.gameObject.scene;

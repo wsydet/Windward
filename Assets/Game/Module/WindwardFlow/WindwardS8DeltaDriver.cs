@@ -33,6 +33,11 @@ namespace Game.WindwardFlow
         private UnityEngine.InputSystem.InputActionAsset _actions;
         private InputDevice[] _previousDevices;
         private bool _devicesRestricted;
+        private bool _profiling;
+        private bool _previousProfiler, _previousBinary;
+        private string _previousProfilerPath;
+        private bool _pacingOwned;
+        private int _previousFrameRate, _previousVSync;
         public void Initialize(string root)
         {
             _root = root; _previousRunBackground = Application.runInBackground;
@@ -67,6 +72,27 @@ namespace Game.WindwardFlow
                     var flow = WindwardFlowModule.Instance;
                     switch (action)
                     {
+                        case "frame-rate":
+                            int rate = (int?)step["value"] ?? 60;
+                            if (rate < 30 || rate > 240) throw new ArgumentException("Diagnostic frame rate must be 30..240.");
+                            if (!_pacingOwned)
+                            {
+                                _previousFrameRate = Application.targetFrameRate; _previousVSync = QualitySettings.vSyncCount;
+                                _pacingOwned = true;
+                            }
+                            QualitySettings.vSyncCount = 0; Application.targetFrameRate = rate;
+                            break;
+                        case "profile-start":
+                            if (_profiling) throw new InvalidOperationException("Profiler already owned by this driver.");
+                            _previousProfiler = UnityEngine.Profiling.Profiler.enabled;
+                            _previousBinary = UnityEngine.Profiling.Profiler.enableBinaryLog;
+                            _previousProfilerPath = UnityEngine.Profiling.Profiler.logFile;
+                            UnityEngine.Profiling.Profiler.logFile = Path.Combine(_root, id + ".raw");
+                            UnityEngine.Profiling.Profiler.enableBinaryLog = true;
+                            UnityEngine.Profiling.Profiler.enabled = true;
+                            _profiling = true;
+                            break;
+                        case "profile-stop": StopProfiler(); break;
                         case "start":
                             if (flow.Active != null || flow.RunId != null) throw new InvalidOperationException("Fresh isolated run required.");
                             var catalog = Resources.Load<WindwardMenuCatalog>("Config/WindwardFlow/MenuCatalog");
@@ -126,8 +152,8 @@ namespace Game.WindwardFlow
                     do
                     {
                         await UniTask.NextFrame(this.GetCancellationTokenOnDestroy());
-                        _trace.Add(new { action, label = (string)step["label"], sample = Snapshot() });
-                        ObserveAudio();
+                        _trace.Add(new { action, label = (string)step["label"], sample = Snapshot((bool?)command["performanceOnly"] == true) });
+                        if ((bool?)command["performanceOnly"] != true) ObserveAudio();
                     } while (Time.realtimeSinceStartupAsDouble < until);
                     if ((bool?)step["capture"] == true)
                         ScreenCapture.CaptureScreenshot(Path.Combine(_root, id + "-" + (string)step["label"] + ".png"));
@@ -136,6 +162,7 @@ namespace Game.WindwardFlow
             catch (Exception error) { failure = error.ToString(); }
             finally
             {
+                StopProfiler();
                 InputSystem.QueueStateEvent(_keyboard, new KeyboardState());
                 File.WriteAllText(Path.Combine(_root, id + ".result.json"), JsonConvert.SerializeObject(new
                 { driverCompleted = failure == null, failure, trace = _trace, audio = _audio }, Formatting.Indented));
@@ -157,10 +184,18 @@ namespace Game.WindwardFlow
                 : new UnityEngine.InputSystem.Utilities.ReadOnlyArray<InputDevice>(_previousDevices);
             _actions = null; _devicesRestricted = false;
         }
-        private object Snapshot()
+        private object Snapshot(bool performanceOnly = false)
         {
             var flow = WindwardFlowModule.Instance; var player = flow.Active?.GetComponent<PlayerController>();
             var context = player?.Context; var move = player?.GetComponent<WindwardMovementPresentation>();
+            if (performanceOnly)
+            {
+                var chapter = UnityEngine.Object.FindAnyObjectByType<WindwardRoomChapterParticipant>();
+                return new { time = Time.realtimeSinceStartupAsDouble, frame = Time.frameCount, dt = Time.unscaledDeltaTime * 1000,
+                    x = player?.transform.position.x, y = player?.transform.position.y, ground = context?.JumpWindow.HasGroundSupport,
+                    error = flow.LastError, roomError = chapter?.LastError, room = chapter?.CurrentRoom,
+                    crossings = chapter?.Crossings, loads = chapter?.LoadCount, priority = Application.backgroundLoadingPriority.ToString() };
+            }
             var wind = player?.GetComponent<WindwardFlagActor>()?.Session;
             var fields = UnityEngine.Object.FindObjectsByType<WindwardFieldPresentation>();
             var rooms = UnityEngine.Object.FindAnyObjectByType<WindwardRoomChapterParticipant>();
@@ -197,10 +232,21 @@ namespace Game.WindwardFlow
         }
         private void OnDestroy()
         {
+            StopProfiler();
+            if (_pacingOwned) { QualitySettings.vSyncCount = _previousVSync; Application.targetFrameRate = _previousFrameRate; }
             _pause?.Dispose(); ReleaseKeyboard();
             if (_keyboard != null && _keyboard.added) InputSystem.RemoveDevice(_keyboard);
             InputSystem.settings.backgroundBehavior = _previousBackground;
             Application.runInBackground = _previousRunBackground;
+        }
+        private void StopProfiler()
+        {
+            if (!_profiling) return;
+            UnityEngine.Profiling.Profiler.enabled = false;
+            UnityEngine.Profiling.Profiler.enableBinaryLog = _previousBinary;
+            UnityEngine.Profiling.Profiler.logFile = _previousProfilerPath;
+            UnityEngine.Profiling.Profiler.enabled = _previousProfiler;
+            _profiling = false;
         }
     }
 }
