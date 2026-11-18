@@ -5,7 +5,7 @@ description: 在 Windward 项目中新增小关或规范化存量关卡，复用
 
 # Windward 关卡制作与存量规范化
 
-维护源属于 Windward，使用包内项目来源协议同步，不能放进模板 TemplateSkills 或框架 bundle。先读项目 AGENTS.md、CLAUDE.md、`docs/design/editor/windward-room-puzzle-authoring-spec.md` 和最新 `docs/implementation/level-ability-progression-handoff-20261030.md`；保留其中历史失败、待迁移状态和长测试授权边界。
+维护源属于 Windward，使用包内项目来源协议同步，不能放进模板 TemplateSkills 或框架 bundle。先读项目 AGENTS.md、CLAUDE.md、`docs/implementation/current-workflows.md` 和 `docs/design/editor/windward-room-puzzle-authoring-spec.md`。能力阶段的历史失败、待迁移状态和长测试授权边界见 `docs/implementation/level-ability-progression-handoff-20261030.md`。
 
 执行任何业务写入前，通过正确的 Unity MCP 实例调用 `Ember.Core.Editor.EmberProjectSetup.GetTemplateSkillExecutionBlockReason("windward-create-room")`。非空、抛错或连接不可用时只读分析并保留计划；不得手写安装记录、版本/hash 或绕过扩展/模块门禁。模块范围是 `windward.level-authoring`，依赖 authoring 和 trial，不依赖框架 room-graph 或 FSM 蓝图。
 
@@ -13,8 +13,8 @@ description: 在 Windward 项目中新增小关或规范化存量关卡，复用
 
 - 主题及目标图，名称、候选目录和稳定身份；从真实资源选择同尺寸镜头与玩法版型。
 - 普通关的真实能力 Profile；解锁关另选 before、非空差集 grants、事件身份与逐关明确的触发对象/完成条件、after，以及每个端口的阶段。源码未具备这些 API 时将解锁关列为前置缺口，不用字符串、房间名称或一进入就授予来代替实现。
-- 采用显式几何v6：宽W×高H为正整数，实际摆放步长42×24；外框42W×24H，核心(42W-2)×(24H-3)。左/右/上1、底2只生成最外圈，内部模块不铺墙。1×2核心40×45、外框42×48；2×1核心82×21、外框84×24；2×2核心82×45、外框84×48。1格=1 Unity单位，0.25仅移动吸附步长。v0—v5保留原解释，不静默迁移。
-- 顶底5W槽、左右3H槽，单模块净槽8/7格；按横42、竖24步长重复，不对整房核心重新均分或连续累加旧槽距。跨模块宽口按实际首尾跨度校验，保持一个Opening/连接/跨口所有者。原端口变更保留逐口键映射与能力阶段。
+- 新关使用 `WindwardRoomPuzzleStandard.Version`，当前为 v7。宽W×高H为正整数，摆放步长42×24，外框42W×24H，核心(42W-2)×(24H-3)。左/右/上1、底2只生成最外圈，内部模块不铺墙。1×2核心40×45、外框42×48；2×1核心82×21、外框84×24；2×2核心82×45、外框84×48。1格=1 Unity单位，0.25仅用于移动吸附。已有房间逐口按保存的几何版本及开口声明核对。
+- 顶底5W槽、左右3H槽。v7 顶底每槽8格，实际开口在首尾各收2格，普通单槽口净宽4格。连续宽口先按首尾槽计算总跨度，再整体收口。左右普通单槽口净高7格。槽位按横42、竖24的步长重复。跨模块宽口保持一个 Opening、连接和跨口所有者。专用侧口按显式成对登记核对，保留开口按实物范围核对。修改原端口须保留逐口键映射和能力阶段。
 - 所有房间实际外框完整接边，禁止上下保护边重叠，核心不得互叠或被另一外框覆盖。接口配对使用统一逻辑接缝，真实门洞、触发、支撑和单向平台同步；不能以放宽误差接受错位。共享墙/平台需有明确归属，邻房未加载/休眠时保留安全边界。网页Y向下、Unity Y向上，统一转换原点及方向，不直接把网页坐标写入Scene。
 - 拼图外观与预览保持16w:9h及既有标题/按钮布局，不能改成实际外框比例。接口用固定世界刻度居中映射，长短房同宽接口的跨度和间距必须一致；不能分别归一化到不同整房尺寸后拉伸门口。
 - 单镜头保持16:9，水平42格、高23.625格；单屏顶对齐，最下0.375格保护墙在镜头外。多屏只在长轴跟随；取景在完整整数房框内钳制；单屏顶对齐，底部0.375格在视界外。视界只决定镜头，不参与房间摆放；长房中间3格属于连续核心，不铺中间墙。
@@ -40,7 +40,7 @@ description: 在 Windward 项目中新增小关或规范化存量关卡，复用
 
 通过现有工作台、生成的白盒保护边和 Scene 提示制作核心内容，验证出生支撑/净空、地形、危险区、出入口、能力与解锁事件。使用项目正式 Profile 生成 Ready/Spent 试玩；旧 Locked 等预设只作明确负向或历史诊断。沿用正式生命周期、唯一玩家和隔离存储，不读写正式槽位作为兜底。
 
-当前执行顺序：先完成尺寸/槽网/创建器/本Skill及官方同步、J06无缝加载/缓存/共享接缝、J07镜头等代码，再完成原内容样板和所有现有关卡重构；代码与内容均完成后由用户逐房查看效果，按反馈修正，最后统一功能验收，不回F02。现行整数网格权威规则见 `docs/implementation/integer-grid-v6-20261102.md`；旧8房重叠样板见 `docs/implementation/room-layout-seam-standard-20261101.md`，仅作历史对照；已发布网页及离线源码用于设计复现，不直接写Unity或替代运行验收。
+执行顺序和现有验收状态以 `docs/implementation/current-state.md` 及明确授权为准。整数外框见 `docs/implementation/integer-grid-v6-20261102.md`，v7 开口见 `docs/implementation/current-workflows.md` 和 `WindwardRoomPuzzleStandard` 源码。旧8房重叠样板 `docs/implementation/room-layout-seam-standard-20261101.md` 用于历史对照。已发布网页及离线源码用于设计复现，实际制作和运行验收走 Unity 正式入口。
 
 每批代码按实际包内验证规范主动经 MCP 编译，取得本轮完成及新代码加载证据，再读 Console、运行直接相关的增量用例。能力和直接受影响连接在用户指定的运行验收阶段用实际输入验证；当前授权为先完成功能后统一测试时，先做编译及构造/引用/原内容保护检查，不把逐关实测当制作前置，也不恢复已暂停的F02诊断；未变更标准接缝按上方规则引用适用证据；自动配置检查不代表人工体验签收。解锁指定事件成功提交后才开放能力和高阶段出口；返程按当地白名单限制，本轮解锁死亡不撤销，新轮重置，继续游戏恢复最后成功保存的进度。旧档保留待迁移，正式迁移和路线采用另行授权。
 
