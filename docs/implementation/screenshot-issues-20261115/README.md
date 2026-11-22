@@ -50,6 +50,8 @@ BrokenRoad 去掉上层小花的实体格后，同步将上层默认/检查点�
 
 ## 本地源同步、临时清理及回退
 
+> 2026-11-23：本批 28 份修改前备份与 2 份 observed-transient 原件已纳入[历史快照归档](../history-backups-20261123/README.md)。新检出可按其中说明取得 LFS 归档、隔离解压并核对逐项 SHA，再参考本回执定向恢复；本地展开原件保留。下文“本轮”仍指 2026-11-15 的历史执行。
+
 本地妙搭采用基线已同步四房保存后的显示几何、荆棘/检查点数据和来源 SHA；追加 12 花格的无碰撞细节层及 15 原生木板的显示。没有调用退役迁移驱动，没有线上发布。同步脚本[入口](sync-local-baseline.py)从本轮只读备份重建，复用旧脚本的纯 UV 数学函数，未执行旧迁移入口；本轮完整快照已另存，BrokenRoad 最终花格依据保存后的格清单和实际序列化新层 ID 合成。基线明确标记未完成的运行验收，不以 SHA 同步替代通过证据。
 
 修改前原字节、SHA 见 [backup-manifest.json](backup-manifest.json)、[all-backups.json](all-backups.json)及 backup。后续补充的机制/危险区 JSON 也保存原字节。临时放宽的 BrokenRoad review Trial.asset 及试玩产生的 TMP 动态字形缓存已定向恢复原字节，观察版本另存在 observed-transient，见 [transient-cleanup.json](transient-cleanup.json)；后续已经通过 MCP 核对其导入值及全部试玩/虚拟输入释放，见 final 下的还原和现场证据。

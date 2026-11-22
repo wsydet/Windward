@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "createdOn": "2026-11-23",
+  "project": "Windward",
+  "purpose": "Preserve historical pre-change snapshots and observed transient evidence; not current product state.",
+  "reviewBaseCommit": "028255835182ced273a859f6dc3cbc859d55eb76",
+  "archive": {
+    "file": "rollback-snapshots.zip",
+    "sha256": "0662f27ef4659fe6942cd666c8f9eb7e1399161b111c267b11be01a15ad9cb58",
+    "bytes": 6827519,
+    "format": "zip/deflate",
+    "entryCount": 69,
+    "uncompressedBytes": 108628896
+  },
+  "countsByKind": {
+    "rollback-backup": 67,
+    "observed-transient": 2
+  },
+  "paths": "archivePath is relative to repository root and identifies the historical document copy, not an automatic destination in active Assets.",
+  "restorePolicy": "Extract to a new isolated directory, verify all bytes and SHA256, then review specific files against subsequent edits before any active-project restoration.",
+  "entries": [
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Forest/JumpMushroom/Config.asset",
+      "kind": "rollback-backup",
+      "bytes": 720,
+      "sha256": "11d44fdc7f4ef5c986fb0cd4ce4578562f0adc461b04154878a97771d2ce91e7"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Forest/JumpMushroom/Trial.asset",
+      "kind": "rollback-backup",
+      "bytes": 1210,
+      "sha256": "544cd9173848281bebb8675e4fa711bff39a2b7f4ad55200ffcf1c6f5a33d8f1"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Forest/MushroomForest/Config.asset",
+      "kind": "rollback-backup",
+      "bytes": 722,
+      "sha256": "3955cf01992cca4c3ca4301b041dcb78512b817ed7b264c1826edb0c122f18a6"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Forest/MushroomForest/Trial.asset",
+      "kind": "rollback-backup",
+      "bytes": 1217,
+      "sha256": "f38191ef6706d43c314a1e2b4243334ade8ef4afee4493be81010e5e76fd7cc3"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Forest/StandOnMantis/Config.asset",
+      "kind": "rollback-backup",
+      "bytes": 723,
+      "sha256": "3f90bc6e195a120acd539090903ce0fb13a9d2e95ef8981696239a656fcf063e"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Forest/StandOnMantis/Trial.asset",
+      "kind": "rollback-backup",
+      "bytes": 1217,
+      "sha256": "ef3a0e547b959a915f758c24fd35c31f850cf60a29892d27bc4a3a2d78fa8281"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Forest/StickerBehind/Trial.asset",
+      "kind": "rollback-backup",
+      "bytes": 1217,
+      "sha256": "e43fbfb7cb7a9f3e30b6c023438f1f4d200d58cac712a12285cf54aaf5a15f02"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Summit/FromWallToCloud/Config.asset",
+      "kind": "rollback-backup",
+      "bytes": 723,
+      "sha256": "71247ead75c6b35f11d442a961fb21fbbab48f789efd943b7f379ef7383dfaca"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Summit/FromWallToCloud/Trial.asset",
+      "kind": "rollback-backup",
+      "bytes": 1174,
+      "sha256": "723e6de3f382afd7551e996e2e2c5d2782dc0ae7be7d9180bc2b06c676ee8bf4"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Summit/TwoCloud/Config.asset",
+      "kind": "rollback-backup",
+      "bytes": 724,
+      "sha256": "7e20ae53ed83e9567aa1d2baeb247ad7d06ad620645e8276a07212af48de29e9"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Summit/TwoCloud/Trial.asset",
+      "kind": "rollback-backup",
+      "bytes": 1174,
+      "sha256": "5729a5ca89bb6fdbe6eb2c7e33a35ceb37d9afbd1e434918edb25e9e546a13bb"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Summit/WallAndJump/Trial.asset",
+      "kind": "rollback-backup",
+      "bytes": 1174,
+      "sha256": "af6ee8aab24743472842c30e46df2175e857e883ba791ce94f638ac7f4fde3b7"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Forest/BetweenWallDandelion.asset",
+      "kind": "rollback-backup",
+      "bytes": 7047,
+      "sha256": "54b188ab518b94f1e7b03ff84a2b5524cf19bfbada9a6f5653d3ce78b30895bb"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Forest/BetweenWallDandelion_Content.unity",
+      "kind": "rollback-backup",
+      "bytes": 723282,
+      "sha256": "2af78760865fc7eb0049b7c0e9abd4a319eb1bd0ac64aca9f4892817c3c53940"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Forest/Crossroad.asset",
+      "kind": "rollback-backup",
+      "bytes": 12224,
+      "sha256": "7a35477b5c7afecc23ab09ff9375348e991614ce96ce53d07154151dc5830d7f"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Forest/Crossroad_Content.unity",
+      "kind": "rollback-backup",
+      "bytes": 1892455,
+      "sha256": "7beffc06f0b928b1e203cb290b513532702a6b95ad98c165124fd9d78defda54"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Forest/EndOfForest.asset",
+      "kind": "rollback-backup",
+      "bytes": 8870,
+      "sha256": "1853419796d36aeb4eb6d692fb238f89c91904849c6333fa4bebb12bb288d50e"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Forest/EndOfForest_Content.unity",
+      "kind": "rollback-backup",
+      "bytes": 472902,
+      "sha256": "8dd76d5f467c1a7ff54243089a527af7fc83f577b9fe875aef71abcfec236112"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Forest/JumpMushroom.asset",
+      "kind": "rollback-backup",
+      "bytes": 7369,
+      "sha256": "f1b127829b2f4cc6b7ff3dd90f1ea2413190a32248c57c4a46fe2ddfb627aa3c"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Forest/JumpMushroom_Content.unity",
+      "kind": "rollback-backup",
+      "bytes": 859147,
+      "sha256": "da8e872ca834f5ec0126bf66f64f435909ce6c4be8bc05387b93e448566be33a"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Forest/MushroomForest.asset",
+      "kind": "rollback-backup",
+      "bytes": 8110,
+      "sha256": "1fa0250eb73f0f6e38045c7b4e6c63896cb50935cfa87d014ebf6ece2480d63d"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Forest/MushroomForest_Content.unity",
+      "kind": "rollback-backup",
+      "bytes": 1362050,
+      "sha256": "64436be2556d1ee0c0e00fbe860c962090b269b920ef5dffddf45ffe8b03303b"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Forest/StandOnMantis.asset",
+      "kind": "rollback-backup",
+      "bytes": 6848,
+      "sha256": "1d23666bf31477983eb0b44b8baace2f520115a746ff51e8763f986c700da50d"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Forest/StandOnMantis_Content.unity",
+      "kind": "rollback-backup",
+      "bytes": 666860,
+      "sha256": "45b918a54f3e4711c6405e593bc62fd9907f0d85258d12e2fbc019b9d029aa81"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Forest/TravelWithMantis.asset",
+      "kind": "rollback-backup",
+      "bytes": 7666,
+      "sha256": "222f42c3a49adcd96b009f4dd9a475a4503b1bb1c0a40d3aa5b9a7f517844507"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Forest/TravelWithMantis_Content.unity",
+      "kind": "rollback-backup",
+      "bytes": 706134,
+      "sha256": "ff7f8adf24131ffc356418dca79083d320e3921a1b46eb34601f627a26502af3"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Summit/FromWallToCloud.asset",
+      "kind": "rollback-backup",
+      "bytes": 7026,
+      "sha256": "bdef0d98288681d9be83cdc9c724627f8770d1b8ed73219e28c28650bbc2c7b8"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Summit/FromWallToCloud_Content.unity",
+      "kind": "rollback-backup",
+      "bytes": 755420,
+      "sha256": "d82cdb58f2caa2551f244de55146266b7a90bb6eef1eb26f23a2414382b6202e"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Summit/Trials/FromWallToCloud/Adjacent_Ready_Config.asset",
+      "kind": "rollback-backup",
+      "bytes": 763,
+      "sha256": "5e4662a6603307e7bf068a34626b1742435e00b0ecc4a60dcdd575b6131f7f9d"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Summit/Trials/TwoCloud/Adjacent_Ready_Config.asset",
+      "kind": "rollback-backup",
+      "bytes": 764,
+      "sha256": "a7a809fc5ba0257555d46f7ec4923c0284cd21d230cf623df2f6394869e3632b"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Summit/TwoCloud.asset",
+      "kind": "rollback-backup",
+      "bytes": 7034,
+      "sha256": "617464b82702b5a9dc7dae1e5be15d0a3f9aaaa9ffa8cce1291821e5e08364c8"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Summit/TwoCloud_Content.unity",
+      "kind": "rollback-backup",
+      "bytes": 667997,
+      "sha256": "e163e07b8ac385b8bef6c0aa86a875da0d7e794b277623e5e9bfb38bf39e9b6d"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Summit/WallAndJump.asset",
+      "kind": "rollback-backup",
+      "bytes": 6993,
+      "sha256": "cc1136d17b0d25d94524ada345725489ee947e097785b427198d82cf2d9d547d"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/Assets/Game/Levels/Windward/Summit/WallAndJump_Content.unity",
+      "kind": "rollback-backup",
+      "bytes": 696319,
+      "sha256": "177572f554f6c28c976e3f39f96d27b0b17cfaa3438beb4779cb5f566ffa9240"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/death-zones.json",
+      "kind": "rollback-backup",
+      "bytes": 8420,
+      "sha256": "a053d494b2e5dc27e0ba06ec49918bd7e5531b169478eb22c105fe5fcff49718"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/hazards.json",
+      "kind": "rollback-backup",
+      "bytes": 195662,
+      "sha256": "b7580462920343412333ab749d5304ceff93ba49dad54cec85df80daf8edfb39"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/mechanisms.json",
+      "kind": "rollback-backup",
+      "bytes": 1420754,
+      "sha256": "92ff12927c172e74ea821ff210f9654a65d05c82ff87c0872dc4ddcc45259828"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/pickups.json",
+      "kind": "rollback-backup",
+      "bytes": 10156,
+      "sha256": "89d51a784e011b0ea31499bcb651107e859539438fb315c10c405ac3724fb08b"
+    },
+    {
+      "archivePath": "docs/implementation/later-room-defects-20261116/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/unity-baseline.json",
+      "kind": "rollback-backup",
+      "bytes": 44461544,
+      "sha256": "7de17523424d5be9c97b6d99b3007dc60014ee231d4562a59197c236091170bb"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Development/Windward/Reviews/Passability/Forest/FirstStep/Config.asset",
+      "kind": "rollback-backup",
+      "bytes": 722,
+      "sha256": "a63ba163800ac15be051004c820325c00264a35a16104b4cc6da8970683c8cc3"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Forest/BrokenRoad/Config.asset",
+      "kind": "rollback-backup",
+      "bytes": 721,
+      "sha256": "157f7d771f9b3d0ad6df9612449ce9d035ca6d588a3c53bf8a4381d154960bdd"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Forest/FirstStep/Config.asset",
+      "kind": "rollback-backup",
+      "bytes": 722,
+      "sha256": "a63ba163800ac15be051004c820325c00264a35a16104b4cc6da8970683c8cc3"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Prologue/PrologueA/Trial.asset",
+      "kind": "rollback-backup",
+      "bytes": 1176,
+      "sha256": "da4f95828b841522c05b245d93ac6886f951bdd6f0df8008b9f9902c018c292c"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Levels/Windward/Chapters/ForestChapterConfig.asset",
+      "kind": "rollback-backup",
+      "bytes": 735,
+      "sha256": "f3ff324e383b20164127ac2f9ac4c42d1deaac316fcb288e051aabfbe770f0f0"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Levels/Windward/Forest/BrokenRoad.asset",
+      "kind": "rollback-backup",
+      "bytes": 6543,
+      "sha256": "566b196ce0cf00fa6947316e7a8674946ccfca5a866ac1e46cd403510199f111"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Levels/Windward/Forest/BrokenRoad_Content.unity",
+      "kind": "rollback-backup",
+      "bytes": 508574,
+      "sha256": "b1fa4b250df8a4c10258ccecca479379f1c633eae5feb09efffe3d9294fa8958"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Levels/Windward/Forest/FirstStep.asset",
+      "kind": "rollback-backup",
+      "bytes": 6307,
+      "sha256": "444e03651161470e78e8f91df5ac2cf47e9c18cb94995b71c2a94b05cab2e0aa"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Levels/Windward/Forest/FirstStep_Content.unity",
+      "kind": "rollback-backup",
+      "bytes": 560501,
+      "sha256": "4ad72ea09a5eb858364822837e1985b89ac9e51c9beb3c6c380ba7541e4f5387"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Levels/Windward/Forest/ForestHost.unity",
+      "kind": "rollback-backup",
+      "bytes": 2848208,
+      "sha256": "5d59c3c90f5cc061ba4f9e6054e31464f72c2e368230b13244f36edff1ff43ab"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Levels/Windward/Forest/Trials/FirstStep/Adjacent_Ready_Config.asset",
+      "kind": "rollback-backup",
+      "bytes": 762,
+      "sha256": "0f85bdce0d2e5a6f2c6b985b227ffb65c313f0b2f67ad17001c41549ac9d1dc5"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Levels/Windward/Prologue/PrologueA_Content.unity",
+      "kind": "rollback-backup",
+      "bytes": 346568,
+      "sha256": "d52993af1c876af00f749d489c7663b604d6234f26e5c2027475eb092b03c339"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Levels/Windward/Prologue/PrologueC.asset",
+      "kind": "rollback-backup",
+      "bytes": 6074,
+      "sha256": "88601d438478894a783c3d2f118ce1613144bae83d9e3edf860bdc84882c443e"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Levels/Windward/Prologue/PrologueC_Content.unity",
+      "kind": "rollback-backup",
+      "bytes": 237666,
+      "sha256": "269625bfcc436dc426b7d4ebbfca370bcb0be72eda3efefe04a0635d10136ff8"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Module/Entity/EntitySensors2D.cs",
+      "kind": "rollback-backup",
+      "bytes": 8067,
+      "sha256": "ca43b71399f76d2b9f588a34d2b73584bf9f3742381241f22160e5d16f086f41"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Module/Entity/Tests/EntityOneWayPlatformTests.cs",
+      "kind": "rollback-backup",
+      "bytes": 8206,
+      "sha256": "4224278b0ceb63792c1143c2bc61b66e2bb32211dee5755009a33774dd0c4d0f"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Module/Player/PlayerWallMotion.cs",
+      "kind": "rollback-backup",
+      "bytes": 5237,
+      "sha256": "d02c0d78790f18dc1b6041960be39e16a521d6c5e8a0a557d999ecab2569eb1b"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Module/WindwardFlow/Editor/LevelAuthoring/WindwardPassabilityProbe.cs",
+      "kind": "rollback-backup",
+      "bytes": 10852,
+      "sha256": "216adcb56f4b22136ea10499add53bea0b1f86eb4862d819854cff98e4cc7b3c"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/Module/WindwardFlow/WindwardFlowModule.cs",
+      "kind": "rollback-backup",
+      "bytes": 18877,
+      "sha256": "4e389c1dba98061bbc9a32c22fbd44f21b5a6fe6b14aefc608913b888072e9cb"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/Game/UI/Runtime/SettingScene/EUISettingPage.cs",
+      "kind": "rollback-backup",
+      "bytes": 3353,
+      "sha256": "5d5be1238326082c4ea527fc5e418901eb343ba4c96d7a4252a67636df4df0e0"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/Assets/GameResource/Resources/UI/Common/Prefabs/EUISettingPage.prefab",
+      "kind": "rollback-backup",
+      "bytes": 32450,
+      "sha256": "1142a5407de9dfe832b9384faed9fdb3996b8b42af959a29a17933f919cb4ff5"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/BrokenRoad-review-Trial.asset",
+      "kind": "rollback-backup",
+      "bytes": 1174,
+      "sha256": "72e85b8fdcffaf4d756cf3d35ec5c1f0b47b8c64918dfbb9ce0d8625d4fe4e65"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/ProjectSettings/EditorBuildSettings.asset",
+      "kind": "rollback-backup",
+      "bytes": 696,
+      "sha256": "64094d3948a0b9e6d46d2ab0be10587986636e15748db36b43896da8e300bc73"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/ProjectSettings/EditorSettings.asset",
+      "kind": "rollback-backup",
+      "bytes": 1687,
+      "sha256": "543d4d13cf3d364d375b2ad62dadef7c67e548447b67cb6fce199ff53a57f6c3"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/WindwardPassabilityProbe.cs",
+      "kind": "rollback-backup",
+      "bytes": 10852,
+      "sha256": "216adcb56f4b22136ea10499add53bea0b1f86eb4862d819854cff98e4cc7b3c"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/hazards.json",
+      "kind": "rollback-backup",
+      "bytes": 446698,
+      "sha256": "1db0ea4b7be51b839c5e6c6051b500c2eb0ef0fb7ff423d5fbd50fcaef93d0a4"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/mechanisms.json",
+      "kind": "rollback-backup",
+      "bytes": 2179856,
+      "sha256": "285b6c89bc874c8ea9761c5e21e18421f0a85e66d94439ddd6cc80f5f0f116ea"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/backup/docs/Tools/RoomTerrainLabMiaoda/client/src/pages/terrain-studio/data/unity-baseline.json",
+      "kind": "rollback-backup",
+      "bytes": 44181575,
+      "sha256": "953e716fdb2a1a080890f9fe77bb0a9f164af93483da7e058210869de53bc354"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/observed-transient/Assets/Game/Development/Windward/Reviews/Visual/ReviewTrials/Forest/BrokenRoad/Trial.asset",
+      "kind": "observed-transient",
+      "bytes": 1210,
+      "sha256": "6b7008f5e77cbf0a9d1d33479eb9482a0b0d856bc8f3ca4efbe74fbd39c3300c"
+    },
+    {
+      "archivePath": "docs/implementation/screenshot-issues-20261115/observed-transient/Assets/GameResource/Resources/UI/Common/Fonts/EmberGenerated/a32ba8ab7d4aa814e8b5f0a267b29b42/DingTalk-JinBuTi SDF.asset",
+      "kind": "observed-transient",
+      "bytes": 2201016,
+      "sha256": "131019d8882f8940f11113ee9b052a51f38dd5f6188dc8dcc77e25d8d0a98ac5"
+    }
+  ]
+}
