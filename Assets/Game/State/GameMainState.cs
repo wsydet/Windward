@@ -19,11 +19,14 @@ namespace Game.State
     /// </summary>
     public class GameMainState : MainState
     {
+        private System.IDisposable _viewportContext;
         // [EmberManaged:begin OnMainEnter]
         protected override void OnMainEnter(object args)
         // [EmberManaged:end]
         {
             base.OnMainEnter(args);
+            _viewportContext?.Dispose();
+            _viewportContext = EUIAppearanceBootstrap.EnterUIViewport();
             // 全局注册 Loading 页面：之后所有跨场景 TransitionTo 自动使用
             EUIManager.DefaultLoadingPageDef = GamePages.EUILoadingPage;
         }
@@ -44,6 +47,7 @@ namespace Game.State
             EUIManager.Instance.ClosePageByDef(GamePages.EUIMainPage);
             // Windward shows the lobby backdrop only in Main. The UI camera overlays the room camera.
             EUIManager.Instance.ClearBackground();
+            _viewportContext?.Dispose(); _viewportContext = null;
         }
 
         // [EmberManaged:begin OnOpeningAnimationEnd]
