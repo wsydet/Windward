@@ -61,7 +61,7 @@ namespace Game.WindwardFlow.Editor
             return count;
         }
 
-        public static int BakeAll()
+        public static int BakeAll(bool force = false)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Bake before Play.");
             System.IO.Directory.CreateDirectory(Root);
@@ -74,7 +74,7 @@ namespace Game.WindwardFlow.Editor
                 string hash = AssetDatabase.GetAssetDependencyHash(path).ToString();
                 string output = SnapshotPath(path);
                 var snapshot = AssetDatabase.LoadAssetAtPath<WindwardTerrainBakeSnapshot>(output);
-                if (snapshot != null && snapshot.dependencyHash == hash) { count += snapshot.maps.Sum(m => m.positions.Length); continue; }
+                if (!force && snapshot != null && snapshot.dependencyHash == hash) { count += snapshot.maps.Sum(m => m.positions.Length); continue; }
                 var scene = EditorSceneManager.OpenPreviewScene(path);
                 try
                 {
