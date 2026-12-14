@@ -15,8 +15,9 @@ namespace Game.WindwardFlow.Editor
             public Vector2 position;
             public WindwardRoomConnection[] removed = Array.Empty<WindwardRoomConnection>();
             public WindwardRoomConnection[] added = Array.Empty<WindwardRoomConnection>();
-            public bool Valid => problem == null && added.Length > 0;
-            public string Message => problem ?? $"松手拼接：{added.Length}个接口，断开{removed.Length}条旧连接；可撤销";
+            public HashSet<string> members = new();
+            public bool Valid => problem == null && members.Count > 0;
+            public string Message => problem ?? $"移动 {members.Count} 块，拼接 {added.Length}个接口{(added.Any(c => c.fromForm == WindwardRoomConnection.Form.Middle || c.toForm == WindwardRoomConnection.Form.Middle) ? "（仅中槽）" : "")}，断开{removed.Length}条旧连接；可撤销";
         }
         public static string Fingerprint(WindwardRoomGraph graph) => EditorJsonUtility.ToJson(graph) +
             string.Join("|", graph.nodes.Select(n => n.room == null ? "missing" : EditorJsonUtility.ToJson(n.room)));
@@ -41,7 +42,42 @@ namespace Game.WindwardFlow.Editor
                 return "真实接口锚点未对齐；请先按标准规范接口。图上吸附不会搬动内容场景。";
             return null;
         }
-        public static Preview Calculate(WindwardRoomGraph graph, string id, Vector2 proposed, float zoom, bool both)
+        public static HashSet<string> Component(IEnumerable<WindwardRoomConnection> edges, string id)
+        {
+            var ids = new HashSet<string> { id };
+            int count;
+            do
+            {
+                count = ids.Count;
+                foreach (var c in edges)
+                    if (ids.Contains(c.fromRoom) || ids.Contains(c.toRoom))
+                    { ids.Add(c.fromRoom); ids.Add(c.toRoom); }
+            } while (ids.Count != count);
+            return ids;
+        }
+
+        // 未落位的组只在副本中临时锚定，正式运行仍校验全图。
+        public static void ValidateJoin(WindwardRoomGraph graph, WindwardRoomConnection[] edges, string id)
+        {
+            var probe = UnityEngine.Object.Instantiate(graph);
+            try
+            {
+                probe.connections = edges;
+                if (graph.layoutMode == WindwardRoomLayoutMode.Blueprint)
+                {
+                    var ids = Component(edges, id);
+                    probe.nodes = probe.nodes.Where(n => ids.Contains(n.room.RoomId)).ToArray();
+                    probe.connections = edges.Where(c => ids.Contains(c.fromRoom)).ToArray();
+                    probe.layoutRoots = probe.layoutRoots.Where(r => ids.Contains(r.roomId)).ToArray();
+                    if (probe.layoutRoots.Length == 0)
+                        probe.layoutRoots = new[] { new WindwardRoomLayoutRoot { roomId = id, center = graph.Room(id).ConnectionBoundary.center } };
+                }
+                probe.Validate();
+            }
+            finally { UnityEngine.Object.DestroyImmediate(probe); }
+        }
+
+        public static Preview Calculate(WindwardRoomGraph graph, string id, Vector2 proposed, float zoom, bool both, bool group = true)
         {
             var result = new Preview { roomId = id, position = proposed };
             try
@@ -49,50 +85,67 @@ namespace Game.WindwardFlow.Editor
                 if (graph == null || !float.IsFinite(proposed.x) || !float.IsFinite(proposed.y)) throw new ArgumentException("请选择有效编排与有限位置。");
                 result.fingerprint = Fingerprint(graph);
                 var moving = graph.nodes.Single(n => n.room.RoomId == id);
-                result.removed = graph.connections.Where(c => Incident(c, id)).ToArray();
+                result.members = group ? Component(graph.connections, id) : new HashSet<string> { id };
+                if (!group) result.removed = graph.connections.Where(c => Incident(c, id)).ToArray();
                 var kept = graph.connections.Except(result.removed).ToList();
-                var candidates = new List<(WindwardRoomNode node, WindwardRoomPort a, WindwardRoomPort b, Vector2 position, float distance)>();
-                foreach (var other in graph.nodes.Where(n => n.room != moving.room))
-                foreach (var a in moving.room.ActiveEndpoints)
-                foreach (var b in other.room.ActiveEndpoints)
+                var candidates = new List<(WindwardRoomNode node, WindwardRoomDefinition source, WindwardRoomPort a, WindwardRoomPort b, Vector2 position, float distance)>();
+                foreach (var part in graph.nodes.Where(n => result.members.Contains(n.room.RoomId)))
+                foreach (var other in graph.nodes.Where(n => !result.members.Contains(n.room.RoomId)))
+                foreach (var source in part.room.ActiveEndpoints)
+                foreach (var targetPort in other.room.ActiveEndpoints)
                 {
+                    var a = WindwardRoomConnection.Match(part.room, source, targetPort);
+                    var b = WindwardRoomConnection.Match(other.room, targetPort, source);
                     if ((a.side, b.side) is not ((WindwardRoomSide.Left, WindwardRoomSide.Right) or
                         (WindwardRoomSide.Right, WindwardRoomSide.Left) or (WindwardRoomSide.Top, WindwardRoomSide.Bottom) or
                         (WindwardRoomSide.Bottom, WindwardRoomSide.Top))) continue;
-                    var target = other.graphPosition + WindwardRoomBoard.LocalAnchor(other.room, b) - WindwardRoomBoard.LocalAnchor(moving.room, a);
+                    var target = other.graphPosition + WindwardRoomBoard.LocalAnchor(other.room, b) - WindwardRoomBoard.LocalAnchor(part.room, a) + (moving.graphPosition - part.graphPosition);
                     float distance = Vector2.Distance(target, proposed) * Mathf.Max(.05f, zoom);
-                    if (distance <= 24) candidates.Add((other, a, b, target, distance));
+                    if (distance <= 24) candidates.Add((other, part.room, a, b, target, distance));
                 }
-                if (candidates.Count == 0) throw new InvalidOperationException("靠近相对接口以预览拼接；松手取消本次拼接。自由排版请切换“布局”。");
-                var nearest = candidates.OrderBy(c => c.distance).ThenBy(c => c.node.room.RoomId).ThenBy(c => c.a.Key).First();
-                result.position = nearest.position;
-                if (!WindwardRoomPuzzleStandard.IsStandardVersion(WindwardRoomPuzzleStandard.VersionFor(moving.room, nearest.a)) ||
-                    !WindwardRoomPuzzleStandard.IsStandardVersion(WindwardRoomPuzzleStandard.VersionFor(nearest.node.room, nearest.b)))
-                    throw new InvalidOperationException("此接口尚未规范化；先完成标准接口映射。可在“布局”模式整理旧图。");
+                if (candidates.Count == 0) return result;
                 var added = new List<WindwardRoomConnection>();
-                foreach (var candidate in candidates.Where(c => Vector2.Distance(c.position, result.position) < .1f).OrderBy(c => c.distance))
+                string rejection = null;
+                foreach (var candidate in candidates.OrderBy(c => c.distance))
                 {
-                    var a = moving.room; var ap = candidate.a; var b = candidate.node.room; var bp = candidate.b;
+                    if (added.Count > 0 && Vector2.Distance(candidate.position, result.position) >= .1f) continue;
+                    var a = candidate.source; var ap = candidate.a; var b = candidate.node.room; var bp = candidate.b;
+                    if (!WindwardRoomPuzzleStandard.IsStandardVersion(WindwardRoomPuzzleStandard.VersionFor(a, ap)) ||
+                        !WindwardRoomPuzzleStandard.IsStandardVersion(WindwardRoomPuzzleStandard.VersionFor(b, bp)))
+                    { rejection ??= "此接口尚未规范化。"; continue; }
                     // 双向模式严格要求双方双向；单向模式允许从固定块向移动块进入。
                     if (!both && (!ap.exit || !bp.entrance)) { (a, b) = (b, a); (ap, bp) = (bp, ap); }
                     string problem = PairProblem(graph, a, ap, b, bp, both, kept.Concat(added));
-                    if (problem != null) throw new InvalidOperationException(problem);
-                    added.Add(new WindwardRoomConnection { fromRoom = a.RoomId, fromPort = ap.Key, toRoom = b.RoomId, toPort = bp.Key, bidirectional = both });
+                    if (problem != null)
+                    {
+                        rejection ??= $"{a.AuthoringTitle} {ap.Key}（{ap.CoveredSlotCount}槽）与 {b.AuthoringTitle} {bp.Key}（{bp.CoveredSlotCount}槽）：{problem}";
+                        continue;
+                    }
+                    if (added.Count == 0) result.position = candidate.position;
+                    added.Add(WindwardRoomConnection.Create(a, ap, b, bp, both));
                 }
+                if (added.Count == 0) throw new InvalidOperationException(rejection);
                 result.added = added.ToArray();
                 var effective=kept.Concat(result.added).ToArray();
-                var outline=WindwardRoomPuzzleContour.Build(moving.room,graph,effective);
-                foreach(var node in graph.nodes.Where(n=>n!=moving))
-                    if(WindwardRoomPuzzleContour.InteriorsOverlap(outline,result.position,
-                        WindwardRoomPuzzleContour.Build(node.room,graph,effective),node.graphPosition))
-                        throw new InvalidOperationException("房块实体轮廓重叠；凸块必须完整嵌入兼容凹槽。");
-                var probe = UnityEngine.Object.Instantiate(graph);
-                try { probe.connections = kept.Concat(result.added).ToArray(); probe.Validate(); }
-                finally { UnityEngine.Object.DestroyImmediate(probe); }
+                CheckOverlap(graph, result, effective);
+                ValidateJoin(graph, effective, id);
             }
             catch (Exception error) { result.problem = error.Message; }
             return result;
         }
+        private static void CheckOverlap(WindwardRoomGraph graph, Preview preview, WindwardRoomConnection[] edges)
+        {
+            var delta = preview.position - graph.nodes.Single(n => n.room.RoomId == preview.roomId).graphPosition;
+            var fixedNodes = graph.nodes.Where(n => !preview.members.Contains(n.room.RoomId))
+                .Select(n => (n.graphPosition, contour: WindwardRoomPuzzleContour.Build(n.room, graph, edges))).ToArray();
+            foreach (var n in graph.nodes.Where(n => preview.members.Contains(n.room.RoomId)))
+            {
+                var outline = WindwardRoomPuzzleContour.Build(n.room, graph, edges);
+                if (fixedNodes.Any(f => WindwardRoomPuzzleContour.InteriorsOverlap(outline, n.graphPosition + delta, f.contour, f.graphPosition)))
+                    throw new InvalidOperationException("房块轮廓重叠，请调整位置。");
+            }
+        }
+
         public static bool Commit(WindwardRoomGraph graph, Preview preview, out string problem)
         {
             problem = preview?.problem;
@@ -107,19 +160,21 @@ namespace Game.WindwardFlow.Editor
                 var kept = old.Except(preview.removed).ToArray();
                 foreach (var c in preview.added)
                 {
-                    problem = PairProblem(graph, graph.Room(c.fromRoom), graph.Room(c.fromRoom).Port(c.fromPort),
-                        graph.Room(c.toRoom), graph.Room(c.toRoom).Port(c.toPort), c.bidirectional, kept);
+                    problem = PairProblem(graph, graph.Room(c.fromRoom), c.Endpoint(graph.Room(c.fromRoom)),
+                        graph.Room(c.toRoom), c.Endpoint(graph.Room(c.toRoom)), c.bidirectional, kept);
                     if (problem != null) return false;
                 }
                 var effective=kept.Concat(preview.added).ToArray();
-                var outline=WindwardRoomPuzzleContour.Build(node.room,graph,effective);
-                foreach(var other in graph.nodes.Where(n=>n!=node))
-                    if(WindwardRoomPuzzleContour.InteriorsOverlap(outline,preview.position,
-                        WindwardRoomPuzzleContour.Build(other.room,graph,effective),other.graphPosition))
-                    { problem="房块轮廓已变化或重叠，请重新预览。";return false; }
+                if (preview.added.Length > 0)
+                {
+                    CheckOverlap(graph, preview, effective);
+                    ValidateJoin(graph, effective, preview.roomId);
+                }
                 Undo.RecordObject(graph, "拼接小关与连接");
-                graph.connections = kept.Concat(preview.added).ToArray(); node.graphPosition = preview.position;
-                graph.Validate(); EditorUtility.SetDirty(graph); return true;
+                graph.connections = effective;
+                foreach (var part in graph.nodes.Where(n => preview.members.Contains(n.room.RoomId)))
+                    part.graphPosition += preview.position - position;
+                EditorUtility.SetDirty(graph); return true;
             }
             catch (Exception error) { graph.connections = old; node.graphPosition = position; problem = error.Message; return false; }
         }

@@ -24,6 +24,15 @@ namespace Game.WindwardFlow.Editor
         public event Action<float> ZoomChanged;
         public bool Bidirectional { get; set; } = true;
         private bool _puzzleMode = true;
+        public bool SnapNewRoom(WindwardRoomGraph graph, string id, Vector2 position, out string reason)
+        {
+            reason = null;
+            if (!PuzzleMode) return false;
+            var preview = WindwardRoomPuzzleAssembly.Calculate(graph, id, position, scale, Bidirectional, true);
+            reason = preview.problem;
+            return preview.added.Length > 0 && WindwardRoomPuzzleAssembly.Commit(graph, preview, out reason);
+        }
+        public bool MoveGroup { get; set; } = true;
         public bool PuzzleMode { get => _puzzleMode; set { _puzzleMode=value; ApplyPresentationMode(); } }
         private void ApplyPresentationMode()
         {
@@ -86,7 +95,11 @@ namespace Game.WindwardFlow.Editor
         {
             if (_dragNode == null || !PuzzleMode) return;
             var proposed = contentViewContainer.WorldToLocal(evt.mousePosition) - _grabOffset;
-            _preview = WindwardRoomPuzzleAssembly.Calculate(_graph, _dragNode.Data.room.RoomId, proposed, scale, Bidirectional);
+            if (_preview == null && Vector2.Distance(proposed, _dragNode.Data.graphPosition) * scale < 4f) return;
+            _preview = WindwardRoomPuzzleAssembly.Calculate(_graph, _dragNode.Data.room.RoomId, proposed, scale, Bidirectional, MoveGroup);
+            var delta = _preview.position - _dragNode.Data.graphPosition;
+            foreach (var item in _nodes.Values.Where(n => n != _dragNode && _preview.members.Contains(n.Data.room.RoomId)))
+                item.SetPosition(new Rect(item.Data.graphPosition + delta, Size(item.Data.room)));
             if (_shadow == null)
             {
                 _shadow = new VisualElement { pickingMode = PickingMode.Ignore }; _shadow.AddToClassList("ww-puzzle-shadow");
@@ -109,10 +122,18 @@ namespace Game.WindwardFlow.Editor
         {
             if (_dragNode == null || evt.button != 0) return;
             var preview = _preview; _dragNode = null; ClearPreview();
-            if (preview == null) return;
+            if (preview == null)
+            {
+                var selected = _window.SelectedRoomId;
+                schedule.Execute(() => {
+                    if (selected != null && _nodes.TryGetValue(selected, out var n))
+                        n.SetPosition(new Rect(n.Data.graphPosition, Size(n.Data.room)));
+                });
+                return;
+            }
             // SelectionDragger随后结束；延后到其graphViewChanged完成再提交，避免写入中间位置。
             schedule.Execute(() => {
-                if (WindwardRoomPuzzleAssembly.Commit(_graph, preview, out var problem)) _window.Report("拼接已提交；放置与连接可一起撤销。");
+                if (WindwardRoomPuzzleAssembly.Commit(_graph, preview, out var problem)) _window.Report("已移动并更新连接，可撤销。");
                 else _window.Report(problem ?? "未形成合法拼接，本次移动已取消。", true);
                 _window.RefreshBoard();
             });
@@ -127,7 +148,7 @@ namespace Game.WindwardFlow.Editor
             _rebuilding = true;
             try
             {
-                ClearPreview(); ClearSelection(); foreach (var edge in edges.ToList()) { edge.input?.Disconnect(edge); edge.output?.Disconnect(edge); RemoveElement(edge); }
+                _dragNode = null; ClearPreview(); ClearSelection(); foreach (var edge in edges.ToList()) { edge.input?.Disconnect(edge); edge.output?.Disconnect(edge); RemoveElement(edge); }
                 foreach (var node in nodes.ToList()) RemoveElement(node);
                 _nodes.Clear(); _graph = graph;
                 if (graph == null) return;
@@ -215,9 +236,9 @@ namespace Game.WindwardFlow.Editor
             WindwardRoomSide.Left => Vector2.left, WindwardRoomSide.Right => Vector2.right,
             WindwardRoomSide.Top => Vector2.down, _ => Vector2.up };
         /// <summary>按端口在图上对接，回环不强行改变已有节点；不写世界原点。</summary>
-        public static void Arrange(WindwardRoomGraph graph)
+        public static void Arrange(WindwardRoomGraph graph, bool draft = false)
         {
-            if (graph.layoutMode == WindwardRoomLayoutMode.Blueprint)
+            if (!draft && graph.layoutMode == WindwardRoomLayoutMode.Blueprint)
             {
                 graph.Validate(); var layout = WindwardRoomLayout.Solve(graph);
                 Undo.RecordObject(graph, "按蓝图空间排版");
@@ -241,8 +262,8 @@ namespace Game.WindwardFlow.Editor
                         bool forward = connection.fromRoom == source.room.RoomId;
                         var target = graph.nodes.FirstOrDefault(n => n.room != null && n.room.RoomId == (forward ? connection.toRoom : connection.fromRoom));
                         if (target == null || visited.Contains(target.room.RoomId)) continue;
-                        var a = source.room.Port(forward ? connection.fromPort : connection.toPort);
-                        var b = target.room.Port(forward ? connection.toPort : connection.fromPort);
+                        var a = connection.Endpoint(source.room);
+                        var b = connection.Endpoint(target.room);
                         target.graphPosition = source.graphPosition + LocalAnchor(source.room, a) - LocalAnchor(target.room, b);
                         visited.Add(target.room.RoomId); queue.Enqueue(target);
                     }
@@ -265,6 +286,7 @@ namespace Game.WindwardFlow.Editor
                 if (_graph == null) return "请先选择编排。";
                 if (fromRoom == toRoom) return "不能将小关连接到自身；回环请连接不同小关。";
                 var a = _graph.Room(fromRoom); var b = _graph.Room(toRoom); var ap = a.Port(fromPort); var bp = b.Port(toPort);
+                (ap, bp) = (WindwardRoomConnection.Match(a, ap, bp), WindwardRoomConnection.Match(b, bp, ap));
                 if (!ap.exit || !bp.entrance || bidirectional && (!bp.exit || !ap.entrance)) return "入口/出口方向与连线模式不符。";
                 if (Normal(ap.side) != -Normal(bp.side)) return "请选择相对的边：左↔右或上↔下。";
                 string openingProblem=WindwardRoomGraph.OpeningProblem(a,ap,b,bp,_graph.layoutMode == WindwardRoomLayoutMode.Blueprint);if(openingProblem!=null)return openingProblem;
@@ -278,9 +300,7 @@ namespace Game.WindwardFlow.Editor
                 if (_graph.layoutMode == WindwardRoomLayoutMode.AuthoredWorld && distance > .01f) return $"实际锚点相差 {distance:0.###}，请先调整内容接口；图上排版不会移动地图。";
                 if (_graph.layoutMode == WindwardRoomLayoutMode.Blueprint)
                 {
-                    var probe = UnityEngine.Object.Instantiate(_graph);
-                    try { probe.connections = _graph.connections.Append(new WindwardRoomConnection { fromRoom=fromRoom, fromPort=fromPort, toRoom=toRoom, toPort=toPort, bidirectional=bidirectional }).ToArray(); probe.Validate(); }
-                    finally { UnityEngine.Object.DestroyImmediate(probe); }
+                    WindwardRoomPuzzleAssembly.ValidateJoin(_graph, _graph.connections.Append(WindwardRoomConnection.Create(a, ap, b, bp, bidirectional)).ToArray(), fromRoom);
                 }
                 return null;
             }
@@ -289,10 +309,13 @@ namespace Game.WindwardFlow.Editor
         public bool TryConnect(string fromRoom, string fromPort, string toRoom, string toPort, bool bidirectional, out string error)
         {
             error = ConnectionProblem(fromRoom, fromPort, toRoom, toPort, bidirectional); if (error != null) return false;
-            var connection = new WindwardRoomConnection { fromRoom = fromRoom, fromPort = fromPort, toRoom = toRoom, toPort = toPort, bidirectional = bidirectional };
+            var a = _graph.Room(fromRoom); var b = _graph.Room(toRoom);
+            var ap = a.Port(fromPort); var bp = b.Port(toPort);
+            var connection = WindwardRoomConnection.Create(a, WindwardRoomConnection.Match(a, ap, bp),
+                b, WindwardRoomConnection.Match(b, bp, ap), bidirectional);
             Undo.RecordObject(_graph, "连接小关端口"); var old = _graph.connections;
             _graph.connections = old.Append(connection).ToArray();
-            try { _graph.Validate(); }
+            try { WindwardRoomPuzzleAssembly.ValidateJoin(_graph, _graph.connections, fromRoom); }
             catch (Exception exception) { _graph.connections = old; error = exception.Message; return false; }
             EditorUtility.SetDirty(_graph); return true;
         }
@@ -334,7 +357,7 @@ namespace Game.WindwardFlow.Editor
             evt.menu.AppendAction("定位选中小关", _ => FrameRooms());
             evt.menu.AppendAction("适应全部", _ => FitRooms());
             evt.menu.AppendAction("100%复位", _ => ResetZoom());
-            if (_graph != null) evt.menu.AppendAction("按端口对接排版", _ => { Arrange(_graph); _window.RefreshBoard(); schedule.Execute(FrameRooms).ExecuteLater(60); });
+            if (_graph != null) evt.menu.AppendAction("按端口对接排版", _ => _window.ArrangeBoard());
         }
         private sealed class Endpoint
         {
@@ -489,8 +512,8 @@ namespace Game.WindwardFlow.Editor
                 }
                 foreach(var opening in validGroups)
                 {
-                    var endpoint=room.Port(opening.id);
-                    var members=room.Ports.Where(opening.Contains).OrderBy(p=>p.slot).ToArray();
+                    var endpoint=WindwardRoomConnection.DisplayPort(room, room.Port(opening.id), board._graph.connections);
+                    var members=room.Ports.Where(p => opening.Contains(p) && (endpoint.IsOpening || p.slot == endpoint.slot)).OrderBy(p=>p.slot).ToArray();
                     var first=LocalAnchor(room,members.First());var last=LocalAnchor(room,members.Last());
                     if(opening.dedicated)
                     {
@@ -501,7 +524,7 @@ namespace Game.WindwardFlow.Editor
                     var band=new VisualElement{pickingMode=PickingMode.Ignore};band.AddToClassList("ww-opening-band");
                     band.style.left=Mathf.Min(first.x,last.x)-4;band.style.top=Mathf.Min(first.y,last.y)-4;
                     band.style.width=Mathf.Abs(last.x-first.x)+8;band.style.height=Mathf.Abs(last.y-first.y)+8;mainContainer.Add(band);
-                    var at=LocalAnchor(room,endpoint);var label=new Label(opening.dedicated?"专用7格":opening.slotCount+"槽"){pickingMode=PickingMode.Ignore};label.AddToClassList("ww-opening-count");
+                    var at=LocalAnchor(room,endpoint);var label=new Label(opening.dedicated?"专用7格":opening.allowMiddleOnly?(endpoint.IsOpening?"可变·双槽":"可变·中槽"):opening.slotCount+"槽"){pickingMode=PickingMode.Ignore};label.AddToClassList("ww-opening-count");
                     label.style.left=at.x+(opening.side==WindwardRoomSide.Left?-38:12);label.style.top=Mathf.Min(first.y,last.y)-26;mainContainer.Add(label);
                     if(endpoint.entrance)AddOpeningPort(endpoint,endpoint,Direction.Input,true);
                     if(endpoint.exit)AddOpeningPort(endpoint,endpoint,Direction.Output,true);

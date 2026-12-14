@@ -17,6 +17,8 @@ namespace Game.WindwardFlow
     [Serializable]
     public sealed class WindwardRoomPort
     {
+        // 单槽形态仍沿用原开口身份，供存档、能力和通道查找使用。
+        [NonSerialized] internal string variantKey;
         [NonSerialized] internal string openingId;
         [NonSerialized] internal int openingSlots = 1;
         public WindwardRoomSide side;
@@ -29,7 +31,7 @@ namespace Game.WindwardFlow
         public float bottomExitGapOffset;
         public Vector2 spawn;
         public Vector2 triggerSize = new(1, 4);
-        public string Key => string.IsNullOrEmpty(openingId) ? side + "/" + slot : openingId;
+        public string Key => variantKey ?? (string.IsNullOrEmpty(openingId) ? side + "/" + slot : openingId);
         public bool IsOpening => !string.IsNullOrEmpty(openingId);
         public int CoveredSlotCount => IsOpening ? openingSlots : 1;
         public Vector2 Anchor(Rect boundary)
@@ -57,6 +59,8 @@ namespace Game.WindwardFlow
         public float min, max;
         [Tooltip("专用标准尺寸口：位置显式指定，只允许与登记的房间/端口配对，不是旧口兼容豁免。")]
         public bool dedicated;
+        [Tooltip("允许标准侧边上、中双槽在蓝图中仅启用中槽。")]
+        public bool allowMiddleOnly;
         public string pairedRoomId, pairedPort;
         [Min(.01f)] public float thickness = 1;
         public float bottomExitGapOffset;
@@ -164,6 +168,28 @@ namespace Game.WindwardFlow
         public string[] RequiredRoomIds => _requiredRoomIds;
         public string LegacyLevelId => _legacyLevelId;
         public string ValidationStatus => _validationStatus;
+        public bool AllowsMiddle(string key) => Openings.Any(o => o.id == key && o.allowMiddleOnly);
+
+        public WindwardRoomPort MiddlePort(string key)
+        {
+            var o = Openings.Single(x => x.id == key);
+            if (!o.allowMiddleOnly || o.dedicated || HasDedicatedOpenings ||
+                o.side is not (WindwardRoomSide.Left or WindwardRoomSide.Right) ||
+                o.slotCount != 2 || o.firstSlot % 3 != 0 ||
+                WindwardRoomPuzzleStandard.VersionFor(this, o.Endpoint()) < 6)
+                throw new InvalidOperationException(name + "：仅允许已声明的普通上、中双槽侧口切换为中槽。");
+            var p = o.Endpoint();
+            p.variantKey = key;
+            p.openingId = null;
+            p.slot++;
+            var rect = WindwardRoomPuzzleStandard.Aperture(this, p);
+            if (o.entrance && (o.spawn.y - AuthoringFootprint.y * .5f < rect.yMin ||
+                o.spawn.y + AuthoringFootprint.y * .5f > rect.yMax))
+                throw new InvalidOperationException(name + "：到达点不在可变接口的中槽内。");
+            p.triggerSize = new Vector2(o.thickness, rect.height);
+            return p;
+        }
+
         public WindwardRoomPort Port(string key)
         {
             var opening = Openings.SingleOrDefault(o => o.id == key);
@@ -288,6 +314,7 @@ namespace Game.WindwardFlow
                 if (opening.min < (horizontal ? _connectionBoundary.xMin : _connectionBoundary.yMin) - .001f ||
                     opening.max > (horizontal ? _connectionBoundary.xMax : _connectionBoundary.yMax) + .001f)
                     throw new InvalidOperationException(name + "：连续通道口超出实际连接边界。");
+                if (opening.allowMiddleOnly) MiddlePort(opening.id);
                 foreach (var member in _ports.Where(opening.Contains))
                 {
                     if (member.enabled || !occupied.Add(member.Key))

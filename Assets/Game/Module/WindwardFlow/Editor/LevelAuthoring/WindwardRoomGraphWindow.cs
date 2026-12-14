@@ -25,6 +25,11 @@ namespace Game.WindwardFlow.Editor
         private int _startKind=1;
         private WindwardLevel _interfaceReviewLevel;
         private Vector2 _interfaceReviewPoint;
+        private const string Levels = "Assets/Game/Levels/Windward";
+        private ScrollView _library;
+        private ToolbarSearchField _search;
+        private Toggle _unused;
+        private WindwardRoomDefinition[] _catalog;
         private Label _status;
         private IMGUIContainer _inspector;
         private WindwardRoomInterfaceDraft _interfaceDraft;
@@ -39,7 +44,7 @@ namespace Game.WindwardFlow.Editor
         private void OnEnable()
         {
             minSize = new Vector2(850, 530);
-            _graph ??= Selection.activeObject as WindwardRoomGraph ?? AssetDatabase.FindAssets("t:WindwardRoomGraph")
+            _graph ??= Selection.activeObject as WindwardRoomGraph ?? Chapter("Prologue") ?? AssetDatabase.FindAssets("t:WindwardRoomGraph")
                 .Select(AssetDatabase.GUIDToAssetPath).OrderByDescending(p=>p.Contains("RoomCoverage"))
                 .Select(AssetDatabase.LoadAssetAtPath<WindwardRoomGraph>).FirstOrDefault();
             Undo.undoRedoPerformed += OnUndo;
@@ -57,8 +62,11 @@ namespace Game.WindwardFlow.Editor
             var picker = new ObjectField { objectType=typeof(WindwardRoomGraph),value=_graph,allowSceneObjects=false }; picker.style.width=235;toolbar.Add(picker);
             _graphPicker = picker;
             picker.RegisterValueChangedCallback(evt=>SelectGraph(evt.newValue as WindwardRoomGraph));
-            toolbar.Add(new ToolbarButton(()=>{if(_graph==null)return;WindwardRoomBoard.Arrange(_graph);RefreshBoard();_board.schedule.Execute(_board.FrameRooms).ExecuteLater(60);Report(_graph.layoutMode==WindwardRoomLayoutMode.Blueprint?"已从蓝图求解结果投影排版；回环约束已检查，未修改源场景。":"已按接口排版；请检查连接。");}){text="对接排版"});
-            toolbar.Add(new ToolbarButton(()=>{try{_graph?.Validate();Report("连接校验通过；实际通行以正式试玩验收为准。");}catch(Exception error){Report(error.Message,true);}}){text="检查连接"});
+            toolbar.Add(new ToolbarButton(ArrangeBoard){text="对接排版"});
+            toolbar.Add(new ToolbarButton(() => {
+                try { ValidatePlayable(_graph); Report("整图校验通过，实际通行仍需试玩。"); }
+                catch (Exception error) { Report(error.Message, true); }
+            }){text="检查连接"});
             toolbar.Add(new ToolbarButton(()=>{try{if(_graph==null)return;int states=_graph.ValidateAbilityEntrances();Report("正式入口能力状态分析通过："+states+"个状态；实际事件和通行另行试玩。");}catch(Exception error){Report(error.Message,true);}}){text="检查解锁路线"});
             toolbar.Add(new ToolbarButton(()=>{Selection.activeObject=_graph;Report("在 Inspector 配置布局模式和空间根；修改后重新启动会话。布局拖动只排版，连接约束决定世界中心。");}){text="空间配置"});
             toolbar.Add(new ToolbarButton(Save){text="保存"});
@@ -69,11 +77,10 @@ namespace Game.WindwardFlow.Editor
                 string selected=chapter;
                 chapters.menu.AppendAction(chapter=="Prologue"?"序章":chapter=="Forest"?"森林":"山顶",_=>
                 {
-                    string root=_graph!=null&&AssetDatabase.GetAssetPath(_graph).StartsWith(WindwardConnectionClosureBuilder.Root+"/",StringComparison.Ordinal)?WindwardConnectionClosureBuilder.Root:WindwardAllThemeBatchBuilder.Root;
-                    string path=root+"/"+selected+"/"+selected+"_Graph.asset";
-                    var graph=AssetDatabase.LoadAssetAtPath<WindwardRoomGraph>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(path));
-                    if(graph==null){Report("此主题的批量候选尚未生成。",true);return;}
-                    SelectGraph(graph);Report((selected=="Prologue"?"序章":selected=="Forest"?"森林":"山顶")+" · "+graph.nodes.Length+"个小关候选；连接验收状态见逐项回执。");
+                    var graph = Chapter(selected);
+                    if (graph == null) { Report("未找到正式章节蓝图。", true); return; }
+                    SelectGraph(graph);
+                    Report($"{graph.name} · {graph.nodes.Length} 个房间");
                 });
             }
             toolbar.Add(chapters);
@@ -93,15 +100,30 @@ namespace Game.WindwardFlow.Editor
             viewbar.Add(new ToolbarButton(()=>_board.ResetZoom()){text="100%复位"});
             viewbar.Add(new ToolbarButton(()=>_board.FrameRooms()){text="定位选中"});
             viewbar.Add(new ToolbarButton(()=>_board.FitRooms()){text="适应全部"});
+            var group = new ToolbarToggle { text = "整组移动", value = true, tooltip = "关闭后单块拖出会断开它的旧连接" };
+            group.RegisterValueChangedCallback(e => _board.MoveGroup = e.newValue);
+            viewbar.Add(group);
             var puzzle = new ToolbarToggle { text = "拼图（关闭为连线布局）", value = true };
             puzzle.RegisterValueChangedCallback(e => { _board.PuzzleMode = e.newValue; Report(e.newValue ? "拖近标准接口预览拼接；松手提交，Esc取消。" : "布局模式只改图位置，不改连接或内容场景。"); }); viewbar.Add(puzzle);
             var unused = new ToolbarToggle { text = "显示未用槽", value = false };
             unused.RegisterValueChangedCallback(e => { _board.ShowUnusedSlots = e.newValue; RefreshBoard(); }); viewbar.Add(unused);
-            var hint = new Label("滚轮缩放 · 中键平移 · 拖入已有小关 · 拖动房块使凸块嵌入凹槽 · Esc取消 · 连线布局可精确检查"); hint.AddToClassList("ww-hint");rootVisualElement.Add(hint);
+            var hint = new Label("拖入积木 · 关闭整组可拆单块 · 插入时先断开旧线再拼两侧 · Esc 取消 · 中键平移"); hint.AddToClassList("ww-hint");rootVisualElement.Add(hint);
             var split=new TwoPaneSplitView(1,320,TwoPaneSplitViewOrientation.Horizontal);split.style.flexGrow=1;rootVisualElement.Add(split);
             var frame=new VisualElement();frame.style.flexGrow=1;frame.style.minWidth=420;split.Add(frame);
             _board=new WindwardRoomBoard(this); _board.ZoomChanged += zoom => zoomLabel.text = $"{zoom * 100:0}%"; frame.Add(_board);
             var sidebar=new ScrollView();sidebar.AddToClassList("ww-sidebar");sidebar.style.minWidth=290;split.Add(sidebar);
+            var library = new Foldout { text = "关卡积木库", value = true };
+            sidebar.Add(library);
+            _search = new ToolbarSearchField();
+            _search.RegisterValueChangedCallback(_ => RefreshLibrary());
+            library.Add(_search);
+            _unused = new Toggle("仅显示当前图未使用") { value = true };
+            _unused.RegisterValueChangedCallback(_ => RefreshLibrary());
+            library.Add(_unused);
+            _library = new ScrollView { style = { height = 160 } };
+            library.Add(_library);
+            library.Add(new Button(() => { _catalog = null; RefreshLibrary(); }) { text = "刷新积木库" });
+            RefreshLibrary();
             var heading=new Label("小关信息 / 试玩");heading.AddToClassList("ww-sidebar-heading");sidebar.Add(heading);
             _inspector=new IMGUIContainer(DrawInspector);sidebar.Add(_inspector);
             _status=new Label("画布5%—200% / 截图等比；实际锚点与标准接口需独立校验，静态匹配不代表实际通行通过。");_status.AddToClassList("ww-status");rootVisualElement.Add(_status);
@@ -113,16 +135,93 @@ namespace Game.WindwardFlow.Editor
         public void SelectRoom(string id) { if(_selectedRoom!=id){_selectedRoom=id;_selectedPort=null;_trial=null;_trials=null;_trialFocus=false;_startKind=_graph?.Room(id).HasDefaultSpawn==true?0:1;} _inspector?.MarkDirtyRepaint(); }
         public void SelectPort(string id,string key)
         { SelectRoom(id);_trialFocus=false;_selectedPort=key;Selection.activeObject=_graph.Room(id);Report("已选接口 "+key+"。可独立设入口、出口或双向；配置后须同步实际内容触发区并验证。");_inspector?.MarkDirtyRepaint(); }
-        public void RefreshBoard() { _trials=null;_board?.Load(_graph,_selectedRoom);_inspector?.MarkDirtyRepaint(); }
+        public void RefreshBoard() { RefreshLibrary(); _trials=null;_board?.Load(_graph,_selectedRoom);_inspector?.MarkDirtyRepaint(); }
         public void FocusTrial() { _trialFocus=true;Report("在右侧选择到达状态和测试范围，再正式启动。"); _inspector?.MarkDirtyRepaint(); }
         public void Report(string message, bool error=false)
         { if(_status==null)return;_status.text=message;_status.EnableInClassList("ww-error",error); }
+        private static WindwardRoomGraph Chapter(string name) =>
+            AssetDatabase.LoadAssetAtPath<WindwardRoomGraph>($"{Levels}/{name}/{name}_Graph.asset");
+
+        private static void ValidatePlayable(WindwardRoomGraph graph)
+        {
+            if (graph == null || graph.nodes.Length == 0) throw new InvalidOperationException("请先加入房间。");
+            graph.Validate();
+            if (graph != Chapter("Prologue") && graph != Chapter("Forest") && graph != Chapter("Summit")) return;
+            var route = AssetDatabase.LoadAssetAtPath<WindwardChapterRoute>(Levels + "/Chapters/ThreeThemeRoute.asset");
+            if (route == null) throw new InvalidOperationException("正式章节路线缺失。");
+            route.Validate();
+            foreach (var link in route.links.Where(l => l.source.RoomTrial.graph == graph))
+            {
+                var trial = link.source.RoomTrial;
+                if (!graph.nodes.Any(n => n.room.RoomId == trial.startRoom))
+                    throw new InvalidOperationException("正式章节起点已移除，请恢复起点或更新章节预设。");
+                _ = trial.StartSpawn;
+            }
+        }
+
+        public void ArrangeBoard()
+        {
+            if (_graph == null || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            try
+            {
+                bool draft = false;
+                try { _graph.Validate(); }
+                catch (InvalidOperationException) { draft = true; }
+                WindwardRoomBoard.Arrange(_graph, draft);
+                RefreshBoard();
+                _board.schedule.Execute(_board.FitRooms).ExecuteLater(60);
+                Report(draft ? "已按连接分组排版，草稿仍需检查连接。" : "已对接排版，源场景保持原位。");
+            }
+            catch (Exception error) { Report(error.Message, true); }
+        }
+
+        private void RefreshLibrary()
+        {
+            if (_library == null) return;
+            _library.Clear();
+            _catalog ??= AssetDatabase.FindAssets("t:WindwardRoomDefinition", new[] { Levels })
+                .Select(AssetDatabase.GUIDToAssetPath).OrderBy(p => p)
+                .Select(AssetDatabase.LoadAssetAtPath<WindwardRoomDefinition>).Where(r => r != null).ToArray();
+            foreach (var room in _catalog)
+            {
+                if (room == null) continue;
+                bool used = _graph != null && _graph.nodes.Any(n => n.room != null && n.room.RoomId == room.RoomId);
+                if (used && _unused.value) continue;
+                var chapter = AssetDatabase.GetAssetPath(room).Substring(Levels.Length + 1).Split('/')[0];
+                var title = chapter switch { "Prologue" => "序章", "Forest" => "森林", "Summit" => "山顶", _ => chapter };
+                var label = $"{title}  /  {room.AuthoringTitle}";
+                if ((label + room.name).IndexOf(_search.value ?? "", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                var row = new VisualElement { style = { flexDirection = FlexDirection.Row } };
+                var handle = new Label(label) { tooltip = room.name + " · 拖到画布或点击右侧按钮", style = { flexGrow = 1, flexShrink = 1, overflow = Overflow.Hidden } };
+                Vector2? origin = null;
+                handle.RegisterCallback<MouseDownEvent>(e => {
+                    if (e.button != 0 || used || EditorApplication.isPlayingOrWillChangePlaymode) return;
+                    origin = e.mousePosition;
+                    e.StopPropagation();
+                });
+                handle.RegisterCallback<MouseUpEvent>(_ => origin = null);
+                handle.RegisterCallback<MouseMoveEvent>(e => {
+                    if (!origin.HasValue || (e.pressedButtons & 1) == 0 || Vector2.Distance(origin.Value, e.mousePosition) < 3) return;
+                    origin = null;
+                    DragAndDrop.PrepareStartDrag();
+                    DragAndDrop.objectReferences = new UnityEngine.Object[] { room };
+                    DragAndDrop.StartDrag(label);
+                    e.StopPropagation();
+                });
+                row.Add(handle);
+                row.Add(new Button(() => AddRoom(room)) { text = used ? "定位" : "加入" });
+                _library.Add(row);
+            }
+            if (_library.contentContainer.childCount == 0) _library.Add(new Label("没有匹配的积木"));
+        }
+
         private void Save()
         {
             if(_graph==null)return;
             AssetDatabase.SaveAssetIfDirty(_graph);
             foreach(var node in _graph.nodes)if(node.room!=null)AssetDatabase.SaveAssetIfDirty(node.room);
-            Report("编排与小关信息已保存。");
+            try { ValidatePlayable(_graph); Report("已保存，整图校验通过。"); }
+            catch (Exception error) { Report("已保存未完成的编排，试玩前需修复：" + error.Message, true); }
         }
         public void OpenContent(WindwardRoomDefinition room)
         {
@@ -236,10 +335,29 @@ namespace Game.WindwardFlow.Editor
                     EditorGUILayout.Space(12);EditorGUILayout.LabelField("加入已有小关",EditorStyles.boldLabel);
                     _addRoom=(WindwardRoomDefinition)EditorGUILayout.ObjectField(_addRoom,typeof(WindwardRoomDefinition),false);
                     using(new EditorGUI.DisabledScope(_addRoom==null))if(GUILayout.Button("加入编排"))AddRoom(_addRoom);
+                    if (room != null)
+                    {
+                        foreach (var edge in _graph.connections.Where(c => c.fromRoom == room.RoomId || c.toRoom == room.RoomId).ToArray())
+                        {
+                            var other = _graph.Room(edge.fromRoom == room.RoomId ? edge.toRoom : edge.fromRoom);
+                            if (!GUILayout.Button($"断开与 {other.AuthoringTitle} 的连接 · {edge.fromPort} → {edge.toPort}")) continue;
+                            Undo.RecordObject(_graph, "拆开房间连接");
+                            _graph.connections = _graph.connections.Where(c => c != edge).ToArray();
+                            EditorUtility.SetDirty(_graph);
+                            RefreshBoard();
+                            Report("已拆开，可整组拖开腾出位置，再插入积木。");
+                        }
+                    }
                     if(room!=null&&GUILayout.Button("从编排移除此小关"))
                     {
                         Undo.RecordObject(_graph,"从编排移除小关");_graph.nodes=_graph.nodes.Where(n=>n.room!=room).ToArray();
                         _graph.connections=_graph.connections.Where(c=>c.fromRoom!=room.RoomId&&c.toRoom!=room.RoomId).ToArray();
+                        _graph.layoutRoots = _graph.layoutRoots.Where(r => r.roomId != room.RoomId).ToArray();
+                        if (_graph.layoutMode == WindwardRoomLayoutMode.Blueprint && _graph.layoutRoots.Length == 0 && _graph.nodes.Length > 0)
+                        {
+                            var anchor = _graph.nodes[0].room;
+                            _graph.layoutRoots = new[] { new WindwardRoomLayoutRoot { roomId = anchor.RoomId, center = anchor.ConnectionBoundary.center } };
+                        }
                         EditorUtility.SetDirty(_graph);_selectedRoom=null;RefreshBoard();Report("已移除编排引用与关联连线，内容资产保持；可撤销。");
                     }
                 }
@@ -252,8 +370,21 @@ namespace Game.WindwardFlow.Editor
             var duplicate = _graph.nodes.FirstOrDefault(n=>n.room==room||n.room?.RoomId==room.RoomId||n.room?.ContentScenePath==room.ContentScenePath);
             if (duplicate != null) { SelectRoom(duplicate.room.RoomId); RefreshBoard(); _board.schedule.Execute(_board.FrameRooms); Report("此身份或内容已在编排中，已定位原小关；未复制。"); return; }
             try{room.Validate();}catch(Exception error){Report(error.Message,true);return;}
+            bool dropped = position.HasValue;
+            if (!position.HasValue && _graph.nodes.Length > 0)
+                position = new Vector2(_graph.nodes.Max(n => n.graphPosition.x + WindwardRoomBoard.Size(n.room).x) + 80, 60);
             Undo.RecordObject(_graph,"加入已有小关");_graph.nodes=_graph.nodes.Append(new WindwardRoomNode{room=room,graphPosition=position ?? new Vector2(60,60),authoredWorldOrigin=room.ConnectionBoundary.min}).ToArray();
-            EditorUtility.SetDirty(_graph);_selectedRoom=room.RoomId;_addRoom=null;RefreshBoard();
+            if (_graph.layoutMode == WindwardRoomLayoutMode.Blueprint && _graph.layoutRoots.Length == 0)
+                _graph.layoutRoots = new[] { new WindwardRoomLayoutRoot { roomId = room.RoomId, center = room.ConnectionBoundary.center } };
+            EditorUtility.SetDirty(_graph);
+            string reason = null;
+            bool snapped = dropped && _board.SnapNewRoom(_graph, room.RoomId, position.Value, out reason);
+            SelectRoom(room.RoomId);
+            _addRoom=null;
+            RefreshBoard();
+            if (!dropped) _board.schedule.Execute(_board.FrameRooms).ExecuteLater(60);
+            if (reason != null) { Report("已加入但未连接。" + reason, true); return; }
+            Report(snapped ? "已加入并拼接积木。" : "已加入积木，拖近兼容接口即可拼接。");
         }
         private void DrawTrial(WindwardRoomDefinition room)
         {
@@ -286,7 +417,11 @@ namespace Game.WindwardFlow.Editor
                     }
                     if (allow)
                     {
-                        if (_interfaceReviewLevel != _trial) { _interfaceReviewLevel = _trial; _interfaceReviewPoint = _trial.RoomTrial.StartSpawn; }
+                        if (_interfaceReviewLevel != _trial)
+                        {
+                            try { _interfaceReviewPoint = _trial.RoomTrial.StartSpawn; _interfaceReviewLevel = _trial; }
+                            catch (Exception error) { EditorGUILayout.HelpBox(error.Message, MessageType.Warning); return; }
+                        }
                         EditorGUILayout.HelpBox("接口和既有落点待修项保留为提示；本次测试点仍严格检查净空、危险与地面支撑。保留真实能力和解锁门禁。", MessageType.Warning);
                         _interfaceReviewPoint = EditorGUILayout.Vector2Field("安全测试点（世界）", _interfaceReviewPoint);
                         if (GUILayout.Button("▶ 从安全测试点查看待修接口"))
@@ -348,6 +483,7 @@ namespace Game.WindwardFlow.Editor
         {
             var descriptor=WindwardLevelAuthoringAdapter.Instance.Discover().Single(d=>d.configuration==level);
             var preset=level.RoomTrial;
+            ValidatePlayable(preset.graph);
             if (preset.abilityMode != WindwardAbilityTrialMode.LegacyDiagnostic &&
                 (useRoomDefault && !string.IsNullOrEmpty(preset.startPort) ||
                  !string.IsNullOrEmpty(arrivalPort) && arrivalPort != preset.startPort))

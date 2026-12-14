@@ -125,21 +125,7 @@ namespace Game.WindwardFlow.Editor
             }
         }
 
-        [MenuItem("Windward/Level Authoring/Register Formal Scenes")]
-        public static void RegisterFormalScenes()
-        {
-            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardAuthoringAssets.RegisterFormalScenes");
-
-            foreach (var id in new[]{"prologue", "forest", "summit"})
-            {
-                var level = AssetDatabase.LoadAssetAtPath<WindwardLevel>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve("Assets/Game/Levels/Windward/" + id + "Level.asset"));
-                EmberBuildSceneRegistry.Register("windward.formal", AssetDatabase.LoadAssetAtPath<SceneAsset>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(level.ScenePath)));
-            }
-        }
-
-        [MenuItem("Windward/Level Authoring/Install Project Materials")]
-        public static void InstallProjectMaterials() => InstallMaterials();
-
+        // 退役入口（历史输入已归档）的注册方法已删除；材料安装仍由 EnsureFolder/InstallMaterials 提供。
         private static EmberLevelMaterial SaveProjectMaterial(string path, string id, Action<EmberLevelMaterial> create)
             => EmberLevelAssetService.SaveMaterial(path, id, m =>
             {

@@ -29,6 +29,9 @@ namespace Game.WindwardFlow.Editor
                 if (!string.IsNullOrEmpty(e.previousKey)) EditorGUILayout.LabelField("身份映射：" + e.previousKey + " → " + e.id, EditorStyles.wordWrappedMiniLabel);
                 e.side = (WindwardRoomSide)EditorGUILayout.EnumPopup("所在边", e.side);
                 e.firstSlot = EditorGUILayout.IntField("起始槽", e.firstSlot); e.slotCount = EditorGUILayout.IntField("连续槽数", e.slotCount);
+                if (e.allowMiddleOnly || (draft.geometryVersion >= 6 && string.IsNullOrEmpty(e.singleKey) &&
+                    e.side is (WindwardRoomSide.Left or WindwardRoomSide.Right) && e.firstSlot % 3 == 0 && e.slotCount == 2))
+                    e.allowMiddleOnly = EditorGUILayout.Toggle("可变口 · 允许仅中槽", e.allowMiddleOnly);
                 int direction = e.entrance && e.exit ? 2 : e.entrance ? 0 : 1;
                 direction = EditorGUILayout.Popup("方向", direction, new[] { "入口", "出口", "双向" });
                 e.entrance = direction != 1; e.exit = direction != 0;

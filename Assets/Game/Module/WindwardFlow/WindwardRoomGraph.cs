@@ -16,6 +16,41 @@ namespace Game.WindwardFlow
     {
         public string fromRoom, fromPort, toRoom, toPort;
         public bool bidirectional = true;
+        public enum Form { Original, Middle }
+        public Form fromForm, toForm;
+
+        public WindwardRoomPort Endpoint(WindwardRoomDefinition room)
+        {
+            bool from = room.RoomId == fromRoom;
+            if (!from && room.RoomId != toRoom) throw new InvalidOperationException("房间不属于此连线。");
+            string key = from ? fromPort : toPort;
+            return (from ? fromForm : toForm) switch
+            {
+                Form.Original => room.Port(key),
+                Form.Middle => room.MiddlePort(key),
+                _ => throw new InvalidOperationException("未知接口形态。")
+            };
+        }
+
+        public static WindwardRoomPort Match(WindwardRoomDefinition room, WindwardRoomPort port, WindwardRoomPort peer)
+            => port.IsOpening && !peer.IsOpening && room.AllowsMiddle(port.Key) ? room.MiddlePort(port.Key) : port;
+
+        public static WindwardRoomConnection Create(WindwardRoomDefinition a, WindwardRoomPort ap,
+            WindwardRoomDefinition b, WindwardRoomPort bp, bool both) => new()
+        {
+            fromRoom = a.RoomId, fromPort = ap.Key, toRoom = b.RoomId, toPort = bp.Key, bidirectional = both,
+            fromForm = ap.variantKey != null ? Form.Middle : Form.Original,
+            toForm = bp.variantKey != null ? Form.Middle : Form.Original
+        };
+
+        public static WindwardRoomPort DisplayPort(WindwardRoomDefinition room, WindwardRoomPort port,
+            IEnumerable<WindwardRoomConnection> edges)
+        {
+            if (!port.IsOpening || !room.AllowsMiddle(port.Key)) return port;
+            var edge = edges?.FirstOrDefault(c => c.fromRoom == room.RoomId && c.fromPort == port.Key ||
+                c.toRoom == room.RoomId && c.toPort == port.Key);
+            return edge?.Endpoint(room) ?? port;
+        }
     }
     [CreateAssetMenu(menuName = "Windward/Room Graph")]
     public sealed class WindwardRoomGraph : ScriptableObject
@@ -105,7 +140,7 @@ namespace Game.WindwardFlow
             var used = new HashSet<string>();
             foreach (var c in connections)
             {
-                var a = Room(c.fromRoom); var b = Room(c.toRoom); var ap = a.Port(c.fromPort); var bp = b.Port(c.toPort);
+                var a = Room(c.fromRoom); var b = Room(c.toRoom); var ap = c.Endpoint(a); var bp = c.Endpoint(b);
                 if (a == b || !ap.exit || !bp.entrance || c.bidirectional && (!bp.exit || !ap.entrance) ||
                     !used.Add(c.fromRoom + ":" + c.fromPort) || !used.Add(c.toRoom + ":" + c.toPort))
                     throw new InvalidOperationException("连线方向、端口占用或房间引用非法。");

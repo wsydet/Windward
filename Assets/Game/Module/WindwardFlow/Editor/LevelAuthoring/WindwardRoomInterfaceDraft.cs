@@ -18,6 +18,7 @@ namespace Game.WindwardFlow.Editor
             public WindwardRoomSide side = WindwardRoomSide.Left;
             public int firstSlot = 1, slotCount = 1;
             public bool entrance = true, exit = true;
+            public bool allowMiddleOnly;
             public WindwardRoomPassage passage = WindwardRoomPassage.Walk;
             public float bottomExitGapOffset;
             public Vector2 spawn;
@@ -34,7 +35,7 @@ namespace Game.WindwardFlow.Editor
             var draft = new WindwardRoomInterfaceDraft { size = room.AuthoringSize, origin = room.ConnectionBoundary.min, geometryVersion = room.PuzzleGeometryVersion > 0 ? room.PuzzleGeometryVersion : WindwardRoomPuzzleStandard.Version,
                 dedicatedPair = room.HasDedicatedOpenings, dedicatedGroup = room.DedicatedConnectionGroup };
             draft.entries.AddRange(room.Openings.Select(o => new Entry { id = o.id, side = o.side, firstSlot = o.firstSlot,
-                slotCount = o.slotCount, entrance = o.entrance, exit = o.exit, passage = o.passage, spawn = o.spawn, bottomExitGapOffset = o.bottomExitGapOffset }));
+                slotCount = o.slotCount, allowMiddleOnly = o.allowMiddleOnly, entrance = o.entrance, exit = o.exit, passage = o.passage, spawn = o.spawn, bottomExitGapOffset = o.bottomExitGapOffset }));
             draft.entries.AddRange(room.Ports.Where(p => p.enabled).Select(p => new Entry { id = p.Key, singleKey = p.Key,
                 side = p.side, firstSlot = p.slot, entrance = p.entrance, exit = p.exit, passage = p.passage, spawn = p.spawn, bottomExitGapOffset = p.bottomExitGapOffset }));
             return draft;
@@ -79,7 +80,7 @@ namespace Game.WindwardFlow.Editor
                     port.triggerSize = horizontal ? new Vector2(max - min, 1) : new Vector2(1, max - min);
                 }
                 else openings.Add(new WindwardRoomOpening { id = entry.id, side = entry.side, firstSlot = entry.firstSlot,
-                    slotCount = entry.slotCount, entrance = entry.entrance, exit = entry.exit, passage = entry.passage,
+                    slotCount = entry.slotCount, allowMiddleOnly = entry.allowMiddleOnly, entrance = entry.entrance, exit = entry.exit, passage = entry.passage,
                     min = min, max = max, thickness = 1, spawn = entry.spawn, bottomExitGapOffset = entry.bottomExitGapOffset });
             }
             var so = new SerializedObject(room);
@@ -119,7 +120,7 @@ namespace Game.WindwardFlow.Editor
                     try {
                         var a = c.fromRoom == room.RoomId ? probe : graph.Room(c.fromRoom);
                         var b = c.toRoom == room.RoomId ? probe : graph.Room(c.toRoom);
-                        return WindwardRoomPuzzleAssembly.PairProblem(graph, a, a.Port(c.fromPort), b, b.Port(c.toPort), c.bidirectional, Array.Empty<WindwardRoomConnection>()) != null;
+                        return WindwardRoomPuzzleAssembly.PairProblem(graph, a, c.Endpoint(a), b, c.Endpoint(b), c.bidirectional, Array.Empty<WindwardRoomConnection>()) != null;
                     } catch { return true; }
                 }).ToArray();
             }

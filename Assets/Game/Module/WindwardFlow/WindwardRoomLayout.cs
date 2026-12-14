@@ -53,7 +53,7 @@ namespace Game.WindwardFlow
                 {
                     bool forward = edge.fromRoom == id;
                     string target = forward ? edge.toRoom : edge.fromRoom;
-                    var b = rooms[target]; var ap = a.Port(forward ? edge.fromPort : edge.toPort); var bp = b.Port(forward ? edge.toPort : edge.fromPort);
+                    var b = rooms[target]; var ap = edge.Endpoint(a); var bp = edge.Endpoint(b);
                     var candidate = result[id].Center + (a.Anchor(ap) - a.ConnectionBoundary.center) - (b.Anchor(bp) - b.ConnectionBoundary.center);
                     string path = paths[id] + " / " + ap.Key + " → " + target + "/" + bp.Key;
                     if (!float.IsFinite(candidate.x) || !float.IsFinite(candidate.y)) throw new InvalidOperationException("蓝图求解产生非有限中心：" + path);

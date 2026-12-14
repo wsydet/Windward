@@ -46,7 +46,8 @@ namespace Game.WindwardFlow.Editor
                 var normal = side switch { WindwardRoomSide.Top => Vector2.down, WindwardRoomSide.Right => Vector2.right,
                     WindwardRoomSide.Bottom => Vector2.up, _ => Vector2.left };
                 points.Add(Point(0));
-                var ports = room.ActiveEndpoints.Where(p => p.side == side).Select(p => {
+                var ports = room.ActiveEndpoints.Where(p => p.side == side).Select(p =>
+                    WindwardRoomConnection.DisplayPort(room, p, connections ?? graph?.connections)).Select(p => {
                     var at = WindwardRoomBoard.LocalAnchor(room,p);
                     float center = side switch { WindwardRoomSide.Top => at.x, WindwardRoomSide.Right => at.y,
                         WindwardRoomSide.Bottom => size.x-at.x, _ => size.y-at.y };
