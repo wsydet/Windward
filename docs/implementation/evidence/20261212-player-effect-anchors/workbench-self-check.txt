@@ -1,0 +1,38 @@
+# 20261212-player-effect-anchors 工作台自检 2026-12-12 10:30:00
+RIG prefab=Assets/GameResource/Player/Windward/WindwardPlayer.prefab root=WindwardPlayer（工作台预览）
+RIG animator=True sprite=True collider=True
+PASS 采样 jump 帧数=4 关键帧=jump6_00,jump6_02,jump6_03 缩放=(1.000, 1.000, 1.000),(1.000, 1.000, 1.000),(1.000, 1.000, 1.000)
+PASS 采样 wall-jump 帧数=4 关键帧=jump6_00,jump6_02,jump6_03 缩放=(1.000, 1.000, 1.000),(1.000, 1.000, 1.000),(1.000, 1.000, 1.000)
+PASS 采样 land 帧数=18 关键帧=jump6_03,jump6_03,jump6_03 缩放=(1.000, 1.000, 1.000),(1.050, 1.000, 1.000),(1.006, 1.000, 1.000)
+PASS 采样 hard-land 帧数=18 关键帧=jump6_03,jump6_03,jump6_03 缩放=(1.000, 1.000, 1.000),(1.050, 1.000, 1.000),(1.006, 1.000, 1.000)
+PASS 采样 wall-slide 帧数=3 关键帧=grab-face2wall_00,grab-face2wall_01,grab-face2wall_02 缩放=(1.000, 1.000, 1.000),(1.000, 1.000, 1.000),(1.000, 1.000, 1.000)
+PASS 采样 move 帧数=7 关键帧=run-5_00,run-5_03,run-5_06 缩放=(1.000, 1.000, 1.000),(1.000, 1.000, 1.000),(1.000, 1.000, 1.000)
+PASS 挂点 Feet = 碰撞体底边中点 actual=(0.0000, -0.8750, 0.0000) expected=(0.0000, -0.8750, 0.0000)
+PASS 挂点 Body = 根原点 actual=(0.0000, 0.0000, 0.0000) expected=(0.0000, 0.0000, 0.0000)
+PASS 挂点 WallRight = +0.5 actual=(0.5000, 0.0000, 0.0000) expected=(0.5000, 0.0000, 0.0000)
+PASS 挂点 WallLeft = -0.5 actual=(-0.5000, 0.0000, 0.0000) expected=(-0.5000, 0.0000, 0.0000)
+PASS Wall 按右侧接触选 WallRight actual=(0.5000, 0.0000, 0.0000) expected=(0.5000, 0.0000, 0.0000)
+PASS Wall 按左侧接触选 WallLeft actual=(-0.5000, 0.0000, 0.0000) expected=(-0.5000, 0.0000, 0.0000)
+PASS 资产 jumpStill 挂点=Feet
+PASS 资产 slide 挂点=Wall
+PASS 缺挂点回退碰撞体底边并叠加偏移 actual=(2.2500, 1.6250, 0.0000) expected=(2.2500, 1.6250, 0.0000)
+PASS 缺挂点时 TryResolve=false
+PASS 序列位置 = 挂点 + 配置偏移 actual=(-0.3500, -0.8750, 0.0000) expected=(-0.3500, -0.8750, 0.0000)
+PASS 起跳触发帧=0
+PASS 滑墙 25 帧落到第 20 帧间隔
+PASS 滑墙 10 帧间隔
+PASS 滑墙第 10 帧有触发
+PASS 滑墙第 11 帧无触发
+PASS 转身取变向当帧
+PASS 落地定义覆盖 hard-land
+PASS 生成滑墙特效对象
+PASS 滑墙特效落在右侧挂点+配置偏移 actual=(-0.1500, -2.5300, 0.0000) expected=(-0.1500, -2.5300, 0.0000)
+PASS 滑墙特效 x=WallRight+offset.x
+PASS 特效带时长并可采样
+PASS 保存后资产文本可读到写入偏移 (-0.28, -0.25)
+PASS 重新加载资产读到写入偏移
+PASS 保存自检后已还原默认偏移
+PASS PrologueHost 未改场景即从 Prefab 实例取到 Fx/Feet、Body、WallLeft、WallRight
+PASS ForestHost 未改场景即从 Prefab 实例取到 Fx/Feet、Body、WallLeft、WallRight
+PASS SummitHost 未改场景即从 Prefab 实例取到 Fx/Feet、Body、WallLeft、WallRight
+PASS 工作台自检全部通过
