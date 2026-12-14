@@ -57,14 +57,7 @@ namespace Game.WindwardPlayer.Editor
             SessionState.SetString("Windward.S2.OrdinaryRun",SessionState.GetString("Windward.S2.OrdinaryRegressionRun","wave"));
         }
 
-        [MenuItem("Windward/Acceptance/S2 Wave Trajectory Keyboard Manual")]
-        public static void LaunchWaveTrajectoryKeyboard()
-        {
-            if(EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Finish current trial first");
-            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WAVE_TRAJECTORY_SCHEME)));
-            SessionState.SetBool("Windward.S2.ManualWaveTrajectory",true); LaunchKeyboard();
-        }
-
+        // 退役入口：键盘手动测入口已从 Windward 菜单移除；验证逻辑保留给程序化入口。
         private static async UniTask VerifyWaveTrajectory(string selection)
         {
             string filter=selection.Substring(selection.IndexOf(':')+1);

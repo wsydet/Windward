@@ -59,16 +59,7 @@ namespace Game.WindwardPlayer.Editor
             finally { EditorSceneManager.OpenScene(previous); }
         }
 
-        [MenuItem("Windward/Diagnostics/S3 T03 Contract Probes")]
-        private static void LaunchS3ContractProbeMenu() => LaunchS3ContractProbe();
-
-        public static void LaunchS3ContractProbe(string filter = "")
-        {
-            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardS3ContractProbe.LaunchS3ContractProbe");
-
-            LaunchOrdinaryRegression("s3-contract:" + filter);
-            SessionState.SetString("Windward.S2.OrdinaryRegressionRun", "s3-t03-probe-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss"));
-        }
+        // 退役入口（S3 历史输入已归档）的菜单与启动方法已删除；S3 探针场景常量仍供其它验收复用。
 
         private static async UniTask VerifyS3ContractProbes(string filter)
         {

@@ -25,15 +25,7 @@ namespace Game.WindwardPlayer.Editor
             SessionState.SetString("Windward.S2.OrdinaryRun", SessionState.GetString("Windward.S2.OrdinaryRegressionRun", "wall"));
         }
 
-        [MenuItem("Windward/Acceptance/S2 Wall Restore Partial Keyboard Manual")]
-        public static void LaunchWallRestoreKeyboard()
-        {
-            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("请先结束当前试跑。");
-            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(WALL_RESTORE_SCHEME)));
-            SessionState.SetBool("Windward.S2.ManualWallRestore", true);
-            LaunchKeyboard();
-        }
-
+        // 退役入口：键盘手动测入口已从 Windward 菜单移除；验证逻辑保留给程序化入口。
         private static async UniTask VerifyWallRestoreCandidate(string selection)
         {
             string only = selection.Contains(":") ? selection.Substring(selection.IndexOf(':') + 1) : "";

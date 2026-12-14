@@ -24,16 +24,7 @@ namespace Game.WindwardPlayer.Editor
 
         private static string OrdinaryLabel(string label) => SessionState.GetString("Windward.S2.OrdinaryRun", "ordinary") + "-" + label;
 
-        [MenuItem("Windward/Acceptance/S2 Ordinary Jump Keyboard Manual")]
-        public static void LaunchOrdinaryKeyboard()
-        {
-            if (EditorApplication.isPlayingOrWillChangePlaymode)
-                throw new InvalidOperationException("请先结束当前试跑。");
-            PlayerSchemeWorkflow.Validate(AssetDatabase.LoadAssetAtPath<PlayerScheme>(global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Resolve(ORDINARY_SCHEME)));
-            SessionState.SetBool("Windward.S2.ManualOrdinaryFeel", true);
-            LaunchKeyboard();
-        }
-
+        // 退役入口：键盘手动测入口已从 Windward 菜单移除；验证逻辑保留给程序化入口。
         private static async UniTask VerifyOrdinaryCandidate()
         {
             int rate = Application.targetFrameRate, vsync = QualitySettings.vSyncCount;

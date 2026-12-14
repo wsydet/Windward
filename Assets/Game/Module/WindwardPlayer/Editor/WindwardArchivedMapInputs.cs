@@ -299,18 +299,6 @@ namespace Game.WindwardPlayer.Editor
         public static void Require(string operation)
             => throw new InvalidOperationException(operation + ": 历史关卡输入已按确认清单归档，入口已退役。请使用当前32房与保留Approach的工作台入口；历史复现先按docs/implementation/level-cleanup-execution-20261110恢复对应输入和工具备份。");
 
-        [UnityEditor.MenuItem("Windward/Acceptance/S2 Keyboard Manual", true)]
-        [UnityEditor.MenuItem("Windward/Acceptance/S2 Original Prologue Keyboard Manual", true)]
-        [UnityEditor.MenuItem("Windward/Acceptance/S2 Restore Feel Keyboard Manual", true)]
-        [UnityEditor.MenuItem("Windward/Acceptance/S2 Xbox Manual", true)]
-        [UnityEditor.MenuItem("Windward/Acceptance/S3 Keyboard Manual/1 Mantis", true)]
-        [UnityEditor.MenuItem("Windward/Acceptance/S3 Keyboard Manual/2 Cloud", true)]
-        [UnityEditor.MenuItem("Windward/Acceptance/S3 Keyboard Manual/3 Dandelion and Hidden Wall", true)]
-        [UnityEditor.MenuItem("Windward/Acceptance/S3 Keyboard Manual/4 Mushroom and Hidden Wall", true)]
-        [UnityEditor.MenuItem("Windward/Acceptance/S3 Keyboard Manual/5 Collapse", true)]
-        [UnityEditor.MenuItem("Windward/Diagnostics/S3 T03 Contract Probes", true)]
-        [UnityEditor.MenuItem("Windward/Level Authoring/Install Project Materials", true)]
-        [UnityEditor.MenuItem("Windward/Level Authoring/Register Formal Scenes", true)]
-        private static bool HistoricalInputsUnavailable() => false;
+        // 历史输入相关入口已退役并从 Windward 菜单移除；Require 仍保留给旧文档与诊断定位。
     }
 }

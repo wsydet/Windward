@@ -34,8 +34,8 @@ namespace Game.WindwardFlow
         private int _persistenceFrames;
         private Camera Main => EmberCameraManager.Instance.MainCamera;
         private WindwardFlowModule Flow => WindwardFlowModule.Instance;
-        private static WindwardPostProcessingParticipant Filter => FindFirstObjectByType<WindwardPostProcessingParticipant>();
-        private static WindwardRoomChapterParticipant Chapter => FindFirstObjectByType<WindwardRoomChapterParticipant>();
+        private static WindwardPostProcessingParticipant Filter => FindAnyObjectByType<WindwardPostProcessingParticipant>();
+        private static WindwardRoomChapterParticipant Chapter => FindAnyObjectByType<WindwardRoomChapterParticipant>();
         private static WindwardLevel Level(string chapter) => AssetDatabase.LoadAssetAtPath<WindwardLevel>("Assets/Game/Levels/Windward/Chapters/" + chapter + "Chapter.asset");
         public string Status { get; private set; }
         private void Check(bool ok, string label, object detail = null)
@@ -127,7 +127,7 @@ namespace Game.WindwardFlow
         {
             // Product Completion can precede the independently owned Loading reveal.
             await Wait(()=>!Flow.IsTransitioning && !Flow.EntryLoadingHeld &&
-                !FindObjectsByType<Ember.UIExtension.EUITransitionBlock>(FindObjectsSortMode.None).Any(b=>b.HasActiveBlocks),"Loading reveal finished",15);
+                !FindObjectsByType<Ember.UIExtension.EUITransitionBlock>().Any(b=>b.HasActiveBlocks),"Loading reveal finished",15);
             await UniTask.Delay(200,ignoreTimeScale:true);
         }
         private void StackMatches(string chapter)
@@ -135,7 +135,7 @@ namespace Game.WindwardFlow
             var stack=VolumeManager.instance.stack;
             var p=Filter;
             Check(p!=null && p.Profile.name==chapter+"PostProcess" && p.ActiveVolume.isActiveAndEnabled,"unique committed "+chapter+" filter");
-            var volumes=FindObjectsByType<Volume>(FindObjectsSortMode.None).Where(v=>v.isActiveAndEnabled && v.weight>0 && v.priority>=100).ToArray();
+            var volumes=FindObjectsByType<Volume>().Where(v=>v.isActiveAndEnabled && v.weight>0 && v.priority>=100).ToArray();
             Check(volumes.Length==1 && volumes[0]==p.ActiveVolume,"only one chapter Volume is active",volumes.Select(v=>v.name).ToArray());
             p.Profile.TryGet<Bloom>(out var b); p.Profile.TryGet<ColorAdjustments>(out var c); p.Profile.TryGet<Vignette>(out var v);
             Check(Math.Abs(stack.GetComponent<Bloom>().intensity.value-b.intensity.value)<.0001f &&
@@ -189,7 +189,7 @@ namespace Game.WindwardFlow
             StackMatches("Forest");
             var chapter=Chapter; var volume=Filter.ActiveVolume;
             Check(chapter.LoadedRoomIds.Length>1,"one-hop neighbor content is loaded",chapter.LoadedRoomIds);
-            Check(FindObjectsByType<Volume>(FindObjectsInactive.Include,FindObjectsSortMode.None).All(v=>v.gameObject.scene==Main.gameObject.scene || v==Filter.ActiveVolume),"Content scenes contain no extra Volumes");
+            Check(FindObjectsByType<Volume>(FindObjectsInactive.Include).All(v=>v.gameObject.scene==Main.gameObject.scene || v==Filter.ActiveVolume),"Content scenes contain no extra Volumes");
             await CandidateCleanup();
             Flow.SetUserPaused(true);await UniTask.NextFrame();
             Check(Filter.ActiveVolume==volume && Filter.ActiveVolume.isActiveAndEnabled,"pause retains chapter filter");
@@ -255,7 +255,7 @@ namespace Game.WindwardFlow
             await Wait(()=>!Flow.UserPaused && PlayerModule.Instance.State==PlayerSessionState.Running,"settings returns to gameplay");
             Check(await Flow.SaveAndReturnAsync(),"return through existing product save/return transaction");
             await UniTask.NextFrame();await UniTask.NextFrame();
-            Check(Filter==null && !FindObjectsByType<Volume>(FindObjectsSortMode.None).Any(v=>v.priority>=100 && v.isActiveAndEnabled),"exit releases all chapter Volumes");
+            Check(Filter==null && !FindObjectsByType<Volume>().Any(v=>v.priority>=100 && v.isActiveAndEnabled),"exit releases all chapter Volumes");
             Check(Math.Abs(VolumeManager.instance.stack.GetComponent<Bloom>().intensity.value-.25f)<.0001f,"exit restores entry sample state");
             Destroy(await Capture("menu-restored"));
         }
@@ -302,7 +302,7 @@ namespace Game.WindwardFlow
                 }
                 await PresentationReady();
                 StackMatches(chapter);
-                var presentation=FindFirstObjectByType<WindwardRoomPresentation>();
+                var presentation=FindAnyObjectByType<WindwardRoomPresentation>();
                 var volume=Filter.ActiveVolume;
                 Check(presentation.Background.enabled,chapter+" background stays enabled");
                 Check(!volume.HasInstantiatedProfile(),chapter+" consumes saved shared Profile");
@@ -363,7 +363,7 @@ namespace Game.WindwardFlow
             await PresentationReady();
             Check(old==null || !old.isActiveAndEnabled,"forest filter released on Summit entry");StackMatches("Summit");Destroy(await Capture("summit-baseline"));
             Check(await Flow.SaveAndReturnAsync(),"Summit save and return");await UniTask.NextFrame();await UniTask.NextFrame();
-            Check(Filter==null && !FindObjectsByType<Volume>(FindObjectsSortMode.None).Any(v=>v.priority>=100 && v.isActiveAndEnabled),"three-chapter session releases filters on return");
+            Check(Filter==null && !FindObjectsByType<Volume>().Any(v=>v.priority>=100 && v.isActiveAndEnabled),"three-chapter session releases filters on return");
             Check(Math.Abs(VolumeManager.instance.stack.GetComponent<Bloom>().intensity.value-.25f)<.0001f,"three-chapter exit restores sample defaults");
             Destroy(await Capture("menu-restored"));
         }

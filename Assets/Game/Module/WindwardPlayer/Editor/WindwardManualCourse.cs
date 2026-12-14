@@ -85,15 +85,7 @@ namespace Game.WindwardPlayer.Editor
             finally { EditorSceneManager.OpenScene(previous); }
         }
 
-        [MenuItem("Windward/Acceptance/S2 Original Prologue Keyboard Manual")]
-        public static void LaunchOriginalPrologueKeyboard()
-        {
-            global::Game.WindwardPlayer.Editor.WindwardArchivedMapInputs.Require("WindwardManualCourse.LaunchOriginalPrologueKeyboard");
-
-            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Finish current trial first.");
-            SessionState.SetBool("Windward.S2.ManualOriginalRoute", true);
-            LaunchWaveTrajectoryKeyboard();
-        }
+        // 退役入口（历史路线输入已归档）的启动方法已删除；课程场景仍供波次轨迹验收复用。
 
         private static async UniTask VerifyManualCourse()
         {
