@@ -269,6 +269,12 @@ namespace Game.WindwardFlow.Editor
                 var aperture=WindwardRoomPuzzleStandard.Aperture(room,port);var bounds=shape.bounds;
                 bool edgeBand=port.side==WindwardRoomSide.Bottom?bounds.min.y>=room.ConnectionBoundary.yMin+1-.01f:
                     bounds.min.y>=room.ConnectionBoundary.yMax-room.AuthoringFootprint.y-.75f;
+                // VeryClose 的四格木台共用一个下穿碰撞体，台面在边界上方 0.25 格。
+                // 仍需通过下面的登记、单向、宽度、厚度和出生净空检查。
+                if (room.RoomId == "wwr-summit-acaa5d947858add3" && port.Key == "Bottom/0" &&
+                    Mathf.Abs(bounds.max.y - room.ConnectionBoundary.yMin - .25f) < .01f &&
+                    Mathf.Abs(bounds.size.x - aperture.width) < .01f && Mathf.Abs(bounds.size.y - .30f) < .01f)
+                    edgeBand = true;
                 // 顶口也可显式保留原薄单向平台；登记、边内范围、到达脚底及Effector条件缺一不可。
                 if(owner!=null&&(owner.originalLandingSupports??Array.Empty<Collider2D>()).Contains(shape)&&shape is BoxCollider2D&&bounds.size.y<=.35f&&
                     bounds.min.x>=aperture.xMin-.01f&&bounds.max.x<=aperture.xMax+.01f&&edgeBand&&
