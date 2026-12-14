@@ -80,6 +80,7 @@ namespace Game.UI
             Btn_Save.onClick.AddListener(SaveProgress);
             Btn_SaveExit.onClick.AddListener(SaveAndExit);
             Btn_Respawn.onClick.AddListener(Respawn);
+            RegisterGMActions();
         }
 
         private void BackToMenu() => Exit(null);
@@ -93,7 +94,7 @@ namespace Game.UI
         /// <summary>用户显示钩子：框架 OnShow 结束时调用。</summary>
         private void OnShowUser()
         {
-            if (!_playerOperation) ReportPlayer("保存使用槽位 0 · 恢复到本会话存档点，首次保存前恢复初始状态");
+            if (!_playerOperation) ReportPlayer("A / D 移动 · 空格跳跃（长按更高）");
             BindLifeNotice();
         }
 
@@ -119,6 +120,7 @@ namespace Game.UI
             Btn_Save?.onClick.RemoveListener(SaveProgress);
             Btn_SaveExit?.onClick.RemoveListener(SaveAndExit);
             Btn_Respawn?.onClick.RemoveListener(Respawn);
+            UnregisterGMActions();
         }
     }
 }

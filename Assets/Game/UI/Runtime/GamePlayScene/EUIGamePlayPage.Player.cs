@@ -1,6 +1,7 @@
 ﻿using System;
 using Ember.Core;
 using Game.Player;
+using Game.WindwardFlow;
 
 namespace Game.UI
 {
@@ -33,7 +34,7 @@ namespace Game.UI
             _healthItem?.Dispose(); _healthItem = null; _observedLife = null;
         }
         private void OnPlayerDeath(PlayerController player)
-        { if (!_playerOperation) ReportPlayer("角色已死亡。点击「恢复」确认回到当前存档点；世界保持当前状态。"); }
+        { if (!_playerOperation) ReportPlayer("角色已死亡。打开 GM 面板执行「恢复到存档点」；世界保持当前状态。"); }
         private void OpenPlayerSettings()
         {
             var flow = GameLauncher.Instance.Fsm;
@@ -57,20 +58,41 @@ namespace Game.UI
 
         private async void SaveProgress()
         {
-            if (_playerOperation || !EmberModuleCollector.Instance.TryGetModule<PlayerModule>(out var player)) return;
+            if (_playerOperation) return;
+            if (!WindwardFlowModule.IsValid || !WindwardFlowModule.Instance.FrameworkReady || WindwardFlowModule.Instance.Active == null)
+            { ReportPlayer("当前没有可保存的旅程。"); return; }
+            var flow = WindwardFlowModule.Instance;
+            if (flow.IsTransitioning) { ReportPlayer("正在切换房间，暂不能保存。"); return; }
             SetPlayerBusy(true);
             try
             {
                 ReportPlayer("正在保存槽位 0…");
-                // 普通保存不暂停世界；模块在接受时冻结本次快照。
-                var result = await player.Save(0).Completion;
-                ReportPlayer(result.Succeeded ? "槽位 0 保存成功" : "保存失败：" + result.Status);
+                // 正式进度由 Windward 组合检查点写入；玩家模块的裸快照与槽位数据类型不同，不能走 PlayerModule.Save。
+                var saved = await flow.SaveAsync();
+                ReportPlayer(saved ? "槽位 0 保存成功" : "保存失败：" + (flow.LastError ?? flow.LastSaveFailure ?? "当前状态不允许保存"));
             }
             catch (Exception error) { ReportPlayer("保存失败：" + error.Message); }
             finally { SetPlayerBusy(false); }
         }
 
-        private void SaveAndExit() => Exit(0);
+        private async void SaveAndExit()
+        {
+            if (_playerOperation) return;
+            if (!WindwardFlowModule.IsValid || !WindwardFlowModule.Instance.FrameworkReady || WindwardFlowModule.Instance.Active == null)
+            { ReportPlayer("当前没有可退出的旅程。"); return; }
+            var flow = WindwardFlowModule.Instance;
+            if (flow.IsTransitioning) { ReportPlayer("正在切换房间，暂不能返回。"); return; }
+            SetPlayerBusy(true);
+            try
+            {
+                ReportPlayer("正在保存槽位 0 并返回…");
+                // 必须走 Windward 的保存回菜单事务，成功提交后才离场；失败保留现场并提供重试。
+                if (!await flow.RequestReturnAsync())
+                    ReportPlayer("返回未完成：" + (flow.LastError ?? "当前状态不允许返回"));
+            }
+            catch (Exception error) { ReportPlayer("返回失败：" + error.Message); }
+            finally { SetPlayerBusy(false); }
+        }
 
         private async void Exit(int? slot)
         {

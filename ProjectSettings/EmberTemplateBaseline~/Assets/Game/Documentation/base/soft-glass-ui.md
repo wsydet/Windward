@@ -18,7 +18,7 @@ Popup 效果独立于上述选择：`EUIManager.PopupMaskEffect` 默认 Blur，�
 
 独立 Editor 库为 `Assets/Ember/Editor/UILibrary/SoftGlassLibrary.asset`，24项、AutoMatch关闭，不替换 DefaultLibrary。菜单 `Ember/UI/柔光玻璃制作` 提供本任务范围的制作/再生成入口；正式 Prefab、Binding 和 GamePages 由 EUI 开发中心维护。
 
-运行时 Prefab 地址前缀为 `UI/Module/UIFoundation/Prefabs/EUISoftGlass`。包括 StandardPage/StandardPopupPage 两个结构骨架，Panel、PrimaryButton、SecondaryButton、IconButton、CloseButton、Switch、Slider、VerticalSlider、Input、Search、ExtensionExample、GMEntry、GMState、GMTime、GMAction、GMTest、GMCenter 共17个 Item，以及 Alert、Confirm、Showcase、ExtensionExample、GM 共5个 Page。骨架不注册，Item 不生成 PageDef。生成 `.Binding.cs` 不手改，业务逻辑写同名用户 `.cs`。
+正式运行Prefab前缀仍为 `UI/Module/UIFoundation/Prefabs/EUISoftGlass`：骨架、可复用控件、Alert/Confirm与开发GM保留运行职责。ShowcasePage、ExtensionExamplePage与专属ExtensionExampleItem为Sample，路径为`Assets/GameResource/Samples/UIFoundation/SoftGlass/Prefabs/`，从正式库Catalog排除，由示例场景表明确持有。动态ExampleItem从页面的EUISamplePrefabReferences获取，不再硬编码Resources地址。骨架不注册，Item不生成PageDef；生成Binding仍由中心维护。
 
 Showcase 是可操作的控件页，包含禁用按钮、开关、输入清除、横竖 Slider 和深/浅/彩色动态背景；ExtensionExample 同时演示静态嵌套 Item 与资源句柄加载、EUIItemFactory 创建的动态 Item。原 Primary/Secondary、Icon/Close、Input/Search 及消费扩展分别保留 Variant 来源。样式资产 SoftGlassNeutral/Light/Accent 的 tint 与 Small12/Control20/Card32/Panel48 圆角 token 可显式 ApplyTo，库 slot 可修改文字、颜色、圆角和控件状态。
 
@@ -29,6 +29,16 @@ Showcase 是可操作的控件页，包含禁用按钮、开关、输入清除�
 示例背景 Canvas 已在 Prefab 中制作；`SoftGlassBackdropAttachment` 在页面存活期把它借出为独立根 Canvas，排序在页面前2级，最终释放时归还原父级、序位和布局。后端独立边界必须是 root Canvas，普通嵌套 Item 共用页面组；此 helper 不是运行时 UI 搭建器。动态 Item 增删后调用祖先 `EUIBackdropGroup.RefreshSurfaces()`，不同时给同一实例绑定 UILogic 和 Factory 所有权。
 
 ## GM 与业务扩展
+
+### 构建资格（2026-11-24，当前 Assets 候选）
+
+GM 执行体只在 `UNITY_EDITOR || DEVELOPMENT_BUILD` 编译；运行时还使用 `EmberDevelopmentPolicy.IsEnabled` 检查真实开发资格。Editor 始终保留调试体验；任意 Environment 的 Dev Player 可用，Release Player 禁止。`GAME_DEBUG`、环境名、构建信息和偏好都不能开启 Release GM。原生非 Development 的构建绕开 Ember 设置页时同样使用 Release 分支。
+
+隔离覆盖启动 Show/Switch、旧 GMPage 与柔光 GM 页/Item、时间/退出/确认回调、provider 枚举、注册与最终执行、收藏读写、Submit/指针/长按/右键、HUD 和拖动。Release 保留类型、Binding、脚本 GUID 及 MonoBehaviour 序列化字段；注册不访问 provider，事件不持有委托，回调和公开写接口无操作。直接加载残留 GM 视图会抑制自己的可见/命中区域；固定子 Logic 只处理自己的控件，不借 Page 属性关闭普通父页。
+
+普通背景归 `SoftGlassDemoBackground`，Showcase、ExtensionExample 和 contrast 使用它；旧 `SoftGlassDemoActions` 的 Cycle/Set 写接口仅在开发构建生效，BackgroundMode/AnimateBackground 保留普通视觉兼容转发。`InitializeUI` 与普通设置页 `UIFrameRatePolicy` 保持运行；共享 `UIFrameRateControls` 在 `GMControlLayout` / `GMHudController` 宿主中才按 GM 资格限制，普通设置页不受此限制。
+
+GM Prefab、字体、图片和配置首版仍可能进入 Player，不宣称资源已全面裁剪或包体缩小。旧 GMPage 受管代码原字节保留，仅外围编译包装，Release 同名 partial 在独立文件。当前候选未保存/Bump 模板，真实 Player 隔离和原生 `GAME_DEBUG` 场景仍须本轮构建运行签收，历史 GM 验收不能代替。
 
 控制中心采用四列紧凑布局：标题占左两格，右侧为专用拖动和关闭圆钮；顶层 FSM 方卡、时间开关/恢复和单根倍率条固定在顶部，下方为帧率模式快切和独立滚动的消费项目操作。只有拖动圆钮移动主面板，按住呈黄色。关闭时间调节只禁用滑杆并保留倍率，独立恢复按钮始终将 Unity/Ember 时间同步至 1×。原增强、UI 库及背景演示不再自动注册到正式 GM；独立 Showcase 与 Legacy 仍保留。
 
