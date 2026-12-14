@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windward · 关卡对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1519;color:#e6f1ee;font:14px system-ui,sans-serif}
+header,nav,h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,nav,footer{padding:12px 2vw}header{background:#172529;border-bottom:1px solid #304349}
+strong{color:#64ebcb;letter-spacing:2px}h1,h2{font-size:16px;margin:0}h1{margin-right:auto}
+button,select{background:#19292e;color:inherit;padding:7px 12px;border:1px solid #385056;border-radius:7px;font:inherit;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{color:#102820;background:#64ebcb}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 2vw}
+section{border:1px solid #2c4047;border-radius:9px;overflow:hidden}
+h2{background:#152329;padding:12px}small,footer{color:#a2bbb9;font-weight:400}small{margin-left:auto}
+.view{position:relative;height:calc(100vh - 218px);min-height:310px;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(#263639 1px,transparent 1px) 0 0/18px 18px}
+.view:active{cursor:grabbing}.map,.tile,img{position:absolute;inset:0;transform-origin:0 0}
+.tile{padding:0;border:0;border-radius:0;background:#070d0f;overflow:hidden}img{width:100%;height:100%;user-select:none;pointer-events:none;image-rendering:pixelated}
+.tile span{position:absolute;left:2px;top:2px;background:#071415de;padding:2px 4px;color:white;font:12px system-ui}
+.tile:hover{outline:2px solid #64ebcb;z-index:2}label{cursor:pointer}
+@media(max-width:850px){main{grid-template-columns:1fr}.view{height:38vh;min-height:180px}nav{gap:5px}button,select{padding:6px}}
+</style>
+<header><strong>WINDWARD</strong><h1>关卡对照</h1><button id="single">单关</button><button id="group">组合关卡</button><select aria-label="章节" id="chapter"><option value="prologue">序章</option><option value="forest">森林</option><option value="summit">山顶</option></select></header>
+<nav><button id="prev" aria-label="上一关">←</button><select id="room" aria-label="关卡"></select><button id="next" aria-label="下一关">→</button>
+<button id="minus">−</button><button id="fit">适应窗口</button><button id="plus">＋</button>
+<label><input type="checkbox" id="camera" checked>老版相机</label><label><input type="checkbox" id="labels" checked>房间编号</label></nav>
+<main><section><h2>Mountain <small></small></h2><div class="view"><div class="map"></div></div></section>
+<section><h2>Windward <small></small></h2><div class="view"><div class="map"></div></div></section></main>
+<footer></footer>
+<script src="comparison-data.js"></script>
+<script>
+const rooms=window.roomComparison;
+const initial=window.initialRoom||location.hash.slice(1);
+const el=id=>document.getElementById(id);
+const views=[...document.querySelectorAll('.view')];
+let current=rooms.find(r=>r.name===initial||r.chapter===initial)||rooms[0];
+let grouped=current.chapter===initial, zoom=1, dx=0, dy=0, drag;
+function transform(){
+  views.forEach(view=>{
+    const map=view.firstElementChild;
+    map.style.transform='translate('+(view.clientWidth/2+dx)+'px,'+(view.clientHeight/2+dy)+'px) scale('+zoom+')';
+  });
+}
+function reset(){zoom=1;dx=dy=0;transform()}
+function scale(f,x=0,y=0){
+  const next=Math.max(1,Math.min(20,zoom*f));
+  dx=x+(dx-x)*next/zoom;dy=y+(dy-y)*next/zoom;zoom=next;
+  if(zoom===1)reset();else transform();
+}
+function draw(){
+  if(window===window.top)history.replaceState(null,'','#'+(grouped?current.chapter:current.name));
+  el('chapter').value=current.chapter;
+  el('single').setAttribute('aria-pressed',String(!grouped));
+  el('group').setAttribute('aria-pressed',String(grouped));
+  el('labels').parentElement.hidden=!grouped;
+  el('camera').parentElement.hidden=grouped;
+  const chapter=rooms.filter(r=>r.chapter===current.chapter);
+  el('room').replaceChildren(...chapter.map(r=>new Option(r.number+'  '+r.name,r.name,false,r===current)));
+  const list=grouped?chapter:[current];
+  const camera=!grouped&&el('camera').checked;
+  views.forEach((view,i)=>{
+    const map=view.firstElementChild;
+    map.replaceChildren();
+    const frames=list.map(r=>camera&&!i?[0,0,40,22.5]:r.frames[i]);
+    const left=Math.min(...frames.map(f=>f[0])),right=Math.max(...frames.map(f=>f[0]+f[2]));
+    const low=Math.min(...frames.map(f=>f[1])),top=Math.max(...frames.map(f=>f[1]+f[3]));
+    const unit=Math.min((view.clientWidth-16)/(right-left),(view.clientHeight-16)/(top-low));
+    view.previousElementSibling.lastElementChild.textContent=grouped?(i?'正式蓝图':'原场景坐标')+' · '+list.length+' 关':(i?'正式房间':camera?'老版相机':'老版全景')+' · '+frames[0].slice(2).join(' × ');
+    list.forEach((r,j)=>{
+      const [x,y,w,h]=frames[j],tile=document.createElement(grouped?'button':'div');
+      tile.className='tile';tile.title=r.number+' '+r.name;
+      Object.assign(tile.style,{left:(x-(left+right)/2)*unit+'px',top:((top+low)/2-y-h)*unit+'px',width:w*unit+'px',height:h*unit+'px'});
+      const image=new Image();image.alt=tile.title;image.src=camera&&!i?r.camera:r.photos[i];tile.append(image);
+      if((grouped&&el('labels').checked)||(i&&r.pendingCapture)){const badge=document.createElement('span');badge.textContent=(grouped?r.number:'')+(i&&r.pendingCapture?' 旧截图':'');tile.append(badge)}
+      if(grouped)tile.onclick=()=>{if(!drag?.moved)show(r)};
+      map.append(tile);
+    });
+  });
+  document.querySelector('footer').textContent='滚轮同步缩放 · 拖动平移 · '+(grouped?'点选房间查看单关。按两版各自的世界坐标拼接静态截图，旧取景框边缘可能重叠或留空。':'可切换老版相机与全景。静态截图不模拟机关运动。');
+  if(list.some(r=>r.pendingCapture)) document.querySelector('footer').textContent+='  标有「旧截图」的房间待 Unity 重拍，请在工作台查看最新布局。';
+  reset();
+}
+function show(room){current=room;grouped=false;draw()}
+el('chapter').onchange=e=>{current=rooms.find(r=>r.chapter===e.target.value);draw()};
+el('room').onchange=e=>show(rooms.find(r=>r.name===e.target.value));
+el('group').onclick=()=>{grouped=true;draw()};
+el('single').onclick=()=>show(current);
+el('prev').onclick=()=>show(rooms[(rooms.indexOf(current)+rooms.length-1)%rooms.length]);
+el('next').onclick=()=>show(rooms[(rooms.indexOf(current)+1)%rooms.length]);
+el('camera').onchange=el('labels').onchange=draw;
+el('fit').onclick=reset;el('minus').onclick=()=>scale(.7);el('plus').onclick=()=>scale(1.4);
+for(const view of views){
+  view.onwheel=e=>{e.preventDefault();const b=view.getBoundingClientRect();scale(e.deltaY<0?1.2:1/1.2,e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)};
+  view.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,dx,dy,moved:false};e.target.setPointerCapture(e.pointerId)};
+  view.onpointermove=e=>{
+    if(!drag||!e.buttons)return;
+    const x=e.clientX-drag.x,y=e.clientY-drag.y;
+    if(Math.hypot(x,y)>4)drag.moved=true;
+    if(drag.moved){dx=drag.dx+x;dy=drag.dy+y;transform()}
+  };
+}
+window.onresize=draw;draw();
+</script></html>

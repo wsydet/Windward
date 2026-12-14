@@ -2,7 +2,7 @@ import {validateSafetyWalls} from './safety-walls.mjs';
 import {applyMechanismAuthoring} from './mechanism-authoring.mjs';
 import {applyCanonical,validateCanonical} from './canonical-art.mjs';
 import {applyLayeredDecorations,validateLayeredPatch} from './layered-decorations.mjs';
-import{validateMechanismEdits}from'./mechanisms.mjs';
+import{validateMechanismEdits,isEmptySecretWall}from'./mechanisms.mjs';
 import{validateFallDeath}from'./fall-death.mjs';
 import{normalizeHazards,validateHazards}from'./hazards.mjs';
 export{configureHazards}from'./hazards.mjs';
@@ -23,4 +23,4 @@ export function validatePatch(room,p){if(!p||typeof p!=='object'||!p.changes||ty
 
 export function alignToGrid(room,patch,ids,step){let p=structuredClone(patch),seen=new Set();for(let i of materialize(room,patch)){if(!ids.has(i.id)||seen.has(i.id)||i.role==='reference'||i.derivedPort)continue;seen.add(i.id);let dx=gridSnap(i.x,step)-i.x,dy=gridSnap(i.y,step)-i.y;if(dx||dy)p=move(p,new Set([i.id]),dx,dy)}return p}
 
-export function materialize(room,patch){return applyMechanismAuthoring(room,patch,materializeBase(room,patch));}
+export function materialize(room,patch){return applyMechanismAuthoring(room,patch,materializeBase(room,patch)).filter(i=>!isEmptySecretWall(i));}

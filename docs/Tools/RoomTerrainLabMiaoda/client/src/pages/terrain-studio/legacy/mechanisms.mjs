@@ -1,5 +1,13 @@
 import {installMechanismTemplates,validateMechanismAuthoring} from './mechanism-authoring.mjs';
 export const isMechanism=i=>i?.role==='mechanism'&&!!i.mechanismBinding;
+// Keep the source ID available for validating older drafts, even when there is nothing to draw or move.
+export function isEmptySecretWall(item){
+ const b=item.mechanismBinding;
+ return b?.kind==='secret-wall' && b.emptyVisual===true && !item.mechanismParts?.length &&
+   !item.mechanismVisual && item.sprite===-1 && Array.isArray(item.mechanismShapes) &&
+   item.mechanismShapes.every(s=>!s.enabled || (Array.isArray(s.points) &&
+     s.points.every(([x,y])=>x===s.points[0][0] && y===s.points[0][1])));
+}
 export function mechanismLabel(item){const b=item.mechanismBinding;return b.kind==='mushroom'?`弹射蘑菇 ${b.up?'↑':b.direction<0?'←':'→'}`:({ 'secret-wall':'隐藏墙',checkpoint:'检查点','unlock-zone':'条件解锁区',cloud:'云载具',dandelion:'蒲公英','collapsing-platform':'消失平台',mantis:'螳螂' }[b.kind]??b.label??'原生机关')+(b.emptyVisual?'（空视觉）':'');}
 export function enrichMechanismEditing(data,catalog){
  if(catalog?.schema!=='windward-mechanism-source/v1')throw Error('机关目录版本不正确');
@@ -19,6 +27,7 @@ export function enrichMechanismEditing(data,catalog){
   }
  }
  for(const binding of catalog.items){if(!binding.originalSource)continue;const room=data.rooms.find(r=>r.id===binding.roomId),old=binding.originalSource,item=room.original.items.find(i=>i.id===(binding.editorId??'mechanism:'+binding.objectId));if(!item)continue;Object.assign(item,{x:old.x,y:old.y,w:old.w,h:old.h,order:old.previewOrder??12});item.mechanismParts=(old.parts??[]).map(({image,...part})=>{let index=data.sprites.findIndex(s=>s.id==='native-mechanism-image:'+image);if(index<0){index=data.sprites.length;data.sprites.push({id:'native-mechanism-image:'+image,src:image,w:1,h:1,name:old.label??old.kind});}return{...part,sprite:index};});item.mechanismShapes=old.shapes??[];item.mechanismBinding={...old,preserveIdentity:true,moveOnly:true,preserveBehavior:true};}
+ for(const room of data.rooms)room.original.items=room.original.items.filter(i=>!isEmptySecretWall(i));
  installMechanismTemplates(data);
  return data;
 }
@@ -31,7 +40,7 @@ export function validateMechanismEdits(room,patch){
 // Use the registered Unity object and source scene, never an exported replacement object.
 export function mechanismMovePlan(room,patch){
  validateMechanismEdits(room,patch);
- return room.current.items.filter(isMechanism).filter(i=>i.mechanismBinding.sourceScene).flatMap(i=>{
+ return room.current.items.filter(isMechanism).filter(i=>!isEmptySecretWall(i)&&i.mechanismBinding.sourceScene).flatMap(i=>{
   const c=patch.changes?.[i.id],b=i.mechanismBinding,dx=(c?.dx??0)-(b.sourcePatchOffset?.dx??0),dy=(c?.dy??0)-(b.sourcePatchOffset?.dy??0);if(!dx&&!dy)return[];
   return[{schema:'windward-native-mechanism-move/v1',roomId:room.id,objectId:b.objectId,componentId:b.componentId,globalObjectId:b.globalObjectId,globalComponentId:b.globalComponentId,stableId:b.stableId,kind:b.kind,scene:b.sourceScene,expectedSceneSha256:b.sourceSceneSha256,expectedBehaviorSha256:b.sourceBehaviorSha256,sourceWorldPosition:[...b.sourceWorldPosition],deltaWorld:[dx,-dy,0],targetWorldPosition:b.sourceWorldPosition.map((v,k)=>v+[dx,-dy,0][k]),...(b.recoveryPosition?{sourceRecoveryPosition:[...b.recoveryPosition],targetRecoveryPosition:[b.recoveryPosition[0]+dx,b.recoveryPosition[1]-dy]}:{}),preserveIdentity:true,preserveBehavior:true}];
  });

@@ -12,10 +12,9 @@ const escapeXml = (value: string): string => value.replace(/[&<>"']/g,
 
 export function blueprintMarkup(snapshot: BlueprintSnapshot): string {
   const sections: string[] = [];
-  for (const chapter of ['Forest', 'Summit']) {
+  for (const chapter of ['Prologue', 'Forest', 'Summit']) {
     const rooms: BlueprintRoom[] = snapshot.rooms.filter((room: BlueprintRoom): boolean =>
-      chapter === 'Summit' ? room.id.startsWith('wwr-summit-') :
-        room.id.startsWith('wwr-forest-') || room.name === 'FallingMantisApproach');
+      room.id.startsWith('wwr-' + chapter.toLowerCase() + '-'));
     if (!rooms.length) continue;
     const byName: Map<string, BlueprintRoom> = new Map(rooms.map((room: BlueprintRoom) => [room.name, room]));
     const minX: number = Math.min(...rooms.map((room: BlueprintRoom): number => room.frame[0]));
@@ -37,13 +36,13 @@ export function blueprintMarkup(snapshot: BlueprintSnapshot): string {
           width="${room.frame[2]}" height="${room.frame[3]}" fill="#27443899" stroke="#78b49c" stroke-width="0.4"/>
         <text x="${room.frame[0] + 2 - minX}" y="${maxY - room.frame[1] - room.frame[3] + 4}"
           fill="#e2f0df" font-size="2.5">${escapeXml(room.name)}</text></g>`).join('');
-    sections.push(`<h3>${chapter === 'Forest' ? '森林' : '山顶'} · ${rooms.length} 房 / ${connections.length} 条连接</h3>
+    sections.push(`<h3>${chapter === 'Prologue' ? '序章' : chapter === 'Forest' ? '森林' : '山顶'} · ${rooms.length} 房 / ${connections.length} 条连接</h3>
       <svg role="img" aria-label="${chapter} 关卡连线蓝图" viewBox="-4 -4 ${width + 8} ${height + 8}"
         style="width:100%;max-height:420px;background:#13261e">${boxes}${lines}</svg>
       <details><summary>端口连接清单</summary><ul>${connections.map(
         (pair: BlueprintSnapshot['connections'][number]): string => `<li>${escapeXml(pair[0])} ${escapeXml(pair[1])}
           ↔ ${escapeXml(pair[2])} ${escapeXml(pair[3])}</li>`).join('')}</ul></details>`);
   }
-  return '<h2>已保存的关卡连线蓝图</h2><p>按 Unity 完整房框显示；森林采用方案 A，保留过渡房。悬停可查看房框与端口。</p>'
+  return '<h2>关卡连线蓝图</h2><p>按 Unity 正式蓝图的房框显示。悬停查看房名与坐标，展开清单查看端口。</p>'
     + sections.join('');
 }

@@ -186,6 +186,6 @@ function setupOperationTabs(actions: HTMLElement, toolbar: HTMLElement, views: H
   current.id = 'current-layer-shortcut'; current.type = 'button';
   current.textContent = '编辑层：主体'; current.title = '切换到常用编辑与图层';
   current.onclick = (): void => activate(0);
-  heading.append(current);
+  heading.append(current, element('#room-comparison'));
   activate(0);
 }
