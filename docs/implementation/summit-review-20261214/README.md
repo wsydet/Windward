@@ -1,6 +1,6 @@
 # 山顶逐关网页审阅
 
-十关已确认并写回。第二关原点 Y 校正为 −7.25，第二、五关的五处装饰调整存储格并保留绘制位置。九组连接中心已对齐。备份在 before-unity，历史合稿和各关草稿仅用于回溯。
+十关已确认并写回。第二关原点 Y 校正为 −7.25，第二、五关的五处装饰调整存储格并保留绘制位置。九组连接中心已对齐。写回前场景可从 e5983cc9 恢复，before-unity 已归档至项目同级 Windward-Archives/review-20261214 下的原相对路径，历史合稿和各关草稿仅用于回溯。
 
 [正式网页](https://h5x3dy9zwd.feishuapp.com/app/app_17hb7jtcyk3#wwr-summit-395565921bbd0ba2) · [Unity 实际截图](unity.png) · [机关回读](unity-readback.json)
 

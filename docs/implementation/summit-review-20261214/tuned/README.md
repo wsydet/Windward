@@ -2,7 +2,7 @@
 
 ## 08 → 09 接缝后续调整
 
-在下方十关试玩之后，09 的 Bottom/0 四格单向木台和入口落点下移 0.75 格。台面 Y=80，出生中心 Y=80.91。四格共用宽 4、高 0.3 的单向碰撞体，避免脚跨两格时只下穿一格。编辑器仅为本房这个入口的登记平台识别新高度，运行时整身越界判定保持不变。旧场景为 BeforeLowering.unity.bak，下方 plan.json 和十关记录保留调整前状态。
+在下方十关试玩之后，09 的 Bottom/0 四格单向木台和入口落点下移 0.75 格。台面 Y=80，出生中心 Y=80.91。四格共用宽 4、高 0.3 的单向碰撞体，避免脚跨两格时只下穿一格。编辑器仅为本房这个入口的登记平台识别新高度，运行时整身越界判定保持不变。旧场景已归档至项目同级 Windward-Archives/review-20261214 下原相对路径的 BeforeLowering.unity.bak，下方 plan.json 和十关记录保留调整前状态。
 
 最终基准 unity-layers-22fc9319f933b9987ba2，妙搭 4a3228c，发布单 7718993919477124101。[08 接缝对照](https://h5x3dy9zwd.feishuapp.com/app/app_17hb7jtcyk3?v=4a3228c&summitReview=08#wwr-summit-b1897687dc8b0c8f)
 
@@ -23,6 +23,6 @@ Unity 独立 SummitChapter 从 01 入口连续跑到第 10 房旗台结算。使
 
 结算暂停角色后试玩适配器显示“试玩已中断”，最终流程 LastError 为空。Console 中两条 MCP 连接错误，未见玩法报错。退出 Play 后 FrameworkScene 无脏标记，测试键盘已移除。
 
-重开检查十房地块和矩阵 9,400 项、实体碰撞盒 158 个、检查点和接口锚点。原场景备份为本目录下的 .unity.bak。[计划](plan.json) 继承上轮布局，edits 记录本次地块变动，原哈希用于历史追溯。[机关读数](readback.json) 及最新场景指纹以实际保存版本为准。
+重开检查十房地块和矩阵 9,400 项、实体碰撞盒 158 个、检查点和接口锚点。原场景 .unity.bak 已按上述路径归档。[计划](plan.json) 继承上轮布局，edits 记录本次地块变动，原哈希用于历史追溯。[机关读数](readback.json) 及最新场景指纹以实际保存版本为准。
 
 基准 unity-layers-90195e168dadb548edda。妙搭独立仓库 d357f0c 同步采用状态，8c6f64a 更新静态截图与绘制矩阵，发布单 7718982120868219931。[线上对照](https://h5x3dy9zwd.feishuapp.com/app/app_17hb7jtcyk3?v=8c6f64a&summitReview=04#wwr-summit-d9dd906c0be05107)
