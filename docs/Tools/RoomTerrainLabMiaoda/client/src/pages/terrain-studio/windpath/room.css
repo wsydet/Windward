@@ -1,0 +1,63 @@
+.wp-room {
+  display:grid; width:100%; height:100%; overflow:hidden;
+  grid-template-columns:minmax(0,1fr) 244px;
+  grid-template-rows:46px minmax(0,1fr) 34px;
+  background:#0d151e; color:#e2eef4; font:13px/1.5 system-ui,sans-serif;
+}
+.wp-room * {box-sizing:border-box}
+.wp-room .wr-bar,.wp-room .wr-status {
+  display:flex; gap:6px; align-items:center; padding:0 12px; background:#14212c;
+}
+.wp-room .wr-bar strong {flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.wp-room .wr-bar span {min-width:40px;text-align:center}
+.wp-room .wr-status,.wp-room p {color:#a3baca;font-size:12px}
+.wp-room .wr-side {
+  grid-column:2; grid-row:1/4; overflow:auto; padding:14px;
+  border-left:1px solid #2b404e; background:#14212c;
+}
+.wp-room :is(button,input,select) {
+  min-width:0; background:#0e1b25; color:inherit; font:inherit;
+  padding:5px 8px; border:1px solid #344f61; border-radius:6px;
+}
+.wp-room :is(button,select) {cursor:pointer}
+.wp-room button:hover {border-color:#60dfcf;background:#1c3541}
+.wp-room :is(input,select,button):focus-visible {outline:1px solid #60dfcf}
+.wp-room .wr-side :is(button,input,select) {width:100%}
+.wp-room .wr-palette,.wp-room .wr-fields {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 16px;
+}
+.wp-room .wr-palette button {text-align:left}
+.wp-room .wr-inspector {margin-top:10px}
+.wp-room .wr-fields label {display:flex;align-items:center;gap:6px;color:#a3baca}
+.wp-room .wr-fields input {color:#e2eef4;padding:5px}
+.wp-room input:disabled {opacity:.65}
+.wp-room .wr-delete {color:#ff909a}
+.wp-room .wr-stage {position:relative;overflow:hidden;touch-action:none;user-select:none;outline:none;cursor:grab}
+.wp-room .wr-world {
+  position:absolute; background-color:#132430;outline:1px solid #638194;
+  box-shadow:0 10px 36px #0005;
+}
+.wp-room .wr-world:not(.wr-plain) {
+  background-image:linear-gradient(#81afd81c 1px,transparent 1px),linear-gradient(90deg,#81afd81c 1px,transparent 1px),
+    linear-gradient(#81afd821 1px,transparent 1px),linear-gradient(90deg,#81afd821 1px,transparent 1px);
+  background-size:1em 1em,1em 1em,5em 5em,5em 5em;
+}
+.wp-room .wr-item,.wp-room .wr-port {position:absolute;display:grid;place-items:center}
+.wp-room .wr-shape {position:absolute;inset:0;background:currentColor;opacity:.45;border:1px solid currentColor}
+.wp-room .wr-item span {position:absolute;font: bold clamp(9px,.85em,24px)/1 system-ui;pointer-events:none}
+.wp-room .wr-wall {z-index:0}
+.wp-room .wr-solid,.wp-room .wr-platform {z-index:1}
+.wp-room .wr-solid .wr-shape,.wp-room .wr-platform .wr-shape {opacity:.88;box-shadow:inset 0 3px #ffffff61,inset 0 -3px #16293955}
+.wp-room .wr-item:not(.wr-wall,.wr-solid,.wr-platform) {z-index:2}
+.wp-room .wr-hazard .wr-shape {background:repeating-linear-gradient(135deg,currentColor 0 4px,transparent 4px 8px)}
+.wp-room .wr-item:hover {outline:1px solid white}
+.wp-room .wr-world .wr-item.wr-active {z-index:4;outline:2px solid #60dfcf;box-shadow:0 0 10px #60dfcf66}
+.wp-room .wr-world .wr-item.wr-invalid {outline-color:#ff6571}
+.wp-room .wr-world .wr-item.wr-area {z-index:0;outline:1px dashed currentColor}
+.wp-room .wr-world .wr-item.wr-area.wr-active {outline:2px solid #60dfcf}
+.wp-room .wr-world .wr-item.wr-area.wr-invalid {outline-color:#ff6571}
+.wp-room .wr-area .wr-shape {opacity:.14}
+.wp-room .wr-part {position:absolute;border:1px solid currentColor;background:#ffb96630;pointer-events:none}
+.wp-room .wr-world .wr-item:is(.wr-spawn,.wr-pickup,.wr-checkpoint):not(.wr-active) {z-index:3}
+.wp-room .wr-handle {position:absolute;right:-6px;bottom:-6px;width:12px;height:12px;background:#60dfcf;cursor:nwse-resize;border:1px solid #102030;pointer-events:auto}
+.wp-room .wr-port {border:2px dashed #f7c970;background:#f7c97026;z-index:3;pointer-events:none}

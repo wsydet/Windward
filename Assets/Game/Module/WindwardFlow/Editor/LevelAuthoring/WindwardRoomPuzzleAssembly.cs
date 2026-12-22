@@ -33,6 +33,23 @@ namespace Game.WindwardFlow.Editor
             if ((ap.side, bp.side) is not ((WindwardRoomSide.Left, WindwardRoomSide.Right) or
                 (WindwardRoomSide.Right, WindwardRoomSide.Left) or (WindwardRoomSide.Top, WindwardRoomSide.Bottom) or
                 (WindwardRoomSide.Bottom, WindwardRoomSide.Top))) return "接口必须位于相对边。";
+            if (graph.IsWindpathPilot && a.AuthoringSize == Vector2Int.one && b.AuthoringSize == Vector2Int.one)
+            {
+                var frame = a.ConnectionBoundary;
+                var other = b.ConnectionBoundary;
+                if (frame.size != WindwardRoomPuzzleStandard.BlockSize || other.size != WindwardRoomPuzzleStandard.BlockSize)
+                    return "风径试点单格房要求 42×24 的房框。";
+                if (ap.slot != bp.slot) return "风径试点要求相对边使用相同槽位。";
+                var step = ap.side switch
+                {
+                    WindwardRoomSide.Top => Vector2.up,
+                    WindwardRoomSide.Bottom => Vector2.down,
+                    WindwardRoomSide.Left => Vector2.left,
+                    _ => Vector2.right
+                };
+                if (frame.position + Vector2.Scale(step, frame.size) != other.position)
+                    return "风径试点要求整边对齐，请先调整真实房框与内容。";
+            }
             string problem = WindwardRoomGraph.OpeningProblem(a, ap, b, bp, graph.layoutMode == WindwardRoomLayoutMode.Blueprint);
             if (problem != null) return problem;
             if (Used(edges, a.RoomId, ap.Key) || Used(edges, b.RoomId, bp.Key)) return "此接口已被其他连接占用。";
@@ -174,6 +191,13 @@ namespace Game.WindwardFlow.Editor
                 graph.connections = effective;
                 foreach (var part in graph.nodes.Where(n => preview.members.Contains(n.room.RoomId)))
                     part.graphPosition += preview.position - position;
+                // 风径内容已按世界坐标制作，原点跟随实际房框，不能从画布像素反推。
+                if (graph.IsWindpathPilot && preview.added.Length > 0)
+                    foreach (var id in Component(effective, preview.roomId))
+                    {
+                        var joined = graph.nodes.Single(n => n.room.RoomId == id);
+                        joined.authoredWorldOrigin = joined.room.ConnectionBoundary.position;
+                    }
                 EditorUtility.SetDirty(graph); return true;
             }
             catch (Exception error) { graph.connections = old; node.graphPosition = position; problem = error.Message; return false; }

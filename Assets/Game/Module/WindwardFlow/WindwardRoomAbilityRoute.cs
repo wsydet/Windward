@@ -68,12 +68,12 @@ namespace Game.WindwardFlow
         }
         /// <summary>逐状态遍历，不把分支进度求并集。锁门只阻止通行，不隐式授予。</summary>
         public static int Analyze(WindwardRoomGraph graph, IReadOnlyDictionary<string, WindwardRoomAbilityRoute> rooms,
-            string start, string startPort = null, bool afterDiagnostic = false, IEnumerable<string> initialOwned = null, int maximumStates = 4096)
+            string start, string startPort = null, bool afterDiagnostic = false, IEnumerable<string> initialOwned = null, int maximumStates = 4096, WindwardAbilityRun seed = null)
         {
             ValidateEdges(graph, rooms);
             var first = rooms[start];
             if (first.IsAfterPort(startPort) && !afterDiagnostic) throw new InvalidOperationException("解锁后入口必须使用明确的解锁后诊断预设。");
-            var initial = new WindwardAbilityRun("analysis", initialOwned ?? (afterDiagnostic ? first.After : first.AtPort(startPort)).AllowedIds,
+            var initial = seed?.Copy() ?? new WindwardAbilityRun("analysis", initialOwned ?? (afterDiagnostic ? first.After : first.AtPort(startPort)).AllowedIds,
                 afterDiagnostic && first.IsUnlock ? new[] { first.GrantId } : Array.Empty<string>());
             if (!first.AtPort(startPort).IsSubsetOf(initial.Owned)) throw new InvalidOperationException("起点要求尚未获得的能力。");
             var queue = new Queue<(string room, WindwardAbilityRun run)>(); queue.Enqueue((start, initial));

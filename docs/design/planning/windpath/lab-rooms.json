@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "coordinates": "每房局部 Unity 世界单位。原点 (0,0) 的 y 是起台顶面，x 是房间水平基准。右为 +x，上为 +y，风向 1 向右、-1 向左。点为 [x,y]，spawn 为脚底，bounds、rect、output 为 [左,下,宽,高]。网页向下为正时将纵坐标相对 bounds 顶边翻转。goal=true 的台面顶边为落脚目标，oneWay 仅从上方着陆。",
+  "rooms": [
+    {
+      "id": 1,
+      "title": "借风",
+      "hint": "向右跑进顺风，在断口边长按跳跃，试着把旗留到落地。",
+      "bounds": [-9, -4, 27, 14],
+      "spawn": [-6, 0],
+      "surfaces": [
+        {
+          "kind": "solid",
+          "rect": [-8, -8, 8, 8],
+          "goal": false
+        },
+        {
+          "kind": "solid",
+          "rect": [10, -8, 7, 8],
+          "goal": true
+        }
+      ],
+      "winds": [
+        {
+          "rect": [-2, -1, 13, 8],
+          "direction": 1
+        }
+      ],
+      "recharges": [],
+      "relays": []
+    },
+    {
+      "id": 2,
+      "title": "开路",
+      "hint": "背靠左墙，朝右挥旗。让墙接住后坐，按住右随回弹穿过静风区。",
+      "bounds": [-2, -4, 14, 13],
+      "spawn": [0.49, 0],
+      "surfaces": [
+        {
+          "kind": "solid",
+          "rect": [0, -8, 1.3, 8],
+          "goal": false
+        },
+        {
+          "kind": "solid",
+          "rect": [3.5, -8, 6.5, 8],
+          "goal": true
+        },
+        {
+          "kind": "wall",
+          "rect": [-0.8, 0, 0.8, 3],
+          "goal": false
+        }
+      ],
+      "winds": [
+        {
+          "rect": [1.6, -1, 2.4, 7],
+          "direction": -1
+        }
+      ],
+      "recharges": [],
+      "relays": []
+    },
+    {
+      "id": 3,
+      "title": "收脚",
+      "hint": "跑到右墙再向左挥旗，折返时提前松开左键，落在金色小台上。",
+      "bounds": [-5, -4, 19, 13],
+      "spawn": [-3, 0],
+      "surfaces": [
+        {
+          "kind": "solid",
+          "rect": [-4, -8, 16, 8],
+          "goal": false
+        },
+        {
+          "kind": "oneWay",
+          "rect": [8, 0.14, 2.4, 0.16],
+          "goal": true
+        },
+        {
+          "kind": "wall",
+          "rect": [12, 0, 0.8, 3],
+          "goal": false
+        }
+      ],
+      "winds": [
+        {
+          "rect": [0, -1, 10.5, 7],
+          "direction": 1
+        }
+      ],
+      "recharges": [],
+      "relays": []
+    },
+    {
+      "id": 4,
+      "title": "贴墙",
+      "hint": "原地按空格起跳，约 0.15 秒后按 J＋D 抵消逆风，贴墙后按 A＋空格蹬墙展开踏板。",
+      "bounds": [-1, -3, 15, 14],
+      "spawn": [8.1, 0],
+      "surfaces": [
+        {
+          "kind": "solid",
+          "rect": [6, -7, 3, 7],
+          "goal": false
+        },
+        {
+          "kind": "oneWay",
+          "rect": [1, 3.79, 5.9, 0.16],
+          "goal": true
+        },
+        {
+          "kind": "wall",
+          "rect": [6.9, 0, 0.6, 3.95],
+          "goal": false
+        },
+        {
+          "kind": "wall",
+          "rect": [11, -3, 0.8, 14],
+          "wallSkills": true,
+          "goal": false
+        }
+      ],
+      "winds": [
+        {
+          "rect": [9.75, -3, 1.25, 14],
+          "direction": -1
+        }
+      ],
+      "recharges": [],
+      "relays": []
+    },
+    {
+      "id": 5,
+      "extraWave": "Assets/Game/State/Development/WindpathExtraWave.asset",
+      "lightness": "Assets/Game/State/Development/WindpathLightness.asset",
+      "title": "续旗",
+      "hint": "右缘长跳，按 A＋J 挥旗再切回 D，每穿一环再挥一次，最后松开 D 落台。",
+      "bounds": [-1, -4, 55, 27],
+      "spawn": [2, 7.5],
+      "surfaces": [
+        {
+          "kind": "solid",
+          "rect": [0, -7, 6, 14.5],
+          "goal": false
+        },
+        {
+          "kind": "oneWay",
+          "rect": [38.5, -1.16, 10, 0.16],
+          "goal": true
+        }
+      ],
+      "winds": [],
+      "recharges": [
+        {
+          "center": [19.5, 8],
+          "radius": 2.35
+        },
+        {
+          "center": [27.5, 5.5],
+          "radius": 2.35
+        },
+        {
+          "center": [35.5, 3],
+          "radius": 2.35
+        }
+      ],
+      "relays": []
+    },
+    {
+      "id": 6,
+      "title": "接力",
+      "hint": "跑到右缘长跳，接近最高点时朝左挥旗吹动叶轮，再向右追上喷口送来的风。",
+      "bounds": [-1, -4, 31, 16],
+      "spawn": [6, 0],
+      "surfaces": [
+        {
+          "kind": "solid",
+          "rect": [5, -8, 5, 8],
+          "goal": false
+        },
+        {
+          "kind": "oneWay",
+          "rect": [24, -0.16, 6, 0.16],
+          "goal": true
+        }
+      ],
+      "winds": [],
+      "recharges": [],
+      "relays": [
+        {
+          "center": [3, 4.5],
+          "direction": -1,
+          "output": [11, 0, 15, 9],
+          "outputDirection": 1
+        }
+      ]
+    }
+  ]
+}

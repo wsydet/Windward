@@ -201,6 +201,7 @@ namespace Game.WindwardFlow
             if (!RestartConfirmationPending || Active != null || _transitioning || _restarting || first == null) return false;
             if (PlayerDataModule.Instance.State != SaveServiceState.Ready)
             { LastError = "存档服务正在处理其他事务，不能接管排空票据。"; RunCommandMessage = LastError; return false; }
+            WindpathPilot.CheckRoute(first, false);
             _restarting = true;
             var oldWrites = _writes; var oldProgress = _progress; var oldClock = Clock; var oldLevel = Level;
             var oldRoomAbilities = _roomAbilityRun;

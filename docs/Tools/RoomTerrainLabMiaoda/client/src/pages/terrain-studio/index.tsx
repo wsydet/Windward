@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { roomPhoto } from './room-photos';
 import studioHtml from './studio.html?raw';
+import windpathHtml from '../../../../Windpath.html?raw';
 import comparisonHtml from './comparison.html?raw';
 import comparisonData from './comparison-data.js?raw';
 import './legacy/style.css';
@@ -29,6 +30,34 @@ function openComparison(): void {
 }
 
 export default function TerrainStudio(): React.ReactElement {
+  useEffect(() => {
+    const launch = document.getElementById('windpath-open');
+    const panel = document.createElement('dialog');
+    panel.style.cssText = 'width:100vw;height:100vh;max-width:none;max-height:none;border:none;padding:0;background:#0d151e';
+    const close = document.createElement('button');
+    close.textContent = '← 返回旧版工作台（本页保留新路线）';
+    close.style.cssText = 'height:32px;background:transparent;color:#99c5cb;border:none;cursor:pointer;padding:0 16px';
+    close.onclick = () => panel.close();
+    // The legacy editor binds destructive shortcuts on window.
+    panel.onkeydown = event => event.stopPropagation();
+    const frame = document.createElement('iframe');
+    frame.title = '风径 · 新路线';
+    frame.style.cssText = 'display:block;width:100%;height:calc(100% - 32px);border:none';
+    frame.srcdoc = windpathHtml;
+    panel.append(close, frame);
+    // Keep the iframe mounted while the dialog is closed, including after Esc.
+    const open = () => {
+      if (!panel.isConnected) document.body.append(panel);
+      panel.showModal();
+      frame.focus();
+    };
+    launch?.addEventListener('click', open);
+    return () => {
+      launch?.removeEventListener('click', open);
+      panel.remove();
+    };
+  }, []);
+
   useEffect(() => {
     void import('./legacy/app.js');
     const button = document.getElementById('room-comparison');

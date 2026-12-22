@@ -48,6 +48,7 @@ namespace Game.WindwardPlayer
         public WindwardFlagTuning Tuning { get; }
         public WindwardWindField SelfField { get; private set; }
         public bool Requested { get; private set; }
+        public bool StaticRefillOnly { get; set; }
         public bool InAction { get; internal set; }
         public int GeneratedCount { get; private set; }
         public int SoundCount { get; internal set; }
@@ -63,6 +64,14 @@ namespace Game.WindwardPlayer
         #endregion
         // --------------------------------------------------------
         #region 内部方法
+        public bool TryRefillFromRing()
+        {
+            if (_disposed || !StaticRefillOnly || !WaveUnlocked || RemainingUses != 0) return false;
+            _arrivalUses = 1;
+            _spent = false;
+            return true;
+        }
+
         private void Launched(LaunchRequest2D request)
         {
             if (_disposed) return;
@@ -95,14 +104,15 @@ namespace Game.WindwardPlayer
         {
             if (_disposed) return;
             if (_context.Health != null && _context.Health.Current <= 0) { ClearWorld(); return; }
-            if (_context.JumpWindow.HasGroundSupport) _sawGround = true;
+            bool floor = _context.JumpWindow.HasGroundSupport && (!StaticRefillOnly ||
+                _context.Sensors.Ground && !_context.Sensors.Ground.attachedRigidbody);
+            if (floor) _sawGround = true;
             if (!_context.JumpWindow.HasGroundSupport && _sawGround) _wasAirborne = true;
-            else if (_wasAirborne && !InAction) { _arrivalUses = 1; _wasAirborne = false; }
-            if (!InAction && _context.JumpWindow.HasGroundSupport && !_context.Input.JumpRequested)
+            else if (_wasAirborne && !InAction && floor) { _arrivalUses = 1; _wasAirborne = false; }
+            if (!InAction && floor && !_context.Input.JumpRequested)
             { SelfField?.Weaken(); _spent = false; }
             if (SelfField != null && !SelfField.IsAlive) SelfField = null;
-            if (SelfField == null && !InAction) _spent = false;
-            if (SelfField != null && !SelfField.Strong && !InAction) _spent = false;
+            if (!StaticRefillOnly && !InAction && (SelfField == null || !SelfField.Strong)) _spent = false;
             Requested = _button.ConsumePress() && CanWave;
             _receiver.Refresh();
         }
@@ -110,9 +120,22 @@ namespace Game.WindwardPlayer
         public void ApplyRoomEligibility(bool allowed)
         {
             if (_disposed) throw new ObjectDisposedException(nameof(WindwardFlagSession));
+            // 禁旗时 ClearWorld 解除了风场绑定，恢复资格时只重绑一次。
+            if (allowed && !_roomAllowed) _receiver.Bind(_context);
             _roomAllowed = allowed; _runtimeUnlocked |= allowed;
             Requested = false; _button.ClearPending();
             if (!allowed) { CurrentAction?.End(); ClearWorld(); }
+        }
+        private int _lastCharge;
+        public bool TryRechargeFromStrongWind()
+        {
+            if (_disposed || !WaveUnlocked || !_spent || GeneratedCount == _lastCharge ||
+                _context.JumpWindow.HasGroundSupport || !SelfField || !SelfField.isActiveAndEnabled ||
+                !SelfField.IsAlive || !SelfField.Strong) return false;
+            _lastCharge = GeneratedCount;
+            _spent = false;
+            _arrivalUses = 1;
+            return true;
         }
         internal void Begin() { Requested = false; _spent = true; if (_arrivalUnlocked.HasValue) _arrivalUses--; InAction = true; ActionElapsed = 0; }
         internal void Generate(int direction)

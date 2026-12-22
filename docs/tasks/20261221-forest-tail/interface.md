@@ -1,0 +1,6 @@
+Game.WindwardFlow 全部 public 字段。F6 checkpoint windpath.f6。F8 事件 windpath.f8.glide，before 同 F5，after 复制并设 allowGlide=true，grants 仅 allowGlide=true。F9 用 after。F8 必须实际放置解锁触发物。
+WindpathSkiff 挂 Kinematic Rigidbody2D 甲板，BoxCollider2D deck，BoxCollider2D[] guards，SpriteRenderer[] rails，float distance 正向航程。按 Trial.Layout.AddSkiff 布置护栏与固定浅槽。FE 如需原螳螂行程控制挂 WindpathFerryLimit，float distance，搭配原 CarrierMotion。
+WindpathCanopy 挂空物体，Transform ring，float radius，GameObject runway，GameObject landing，Transform wheel (仅F9)，BoxCollider2D outlet (仅F9，禁用作范围)，Transform safety (仅F9 检查点位置，进入右侧后切换至吹轮，若向左行则告知)。各平台带视觉子节点整体切换。环提供可见子物体。滑翔由玩家自动挂载。
+坐标全部按 Transform 世界坐标。F9 runway 指蓝台，safety 放其表面正中，F8 runway 也指蓝台。请统一各房中段检查点 windpath.f6 等小写（f8、f9 在蓝台）。
+WindpathCanopy 应挂在 WindwardRoomContent 之下。F8/F9 中段检查点触发器挂在 runway 子树，随蓝台一并激活。蓝台以外的出生检查点请用其他 id。
+F6 第一辆 demo 用原螳螂加 WindpathFerryLimit，distance=5，dock 绑蓝台 GameObject，nextFerry 绑第二辆风舟根 GameObject，dockCheckpoint 绑蓝台 WindwardCheckpoint（windpath.f6，触发器应随蓝台启用），第二辆 WindpathSkiff.distance=8，自带的 WindpathFerryLimit.dock 绑金台，nextFerry 和 dockCheckpoint 留空。lamp 两车均可选。保持第一辆在 WindwardRoomContent 下。空车正向发车到终点且无人开蓝台，检查点激活或恢复开启第二辆，第二辆载客发车连续承载净位移累计至少2.5且载客到终点开金台。FE 两辆 WindpathFerryLimit.ridingWind 各绑对应风场 BoxCollider2D。

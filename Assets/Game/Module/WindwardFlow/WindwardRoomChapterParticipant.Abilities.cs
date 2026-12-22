@@ -1,4 +1,5 @@
 ﻿using System;
+using Cysharp.Threading.Tasks;
 using System.Collections.Generic;
 using System.Linq;
 using Game.Player;
@@ -11,6 +12,7 @@ namespace Game.WindwardFlow
 {
     public sealed partial class WindwardRoomChapterParticipant
     {
+        internal string ActiveCheckpoint => _life?.Recovery?.Checkpoint?.CheckpointId;
         private WindwardAbilityRun _abilityRun;
         private readonly List<AbilityGate> _abilityGates = new();
         internal bool OwnsAbilitySession(WindwardLife life, WindwardAbilityRun run)
@@ -40,6 +42,7 @@ namespace Game.WindwardFlow
                     if (record.IsOpen && player.Context.Skills.TryGet(record.Id, out var runtime) && runtime.IsEnabled) result.Add("skill/" + record.Id);
                 }
                 if (player.GetComponent<WindwardFlagActor>()?.Session?.WaveUnlocked == true) result.Add(WindwardAbilityPlan.FlagWave);
+                if (player.GetComponent<WindpathGlider>()?.enabled == true) result.Add(WindwardAbilityPlan.Glide);
                 return result.OrderBy(id => id, StringComparer.Ordinal).ToArray();
             }
         }
@@ -56,6 +59,7 @@ namespace Game.WindwardFlow
                 UnlockCommits++;
                 try { ApplyCurrentAbilityPolicy(player); RefreshAbilityGates(); }
                 catch (Exception failure) { Fail(failure); return false; }
+                if (WindpathPilot.Active) WindwardFlowModule.Instance.SaveAsync().Forget();
             }
             LastAbilityDenial = null; return true;
         }
@@ -67,6 +71,9 @@ namespace Game.WindwardFlow
             var flag = player.GetComponent<WindwardFlagActor>()?.Session;
             if (flag == null) throw new InvalidOperationException("冻结能力需要唯一的正式挥旗Session。");
             flag.ApplyRoomEligibility(policy.WaveAllowed);
+            var glider = player.GetComponent<WindpathGlider>();
+            if (!glider && policy.GlideAllowed) glider = player.gameObject.AddComponent<WindpathGlider>();
+            if (glider) glider.enabled = policy.GlideAllowed;
         }
         private bool Qualified(string room, string port, string target, string targetPort)
             => _plan.Routes == null || _abilityRun != null && _plan.Routes[room].CanUsePort(port, _abilityRun)

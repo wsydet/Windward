@@ -55,6 +55,8 @@ namespace Game.WindwardFlow
     [CreateAssetMenu(menuName = "Windward/Room Graph")]
     public sealed class WindwardRoomGraph : ScriptableObject
     {
+        public string graphId;
+        public bool IsWindpathPilot => graphId == WindpathPilot.RouteId;
         public WindwardRoomLayoutMode layoutMode;
         public WindwardRoomLayoutRoot[] layoutRoots = Array.Empty<WindwardRoomLayoutRoot>();
         public WindwardRoomNode[] nodes = Array.Empty<WindwardRoomNode>();

@@ -1,0 +1,429 @@
+{
+  "version": 1,
+  "rooms": [
+    {
+      "id": 6,
+      "code": "P1",
+      "hint": "轻点空格跳上矮阶，靠近溪边长按跳过溪水。落水后向左走回。",
+      "bounds": [-21, -7, 42, 24],
+      "spawn": [-14, 0],
+      "checkpoint": null,
+      "surfaces": [
+        { "kind": "solid", "rect": [-20, -7, 12, 7] },
+        { "kind": "solid", "rect": [-8, -7, 8, 8] },
+        { "kind": "creek", "rect": [0, -1, 6, 2] },
+        { "kind": "solid", "rect": [6, -7, 12, 8], "goal": true }
+      ],
+      "winds": []
+    },
+    {
+      "id": 7,
+      "code": "P2",
+      "hint": "平地按 A + J 看向右反冲。靠近高岸长按跳，空中向左挥旗，再按 D 落岸。",
+      "bounds": [-21, -7, 42, 24],
+      "spawn": [-12, 0],
+      "checkpoint": null,
+      "surfaces": [
+        { "kind": "solid", "rect": [-20, -7, 38, 7] },
+        { "kind": "oneWay", "rect": [4, 4.42, 13, 0.18], "goal": true }
+      ],
+      "winds": []
+    },
+    {
+      "id": 1,
+      "code": "P3",
+      "hint": "从静地起跑，顺风到桥边长按跳跃。落下后沿左侧台阶回桥。",
+      "bounds": [-16, -13, 42, 24],
+      "spawn": [-6, 0],
+      "checkpoint": null,
+      "surfaces": [
+        {
+          "kind": "solid",
+          "rect": [-9, -13, 7, 13]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [-2, -0.18, 2, 0.18]
+        },
+        {
+          "kind": "solid",
+          "rect": [-2, -13, 11, 3.5]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [-2, -7.18, 3, 0.18]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [-2, -4.68, 2.5, 0.18]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [-2, -2.43, 2, 0.18]
+        },
+        {
+          "kind": "solid",
+          "rect": [9, -13, 9, 13],
+          "goal": true
+        }
+      ],
+      "winds": [
+        {
+          "direction": 1,
+          "rect": [0, -0.6, 10, 7]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "code": "P4",
+      "hint": "先在平地向右挥旗看风纹。到蓝台再向右挥，跟着回弹跳过逆风。",
+      "bounds": [-21, -8, 42, 24],
+      "spawn": [-9, 0],
+      "checkpoint": [0, 0, 2.8],
+      "surfaces": [
+        {
+          "kind": "solid",
+          "rect": [-11, -7, 9.6, 7]
+        },
+        {
+          "kind": "solid",
+          "rect": [-1.4, -7, 2.8, 7]
+        },
+        {
+          "kind": "solid",
+          "rect": [3, -7, 9, 6.25],
+          "goal": true
+        },
+        {
+          "kind": "wall",
+          "rect": [-11, 0, 0.6, 3]
+        },
+        {
+          "kind": "wall",
+          "rect": [-2, 0, 0.6, 2.65]
+        }
+      ],
+      "winds": [
+        {
+          "direction": -1,
+          "rect": [-8, -0.5, 3, 6]
+        },
+        {
+          "direction": -1,
+          "rect": [1.6, -1, 1.45, 7]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "code": "P5",
+      "hint": "借右墙向左挥，折返松手停在蓝台。往右跳上层，或走下层取 13。",
+      "bounds": [-11, -8, 42, 24],
+      "spawn": [-3, 0],
+      "checkpoint": [8.6, 0, 3.4],
+      "surfaces": [
+        {
+          "kind": "solid",
+          "rect": [-5, -7, 17, 7]
+        },
+        {
+          "kind": "wall",
+          "rect": [12, -7, 0.8, 9]
+        },
+        {
+          "kind": "solid",
+          "rect": [12.8, -7, 9.2, 4.5]
+        },
+        {
+          "kind": "solid",
+          "rect": [19, -2.5, 3, 2.4]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [14, 2.22, 5.5, 0.18]
+        },
+        {
+          "kind": "solid",
+          "rect": [22, -7, 4, 9],
+          "goal": true
+        }
+      ],
+      "winds": [
+        {
+          "direction": 1,
+          "rect": [0, -1, 10.5, 7]
+        }
+      ],
+      "token": [16, -1.55]
+    },
+    {
+      "id": 4,
+      "code": "F2",
+      "hint": "向右跳贴树干，松跳后向左蹬，再从左壁向右蹬。两侧都蹬过后蓝门打开。",
+      "bounds": [-15, -3, 42, 24],
+      "spawn": [4, 0],
+      "checkpoint": [2.6, 5.5, 2.2],
+      "surfaces": [
+        {
+          "kind": "solid",
+          "rect": [0.5, -3, 5.5, 3]
+        },
+        {
+          "kind": "wall",
+          "rect": [0.5, 0, 1, 19.5]
+        },
+        {
+          "kind": "exitWall",
+          "rect": [6, 0, 1, 14]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [1.5, 5.32, 2.4, 0.18]
+        },
+        {
+          "kind": "solid",
+          "rect": [7, -3, 6, 17],
+          "goal": true
+        },
+        {
+          "kind": "solid",
+          "rect": [0.5, 19.5, 12.5, 1]
+        }
+      ],
+      "winds": []
+    },
+    {
+      "id": 5,
+      "code": "F3",
+      "hint": "先借风蹬上左枝。借短台越过高墙后起跳向右挥，贴右墙再向左蹬上虚线台。",
+      "bounds": [-17, -5, 42, 24],
+      "spawn": [-3, -0.5],
+      "checkpoint": [8.4, 4.2, 1.96],
+      "surfaces": [
+        {
+          "kind": "solid",
+          "rect": [-10, -5, 10, 4.5]
+        },
+        {
+          "kind": "lowerWall",
+          "rect": [0, -5, 1, 9.2]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [-9, 4.02, 9, 0.18]
+        },
+        {
+          "kind": "runway",
+          "rect": [1, -5, 10, 9.2]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [1, 6.42, 3.8, 0.18]
+        },
+        {
+          "kind": "wall",
+          "rect": [6.9, 4.2, 0.6, 5.5]
+        },
+        {
+          "kind": "upperWall",
+          "rect": [11, 4.2, 0.8, 9]
+        },
+        {
+          "kind": "landing",
+          "rect": [3, 9.72, 6.2, 0.18]
+        },
+        {
+          "kind": "solid",
+          "rect": [18, 13.2, 0.7, 4.7]
+        },
+        {
+          "kind": "solid",
+          "rect": [11.8, -5, 6.2, 18.2],
+          "goal": true
+        }
+      ],
+      "winds": [
+        {
+          "direction": 1,
+          "rect": [-2, -1, 2, 5.1]
+        },
+        {
+          "direction": -1,
+          "rect": [9.75, 4.2, 1.25, 8.8]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "code": "F1",
+      "hint": "跳踩红菇到蓝旗，再踩斜菇向右飞    ·    粉钻可选 10 / 5",
+      "bounds": [-21, -4, 42, 24],
+      "spawn": [-17, 0],
+      "surfaces": [
+        {
+          "kind": "solid",
+          "rect": [-20, -2, 40, 2]
+        },
+        {
+          "kind": "up",
+          "rect": [-11, 0.9, 3, 0.4]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [-7, 5.8, 13, 0.2]
+        },
+        {
+          "kind": "side",
+          "rect": [3, 6.9, 2.5, 0.4]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [9, 9.8, 10, 0.2],
+          "goal": true
+        },
+        {
+          "kind": "oneWay",
+          "rect": [-13, 5.8, 6, 0.2]
+        },
+        {
+          "kind": "10",
+          "rect": [-12, 7, 0, 0]
+        },
+        {
+          "kind": "5",
+          "rect": [18, 11, 0, 0]
+        }
+      ],
+      "winds": [],
+      "checkpoint": [-2, 6, 8]
+    },
+    {
+      "id": 9,
+      "code": "F4",
+      "hint": "白心直上，绿缘斜弹    ·    J 吹灰后等转绿，离开花面再试",
+      "bounds": [-21, -4, 42, 24],
+      "spawn": [-17, 0],
+      "surfaces": [
+        {
+          "kind": "solid",
+          "rect": [-20, -2, 40, 2]
+        },
+        {
+          "kind": "flower",
+          "rect": [-12, 0.9, 5, 0.4]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [-6, 5.8, 15, 0.2]
+        },
+        {
+          "kind": "flower",
+          "rect": [2.9, 6.9, 3.6, 0.4]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [8, 9.8, 11, 0.2],
+          "goal": true
+        }
+      ],
+      "winds": []
+    },
+    {
+      "id": 10,
+      "code": "F5",
+      "hint": "左花弹到蓝旗，向右走    ·    灰叉为未开放支路，粉钻可选 12",
+      "bounds": [-21, -4, 42, 24],
+      "spawn": [-17, 0],
+      "surfaces": [
+        {
+          "kind": "solid",
+          "rect": [-20, -2, 40, 2]
+        },
+        {
+          "kind": "flower",
+          "rect": [-12, 0.9, 5, 0.4]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [-6, 4.8, 16, 0.2]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [10, 4.8, 9, 0.2],
+          "goal": true
+        },
+        {
+          "kind": "closed",
+          "rect": [1, 11, 0, 0]
+        },
+        {
+          "kind": "closed",
+          "rect": [1, 2, 0, 0]
+        },
+        {
+          "kind": "oneWay",
+          "rect": [-9, 7.8, 5, 0.2]
+        },
+        {
+          "kind": "12",
+          "rect": [-8, 9, 0, 0]
+        }
+      ],
+      "winds": [],
+      "checkpoint": [2, 5, 10]
+    },
+    {
+      "id": 11, "code": "F6",
+      "hint": "绿车与蓝灯之间还有一段轨道    ·    在地面朝右挥旗",
+      "bounds": [-21,-6,42,24], "spawn": [-15,1], "checkpoint": [-6,3.8,5],
+      "surfaces": [
+        {"kind":"solid","rect":[-20,-6,16,7]},
+        {"kind":"demo","rect":[-14,2.3,3,5]},
+        {"kind":"dock","rect":[-8.5,3.4,5,0.4]},
+        {"kind":"skiff","rect":[-3,5.2,8,8]},
+        {"kind":"landing","rect":[13.5,7.6,6.5,0.6],"goal":true}
+      ], "winds":[]
+    },
+    {
+      "id": 12, "code": "F7",
+      "hint": "跳进风舟朝右按 J    ·    靠岸后从舟内向右跳，踩白心弹上右岸    ·    右端下落取粉钻",
+      "bounds": [-21,-6,42,24], "spawn": [-16,3], "checkpoint": [15,8,6],
+      "surfaces": [
+        {"kind":"solid","rect":[-20,-6,8,9]},
+        {"kind":"skiff","rect":[-11.5,3.5,8,6]},
+        {"kind":"flower","rect":[5,1.8,5.6,0.4]},
+        {"kind":"oneWay","rect":[12,7.8,4,0.2]},
+        {"kind":"oneWay","rect":[16,7.8,2.2,0.2],"goal":true},
+        {"kind":"oneWay","rect":[14,4.3,6,0.2]},
+        {"kind":"oneWay","rect":[14,6.1,2,0.2]},
+        {"kind":"9","rect":[17,5.4,0,0]}
+      ], "winds":[]
+    },
+    {
+      "id":13, "code":"F8",
+      "hint":"右缘长跳，朝左挥旗后转右穿环，补旗再朝左挥，转右落岸",
+      "bounds":[-21,-7,42,24], "spawn":[-14,6],
+      "extraWave":"Assets/Game/State/Development/WindpathExtraWave.asset",
+      "lightness":"Assets/Game/State/Development/WindpathLightness.asset",
+      "ring":[2,9,2.35],
+      "surfaces":[
+        {"kind":"runway","rect":[-20,-7,10,13]},
+        {"kind":"oneWay","rect":[9,4.8,11,0.2],"goal":true}
+      ], "winds":[]
+    },
+    {
+      "id":14, "code":"F9",
+      "hint":"右缘长跳，朝左挥后转右穿环，再左挥转右，落到蓝旗",
+      "bounds":[-21,-3,42,24], "spawn":[-19.5,6], "checkpoint":[1.75,9,3.5],
+      "extraWave":"Assets/Game/State/Development/WindpathExtraWave.asset",
+      "lightness":"Assets/Game/State/Development/WindpathLightness.asset",
+      "ring":[-4.5,8.8,2.35], "wheel":[-3.5,13.5], "outlet":[4.5,9,11.5,9],
+      "surfaces":[
+        {"kind":"runway","rect":[-20,-7,4,13]},
+        {"kind":"oneWay","rect":[0,8.8,3.5,0.2]},
+        {"kind":"oneWay","rect":[17.5,8.8,2.5,0.2],"goal":true}
+      ], "winds":[]
+    }
+  ]
+}

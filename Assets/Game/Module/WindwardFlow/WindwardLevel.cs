@@ -21,13 +21,34 @@ namespace Game.WindwardFlow
         public string BgmKey => _bgmKey;
         public WindwardLevel Next => _next;
         public PlayerConfig PlayerConfig => _playerConfig;
+#if UNITY_EDITOR
+        // 仅冻结本次直达入口，原 Level 和 Trial 保持 P1，继续与重开走正式路径。
+        internal PlayerEntryRequest CreatePilotEntry(string roomId, WindwardAbilityRun seed)
+        {
+            var copy = Instantiate(this);
+            copy._roomTrial = Instantiate(_roomTrial);
+            try
+            {
+                copy._roomTrial.AnalysisSeed = seed;
+                copy._roomTrial.startRoom = roomId;
+                copy._roomTrial.startPort = "";
+                copy._entrySpawnId = roomId + ".default";
+                return copy.CreateEntry();
+            }
+            finally
+            {
+                Destroy(copy._roomTrial);
+                Destroy(copy);
+            }
+        }
+#endif
         public PlayerEntryRequest CreateEntry(PlatformerSnapshot snapshot = null)
         {
             WindwardRoomPlan roomPlan=null;PlayerEntryRequest entry=null;
             try
             {
                 _chapterRoute?.Validate();
-                var initialAbilities = WindwardPlaytestAbilities.Enabled
+                var initialAbilities = WindwardPlaytestAbilities.Enabled && _roomTrial?.graph?.IsWindpathPilot != true
                     ? WindwardPlaytestAbilities.Capture(_playerConfig.Powers) : _chapterRoute?.first == this
                     ? _chapterRoute.startingProfile?.Capture(_playerConfig.Powers) : null;
                 roomPlan=_roomTrial?.Capture(_playerConfig.Powers, _entrySpawnId, initialAbilities);

@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>风径 · 新路线</title>
+<style>.wp-board {
+  display:grid;
+  grid-template: auto minmax(0,1fr) auto / minmax(0,1fr) 228px;
+  height:100%;
+  background:#0d151e;
+  color:#e2eef4;
+  font:13px/1.55 system-ui,sans-serif;
+}
+.wp-board .wb-bar {
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  background:#14212c;
+  border-block:1px solid #2b404e;
+}
+.wp-board canvas {width:100%;height:100%;touch-action:none;cursor:grab;min-width:0;min-height:0}
+.wp-board canvas:active {cursor:grabbing}
+.wp-board aside {background:#14212c;padding:14px;overflow:auto;border-left:1px solid #2b404e}
+.wp-board h3 {font-size:17px;margin:6px 0}
+.wp-board h4 {margin:16px 0 8px;border-top:1px solid #2b404e;padding-top:12px}
+.wp-board button,.wp-board select {
+  color:inherit;
+  font:inherit;
+  border:1px solid #395361;
+  background:#1c303e;
+  padding:5px 11px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.wp-board aside :is(button,select) {width:100%;margin:5px 0}
+.wp-board button:disabled {opacity:.42;cursor:default}
+.wp-board button:hover:enabled {border-color:#60dfcf}
+.wp-board .wb-bar:last-child button:last-child:enabled {color:#092226;background:#60dfcf}
+.wp-board small,.wp-board span {font-size:12px;color:#a1b8c7}
+.wp-board output {min-width:42px;text-align:center}
+.wp-board strong {flex:1;font-weight:500}
+
+.wp-room {
+  display:grid; width:100%; height:100%; overflow:hidden;
+  grid-template-columns:minmax(0,1fr) 244px;
+  grid-template-rows:46px minmax(0,1fr) 34px;
+  background:#0d151e; color:#e2eef4; font:13px/1.5 system-ui,sans-serif;
+}
+.wp-room * {box-sizing:border-box}
+.wp-room .wr-bar,.wp-room .wr-status {
+  display:flex; gap:6px; align-items:center; padding:0 12px; background:#14212c;
+}
+.wp-room .wr-bar strong {flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.wp-room .wr-bar span {min-width:40px;text-align:center}
+.wp-room .wr-status,.wp-room p {color:#a3baca;font-size:12px}
+.wp-room .wr-side {
+  grid-column:2; grid-row:1/4; overflow:auto; padding:14px;
+  border-left:1px solid #2b404e; background:#14212c;
+}
+.wp-room :is(button,input,select) {
+  min-width:0; background:#0e1b25; color:inherit; font:inherit;
+  padding:5px 8px; border:1px solid #344f61; border-radius:6px;
+}
+.wp-room :is(button,select) {cursor:pointer}
+.wp-room button:hover {border-color:#60dfcf;background:#1c3541}
+.wp-room :is(input,select,button):focus-visible {outline:1px solid #60dfcf}
+.wp-room .wr-side :is(button,input,select) {width:100%}
+.wp-room .wr-palette,.wp-room .wr-fields {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 16px;
+}
+.wp-room .wr-palette button {text-align:left}
+.wp-room .wr-inspector {margin-top:10px}
+.wp-room .wr-fields label {display:flex;align-items:center;gap:6px;color:#a3baca}
+.wp-room .wr-fields input {color:#e2eef4;padding:5px}
+.wp-room input:disabled {opacity:.65}
+.wp-room .wr-delete {color:#ff909a}
+.wp-room .wr-stage {position:relative;overflow:hidden;touch-action:none;user-select:none;outline:none;cursor:grab}
+.wp-room .wr-world {
+  position:absolute; background-color:#132430;outline:1px solid #638194;
+  box-shadow:0 10px 36px #0005;
+}
+.wp-room .wr-world:not(.wr-plain) {
+  background-image:linear-gradient(#81afd81c 1px,transparent 1px),linear-gradient(90deg,#81afd81c 1px,transparent 1px),
+    linear-gradient(#81afd821 1px,transparent 1px),linear-gradient(90deg,#81afd821 1px,transparent 1px);
+  background-size:1em 1em,1em 1em,5em 5em,5em 5em;
+}
+.wp-room .wr-item,.wp-room .wr-port {position:absolute;display:grid;place-items:center}
+.wp-room .wr-shape {position:absolute;inset:0;background:currentColor;opacity:.45;border:1px solid currentColor}
+.wp-room .wr-item span {position:absolute;font: bold clamp(9px,.85em,24px)/1 system-ui;pointer-events:none}
+.wp-room .wr-wall {z-index:0}
+.wp-room .wr-solid,.wp-room .wr-platform {z-index:1}
+.wp-room .wr-solid .wr-shape,.wp-room .wr-platform .wr-shape {opacity:.88;box-shadow:inset 0 3px #ffffff61,inset 0 -3px #16293955}
+.wp-room .wr-item:not(.wr-wall,.wr-solid,.wr-platform) {z-index:2}
+.wp-room .wr-hazard .wr-shape {background:repeating-linear-gradient(135deg,currentColor 0 4px,transparent 4px 8px)}
+.wp-room .wr-item:hover {outline:1px solid white}
+.wp-room .wr-world .wr-item.wr-active {z-index:4;outline:2px solid #60dfcf;box-shadow:0 0 10px #60dfcf66}
+.wp-room .wr-world .wr-item.wr-invalid {outline-color:#ff6571}
+.wp-room .wr-world .wr-item.wr-area {z-index:0;outline:1px dashed currentColor}
+.wp-room .wr-world .wr-item.wr-area.wr-active {outline:2px solid #60dfcf}
+.wp-room .wr-world .wr-item.wr-area.wr-invalid {outline-color:#ff6571}
+.wp-room .wr-area .wr-shape {opacity:.14}
+.wp-room .wr-part {position:absolute;border:1px solid currentColor;background:#ffb96630;pointer-events:none}
+.wp-room .wr-world .wr-item:is(.wr-spawn,.wr-pickup,.wr-checkpoint):not(.wr-active) {z-index:3}
+.wp-room .wr-handle {position:absolute;right:-6px;bottom:-6px;width:12px;height:12px;background:#60dfcf;cursor:nwse-resize;border:1px solid #102030;pointer-events:auto}
+.wp-room .wr-port {border:2px dashed #f7c970;background:#f7c97026;z-index:3;pointer-events:none}
+
+body{margin:0;background:#0d151e;color:#e2eef4;font:13px/1.55 system-ui,"Microsoft YaHei",sans-serif;display:grid;grid-template-rows:auto minmax(380px,1fr);min-width:960px;height:100vh;color-scheme:dark}
+#bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#14212c;border-bottom:1px solid #2b404e;white-space:nowrap}
+#bar strong{font-size:17px;color:#60dfcf;letter-spacing:1px;margin-right:6px}
+#bar button,#bar select,#guide button{background:#192c38;border:1px solid #364f60;border-radius:6px;font:inherit;color:inherit;padding:7px 10px;cursor:pointer}
+#bar button:hover,#guide button:hover{border-color:#60dfcf}
+#bar button:disabled{opacity:.4;cursor:default}
+#bar [aria-pressed=true]{background:#224443;color:#7ef9e3;border-color:#47958c}
+#bar #export{background:#60dfcf;color:#0d2429;font-weight:700}
+#rooms{width:clamp(132px,15vw,260px);text-overflow:ellipsis}
+#info{font-size:11px;line-height:1.65;color:#99b7c6;margin-right:auto}
+#state.dirty{color:#f7c970}
+#host{min-width:0;min-height:0;overflow:hidden}
+#guide,#notice{background:#142633;border:1px solid #476778;border-radius:10px;color:#e2eef4;box-shadow:0 14px 60px #0008}
+#guide{width:430px;padding:24px;line-height:1.9;font-size:14px}
+#guide::backdrop{background:#03090ec9}
+#guide b{color:#60dfcf}
+#notice:not(:empty){position:fixed;bottom:36px;left:50%;transform:translateX(-50%);padding:9px 20px;color:#f7c970;z-index:100;pointer-events:none}
+@media(max-width:1150px){#bar{gap:4px;padding:8px}#bar button,#bar select{padding:7px}#bar strong{font-size:15px}}
+</style></head>
+<body>
+<header id="bar">
+<strong>风径 · 新路线</strong>
+<button id="board">积木拼接</button><button id="room">编辑房间</button>
+<select id="rooms" aria-label="选择房间"></select>
+<div id="info"><div id="links"></div><div id="state"></div></div>
+<button id="undo" title="Ctrl + Z">↶ 撤销</button><button id="redo" title="Ctrl + Y">↷ 重做</button>
+<button id="help">帮助</button>
+<button id="import">导入 JSON</button><input type="file" id="file" accept=".json,application/json" hidden>
+<button id="export">导出 JSON ↗</button>
+</header>
+<div id="host"></div><div id="notice" role="status"></div>
+<dialog id="guide">
+<b>01　积木拼接</b>
+<p>滚轮缩放，拖动空白处平移。选中房间，先拆开要调整的连接，再拖动房间或连通块。检查吸附预览，确认后生效。双击房间进入编辑。</p>
+<b>02　编辑房间</b>
+<p>选择对象后拖动或用方向键微调，Esc 取消拖动。保护对象只读。画布用于布局参考，不模拟机关运动。</p>
+<b>03　保留进度</b>
+<p>Ctrl + Z 撤销，Ctrl + Y 重做，最多保留 100 步。导入可撤销。即使尚未连通，也能导出整条路线。刷新前请保存 JSON，网页不自动存档，不写入旧草稿或 Unity。</p>
+<form method="dialog"><button>继续编辑</button></form>
+</dialog>
+<script>"use strict";
+function mountBoard(host, api) {
+  const opposite = {left:'right', right:'left', top:'bottom', bottom:'top'}
+  const sideName = {left:'左', right:'右', top:'上', bottom:'下'}
+  const horizontal = p => p.side === 'top' || p.side === 'bottom'
+  const length = p => horizontal(p) ? p.w : p.h
+  const label = (r,p) => r.code + ' ' + sideName[p.side] + '槽' + p.slot
+  const room = (g,id) => g.rooms.find(r => r.id === id)
+  const port = (r,id) => r.ports.find(p => p.id === id)
+  const connection = (g,r,p) => g.edges.find(e =>
+    e.a === r.id && e.ap === p.id || e.b === r.id && e.bp === p.id)
+
+  function component(g,id) {
+    const ids = new Set([id])
+    for (const key of ids) for (const e of g.edges) {
+      if (key === e.a) ids.add(e.b)
+      if (key === e.b) ids.add(e.a)
+    }
+    return ids
+  }
+
+  // Use the frame seam, independent of the two protection strips' depths.
+  function anchor(r,p) {
+    return horizontal(p)
+      ? [r.x+p.x+p.w/2, r.y+(p.side==='bottom'?r.h:0)]
+      : [r.x+(p.side==='right'?r.w:0), r.y+p.y+p.h/2]
+  }
+
+  function problem(g,a,p,b,q) {
+    if (a === b || opposite[p.side] !== q.side) return '请选择另一房间的相对边'
+    if (connection(g,a,p) || connection(g,b,q)) return '接口已占用，请先拆开'
+    if (length(p) !== length(q)) return '开口跨度不同'
+    if (a.w===42 && b.w===42 && a.h===24 && b.h===24) {
+      if (p.slot !== q.slot) return '单格房槽号不同'
+      if (horizontal(p) ? a.x!==b.x : a.y!==b.y) return '单格房须整边对齐'
+    }
+    const [x,y] = anchor(a,p), [u,v] = anchor(b,q)
+    if (x!==u || y!==v) return '开口未对齐'
+  }
+
+  function intersects(a,b) {
+    return a.x<b.x+b.w && a.x+a.w>b.x && a.y<b.y+b.h && a.y+a.h>b.y
+  }
+
+  function tab(r,p) {
+    const [x,y]=anchor(r,p)
+    if(horizontal(p)) return {x:p.side==='top'?x-p.w/2:x,y:p.side==='top'?y-2:y,w:p.w/2,h:2}
+    return {x:p.side==='left'?x-2:x,y:p.side==='left'?y:y-p.h/2,w:2,h:p.h/2}
+  }
+
+  function tabCollision(a,b) {
+    return a.ports.some(p=>{
+      const t=tab(a,p)
+      if(b.ports.some(q=>intersects(t,tab(b,q)))) return true
+      if(!intersects(t,b)) return false
+      const [x,y]=anchor(a,p)
+      return !b.ports.some(q=>{
+        const [u,v]=anchor(b,q)
+        return opposite[p.side]===q.side && x===u && y===v && length(p)===length(q)
+      })
+    })
+  }
+
+  function overlap(a,b) {
+    if(a.x>b.x+b.w+4 || b.x>a.x+a.w+4 || a.y>b.y+b.h+4 || b.y>a.y+a.h+4) return false
+    return intersects(a,b) || tabCollision(a,b) || tabCollision(b,a)
+  }
+
+  function preview(g,id,dx,dy,pair=null,cut=null) {
+    const ids = component(g,id)
+    const next = {...g,edges:g.edges.slice(),rooms:g.rooms.map(r =>
+      ids.has(r.id) ? {...r,x:r.x+dx,y:r.y+dy} : r)}
+    const plan = {g,next,ids,dx,dy,pair,cut}
+    if (cut) {
+      next.edges.splice(g.edges.indexOf(cut),1)
+      plan.text = '拆开 ' + edgeLabel(g,cut) + '，位置不变'
+      return plan
+    }
+    if (pair) {
+      const a=room(next,pair.a), b=room(next,pair.b)
+      plan.error=problem(next,a,port(a,pair.ap),b,port(b,pair.bp))
+      next.edges.push(pair)
+    }
+    for (const a of next.rooms) if (ids.has(a.id)) {
+      for (const b of next.rooms) if (!ids.has(b.id) && overlap(a,b)) {
+        plan.error ||= a.code+' 与 '+b.code+' 重叠'
+      }
+    }
+    plan.text=(pair?'接通 '+edgeLabel(g,pair)+' · ':'')+
+      ids.size+' 房平移 ('+dx+', '+dy+')'
+    return plan
+  }
+
+  function edgeLabel(g,e) {
+    const a=room(g,e.a), b=room(g,e.b)
+    return label(a,port(a,e.ap))+' ↔ '+label(b,port(b,e.bp))
+  }
+
+  function align(g,id,a,p,b,q) {
+    const [x,y]=anchor(a,p), [u,v]=anchor(b,q)
+    const plan=preview(g,id,u-x,v-y,{a:a.id,ap:p.id,b:b.id,bp:q.id})
+    if (plan.ids.has(b.id) && (x!==u || y!==v)) plan.error='回环闭合会破坏原有连接'
+    return plan
+  }
+
+  const ratio=23.625/24
+  function dragPlan(g,id,ids,dx,dy,z) {
+    let nearest, best=Math.min(20, z*6)
+    for (const a of g.rooms) if (ids.has(a.id)) for (const p of a.ports) {
+      if (connection(g,a,p)) continue
+      const [x,y]=anchor(a,p)
+      for (const b of g.rooms) if (!ids.has(b.id)) for (const q of b.ports) {
+        if (q.side!==opposite[p.side]) continue
+        const [u,v]=anchor(b,q)
+        const d=z*Math.hypot(u-x-dx,(v-y-dy)*ratio)
+        if (d<best) {
+          nearest=align(g,id,a,p,b,q)
+          best=d
+        }
+      }
+    }
+    return nearest || preview(g,id,Math.round(dx),Math.round(dy))
+  }
+
+  // Also used by the draft importer after checking the immutable room catalog.
+  if (host === null) {
+    const g=api.getRoute(), checked={...g,edges:[]}
+    for(const e of g.edges) {
+      const a=room(g,e?.a), b=room(g,e?.b)
+      const p=a && port(a,e.ap), q=b && port(b,e.bp)
+      if(!p || !q) return '连接引用了未知房间或接口'
+      const error=problem(checked,a,p,b,q)
+      if(error) return edgeLabel(g,e)+' · '+error
+      checked.edges.push(e)
+    }
+    for(const a of g.rooms) for(const b of g.rooms) {
+      if(a!==b && overlap(a,b))
+        return a.code+' 与 '+b.code+' 重叠'
+    }
+    return null
+  }
+
+  const root=document.createElement('div')
+  root.className='wp-board'
+  root.innerHTML=`
+    <div class="wb-bar">
+      <button>全图</button><button>定位选房</button>
+      <button aria-label="缩小">−</button><output></output><button aria-label="放大">＋</button>
+      <button>显示连线</button>
+      <span>滚轮缩放 · 拖空白平移 · 拖房移动整组 · 双击编辑</span>
+    </div>
+    <canvas aria-label="风径积木板"></canvas>
+    <aside></aside>
+    <div class="wb-bar"><strong aria-live="polite"></strong><button>取消</button><button>确认</button></div>`
+  host.append(root)
+  const canvas=root.querySelector('canvas'), c=canvas.getContext('2d')
+  const panel=root.querySelector('aside'), status=root.querySelector('strong')
+  const [all,focus,minus,plus,lines,cancel,ok]=root.querySelectorAll('button')
+  const graph=()=>api.getRoute(), selected=()=>room(graph(),api.getId())
+  let W,H,z=1,X=0,Y=0,links=false,drag,plan,lastId=api.getId()
+  const theme={Prologue:'#ecc579',Forest:'#60dfcf',Summit:'#a7b6ff'}
+  const inks={solid:'#a0b8c8',platform:'#c7e7ed',mechanism:'#f7c970',hazard:'#ff767e',
+    spawn:'#70efa1',checkpoint:'#f5ffff',pickup:'#f8a6f6'}
+  const sx=x=>X+x*z, sy=y=>Y+y*z*ratio
+  const center=r=>[sx(r.x+r.w/2),sy(r.y+r.h/2)]
+
+  // Traverse clockwise. The two halves of a bidirectional mouth dovetail.
+  function outline(r) {
+    const path=new Path2D()
+    path.moveTo(sx(r.x),sy(r.y))
+    for (const side of ['top','right','bottom','left']) {
+      const h=side==='top'||side==='bottom'
+      const dir=side==='top'||side==='right'?1:-1
+      const fixed=h?sy(r.y+(dir<0?r.h:0)):sx(r.x+(dir>0?r.w:0))
+      function point(t,d) {
+        if (h) path.lineTo(sx(r.x+t),fixed-d*z*ratio)
+        else path.lineTo(fixed+d*z,sy(r.y+t))
+      }
+      const start=p=>h?p.x:p.y
+      for (const p of r.ports.filter(p=>p.side===side).sort((a,b)=>dir*(start(a)-start(b)))) {
+        const l=start(p), m=l+length(p)/2, u=l+length(p)
+        const a=dir>0?l:u, b=dir>0?u:l
+        point(a,0); point(a,2); point(m,2); point(m,-2); point(b,-2); point(b,0)
+      }
+      point(dir>0?(h?r.w:r.h):0,0)
+    }
+    path.closePath()
+    return path
+  }
+
+  function tile(g,r,ghost) {
+    const path=outline(r), [x,y]=center(r), w=z*r.w, h=z*ratio*r.h
+    const tint=theme[r.theme], active=r.id===api.getId()
+    c.save()
+    c.clip(path)
+    c.fillStyle='#14212c'
+    c.fill(path)
+    c.fillStyle=tint+(active?'48':'1c')
+    c.fill(path)
+    if (w>=74) {
+      for (const o of r.objects) if (inks[o.kind]) {
+        c.fillStyle=inks[o.kind]+'af'
+        c.fillRect(sx(r.x+o.x),sy(r.y+o.y),Math.max(1,o.w*z),Math.max(1,o.h*z*ratio))
+      }
+      c.strokeStyle='#d3f3ff45'
+      c.lineWidth=1
+      c.strokeRect(sx(r.x+1),sy(r.y+1),(r.w-2)*z,(r.h-3)*z*ratio)
+    }
+    const size=Math.min(16,w*.24,h*.44)
+    c.font='bold '+size+'px sans-serif'
+    c.textAlign='center'
+    c.textBaseline='middle'
+    const name=w>=150 && h>60?r.code+'  '+r.name:r.code
+    const tw=Math.min(w*.78,c.measureText(name).width)+6
+    c.fillStyle='#09111de6'
+    c.fillRect(x-tw/2,y-size*.72,tw,size*1.44)
+    c.fillStyle=active?'white':tint
+    c.fillText(name,x,y,w*.78)
+    c.restore()
+    c.lineWidth=active||ghost?2.5:1
+    c.strokeStyle=ghost?(plan.error?'#ff797d':'#60dfcf'):active?'white':tint
+    c.stroke(path)
+    for (const p of r.ports) {
+      const [u,v]=anchor(r,p)
+      const used=connection(g,r,p)
+      c.fillStyle=used?'#60dfcf':'#f7c970'
+      if (!used || w>120) {
+        const s=Math.min(16,z*4)
+        c.fillRect(sx(u)-s/2,sy(v)-s/2,s,s)
+        if (s>=10) {
+          c.fillStyle='#09111d'
+          c.font='bold '+s*.87+'px sans-serif'
+          c.fillText(horizontal(p)?'↕':'↔',sx(u),sy(v))
+        }
+      }
+    }
+  }
+
+  function draw() {
+    const g=graph()
+    c.clearRect(0,0,W,H)
+    c.textAlign='center'
+    c.textBaseline='middle'
+    c.fillStyle='#304352'
+    const step=z<1.5?42:8
+    for(let x=X%(step*z); x<W; x+=step*z)
+      for(let y=Y%(step*z*ratio); y<H; y+=step*z*ratio) c.fillRect(x,y,1.5,1.5)
+    const visible=r=>sx(r.x+r.w+2)>=0 && sx(r.x-2)<=W && sy(r.y+r.h+2)>=0 && sy(r.y-2)<=H
+    for(const r of g.rooms) if(visible(r)) {
+      c.globalAlpha=plan && !plan.cut && plan.ids.has(r.id)?.28:1
+      tile(g,r,false)
+    }
+    c.globalAlpha=1
+    if(plan && !plan.cut) for(const r of plan.next.rooms)
+      if(plan.ids.has(r.id) && visible(r)) tile(plan.next,r,true)
+    const shown=plan?.next || g
+    for(const e of g.edges.concat(plan?.pair || [])) {
+      const special=e===plan?.pair || e===plan?.cut
+      if(!links && !special) continue
+      const a=room(shown,e.a), b=room(shown,e.b)
+      const [x,y]=anchor(a,port(a,e.ap))
+      c.beginPath()
+      c.moveTo(...center(a))
+      c.lineTo(sx(x),sy(y))
+      c.lineTo(...center(b))
+      c.strokeStyle=special?(plan.error||plan.cut?'#ff797d':'#f7c970'):'#e2eef499'
+      c.lineWidth=special?3:1.5
+      c.setLineDash([5,4])
+      c.stroke()
+      c.setLineDash([])
+    }
+    root.querySelector('output').textContent=Math.round(z/5*100)+'%'
+    status.textContent=plan?(plan.error || plan.text):'选房后在右侧拆开连接，拖动金色空口靠近相对口，或从列表选口拼接。'
+    status.style.color=plan?.error?'#ff8989':plan?'#f7c970':''
+    ok.disabled=!plan || !!plan.error || !!drag
+    ok.textContent=plan?.cut?'确认拆开':plan?.pair?'确认拼接':'确认移动'
+    cancel.disabled=!plan
+  }
+
+  function fit(rooms) {
+    const x=Math.min(...rooms.map(r=>r.x)), y=Math.min(...rooms.map(r=>r.y))
+    const w=Math.max(...rooms.map(r=>r.x+r.w))-x
+    const h=Math.max(...rooms.map(r=>r.y+r.h))-y
+    z=Math.min(10,Math.max(1,W-52)/w,Math.max(1,H-52)/(h*ratio))
+    X=(W-w*z)/2-x*z
+    Y=(H-h*z*ratio)/2-y*z*ratio
+    draw()
+  }
+
+  function sidebar() {
+    const g=graph(), r=selected()
+    panel.replaceChildren()
+    function add(tag,text) {
+      const el=document.createElement(tag)
+      el.textContent=text
+      panel.append(el)
+      return el
+    }
+    add('small',g.rooms.length+' 房  /  '+g.edges.length+' 条连接')
+    add('h3',r.code+' · '+r.name).style.color=theme[r.theme]
+    add('div',r.w+' × '+r.h+'　坐标 '+r.x+', '+r.y)
+    add('button','编辑房间 ↗').onclick=()=>api.open(r.id)
+    add('h4','双向接口 · 槽号从 0 起')
+    for(const p of r.ports) {
+      const e=connection(g,r,p)
+      if(e) {
+        const b=room(g,e.a===r.id?e.b:e.a)
+        const q=port(b,e.a===r.id?e.bp:e.ap)
+        add('button',sideName[p.side]+p.slot+' ↔ '+label(b,q)+'　拆开').onclick=()=>{
+          plan=preview(g,r.id,0,0,null,e)
+          draw()
+        }
+      } else {
+        add('div',label(r,p)+' · 空闲').style.color='#f7c970'
+        const select=add('select','')
+        select.setAttribute('aria-label',label(r,p)+' 选择相对口')
+        const options=[]
+        for(const b of g.rooms) if(b!==r) for(const q of b.ports)
+          if(opposite[p.side]===q.side && !connection(g,b,q)) {
+            options.push([b,q])
+            select.add(new Option(label(b,q)))
+          }
+        if(!options.length) add('small','请先拆出相对边的接口')
+        select.hidden=!options.length
+        const btn=add('button','预览拼接')
+        btn.hidden=!options.length
+        select.onchange=()=>{plan=null; draw()}
+        btn.onclick=()=>{
+          const [b,q]=options[select.selectedIndex]
+          plan=align(g,r.id,r,p,b,q)
+          if(plan.error) draw()
+          else fit([room(plan.next,r.id),b])
+        }
+      }
+    }
+    add('h4','拖动将移动 '+component(g,r.id).size+' 间相连房')
+    add('small','要单独移动一间房，请先逐条拆开其连接。拆开保留原位置。')
+  }
+
+  function zoom(k,x=W/2,y=H/2) {
+    if(drag) return
+    const next=Math.max(.08,Math.min(24,z*k))
+    X=x+(X-x)*next/z
+    Y=y+(Y-y)*next/z
+    z=next
+    draw()
+  }
+  all.onclick=()=>fit(graph().rooms)
+  focus.onclick=()=>fit([selected()])
+  minus.onclick=()=>zoom(.8)
+  plus.onclick=()=>zoom(1.25)
+  lines.onclick=()=>{links=!links; lines.textContent=links?'隐藏连线':'显示连线'; draw()}
+  cancel.onclick=()=>{drag=plan=null; draw()}
+  ok.onclick=()=>{
+    if(!plan || plan.error || drag) return
+    const {g,dx,dy,pair,cut}=plan
+    if(g!==graph()) {api.toast('草稿已改变，请重新预览'); refresh(); return}
+    const checked=preview(g,api.getId(),dx,dy,pair,cut)
+    if(checked.error) {plan=checked; draw(); return}
+    if(api.commit(JSON.parse(JSON.stringify(checked.next)),checked.text)) refresh()
+  }
+  function hit(e) {
+    return graph().rooms.find(r=>c.isPointInPath(outline(r),e.offsetX*devicePixelRatio,e.offsetY*devicePixelRatio))
+  }
+  canvas.onwheel=e=>{e.preventDefault(); zoom(Math.exp(-e.deltaY*.0015),e.offsetX,e.offsetY)}
+  canvas.ondblclick=e=>{const r=hit(e); if(r) api.open(r.id)}
+  canvas.onpointerdown=e=>{
+    if(drag || e.button!==0 && e.button!==1) return
+    const r=e.button===0 && hit(e)
+    if(r) {
+      plan=null
+      lastId=r.id
+      api.select(r.id)
+      sidebar()
+    }
+    drag={x:e.offsetX,y:e.offsetY,X,Y,r,ids:r && component(graph(),r.id),pointer:e.pointerId}
+    canvas.setPointerCapture(e.pointerId)
+    draw()
+  }
+  canvas.onpointermove=e=>{
+    if(!drag || drag.pointer!==e.pointerId) return
+    const dx=e.offsetX-drag.x, dy=e.offsetY-drag.y
+    if(!drag.r) {X=drag.X+dx; Y=drag.Y+dy}
+    else plan=Math.hypot(dx,dy)<4?null:dragPlan(graph(),drag.r.id,drag.ids,dx/z,dy/z/ratio,z)
+    draw()
+  }
+  canvas.onpointerup=e=>{
+    if(drag?.pointer!==e.pointerId) return
+    canvas.onpointermove(e)
+    drag=null
+    draw()
+  }
+  canvas.onlostpointercapture=e=>{if(drag?.pointer===e.pointerId) cancel.onclick()}
+  const escape=e=>{if(e.key==='Escape') cancel.onclick()}
+  window.addEventListener('keydown',escape)
+  function refresh() {
+    drag=plan=null
+    sidebar()
+    if(lastId!==api.getId()) fit([selected()])
+    else draw()
+    lastId=api.getId()
+  }
+  function resize() {
+    const initial=!W || !H
+    W=canvas.clientWidth
+    H=canvas.clientHeight
+    canvas.width=W*devicePixelRatio
+    canvas.height=H*devicePixelRatio
+    c.scale(devicePixelRatio,devicePixelRatio)
+    if(initial) fit(graph().rooms)
+    else draw()
+  }
+  const observer=new ResizeObserver(resize)
+  observer.observe(canvas)
+  sidebar()
+  resize()
+  return {refresh,destroy(){
+    observer.disconnect()
+    window.removeEventListener('keydown',escape)
+    root.remove()
+  }}
+}
+
+function mountRoom(host, api) {
+  const kinds = {
+    solid: ['地形','#85b7cd',5,2,''], platform: ['单向台','#73e2b1',4,.5,'↑'],
+    mechanism: ['机关','#ffb966',2,2,'⚙'], hazard: ['危险区','#ff818b',3,1,'▲'],
+    spawn: ['出生点','#84ebf9',1,2,'⚑'], checkpoint: ['存档点','#bda3ff',1,2,'⚐'],
+    pickup: ['收集物','#ffe06f',1,1,'◆'], decoration: ['装饰','#9ec19a',2,2,'✦'],
+    wall: ['边墙','#536e81'], guide: ['引导','#d9dae5',1,1,'?']
+  }
+  function el(parent, tag, cls='', text='') {
+    const node = document.createElement(tag)
+    node.className = cls
+    node.textContent = text
+    parent.append(node)
+    return node
+  }
+  function button(parent, text, action) {
+    const b = el(parent,'button','',text)
+    b.type = 'button'
+    b.onclick = action
+    return b
+  }
+  const root = el(host,'div','wp-room')
+  const bar = el(root,'div','wr-bar')
+  const title = el(bar,'strong')
+  const grid = button(bar,'网格 ✓',()=>{
+    world.classList.toggle('wr-plain')
+    grid.textContent = world.classList.contains('wr-plain') ? '网格' : '网格 ✓'
+  })
+  const snap = el(bar,'select')
+  snap.title = '移动与缩放步长'
+  for (const s of [.25,.125,.5,1]) el(snap,'option','','吸附 '+s+' 格').value = s
+  button(bar,'−',()=>zoom(.8))
+  const percent = el(bar,'span')
+  button(bar,'＋',()=>zoom(1.25))
+  button(bar,'适配',fit)
+  const stage = el(root,'div','wr-stage')
+  stage.tabIndex = 0
+  const world = el(stage,'div','wr-world')
+  const status = el(root,'div','wr-status')
+  const side = el(root,'div','wr-side')
+  el(side,'strong','','添加对象')
+  const palette = el(side,'div','wr-palette')
+  for (const [kind,[name,color]] of Object.entries(kinds)) {
+    if (kind === 'wall') continue
+    button(palette,'＋ '+name,()=>add(kind)).style.color = color
+  }
+  const list = el(side,'select')
+  list.title = '选择房内对象（含重叠对象）'
+  list.onchange = ()=>{
+    selected = list.value || null
+    const o = current()
+    if (o) {
+      cx = o.x+o.w/2
+      cy = o.y+o.h/2
+    }
+    render()
+    stage.focus()
+  }
+  const inspector = el(side,'div','wr-inspector')
+  let room, selected, drag, scale, cx, cy, factor
+  const current = ()=>room.objects.find(o=>o.id===selected)
+  const fixed = o=>o.locked || o.kind==='wall'
+  const round = n=>Math.round(n*1e6)/1e6
+  const step = n=>round(Math.round(n/+snap.value)*+snap.value)
+  const clamp = (v,max)=>Math.max(0,Math.min(v,max))
+
+  function fit() {
+    factor = 1
+    cx = room.w/2
+    cy = room.h/2
+    position()
+  }
+  function position() {
+    scale = Math.max(.1,Math.min((stage.clientWidth-44)/room.w,(stage.clientHeight-44)/room.h))*factor
+    cx = clamp(cx,room.w)
+    cy = clamp(cy,room.h)
+    Object.assign(world.style,{
+      width: room.w*scale+'px',height:room.h*scale+'px',
+      left:stage.clientWidth/2-cx*scale+'px',top:stage.clientHeight/2-cy*scale+'px',
+      fontSize:scale+'px'
+    })
+    percent.textContent = Math.round(factor*100)+'%'
+  }
+  function zoom(ratio,x=0,y=0) {
+    if (drag) return
+    const old = scale
+    factor = Math.max(.5,Math.min(8,factor*ratio))
+    position()
+    cx += x/old-x/scale
+    cy += y/old-y/scale
+    position()
+  }
+  stage.onwheel = e=>{
+    e.preventDefault()
+    const rect = stage.getBoundingClientRect()
+    zoom(e.deltaY<0?1.2:1/1.2,e.clientX-rect.left-rect.width/2,e.clientY-rect.top-rect.height/2)
+  }
+  function box(node,o) {
+    Object.assign(node.style,{left:o.x+'em',top:o.y+'em',width:o.w+'em',height:o.h+'em'})
+  }
+  function describe(o) {
+    return kinds[o.kind][0]+' · '+o.name+(fixed(o)?'（锁定）':'')
+  }
+  function draw() {
+    world.replaceChildren()
+    for (const o of room.objects) {
+      const active = o.id===selected
+      const area = ['mechanism','hazard','decoration'].includes(o.kind) && o.w*o.h>=24 && !o.parts?.length
+      const node = el(world,'div','wr-item wr-'+o.kind+(active?' wr-active':'')+(area?' wr-area':''))
+      box(node,o)
+      node.dataset.id = o.id
+      node.title = describe(o)
+      node.style.color = kinds[o.kind][1]
+      node.style.cursor = fixed(o)?'default':'move'
+      const shape = el(node,'div','wr-shape')
+      if (Array.isArray(o.points) && o.points.length>=3) {
+        shape.style.clipPath = 'polygon('+o.points.map(p=>Number(p[0])*100+'% '+Number(p[1])*100+'%').join(',')+')'
+        node.style.pointerEvents = 'none'
+        shape.style.pointerEvents = 'auto'
+      }
+      if (Array.isArray(o.parts)) {
+        for (const part of o.parts) {
+          if (!part || ![part.x,part.y,part.w,part.h].every(Number.isFinite)) continue
+          const child = el(node,'div','wr-part')
+          Object.assign(child.style,{
+            left:part.x*100+'%',top:part.y*100+'%',
+            width:part.w*100+'%',height:part.h*100+'%'
+          })
+        }
+      }
+      el(node,'span','',kinds[o.kind][4])
+      if (active && !fixed(o)) el(node,'i','wr-handle').title = '拖动调整宽高'
+    }
+    for (const p of room.ports) {
+      const node = el(world,'div','wr-port')
+      box(node,p)
+      node.title = '接口 · '+p.id
+    }
+    status.textContent = '拖动对象移动 · 拖右下角改尺寸 · 滚轮缩放 · 中键平移 · 金色虚线为接口'
+  }
+  function render() {
+    position()
+    draw()
+    list.replaceChildren()
+    el(list,'option','','房内对象（'+room.objects.length+'）').value = ''
+    for (const o of room.objects) el(list,'option','',describe(o)).value = o.id
+    list.value = selected ?? ''
+    inspector.replaceChildren()
+    const o = current()
+    if (!o) {
+      el(inspector,'p','','点选画布对象或从上方列表选择。新增对象会放在视野中心。')
+      return
+    }
+    const locked = fixed(o)
+    const name = el(inspector,'input')
+    name.title = '对象名称'
+    name.value = o.name
+    name.disabled = locked
+    name.onchange = ()=>{
+      if (name.value.trim()) save({...o,name:name.value.trim()},'重命名')
+      else name.value = o.name
+    }
+    const fields = el(inspector,'div','wr-fields')
+    for (const [key,label] of Object.entries({x:'X',y:'Y',w:'宽',h:'高'})) {
+      const input = el(el(fields,'label','',label),'input')
+      input.type = 'number'
+      input.step = 'any'
+      input.value = o[key]
+      input.disabled = locked
+      input.onchange = ()=>save({...o,[key]:input.valueAsNumber},'调整'+label)
+    }
+    inspector.onkeydown = e=>{
+      if (e.key==='Enter' && e.target.tagName==='INPUT') e.target.blur()
+    }
+    if (!locked) button(inspector,'删除对象',remove).className = 'wr-delete'
+    el(inspector,'p','',locked?'保护对象，只读查看。':'左上原点 · X 向右，Y 向下。方向键微调，Esc 取消拖动。')
+  }
+  function refresh() {
+    drag = null
+    const next = api.getRoute().rooms.find(r=>r.id===api.getId())
+    const changed = room?.id!==next.id
+    room = next
+    if (changed) fit()
+    if (changed || !current()) selected = null
+    title.textContent = room.code+'  '+room.name+'  ·  '+room.w+' × '+room.h
+    title.title = title.textContent
+    render()
+  }
+  function issue(o) {
+    if (![o.x,o.y,o.w,o.h].every(Number.isFinite) || o.w<=0 || o.h<=0) return '请输入有效坐标和正数宽高'
+    if (room.ports.some(p=>o.x<p.x+p.w && p.x<o.x+o.w && o.y<p.y+p.h && p.y<o.y+o.h)) return '不能覆盖房间接口'
+    if (o.x<0 || o.y<0 || o.x+o.w>room.w+1e-6 || o.y+o.h>room.h+1e-6) return '对象超出房间边界'
+    return ''
+  }
+  function save(o,action) {
+    const old = current()
+    if (old && fixed(old)) return
+    const changed = o && (!old || ['x','y','w','h'].some(k=>o[k]!==old[k]))
+    const error = changed && issue(o)
+    if (error) {
+      api.toast(error)
+      render()
+      return
+    }
+    const route = JSON.parse(JSON.stringify(api.getRoute()))
+    const objects = route.rooms.find(r=>r.id===room.id).objects
+    if (old) objects.splice(objects.findIndex(v=>v.id===old.id),1,...(o?[o]:[]))
+    else objects.push(o)
+    if (api.commit(route,room.code+' · '+action)) selected = o?.id ?? null
+    refresh()
+  }
+  function add(kind) {
+    const [name,,w,h] = kinds[kind]
+    let i = room.objects.length+1
+    while (room.objects.some(o=>o.id==='web-'+i)) i++
+    selected = null
+    save({id:'web-'+i,kind,name,x:clamp(step(cx-w/2),room.w-w),y:clamp(step(cy-h/2),room.h-h),w,h},'添加'+name)
+    stage.focus()
+  }
+  function remove() {
+    const o = current()
+    if (o && !fixed(o) && window.confirm('删除「'+o.name+'」？')) save(null,'删除对象')
+  }
+  stage.onpointerdown = e=>{
+    if (drag || e.button>1) return
+    e.preventDefault()
+    stage.focus()
+    const id = e.target.closest('.wr-item')?.dataset.id
+    if (e.button===0) {
+      selected = id ?? null
+      render()
+    }
+    const o = e.button===0 && current()
+    if (o && fixed(o)) return
+    stage.setPointerCapture(e.pointerId)
+    drag = {pointer:e.pointerId,x:e.clientX,y:e.clientY,cx,cy,o,resize:e.target.classList.contains('wr-handle')}
+  }
+  stage.onpointermove = e=>{
+    if (drag?.pointer!==e.pointerId) return
+    const dx = (e.clientX-drag.x)/scale, dy = (e.clientY-drag.y)/scale
+    const {o,resize} = drag
+    if (!o) {
+      cx = drag.cx-dx
+      cy = drag.cy-dy
+      position()
+      return
+    }
+    const a = resize?'w':'x', b = resize?'h':'y'
+    const next = {...o,[a]:round(o[a]+step(dx)),[b]:round(o[b]+step(dy))}
+    drag.next = next
+    const node = world.querySelector('.wr-active')
+    const error = issue(next)
+    box(node,{...next,w:Math.max(.01,next.w),h:Math.max(.01,next.h)})
+    node.classList.toggle('wr-invalid',!!error)
+    status.textContent = error || 'X '+next.x+'   Y '+next.y+'   ·   '+next.w+' × '+next.h+'   ·   松开应用，Esc 取消'
+  }
+  stage.onpointerup = e=>{
+    if (drag?.pointer!==e.pointerId) return
+    const {o,next,resize} = drag
+    drag = null
+    if (next && ['x','y','w','h'].some(k=>next[k]!==o[k])) save(next,resize?'调整尺寸':'移动对象')
+    else draw()
+  }
+  stage.onlostpointercapture = ()=>{ if (drag) refresh() }
+  stage.onkeydown = e=>{
+    if (e.key==='Escape') {
+      if (!drag) selected = null
+      refresh()
+      return
+    }
+    const o = current()
+    if (drag || !o || fixed(o)) return
+    if (e.key==='Delete') remove()
+    const delta = {ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+    if (delta) {
+      e.preventDefault()
+      save({...o,x:round(o.x+delta[0]*snap.value),y:round(o.y+delta[1]*snap.value)},'微调位置')
+    }
+  }
+  refresh()
+  const observer = new ResizeObserver(position)
+  observer.observe(stage)
+  return {refresh,destroy(){ observer.disconnect(); root.remove() }}
+}
+
+// Fixed authoring data is compared independently of JSON property order.
+function same(a,b) {
+  if (a===b) return true
+  return a && b && typeof a==='object' && typeof b==='object' &&
+    Array.isArray(a)===Array.isArray(b) && Object.keys(a).length===Object.keys(b).length &&
+    Object.keys(a).every(k=>Object.prototype.hasOwnProperty.call(b,k) && same(a[k],b[k]))
+}
+
+function validate(route,base,board) {
+  function check(ok,msg) { if (!ok) throw Error(msg) }
+  const {rooms,edges,...identity}=route
+  const {rooms:original,edges:unused,...expected}=base
+  check(same(identity,expected) && Array.isArray(rooms) && rooms.length===29 &&
+    new Set(rooms.map(r=>r.id)).size===29,'请选择风径新路线的 29 房间 JSON')
+  check(Array.isArray(edges) && edges.length<=original.reduce((n,r)=>n+r.ports.length,0)/2,'连接数量异常')
+  for (const edge of edges) check(same(Object.keys(edge).sort(),['a','ap','b','bp']),'连接格式错误')
+  const kinds='solid platform mechanism hazard spawn checkpoint pickup decoration guide wall'.split(' ')
+  for (const {x,y,objects,...fixed} of rooms) {
+    const ref=original.find(r=>r.id===fixed.id)
+    check(ref,'未知房间')
+    const {x:rx,y:ry,objects:old,...fields}=ref
+    check(same(fixed,fields),ref.code+' 房间信息或接口已改变')
+    check([x,y].every(v=>Number.isInteger(v) && Math.abs(v)<=100000),ref.code+' 房间坐标无效')
+    check(Array.isArray(objects) && objects.length<=2000,ref.code+' 对象列表异常')
+    const seen=new Set()
+    for (const obj of objects) {
+      const {id,kind,name,x,y,w,h,...extra}=obj
+      const prev=old.find(o=>o.id===id)
+      check(!seen.has(id) && (prev || typeof id==='string' && /^web-[1-9]\d*$/.test(id)),ref.code+' 对象编号无效或重复')
+      seen.add(id)
+      check(kinds.includes(kind) && typeof name==='string' && name.trim() && name.length<=256 && !/[<>]/.test(name),ref.code+' 对象类型或名称无效')
+      if (prev?.locked || prev?.kind==='wall') check(same(obj,prev),ref.code+' 保护对象已改变')
+      else check(kind!=='wall' && (prev ? same(obj,{...prev,x,y,w,h,name}) : !Object.keys(extra).length),ref.code+' 对象来源无效')
+      check([x,y,w,h].every(Number.isFinite) && w>0 && h>0,ref.code+' 对象尺寸无效')
+      if (prev && x===prev.x && y===prev.y && w===prev.w && h===prev.h) continue
+      check(x>=0 && y>=0 && x+w<=ref.w+1e-6 && y+h<=ref.h+1e-6,ref.code+' 对象越界')
+      check(!ref.ports.some(p=>x<p.x+p.w && p.x<x+w && y<p.y+p.h && p.y<y+h),ref.code+' 对象遮挡接口')
+    }
+    check(old.every(o=>!o.locked && o.kind!=='wall' || seen.has(o.id)),ref.code+' 缺少保护对象')
+  }
+  const error=board(null,{getRoute:()=>route})
+  check(!error,error)
+}
+
+function start(base,board,room) {
+  const $=id=>document.getElementById(id)
+  let current=base,saved=base,id=base.rooms[0].id,view,mode,timer
+  const past=[],future=[]
+  for (const [theme,label] of Object.entries({Prologue:'序章',Forest:'森林',Summit:'山顶'})) {
+    const group=document.createElement('optgroup')
+    group.label=label
+    for (const r of base.rooms.filter(r=>r.theme===theme)) group.append(new Option(r.code+' · '+r.name,r.id))
+    $('rooms').append(group)
+  }
+  function toast(message) {
+    clearTimeout(timer)
+    $('notice').textContent=message
+    timer=setTimeout(()=>$('notice').textContent='',4200)
+  }
+  function update() {
+    $('rooms').value=id
+    $('undo').disabled=!past.length
+    $('redo').disabled=!future.length
+    const reached=new Set([id])
+    for (const key of reached) for (const {a,b} of current.edges) {
+      if (a===key) reached.add(b)
+      if (b===key) reached.add(a)
+    }
+    $('links').textContent=current.edges.length+' 条连接 · '+(reached.size===29?'全线连通':'当前连通 '+reached.size+'/29')
+    $('state').textContent=current!==saved?'已修改 · 未导出':current===base?'原始副本':'已导出或导入'
+    $('state').className=current!==saved?'dirty':''
+  }
+  function commit(next,label) {
+    try {
+      validate(next,base,board)
+      if (new Blob([JSON.stringify(next)]).size>8000000) throw Error('路线超过 8 MB')
+    }
+    catch(e) { toast(e.message); return false }
+    past.push({route:current,label})
+    if (past.length>100) past.shift()
+    future.length=0
+    current=next
+    update()
+    toast(label)
+    return true
+  }
+  function history(from,to,verb) {
+    if (!from.length) return
+    const {route,label}=from.pop()
+    to.push({route:current,label})
+    current=route
+    update()
+    view.refresh()
+    toast(verb+label)
+  }
+  const api={getRoute:()=>current,getId:()=>id,commit,toast,
+    select(key){ id=key; update() },
+    open(key){ api.select(key); show('room') }}
+  function show(key) {
+    view?.destroy()
+    mode=key
+    for (const k of ['board','room']) $(k).setAttribute('aria-pressed',String(k===mode))
+    view=(key==='board'?board:room)($('host'),api)
+  }
+  $('rooms').onchange=e=>{api.select(e.target.value); view.refresh()}
+  $('board').onclick=()=>show('board')
+  $('room').onclick=()=>show('room')
+  $('undo').onclick=()=>history(past,future,'撤销 · ')
+  $('redo').onclick=()=>history(future,past,'重做 · ')
+  $('help').onclick=()=>$('guide').showModal()
+  $('import').onclick=()=>$('file').click()
+  $('file').onchange=async e=>{
+    const file=e.target.files[0]
+    e.target.value=''
+    if (!file) return
+    try {
+      if (file.size>8000000) throw Error('文件超过 8 MB')
+      const next=JSON.parse((await file.text()).replace(/^\uFEFF/,''))
+      if (commit(next,'导入路线')) {
+        saved=current
+        update()
+        show(mode)
+      }
+    } catch { toast('无法读取文件，请检查 JSON 格式和大小（最多 8 MB）') }
+  }
+  $('export').onclick=()=>{
+    const link=document.createElement('a')
+    link.download='Windpath-'+Date.now()+'.json'
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(current)],{type:'application/json'}))
+    link.click()
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+    saved=current
+    update()
+    toast('已请求下载，请确认 JSON 已保存')
+  }
+  window.addEventListener('keydown',e=>{
+    if ($('guide').open) return
+    if (e.key==='Escape' && window!==window.parent) e.preventDefault()
+    if (e.target.matches?.('input,textarea,[contenteditable]') || !(e.ctrlKey||e.metaKey)) return
+    const key=e.key.toLowerCase()
+    if (key!=='z' && key!=='y') return
+    e.preventDefault()
+    $(key==='y'||e.shiftKey?'redo':'undo').click()
+  })
+  window.addEventListener('beforeunload',e=>{
+    if (current!==saved) { e.preventDefault(); e.returnValue='' }
+  })
+  update()
+  show('board')
+}
+
+start({"schema":"windpath-web/v1","graphId":"windpath.pilot.v1","rooms":[{"id":"wwr-authored-fc2f4302b60748a0ae847f30c83b23a9","code":"P1","name":"溪阶","theme":"Prologue","x":0,"y":-24,"w":42,"h":24,"guid":"f1fb634bf8908884e8378640f0e6f1c1","sceneGuid":"3d0c66de27743c4459c8e355b7e84829","ports":[{"id":"Right/1","side":"right","slot":1,"passage":1,"spawn":[40,14.09],"x":41,"y":8,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":6.6,"y":15.69,"w":0.8,"h":0.8},{"id":"108514450","kind":"solid","name":"斜坡","x":21,"y":16,"w":6,"h":6,"points":[[0,1],[0,0],[1,0.33333],[1,1]],"gameObject":"108514448","sourceName":"Ramp collider"},{"id":"408021991","kind":"wall","name":"保护墙","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"408021989","sourceName":"Top_0_Gap0"},{"id":"605468789","kind":"solid","name":"Far bank","x":27,"y":16,"w":8,"h":6,"gameObject":"605468787","sourceName":"Far bank"},{"id":"958975012","kind":"wall","name":"保护墙 2","x":41,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"958975010","sourceName":"Right_0_Gap0"},{"id":"1050247283","kind":"wall","name":"保护墙 3","x":0,"y":0,"w":1,"h":24,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1050247281","sourceName":"Left_0_Gap0"},{"id":"1111538885","kind":"wall","name":"保护墙 4","x":41,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1111538883","sourceName":"Right_1_Gap0"},{"id":"1434659121","kind":"solid","name":"斜坡 2","x":35,"y":15,"w":3,"h":7,"points":[[0,1],[0,0.14286],[1,0],[1,1]],"gameObject":"1434659119","sourceName":"Ramp collider"},{"id":"1434900069","kind":"solid","name":"岸台","x":1,"y":17,"w":12,"h":5,"gameObject":"1434900067","sourceName":"Bank"},{"id":"1605431926","kind":"wall","name":"保护墙 5","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1605431924","sourceName":"Bottom_0_Gap0"},{"id":"1943910824","kind":"solid","name":"高台","x":13,"y":16,"w":8,"h":6,"gameObject":"1943910822","sourceName":"Rise"},{"id":"2056171142","kind":"solid","name":"Approach","x":38,"y":15,"w":3,"h":7,"gameObject":"2056171140","sourceName":"Approach"}]},{"id":"wwr-authored-5b194475af9247babda3fb58d03688ba","code":"P2","name":"旗坡","theme":"Prologue","x":42,"y":-24,"w":42,"h":24,"guid":"3ac8461bdb616ea4d810a3c92ac4cb97","sceneGuid":"b3c2f4f06fbff4c4582c037bc3012c8a","ports":[{"id":"Left/1","side":"left","slot":1,"passage":1,"spawn":[2,14.09],"x":0,"y":8,"w":1,"h":7},{"id":"Right/1","side":"right","slot":1,"passage":1,"spawn":[40,14.09],"x":41,"y":8,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":8.6,"y":15.69,"w":0.8,"h":0.8},{"id":"433386635","kind":"solid","name":"Approach","x":1,"y":15,"w":2,"h":7,"gameObject":"433386633","sourceName":"Approach"},{"id":"475446957","kind":"solid","name":"斜坡","x":3,"y":15,"w":5,"h":7,"points":[[0,1],[0,0],[1,0.28571],[1,1]],"gameObject":"475446955","sourceName":"Ramp collider"},{"id":"716564853","kind":"solid","name":"Flag shore","x":8,"y":17,"w":33,"h":5,"gameObject":"716564851","sourceName":"Flag shore"},{"id":"1110863465","kind":"wall","name":"保护墙","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1110863463","sourceName":"Bottom_0_Gap0"},{"id":"1227188389","kind":"wall","name":"保护墙 2","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1227188387","sourceName":"Top_0_Gap0"},{"id":"1244149270","kind":"wall","name":"保护墙 3","x":41,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1244149268","sourceName":"Right_0_Gap0"},{"id":"1249615810","kind":"wall","name":"保护墙 4","x":41,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1249615808","sourceName":"Right_1_Gap0"},{"id":"1332659620","kind":"platform","name":"落脚台","x":25,"y":12.4,"w":13,"h":0.18,"gameObject":"1332659617","sourceName":"Landing"},{"id":"1409565595","kind":"wall","name":"保护墙 5","x":0,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1409565593","sourceName":"Left_1_Gap0"},{"id":"1420132014","kind":"wall","name":"保护墙 6","x":0,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1420132012","sourceName":"Left_0_Gap0"},{"id":"1628451004","kind":"solid","name":"Crest","x":37,"y":12.4,"w":1,"h":4.6,"gameObject":"1628451002","sourceName":"Crest"},{"id":"2056171143","kind":"mechanism","name":"旗帜解锁","x":12,"y":15,"w":2,"h":2,"scripts":["WindwardRoomUnlockZone"],"gameObject":"2056171140","sourceName":"FlagRelay"},{"id":"2093738586","kind":"solid","name":"Approach 2","x":38,"y":15,"w":3,"h":2,"gameObject":"2093738584","sourceName":"Approach"}]},{"id":"wwr-authored-c68e05f991ff4537800064ce15b09946","code":"P3","name":"顺风桥","theme":"Prologue","x":84,"y":-24,"w":42,"h":24,"guid":"fd4d0f46dbd2f8a49940ddc2f47eab2e","sceneGuid":"89c25456c1113734ab2a770593cb3798","ports":[{"id":"Left/1","side":"left","slot":1,"passage":1,"spawn":[2,14.09],"x":0,"y":8,"w":1,"h":7},{"id":"Right/1","side":"right","slot":1,"passage":1,"spawn":[40,14.09],"x":41,"y":8,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":9.6,"y":9.69,"w":0.8,"h":0.8},{"id":"134511620","kind":"mechanism","name":"风场","x":16,"y":4.6,"w":10,"h":7,"scripts":["WindpathCurrent","WindwardWindField"],"source":{"direction":"1"},"gameObject":"134511616","sourceName":"Current"},{"id":"264661129","kind":"wall","name":"保护墙","x":41,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"264661127","sourceName":"Right_1_Gap0"},{"id":"327094628","kind":"platform","name":"桥面","x":14,"y":18,"w":3,"h":0.18,"gameObject":"327094625","sourceName":"Bridge"},{"id":"563419230","kind":"wall","name":"保护墙 2","x":41,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"563419228","sourceName":"Right_0_Gap0"},{"id":"626527345","kind":"platform","name":"桥面 2","x":14,"y":13.25,"w":2,"h":0.18,"gameObject":"626527342","sourceName":"Bridge"},{"id":"692492222","kind":"solid","name":"斜坡","x":34,"y":11,"w":4,"h":11,"points":[[0,1],[0,0],[1,0.36364],[1,1]],"gameObject":"692492220","sourceName":"Ramp collider"},{"id":"952010676","kind":"solid","name":"Far","x":25,"y":11,"w":9,"h":11,"gameObject":"952010674","sourceName":"Far"},{"id":"988732257","kind":"solid","name":"回程台","x":14,"y":20.5,"w":11,"h":1.5,"gameObject":"988732255","sourceName":"Return"},{"id":"1084923308","kind":"solid","name":"东岸","x":38,"y":15,"w":3,"h":7,"gameObject":"1084923306","sourceName":"East"},{"id":"1302268552","kind":"platform","name":"桥面 3","x":14,"y":11,"w":2,"h":0.18,"gameObject":"1302268549","sourceName":"Bridge"},{"id":"1323309519","kind":"wall","name":"保护墙 3","x":0,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1323309517","sourceName":"Left_0_Gap0"},{"id":"1338718758","kind":"wall","name":"保护墙 4","x":0,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1338718756","sourceName":"Left_1_Gap0"},{"id":"1735010494","kind":"solid","name":"西岸","x":1,"y":15,"w":2,"h":7,"gameObject":"1735010492","sourceName":"West"},{"id":"1774190365","kind":"solid","name":"斜坡 2","x":3,"y":11,"w":4,"h":11,"points":[[0,1],[0,0.36364],[1,0],[1,1]],"gameObject":"1774190363","sourceName":"Ramp collider"},{"id":"1891690714","kind":"platform","name":"桥面 4","x":14,"y":15.5,"w":2.5,"h":0.18,"gameObject":"1891690711","sourceName":"Bridge"},{"id":"1927201480","kind":"wall","name":"保护墙 5","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1927201478","sourceName":"Bottom_0_Gap0"},{"id":"2063627067","kind":"wall","name":"保护墙 6","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"2063627065","sourceName":"Top_0_Gap0"},{"id":"2111187180","kind":"solid","name":"Run","x":7,"y":11,"w":7,"h":11,"gameObject":"2111187178","sourceName":"Run"}]},{"id":"wwr-authored-69439c8a74024a67bf9e4d35ba37bc56","code":"P4","name":"逆风台","theme":"Prologue","x":126,"y":-24,"w":42,"h":24,"guid":"0458da0c6e0dadd4ca37ef8e2495a367","sceneGuid":"ce47814baed87bd47bb0b428288b6806","ports":[{"id":"Left/1","side":"left","slot":1,"passage":1,"spawn":[2,14.09],"x":0,"y":8,"w":1,"h":7},{"id":"Right/1","side":"right","slot":1,"passage":1,"spawn":[40,14.09],"x":41,"y":8,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":11.6,"y":14.69,"w":0.8,"h":0.8},{"id":"152894886","kind":"solid","name":"Run","x":10,"y":16,"w":12.4,"h":6,"gameObject":"152894884","sourceName":"Run"},{"id":"215637474","kind":"solid","name":"东岸","x":38,"y":15,"w":3,"h":7,"gameObject":"215637472","sourceName":"East"},{"id":"721701043","kind":"mechanism","name":"风场","x":22.6,"y":10,"w":1.45,"h":7,"scripts":["WindpathCurrent","WindwardWindField"],"source":{"direction":"-1"},"gameObject":"721701039","sourceName":"Current"},{"id":"758363449","kind":"wall","name":"保护墙","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"758363447","sourceName":"Top_0_Gap0"},{"id":"762407952","kind":"wall","name":"保护墙 2","x":0,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"762407950","sourceName":"Left_0_Gap0"},{"id":"881634233","kind":"wall","name":"保护墙 3","x":41,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"881634231","sourceName":"Right_1_Gap0"},{"id":"933057503","kind":"solid","name":"斜坡","x":33,"y":15,"w":5,"h":7,"points":[[0,1],[0,0.25],[1,0],[1,1]],"gameObject":"933057501","sourceName":"Ramp collider"},{"id":"969145151","kind":"solid","name":"Far","x":24,"y":16.75,"w":9,"h":5.25,"gameObject":"969145149","sourceName":"Far"},{"id":"1030003081","kind":"platform","name":"桥面","x":22.4,"y":19.4,"w":1.6,"h":0.18,"gameObject":"1030003078","sourceName":"Bridge"},{"id":"1208324758","kind":"solid","name":"Brake","x":19,"y":13.35,"w":0.6,"h":2.65,"gameObject":"1208324756","sourceName":"Brake"},{"id":"1393317558","kind":"platform","name":"桥面 2","x":22.4,"y":17.6,"w":1.6,"h":0.18,"gameObject":"1393317555","sourceName":"Bridge"},{"id":"1579739813","kind":"wall","name":"保护墙 4","x":0,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1579739811","sourceName":"Left_1_Gap0"},{"id":"1611234628","kind":"solid","name":"Backstop","x":10,"y":13,"w":0.6,"h":3,"gameObject":"1611234626","sourceName":"Backstop"},{"id":"1648782001","kind":"wall","name":"保护墙 5","x":41,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1648781999","sourceName":"Right_0_Gap0"},{"id":"1688028262","kind":"checkpoint","name":"存点","x":19.6,"y":14.6,"w":2.8,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.p4","recovery":[21,15.09]},"gameObject":"1688028259","sourceName":"Rest"},{"id":"1939688645","kind":"mechanism","name":"风场 2","x":13,"y":10.5,"w":3,"h":6,"scripts":["WindpathCurrent","WindwardWindField"],"source":{"direction":"-1"},"gameObject":"1939688641","sourceName":"Current"},{"id":"2063923815","kind":"solid","name":"西岸","x":1,"y":15,"w":3,"h":7,"gameObject":"2063923813","sourceName":"West"},{"id":"2087824134","kind":"wall","name":"保护墙 6","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"2087824132","sourceName":"Bottom_0_Gap0"},{"id":"2101111755","kind":"solid","name":"斜坡 2","x":4,"y":15,"w":6,"h":7,"points":[[0,1],[0,0],[1,0.14286],[1,1]],"gameObject":"2101111753","sourceName":"Ramp collider"}]},{"id":"wwr-authored-3e88fe971f3b406b8708c8a3e11b0591","code":"P5","name":"回湾","theme":"Prologue","x":168,"y":-24,"w":42,"h":24,"guid":"43db06a2062c699438ab2f6ae7798124","sceneGuid":"91a7ac246b593de4db92cfeb889bfde2","ports":[{"id":"Left/1","side":"left","slot":1,"passage":1,"spawn":[2,14.09],"x":0,"y":8,"w":1,"h":7},{"id":"Right/1","side":"right","slot":1,"passage":1,"spawn":[40,14.09],"x":41,"y":8,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":7.6,"y":14.69,"w":0.8,"h":0.8},{"id":"69106644","kind":"solid","name":"西岸","x":1,"y":15,"w":2,"h":7,"gameObject":"69106642","sourceName":"West"},{"id":"448551256","kind":"pickup","name":"贴纸 prologue-sticker-13","x":26.5,"y":17.05,"w":1,"h":1,"scripts":["WindwardStickerPickup"],"source":{"pickupId":"prologue-sticker-13"},"gameObject":"448551253","sourceName":"13"},{"id":"501084495","kind":"solid","name":"Cove","x":23.8,"y":18.5,"w":9.2,"h":3.5,"gameObject":"501084493","sourceName":"Cove"},{"id":"592052584","kind":"wall","name":"保护墙","x":0,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"592052582","sourceName":"Left_1_Gap0"},{"id":"597157418","kind":"wall","name":"保护墙 2","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"597157416","sourceName":"Top_0_Gap0"},{"id":"655883264","kind":"wall","name":"保护墙 3","x":41,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"655883262","sourceName":"Right_1_Gap0"},{"id":"762766413","kind":"platform","name":"桥面","x":25,"y":13.6,"w":5.5,"h":0.18,"gameObject":"762766410","sourceName":"Bridge"},{"id":"937062830","kind":"solid","name":"台阶","x":30,"y":16.1,"w":3,"h":2.4,"gameObject":"937062828","sourceName":"Step"},{"id":"968073243","kind":"mechanism","name":"风场","x":11,"y":10,"w":10.5,"h":7,"scripts":["WindpathCurrent","WindwardWindField"],"source":{"direction":"1"},"gameObject":"968073239","sourceName":"Current"},{"id":"970762281","kind":"solid","name":"墙面","x":23,"y":14,"w":0.8,"h":8,"gameObject":"970762279","sourceName":"Wall"},{"id":"977356555","kind":"solid","name":"落脚台","x":33,"y":15,"w":8,"h":7,"gameObject":"977356553","sourceName":"Landing"},{"id":"1219424908","kind":"wall","name":"保护墙 4","x":0,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1219424906","sourceName":"Left_0_Gap0"},{"id":"1292464634","kind":"wall","name":"保护墙 5","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1292464632","sourceName":"Bottom_0_Gap0"},{"id":"1426027997","kind":"solid","name":"Bend","x":6,"y":16,"w":17,"h":6,"gameObject":"1426027995","sourceName":"Bend"},{"id":"1858078225","kind":"wall","name":"保护墙 6","x":41,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1858078223","sourceName":"Right_0_Gap0"},{"id":"1895649377","kind":"solid","name":"斜坡","x":3,"y":15,"w":3,"h":7,"points":[[0,1],[0,0],[1,0.14286],[1,1]],"gameObject":"1895649375","sourceName":"Ramp collider"},{"id":"2026470125","kind":"checkpoint","name":"存点","x":17.9,"y":14.6,"w":3.4,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.p5","recovery":[19.6,15.09]},"gameObject":"2026470122","sourceName":"Rest"}]},{"id":"wwr-authored-201ab598ef624d30b17941ef45a8466b","code":"F1","name":"菌阶","theme":"Forest","x":210,"y":-24,"w":42,"h":24,"guid":"ffe2a862fb86e6840bdc6295bf8c1e2b","sceneGuid":"a9513a81b0e2a2941ab5d52fb1ba2e8a","ports":[{"id":"Top/4","side":"top","slot":4,"passage":4,"spawn":[37.65,0.94],"x":35,"y":0,"w":4,"h":1},{"id":"Left/1","side":"left","slot":1,"passage":1,"spawn":[2,14.09],"x":0,"y":8,"w":1,"h":7},{"id":"Right/1","side":"right","slot":1,"passage":1,"spawn":[40,14.09],"x":41,"y":8,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":13.69,"w":0.8,"h":0.8},{"id":"56028010","kind":"mechanism","name":"竖弹菇","x":10,"y":19.7,"w":3,"h":0.4,"scripts":["WindwardMushroom"],"source":{"sourceId":"F1.up.10","direction":"1","up":"1"},"gameObject":"56028007","sourceName":"up"},{"id":"59287941","kind":"solid","name":"西岸","x":1,"y":15,"w":4,"h":7,"gameObject":"59287939","sourceName":"West"},{"id":"296852019","kind":"platform","name":"阶梯","x":36.55,"y":5,"w":2.4,"h":0.18,"gameObject":"296852016","sourceName":"Rung"},{"id":"340588664","kind":"solid","name":"Bough","x":29,"y":11,"w":8.55,"h":11,"gameObject":"340588662","sourceName":"Bough"},{"id":"478375259","kind":"wall","name":"保护墙","x":39,"y":0,"w":2,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"478375257","sourceName":"Top_1_Gap0"},{"id":"502104312","kind":"solid","name":"Canopy","x":7.55,"y":0.45,"w":0.45,"h":15,"gameObject":"502104310","sourceName":"Canopy"},{"id":"590688194","kind":"wall","name":"保护墙 2","x":41,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"590688192","sourceName":"Right_1_Gap0"},{"id":"720207088","kind":"pickup","name":"贴纸 forest-sticker-10","x":8.5,"y":13.5,"w":1,"h":1,"scripts":["WindwardStickerPickup"],"source":{"pickupId":"forest-sticker-10"},"gameObject":"720207085","sourceName":"Sticker10"},{"id":"761092302","kind":"mechanism","name":"斜弹菇","x":24,"y":13.7,"w":2.5,"h":0.4,"scripts":["WindwardMushroom"],"source":{"sourceId":"F1.side.24","direction":"1","up":"0"},"gameObject":"761092299","sourceName":"side"},{"id":"767558475","kind":"wall","name":"保护墙 3","x":41,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"767558473","sourceName":"Right_0_Gap0"},{"id":"838138471","kind":"wall","name":"保护墙 4","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"838138469","sourceName":"Bottom_0_Gap0"},{"id":"971515368","kind":"solid","name":"东岸","x":37.55,"y":15,"w":3.45,"h":7,"gameObject":"971515366","sourceName":"East"},{"id":"993364462","kind":"wall","name":"保护墙 5","x":0,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"993364460","sourceName":"Left_0_Gap0"},{"id":"1042385743","kind":"platform","name":"踏板","x":5,"y":17.8,"w":3,"h":0.18,"gameObject":"1042385740","sourceName":"Shelf"},{"id":"1145210867","kind":"solid","name":"底台","x":5,"y":21,"w":24,"h":1,"gameObject":"1145210865","sourceName":"Bed"},{"id":"1146160494","kind":"pickup","name":"贴纸 forest-sticker-5","x":35.5,"y":9.5,"w":1,"h":1,"scripts":["WindwardStickerPickup"],"source":{"pickupId":"forest-sticker-5"},"gameObject":"1146160491","sourceName":"Sticker5"},{"id":"1195623860","kind":"platform","name":"阶梯 2","x":36.55,"y":1.85,"w":2.4,"h":0.18,"gameObject":"1195623857","sourceName":"Rung"},{"id":"1213999373","kind":"platform","name":"踏板 2","x":8,"y":15,"w":19,"h":0.18,"gameObject":"1213999370","sourceName":"Shelf"},{"id":"1663762056","kind":"wall","name":"保护墙 6","x":1,"y":0,"w":34,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1663762054","sourceName":"Top_0_Gap0"},{"id":"1782541677","kind":"checkpoint","name":"存点","x":17.75,"y":13.6,"w":2.5,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.f1","recovery":[19,14.09]},"gameObject":"1782541674","sourceName":"Rest"},{"id":"1810544540","kind":"platform","name":"踏板 3","x":37.57,"y":13,"w":1.7,"h":0.18,"gameObject":"1810544537","sourceName":"Shelf"},{"id":"1872895643","kind":"wall","name":"保护墙 7","x":0,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1872895641","sourceName":"Left_1_Gap0"},{"id":"1935822100","kind":"platform","name":"阶梯 3","x":36.55,"y":8,"w":2.4,"h":0.18,"gameObject":"1935822097","sourceName":"Rung"}]},{"id":"wwr-authored-fe2ba1b0e1da4903a7a33805c9b5ee88","code":"F2","name":"树井","theme":"Forest","x":252,"y":-24,"w":42,"h":24,"guid":"282d31229376cd84da53f06be4e1bfa4","sceneGuid":"6cb41364edc268644987c0a027559079","ports":[{"id":"Left/1","side":"left","slot":1,"passage":1,"spawn":[2,14.09],"x":0,"y":8,"w":1,"h":7},{"id":"Right/1","side":"right","slot":1,"passage":1,"spawn":[40,14.09],"x":41,"y":8,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":13.69,"w":0.8,"h":0.8},{"id":"73188098","kind":"wall","name":"保护墙","x":0,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"73188096","sourceName":"Left_0_Gap0"},{"id":"397256462","kind":"wall","name":"保护墙 2","x":0,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"397256460","sourceName":"Left_1_Gap0"},{"id":"676988850","kind":"solid","name":"墙面","x":16,"y":7,"w":1,"h":14,"gameObject":"676988848","sourceName":"Wall"},{"id":"720207088","kind":"mechanism","name":"墙面 2","x":7.3,"y":12.35,"w":3,"h":9,"scripts":["WindwardRoomUnlockZone"],"gameObject":"720207085","sourceName":"Wall"},{"id":"736330864","kind":"wall","name":"保护墙 3","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"736330862","sourceName":"Bottom_0_Gap0"},{"id":"748077494","kind":"platform","name":"踏板","x":11.5,"y":14,"w":2.8,"h":0.18,"gameObject":"748077491","sourceName":"Shelf"},{"id":"785203957","kind":"solid","name":"墙面 3","x":10.5,"y":1.5,"w":1,"h":17,"gameObject":"785203955","sourceName":"Wall"},{"id":"847462089","kind":"platform","name":"踏板 2","x":37.57,"y":12.3,"w":1.7,"h":0.18,"gameObject":"847462086","sourceName":"Shelf"},{"id":"1146160494","kind":"checkpoint","name":"存点","x":11.95,"y":12.6,"w":1.8,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.f2","recovery":[12.85,13.09]},"gameObject":"1146160491","sourceName":"Rest"},{"id":"1242889116","kind":"solid","name":"东岸","x":37.55,"y":15,"w":3.45,"h":7,"gameObject":"1242889114","sourceName":"East"},{"id":"1336472559","kind":"wall","name":"保护墙 4","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1336472557","sourceName":"Top_0_Gap0"},{"id":"1403371787","kind":"solid","name":"西岸","x":1,"y":15,"w":4,"h":7,"gameObject":"1403371785","sourceName":"West"},{"id":"1426580488","kind":"solid","name":"Well","x":5,"y":21,"w":11,"h":1,"gameObject":"1426580486","sourceName":"Well"},{"id":"1474217908","kind":"platform","name":"踏板 3","x":5,"y":17.8,"w":3,"h":0.18,"gameObject":"1474217905","sourceName":"Shelf"},{"id":"1484444753","kind":"solid","name":"Ridge","x":17,"y":7,"w":20.55,"h":15,"gameObject":"1484444751","sourceName":"Ridge"},{"id":"1608994924","kind":"solid","name":"Two kicks","x":16,"y":1,"w":1,"h":6,"gameObject":"1608994922","sourceName":"Two kicks"},{"id":"1630132004","kind":"wall","name":"保护墙 5","x":41,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1630132002","sourceName":"Right_1_Gap0"},{"id":"1925015277","kind":"platform","name":"踏板 4","x":37.57,"y":9.6,"w":1.7,"h":0.18,"gameObject":"1925015274","sourceName":"Shelf"},{"id":"1925373364","kind":"wall","name":"保护墙 6","x":41,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1925373362","sourceName":"Right_0_Gap0"}]},{"id":"wwr-authored-e29bd531d88d4f5eb3212c0ece57ae92","code":"F3","name":"背风壁","theme":"Forest","x":294,"y":-24,"w":42,"h":24,"guid":"eb1e881aa0a49a440bd732435a439637","sceneGuid":"5325693fef5ae7644a0daed319c1bbe0","ports":[{"id":"Top/4","side":"top","slot":4,"passage":4,"spawn":[37.65,0.94],"x":35,"y":0,"w":4,"h":1},{"id":"Left/1","side":"left","slot":1,"passage":1,"spawn":[2,14.09],"x":0,"y":8,"w":1,"h":7},{"id":"Right/1","side":"right","slot":1,"passage":1,"spawn":[40,14.09],"x":41,"y":8,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":13.69,"w":0.8,"h":0.8},{"id":"59287941","kind":"solid","name":"西岸","x":1,"y":15,"w":4,"h":7,"gameObject":"59287939","sourceName":"West"},{"id":"142556148","kind":"wall","name":"保护墙","x":0,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"142556146","sourceName":"Left_0_Gap0"},{"id":"149532252","kind":"solid","name":"墙面","x":23.9,"y":10.8,"w":0.6,"h":5.5,"gameObject":"149532250","sourceName":"Wall"},{"id":"162519762","kind":"platform","name":"踏板","x":8,"y":16.3,"w":9,"h":0.18,"gameObject":"162519759","sourceName":"Shelf"},{"id":"296852019","kind":"platform","name":"阶梯","x":36.55,"y":4.55,"w":2.4,"h":0.18,"gameObject":"296852016","sourceName":"Rung"},{"id":"340588664","kind":"solid","name":"Root","x":18,"y":16.3,"w":10,"h":5.7,"gameObject":"340588662","sourceName":"Root"},{"id":"377725496","kind":"platform","name":"踏板 2","x":20,"y":10.6,"w":6.2,"h":0.18,"gameObject":"377725493","sourceName":"Shelf"},{"id":"391093295","kind":"solid","name":"墙面 2","x":17,"y":16.3,"w":1,"h":4.7,"gameObject":"391093293","sourceName":"Wall"},{"id":"586406612","kind":"wall","name":"保护墙 2","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"586406610","sourceName":"Bottom_0_Gap0"},{"id":"642879211","kind":"wall","name":"保护墙 3","x":41,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"642879209","sourceName":"Right_1_Gap0"},{"id":"646750643","kind":"platform","name":"踏板 3","x":37.57,"y":12.3,"w":1.7,"h":0.18,"gameObject":"646750640","sourceName":"Shelf"},{"id":"854355703","kind":"mechanism","name":"风场","x":15,"y":16.4,"w":2,"h":5.1,"scripts":["WindpathCurrent","WindwardWindField"],"source":{"direction":"1"},"gameObject":"854355699","sourceName":"Current"},{"id":"971515368","kind":"solid","name":"东岸","x":37.55,"y":15,"w":3.45,"h":7,"gameObject":"971515366","sourceName":"East"},{"id":"1055605422","kind":"wall","name":"保护墙 4","x":1,"y":0,"w":34,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1055605420","sourceName":"Top_0_Gap0"},{"id":"1145210867","kind":"solid","name":"底台","x":5,"y":21,"w":12,"h":1,"gameObject":"1145210865","sourceName":"Bed"},{"id":"1146160494","kind":"checkpoint","name":"存点","x":24.15,"y":14.9,"w":2.5,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.f3","recovery":[25.4,15.39]},"gameObject":"1146160491","sourceName":"Rest"},{"id":"1195623860","kind":"platform","name":"阶梯 2","x":36.55,"y":1.85,"w":2.4,"h":0.18,"gameObject":"1195623857","sourceName":"Rung"},{"id":"1296695226","kind":"solid","name":"Canopy","x":7.55,"y":0.45,"w":0.45,"h":15,"gameObject":"1296695224","sourceName":"Canopy"},{"id":"1462887607","kind":"solid","name":"Quiet","x":28,"y":0.3,"w":0.8,"h":7,"gameObject":"1462887605","sourceName":"Quiet"},{"id":"1468816946","kind":"solid","name":"墙面 3","x":28,"y":7.3,"w":0.8,"h":9,"gameObject":"1468816944","sourceName":"Wall"},{"id":"1601235324","kind":"wall","name":"保护墙 5","x":0,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1601235322","sourceName":"Left_1_Gap0"},{"id":"1668549240","kind":"platform","name":"踏板 4","x":5,"y":17.8,"w":3,"h":0.18,"gameObject":"1668549237","sourceName":"Shelf"},{"id":"1720212544","kind":"wall","name":"保护墙 6","x":39,"y":0,"w":2,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1720212542","sourceName":"Top_1_Gap0"},{"id":"1782541676","kind":"solid","name":"Ridge","x":28.8,"y":7.3,"w":8.75,"h":14.7,"gameObject":"1782541674","sourceName":"Ridge"},{"id":"1789648815","kind":"platform","name":"踏板 5","x":18,"y":13.9,"w":3.8,"h":0.18,"gameObject":"1789648812","sourceName":"Shelf"},{"id":"1866791710","kind":"mechanism","name":"风场 2","x":26.75,"y":7.5,"w":1.25,"h":8.8,"scripts":["WindpathCurrent","WindwardWindField"],"source":{"direction":"-1"},"gameObject":"1866791706","sourceName":"Current"},{"id":"2056800178","kind":"platform","name":"踏板 6","x":37.57,"y":9.6,"w":1.7,"h":0.18,"gameObject":"2056800175","sourceName":"Shelf"},{"id":"2123846945","kind":"wall","name":"保护墙 7","x":41,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"2123846943","sourceName":"Right_0_Gap0"}]},{"id":"wwr-authored-f15ad30188db45c7a3c898874857126b","code":"F4","name":"花心","theme":"Forest","x":336,"y":-24,"w":42,"h":24,"guid":"1294b6da69bfb8740ac70b18fb4f2a82","sceneGuid":"f8b09e7f251355c4295b3c28fbd81307","ports":[{"id":"Left/1","side":"left","slot":1,"passage":1,"spawn":[2,14.09],"x":0,"y":8,"w":1,"h":7},{"id":"Right/1","side":"right","slot":1,"passage":1,"spawn":[40,14.09],"x":41,"y":8,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":13.69,"w":0.8,"h":0.8},{"id":"42655630","kind":"checkpoint","name":"存点","x":17.75,"y":13.6,"w":2.5,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.f4","recovery":[19,14.09]},"gameObject":"42655627","sourceName":"Rest"},{"id":"44126632","kind":"wall","name":"保护墙","x":0,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"44126630","sourceName":"Left_0_Gap0"},{"id":"162565351","kind":"platform","name":"踏板","x":15,"y":15,"w":14,"h":0.18,"gameObject":"162565348","sourceName":"Shelf"},{"id":"540925048","kind":"wall","name":"保护墙 2","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"540925046","sourceName":"Top_0_Gap0"},{"id":"553332549","kind":"wall","name":"保护墙 3","x":41,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"553332547","sourceName":"Right_1_Gap0"},{"id":"687393447","kind":"solid","name":"东岸","x":37.55,"y":15,"w":3.45,"h":7,"gameObject":"687393445","sourceName":"East"},{"id":"715405745","kind":"wall","name":"保护墙 4","x":0,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"715405743","sourceName":"Left_1_Gap0"},{"id":"1145044098","kind":"solid","name":"Canopy","x":7.55,"y":0.45,"w":0.45,"h":15,"gameObject":"1145044096","sourceName":"Canopy"},{"id":"1206098834","kind":"wall","name":"保护墙 5","x":41,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1206098832","sourceName":"Right_0_Gap0"},{"id":"1311256402","kind":"solid","name":"Bough","x":29,"y":11,"w":8.55,"h":11,"gameObject":"1311256400","sourceName":"Bough"},{"id":"1763912650","kind":"solid","name":"底台","x":5,"y":21,"w":24,"h":1,"gameObject":"1763912648","sourceName":"Bed"},{"id":"1787393627","kind":"platform","name":"踏板 2","x":37.57,"y":13,"w":1.7,"h":0.18,"gameObject":"1787393624","sourceName":"Shelf"},{"id":"1798098278","kind":"solid","name":"西岸","x":1,"y":15,"w":4,"h":7,"gameObject":"1798098276","sourceName":"West"},{"id":"1997303661","kind":"platform","name":"踏板 3","x":5,"y":17.8,"w":3,"h":0.18,"gameObject":"1997303658","sourceName":"Shelf"},{"id":"2060852091","kind":"mechanism","name":"蒲公英","x":9,"y":18.9,"w":5,"h":2,"scripts":["WindwardDandelion"],"source":{"sourceId":"F4.flower.9"},"gameObject":"2060852088","parts":[{"id":"2060852091","x":0,"y":0,"w":1,"h":1},{"id":"2060852092","x":0,"y":0.4,"w":1,"h":0.2}],"sourceName":"flower"},{"id":"2077882248","kind":"wall","name":"保护墙 6","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"2077882246","sourceName":"Bottom_0_Gap0"},{"id":"2138391235","kind":"mechanism","name":"蒲公英 2","x":23.9,"y":12.9,"w":3.6,"h":2,"scripts":["WindwardDandelion"],"source":{"sourceId":"F4.flower.23.9"},"gameObject":"2138391232","parts":[{"id":"2138391235","x":0,"y":0,"w":1,"h":1},{"id":"2138391236","x":0,"y":0.4,"w":1,"h":0.2}],"sourceName":"flower"}]},{"id":"wwr-authored-aca33d94508f4ede9309e07e5dca958e","code":"F5","name":"林岔","theme":"Forest","x":378,"y":-24,"w":42,"h":24,"guid":"77542285c395ec945914cdfb325a1b6a","sceneGuid":"c926c47b39627b449a488073ccf32dda","ports":[{"id":"Top/4","side":"top","slot":4,"passage":4,"spawn":[37.65,0.94],"x":35,"y":0,"w":4,"h":1},{"id":"Bottom/3","side":"bottom","slot":3,"passage":4,"spawn":[30.25,14.09],"x":27,"y":22,"w":4,"h":2},{"id":"Left/1","side":"left","slot":1,"passage":1,"spawn":[2,14.09],"x":0,"y":8,"w":1,"h":7},{"id":"Right/1","side":"right","slot":1,"passage":1,"spawn":[40,14.09],"x":41,"y":8,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":13.69,"w":0.8,"h":0.8},{"id":"120141803","kind":"wall","name":"保护墙","x":41,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"120141801","sourceName":"Right_1_Gap0"},{"id":"120898295","kind":"platform","name":"踏板","x":17,"y":15,"w":24,"h":0.18,"gameObject":"120898292","sourceName":"Shelf"},{"id":"217998114","kind":"wall","name":"保护墙 2","x":0,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"217998112","sourceName":"Left_1_Gap0"},{"id":"249720671","kind":"mechanism","name":"蒲公英","x":9,"y":17.9,"w":5,"h":2,"scripts":["WindwardDandelion"],"source":{"sourceId":"F5.flower.9"},"gameObject":"249720668","parts":[{"id":"249720671","x":0,"y":0,"w":1,"h":1},{"id":"249720672","x":0,"y":0.4,"w":1,"h":0.2}],"sourceName":"flower"},{"id":"409929738","kind":"platform","name":"阶梯","x":36.55,"y":8.6,"w":2.4,"h":0.18,"gameObject":"409929735","sourceName":"Rung"},{"id":"414026593","kind":"platform","name":"阶梯 2","x":36.55,"y":1.85,"w":2.4,"h":0.18,"gameObject":"414026590","sourceName":"Rung"},{"id":"432007832","kind":"wall","name":"保护墙 3","x":0,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"432007830","sourceName":"Left_0_Gap0"},{"id":"633797110","kind":"solid","name":"Cross","x":31,"y":15.18,"w":10,"h":6.82,"gameObject":"633797108","sourceName":"Cross"},{"id":"650713161","kind":"platform","name":"阶梯 3","x":28.4,"y":18.6,"w":2.6,"h":0.18,"gameObject":"650713158","sourceName":"Rung"},{"id":"700996408","kind":"wall","name":"保护墙 4","x":1,"y":22,"w":26,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"700996406","sourceName":"Bottom_0_Gap0"},{"id":"794832665","kind":"platform","name":"踏板 2","x":5,"y":17.8,"w":3,"h":0.18,"gameObject":"794832662","sourceName":"Shelf"},{"id":"819814732","kind":"wall","name":"保护墙 5","x":1,"y":0,"w":34,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"819814730","sourceName":"Top_0_Gap0"},{"id":"1151889324","kind":"platform","name":"踏板 3","x":12,"y":12,"w":5,"h":0.18,"gameObject":"1151889321","sourceName":"Shelf"},{"id":"1219634026","kind":"solid","name":"西岸","x":1,"y":15,"w":4,"h":7,"gameObject":"1219634024","sourceName":"West"},{"id":"1279277001","kind":"platform","name":"阶梯 4","x":36.55,"y":11.8,"w":2.4,"h":0.18,"gameObject":"1279276998","sourceName":"Rung"},{"id":"1448135246","kind":"wall","name":"保护墙 6","x":39,"y":0,"w":2,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1448135244","sourceName":"Top_1_Gap0"},{"id":"1468705186","kind":"checkpoint","name":"存点","x":21.75,"y":13.6,"w":2.5,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.f5","recovery":[23,14.09]},"gameObject":"1468705183","sourceName":"Rest"},{"id":"1577546103","kind":"wall","name":"保护墙 7","x":28.25,"y":22,"w":2.75,"h":0.18,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1577546100","sourceName":"Landing_Bottom_3"},{"id":"1688997516","kind":"solid","name":"底台","x":5,"y":20,"w":22.11,"h":1.5,"gameObject":"1688997514","sourceName":"Bed"},{"id":"1758962581","kind":"wall","name":"保护墙 8","x":41,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1758962579","sourceName":"Right_0_Gap0"},{"id":"1992866600","kind":"platform","name":"阶梯 5","x":36.55,"y":5.3,"w":2.4,"h":0.18,"gameObject":"1992866597","sourceName":"Rung"},{"id":"2060852090","kind":"solid","name":"Canopy","x":7.55,"y":0.45,"w":0.45,"h":15,"gameObject":"2060852088","sourceName":"Canopy"},{"id":"2094441478","kind":"wall","name":"保护墙 9","x":31,"y":22,"w":10,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"2094441476","sourceName":"Bottom_1_Gap0"},{"id":"2135397699","kind":"pickup","name":"贴纸 forest-sticker-12","x":12.5,"y":10.5,"w":1,"h":1,"scripts":["WindwardStickerPickup"],"source":{"pickupId":"forest-sticker-12"},"gameObject":"2135397696","sourceName":"Sticker12"}]},{"id":"wwr-authored-dd5b4c5ffb1146ae9866826257421944","code":"FA","name":"断枝","theme":"Forest","x":210,"y":-48,"w":42,"h":24,"guid":"91795f71a4a686741816f72889036615","sceneGuid":"df5ac2caa51779c4f9ffe9363ec6d29e","ports":[{"id":"Bottom/4","side":"bottom","slot":4,"passage":4,"spawn":[36,14.09],"x":35,"y":22,"w":4,"h":2}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":38.6,"y":13.69,"w":0.8,"h":0.8},{"id":"71989808","kind":"wall","name":"保护墙","x":41,"y":0,"w":1,"h":24,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"71989806","sourceName":"Right_0_Gap0"},{"id":"133639465","kind":"wall","name":"保护墙 2","x":1,"y":22,"w":34,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"133639463","sourceName":"Bottom_0_Gap0"},{"id":"414026593","kind":"platform","name":"阶梯","x":36.5,"y":18.55,"w":1.25,"h":0.18,"gameObject":"414026590","sourceName":"Rung"},{"id":"826190309","kind":"platform","name":"入口台","x":34,"y":15,"w":7,"h":0.5,"gameObject":"826190307","sourceName":"Entry"},{"id":"899210993","kind":"pickup","name":"贴纸 forest-sticker-4","x":9.5,"y":13.5,"w":1,"h":1,"scripts":["WindwardStickerPickup"],"source":{"pickupId":"forest-sticker-4"},"gameObject":"899210990","sourceName":"Sticker4"},{"id":"1354480895","kind":"wall","name":"保护墙 3","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1354480893","sourceName":"Top_0_Gap0"},{"id":"1367879623","kind":"platform","name":"Bark","x":18,"y":15,"w":4,"h":0.18,"gameObject":"1367879620","sourceName":"Bark"},{"id":"1537783423","kind":"platform","name":"Bark 2","x":26,"y":15,"w":4,"h":0.18,"gameObject":"1537783420","sourceName":"Bark"},{"id":"1599743593","kind":"solid","name":"ReturnWall","x":39,"y":15.5,"w":2,"h":6.5,"gameObject":"1599743591","sourceName":"ReturnWall"},{"id":"1823408165","kind":"wall","name":"保护墙 4","x":0,"y":0,"w":1,"h":24,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1823408163","sourceName":"Left_0_Gap0"},{"id":"1837901250","kind":"wall","name":"保护墙 5","x":36.25,"y":22,"w":2.75,"h":0.18,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1837901247","sourceName":"Landing_Bottom_4"},{"id":"1901928164","kind":"platform","name":"踏板","x":3,"y":15,"w":11,"h":0.18,"gameObject":"1901928161","sourceName":"Shelf"},{"id":"1954516426","kind":"wall","name":"保护墙 6","x":39,"y":22,"w":2,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1954516424","sourceName":"Bottom_1_Gap0"},{"id":"1992866599","kind":"solid","name":"Stop","x":34.51,"y":19.7,"w":0.6,"h":2,"gameObject":"1992866597","sourceName":"Stop"}]},{"id":"wwr-authored-432c4d75dff04518b38573685e4786a6","code":"FB","name":"回头菇","theme":"Forest","x":294,"y":-48,"w":42,"h":24,"guid":"4eb661a1b42765b4f85d0a147fdef115","sceneGuid":"e9c0c4b700bf4b04294091065e64a14d","ports":[{"id":"Bottom/4","side":"bottom","slot":4,"passage":4,"spawn":[36,14.09],"x":35,"y":22,"w":4,"h":2}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":38.6,"y":13.69,"w":0.8,"h":0.8},{"id":"3135800","kind":"platform","name":"入口台","x":34,"y":15,"w":7,"h":0.5,"gameObject":"3135798","sourceName":"Entry"},{"id":"414026593","kind":"platform","name":"阶梯","x":36.5,"y":18.55,"w":1.25,"h":0.18,"gameObject":"414026590","sourceName":"Rung"},{"id":"434549051","kind":"wall","name":"保护墙","x":1,"y":22,"w":34,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"434549049","sourceName":"Bottom_0_Gap0"},{"id":"452026173","kind":"wall","name":"保护墙 2","x":36.25,"y":22,"w":2.75,"h":0.18,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"452026170","sourceName":"Landing_Bottom_4"},{"id":"453894591","kind":"platform","name":"踏板","x":27,"y":15,"w":7,"h":0.18,"gameObject":"453894588","sourceName":"Shelf"},{"id":"638509363","kind":"mechanism","name":"风场","x":9,"y":7,"w":17,"h":7,"scripts":["WindpathCurrent","WindwardWindField"],"source":{"direction":"-1"},"gameObject":"638509359","sourceName":"Current"},{"id":"899210993","kind":"pickup","name":"贴纸 forest-sticker-6","x":26.5,"y":10.5,"w":1,"h":1,"scripts":["WindwardStickerPickup"],"source":{"pickupId":"forest-sticker-6"},"gameObject":"899210990","sourceName":"Sticker6"},{"id":"920808828","kind":"wall","name":"保护墙 3","x":39,"y":22,"w":2,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"920808826","sourceName":"Bottom_1_Gap0"},{"id":"923171445","kind":"wall","name":"保护墙 4","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"923171443","sourceName":"Top_0_Gap0"},{"id":"1182602850","kind":"wall","name":"保护墙 5","x":41,"y":0,"w":1,"h":24,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1182602848","sourceName":"Right_0_Gap0"},{"id":"1215775390","kind":"mechanism","name":"斜弹菇","x":28,"y":13.9,"w":3,"h":0.4,"scripts":["WindwardMushroom"],"source":{"sourceId":"FB.side.11","direction":"-1","up":"0"},"gameObject":"1215775387","sourceName":"side"},{"id":"1599743593","kind":"solid","name":"ReturnWall","x":39,"y":15.5,"w":2,"h":6.5,"gameObject":"1599743591","sourceName":"ReturnWall"},{"id":"1698898425","kind":"platform","name":"踏板 2","x":22,"y":12,"w":8,"h":0.18,"gameObject":"1698898422","sourceName":"Shelf"},{"id":"1901928164","kind":"platform","name":"踏板 3","x":7,"y":18,"w":20,"h":0.18,"gameObject":"1901928161","sourceName":"Shelf"},{"id":"1915598319","kind":"wall","name":"保护墙 6","x":0,"y":0,"w":1,"h":24,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1915598317","sourceName":"Left_0_Gap0"},{"id":"1992866599","kind":"solid","name":"Stop","x":34.51,"y":19.7,"w":0.6,"h":2,"gameObject":"1992866597","sourceName":"Stop"}]},{"id":"wwr-authored-a2821ec95eed4826a6c201bf8353977c","code":"FC","name":"树洞","theme":"Forest","x":378,"y":0,"w":42,"h":24,"guid":"2b0ec19c712dd3244be4bcb41eedd3ed","sceneGuid":"0b03d37e5e15124469d78cf8725f5097","ports":[{"id":"Top/3","side":"top","slot":3,"passage":4,"spawn":[29.65,0.94],"x":27,"y":0,"w":4,"h":1}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":29.6,"y":13.69,"w":0.8,"h":0.8},{"id":"126955740","kind":"platform","name":"入口台","x":3,"y":15,"w":38,"h":0.5,"gameObject":"126955738","sourceName":"Entry"},{"id":"199410419","kind":"solid","name":"Hollow","x":18,"y":0.4,"w":6,"h":12,"gameObject":"199410417","sourceName":"Hollow"},{"id":"226529618","kind":"platform","name":"阶梯","x":28.55,"y":8.6,"w":2.4,"h":0.18,"gameObject":"226529615","sourceName":"Rung"},{"id":"388277426","kind":"platform","name":"阶梯 2","x":28.6,"y":18.55,"w":2.4,"h":0.18,"gameObject":"388277423","sourceName":"Rung"},{"id":"733008571","kind":"wall","name":"保护墙","x":0,"y":0,"w":1,"h":24,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"733008569","sourceName":"Left_0_Gap0"},{"id":"974464464","kind":"wall","name":"保护墙 2","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"974464462","sourceName":"Bottom_0_Gap0"},{"id":"1068714957","kind":"platform","name":"阶梯 3","x":28.55,"y":5.3,"w":2.4,"h":0.18,"gameObject":"1068714954","sourceName":"Rung"},{"id":"1228757328","kind":"wall","name":"保护墙 3","x":1,"y":0,"w":26,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1228757326","sourceName":"Top_0_Gap0"},{"id":"1480141228","kind":"wall","name":"保护墙 4","x":41,"y":0,"w":1,"h":24,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1480141226","sourceName":"Right_0_Gap0"},{"id":"1490575240","kind":"wall","name":"保护墙 5","x":31,"y":0,"w":10,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1490575238","sourceName":"Top_1_Gap0"},{"id":"1826320071","kind":"platform","name":"阶梯 4","x":28.55,"y":1.85,"w":2.4,"h":0.18,"gameObject":"1826320068","sourceName":"Rung"},{"id":"1907237497","kind":"platform","name":"阶梯 5","x":28.55,"y":11.8,"w":2.4,"h":0.18,"gameObject":"1907237494","sourceName":"Rung"},{"id":"1930890139","kind":"pickup","name":"贴纸 forest-sticker-7","x":9.5,"y":13.5,"w":1,"h":1,"scripts":["WindwardStickerPickup"],"source":{"pickupId":"forest-sticker-7"},"gameObject":"1930890136","sourceName":"Sticker7"}]},{"id":"wwr-authored-c152b8ca9b43490fbfe65a7d2eaa9603","code":"FD","name":"花墙","theme":"Forest","x":378,"y":-48,"w":42,"h":24,"guid":"63ce97d862e169d4bac0e33f45c835e4","sceneGuid":"0f6c03267dc125e47999bacb5135b327","ports":[{"id":"Bottom/4","side":"bottom","slot":4,"passage":4,"spawn":[36,14.09],"x":35,"y":22,"w":4,"h":2}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":38.6,"y":13.69,"w":0.8,"h":0.8},{"id":"2519521","kind":"wall","name":"保护墙","x":36.25,"y":22,"w":2.75,"h":0.18,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"2519518","sourceName":"Landing_Bottom_4"},{"id":"297426859","kind":"wall","name":"保护墙 2","x":1,"y":22,"w":34,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"297426857","sourceName":"Bottom_0_Gap0"},{"id":"326616834","kind":"solid","name":"墙面","x":9,"y":9,"w":1,"h":10,"gameObject":"326616832","sourceName":"Wall"},{"id":"352803758","kind":"solid","name":"底台","x":9,"y":19,"w":8,"h":0.4,"gameObject":"352803756","sourceName":"Bed"},{"id":"503721895","kind":"platform","name":"踏板","x":3,"y":9,"w":6,"h":0.18,"gameObject":"503721892","sourceName":"Shelf"},{"id":"659750467","kind":"wall","name":"保护墙 3","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"659750465","sourceName":"Top_0_Gap0"},{"id":"720534310","kind":"solid","name":"墙面 2","x":14.5,"y":4.5,"w":1,"h":8,"gameObject":"720534308","sourceName":"Wall"},{"id":"739589716","kind":"mechanism","name":"蒲公英","x":10,"y":17.2,"w":6,"h":2,"scripts":["WindwardDandelion"],"source":{"sourceId":"FD.flower.26"},"gameObject":"739589713","parts":[{"id":"739589716","x":0,"y":0,"w":1,"h":1},{"id":"739589717","x":0,"y":0.4,"w":1,"h":0.2}],"sourceName":"flower"},{"id":"766733732","kind":"wall","name":"保护墙 4","x":41,"y":0,"w":1,"h":24,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"766733730","sourceName":"Right_0_Gap0"},{"id":"1145888385","kind":"platform","name":"台阶","x":34,"y":18,"w":3.5,"h":0.18,"gameObject":"1145888383","sourceName":"Step"},{"id":"1151668356","kind":"solid","name":"ReturnWall","x":39,"y":15.5,"w":2,"h":6.5,"gameObject":"1151668354","sourceName":"ReturnWall"},{"id":"1311585576","kind":"pickup","name":"贴纸 forest-sticker-8","x":6.5,"y":7.5,"w":1,"h":1,"scripts":["WindwardStickerPickup"],"source":{"pickupId":"forest-sticker-8"},"gameObject":"1311585573","sourceName":"Sticker8"},{"id":"1490798634","kind":"wall","name":"保护墙 5","x":0,"y":0,"w":1,"h":24,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1490798632","sourceName":"Left_0_Gap0"},{"id":"1585569061","kind":"wall","name":"保护墙 6","x":39,"y":22,"w":2,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1585569059","sourceName":"Bottom_1_Gap0"},{"id":"1701235063","kind":"platform","name":"Bark","x":27,"y":18,"w":4,"h":0.18,"gameObject":"1701235060","sourceName":"Bark"},{"id":"1724162798","kind":"platform","name":"入口台","x":35.6,"y":15,"w":5.4,"h":0.5,"gameObject":"1724162796","sourceName":"Entry"},{"id":"1747797868","kind":"mechanism","name":"斜弹菇","x":21,"y":17.4,"w":3,"h":0.4,"scripts":["WindwardMushroom"],"source":{"sourceId":"FD.side.18","direction":"-1","up":"0"},"gameObject":"1747797865","sourceName":"side"},{"id":"1896982635","kind":"solid","name":"Stop","x":34.51,"y":19.7,"w":0.6,"h":2,"gameObject":"1896982633","sourceName":"Stop"}]},{"id":"wwr-authored-8072ad42522645ec810675824de06b14","code":"F6","name":"试乘","theme":"Forest","x":420,"y":-24,"w":42,"h":24,"guid":"e887aaab7c06d4f4ebb3fc619593eb4c","sceneGuid":"d5bcf71f3ddc5024c90f942710cb6896","ports":[{"id":"Left/1","side":"left","slot":1,"passage":1,"spawn":[2,14.09],"x":0,"y":8,"w":1,"h":7},{"id":"Right/1","side":"right","slot":1,"passage":1,"spawn":[40,14.09],"x":41,"y":8,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":13.69,"w":0.8,"h":0.8},{"id":"204094123","kind":"mechanism","name":"移动载具","x":7,"y":15.7,"w":3,"h":0.6,"scripts":["WindpathFerryLimit","WindwardCarrierMotion","TranslationSupportLaunchTarget2D","EntityTranslationSupport2D"],"gameObject":"204094115","sourceName":"Mantis"},{"id":"498074560","kind":"checkpoint","name":"存点","x":13,"y":12.8,"w":4,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.f6","recovery":[15,13.29]},"gameObject":"498074557","sourceName":"Rest"},{"id":"549311019","kind":"wall","name":"保护墙","x":0,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"549311017","sourceName":"Left_1_Gap0"},{"id":"654668503","kind":"wall","name":"保护墙 2","x":0,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"654668501","sourceName":"Left_0_Gap0"},{"id":"661644914","kind":"wall","name":"保护墙 3","x":41,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"661644912","sourceName":"Right_1_Gap0"},{"id":"700703337","kind":"solid","name":"入口台","x":1,"y":15,"w":4,"h":7,"gameObject":"700703335","sourceName":"Entry"},{"id":"961484221","kind":"platform","name":"踏板","x":14.5,"y":19.4,"w":3.5,"h":0.18,"gameObject":"961484218","sourceName":"Shelf"},{"id":"1075631316","kind":"solid","name":"东岸","x":38.5,"y":15,"w":2.5,"h":7,"gameObject":"1075631314","sourceName":"East"},{"id":"1297992730","kind":"wall","name":"保护墙 4","x":41,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1297992728","sourceName":"Right_0_Gap0"},{"id":"1334472591","kind":"mechanism","name":"渡舟","x":18,"y":10.5,"w":8,"h":2.9,"scripts":["WindpathSkiff","WindpathFerryLimit","EntityTranslationSupport2D"],"disabled":true,"gameObject":"1334472589","parts":[{"id":"1334472591","x":0.8875,"y":0,"w":0.0275,"h":0.46552},{"id":"1334472592","x":0.8875,"y":0.46552,"w":0.1125,"h":0.32759},{"id":"1334472593","x":0.085,"y":0,"w":0.0275,"h":0.46552},{"id":"1334472594","x":0,"y":0.46552,"w":0.1125,"h":0.32759},{"id":"1334472600","x":0,"y":0.7931,"w":1,"h":0.2069}],"sourceName":"Skiff"},{"id":"1490885336","kind":"platform","name":"踏板 2","x":12.5,"y":14.2,"w":5,"h":0.18,"gameObject":"1490885333","sourceName":"Shelf"},{"id":"1491767316","kind":"platform","name":"踏板 3","x":34.5,"y":9.8,"w":4,"h":0.18,"gameObject":"1491767313","sourceName":"Shelf"},{"id":"1553949385","kind":"wall","name":"保护墙 5","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1553949383","sourceName":"Top_0_Gap0"},{"id":"2012877592","kind":"platform","name":"回程台","x":14.5,"y":17,"w":2.5,"h":0.18,"gameObject":"2012877589","sourceName":"Return"},{"id":"2028651726","kind":"solid","name":"Shore","x":5,"y":17,"w":9.5,"h":5,"gameObject":"2028651724","sourceName":"Shore"},{"id":"2139180069","kind":"wall","name":"保护墙 6","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"2139180067","sourceName":"Bottom_0_Gap0"}]},{"id":"wwr-authored-45636a968d744b09a2370ba46d9e3790","code":"F7","name":"落叶渡","theme":"Forest","x":462,"y":-24,"w":42,"h":24,"guid":"29e84080534a414418b11656b095b8f2","sceneGuid":"d1030744bd28b05419c9a25f3d9a1ba0","ports":[{"id":"Top/4","side":"top","slot":4,"passage":4,"spawn":[37.65,0.94],"x":35,"y":0,"w":4,"h":1},{"id":"Left/1","side":"left","slot":1,"passage":1,"spawn":[2,14.09],"x":0,"y":8,"w":1,"h":7},{"id":"Right/0","side":"right","slot":0,"passage":1,"spawn":[40,7.09],"x":41,"y":1,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":13.69,"w":0.8,"h":0.8},{"id":"70732775","kind":"platform","name":"踏板","x":33,"y":10,"w":6.2,"h":0.18,"gameObject":"70732772","sourceName":"Shelf"},{"id":"338975006","kind":"wall","name":"保护墙","x":0,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"338975004","sourceName":"Left_1_Gap0"},{"id":"371122517","kind":"wall","name":"保护墙 2","x":0,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"371122515","sourceName":"Left_0_Gap0"},{"id":"423085740","kind":"platform","name":"踏板 2","x":36.1,"y":8,"w":4.9,"h":0.18,"gameObject":"423085737","sourceName":"Shelf"},{"id":"442103113","kind":"platform","name":"踏板 3","x":6.25,"y":17.2,"w":3.75,"h":0.18,"gameObject":"442103110","sourceName":"Shelf"},{"id":"980057003","kind":"wall","name":"保护墙 3","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"980057001","sourceName":"Bottom_0_Gap0"},{"id":"1139883044","kind":"mechanism","name":"蒲公英","x":26,"y":15,"w":5.6,"h":2,"scripts":["WindwardDandelion"],"source":{"sourceId":"F7.flower.26"},"gameObject":"1139883041","parts":[{"id":"1139883044","x":0,"y":0,"w":1,"h":1},{"id":"1139883045","x":0,"y":0.4,"w":1,"h":0.2}],"sourceName":"flower"},{"id":"1207814551","kind":"platform","name":"踏板 4","x":35,"y":13.5,"w":6,"h":0.18,"gameObject":"1207814548","sourceName":"Shelf"},{"id":"1276240655","kind":"checkpoint","name":"存点","x":34,"y":8.6,"w":4,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.f7","recovery":[36,9.09]},"gameObject":"1276240652","sourceName":"Rest"},{"id":"1279669555","kind":"platform","name":"踏板 5","x":36.55,"y":1.85,"w":2.4,"h":0.18,"gameObject":"1279669554","sourceName":"Shelf"},{"id":"1322846469","kind":"wall","name":"保护墙 4","x":39,"y":0,"w":2,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1322846467","sourceName":"Top_1_Gap0"},{"id":"1352636651","kind":"wall","name":"保护墙 5","x":41,"y":0,"w":1,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1352636649","sourceName":"Right_1_Gap0"},{"id":"1391708878","kind":"pickup","name":"贴纸 forest-sticker-9","x":37.5,"y":12.1,"w":1,"h":1,"scripts":["WindwardStickerPickup"],"source":{"pickupId":"forest-sticker-9"},"gameObject":"1391708875","sourceName":"Sticker9"},{"id":"1523046058","kind":"solid","name":"入口台","x":1,"y":15,"w":5.25,"h":7,"gameObject":"1523046056","sourceName":"Entry"},{"id":"1624787371","kind":"platform","name":"踏板 6","x":35,"y":11.7,"w":2,"h":0.18,"gameObject":"1624787368","sourceName":"Shelf"},{"id":"1801323174","kind":"mechanism","name":"渡舟","x":9.5,"y":12.2,"w":8,"h":2.9,"scripts":["WindpathSkiff","WindpathFerryLimit","EntityTranslationSupport2D"],"disabled":true,"gameObject":"1801323172","parts":[{"id":"1801323174","x":0.8875,"y":0,"w":0.0275,"h":0.46552},{"id":"1801323175","x":0.8875,"y":0.46552,"w":0.1125,"h":0.32759},{"id":"1801323176","x":0.085,"y":0,"w":0.0275,"h":0.46552},{"id":"1801323177","x":0,"y":0.46552,"w":0.1125,"h":0.32759},{"id":"1801323183","x":0,"y":0.7931,"w":1,"h":0.2069}],"sourceName":"Skiff"},{"id":"1977149504","kind":"platform","name":"踏板 7","x":36.55,"y":4.9,"w":2.4,"h":0.18,"gameObject":"1977149501","sourceName":"Shelf"},{"id":"2012877592","kind":"platform","name":"回程台","x":6.25,"y":15,"w":2.75,"h":0.18,"gameObject":"2012877589","sourceName":"Return"},{"id":"2014528895","kind":"wall","name":"保护墙 6","x":1,"y":0,"w":34,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"2014528893","sourceName":"Top_0_Gap0"},{"id":"2061276188","kind":"platform","name":"踏板 8","x":7.25,"y":19.5,"w":4.25,"h":0.18,"gameObject":"2061276185","sourceName":"Shelf"},{"id":"2081491655","kind":"wall","name":"保护墙 7","x":41,"y":8,"w":1,"h":16,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"2081491653","sourceName":"Right_0_Gap0"}]},{"id":"wwr-authored-c94e223829f34d3b8f687398267b00a9","code":"F8","name":"树冠环","theme":"Forest","x":504,"y":-24,"w":84,"h":24,"guid":"bef8c9e206541d246b93aef561feff57","sceneGuid":"656c19578c655d44098da273490029d2","ports":[{"id":"Left/0","side":"left","slot":0,"passage":1,"spawn":[2,7.09],"x":0,"y":1,"w":1,"h":7},{"id":"Right/1","side":"right","slot":1,"passage":1,"spawn":[82,14.09],"x":83,"y":8,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":6.69,"w":0.8,"h":0.8},{"id":"31606550","kind":"wall","name":"保护墙","x":83,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"31606548","sourceName":"Right_1_Gap0"},{"id":"70732775","kind":"platform","name":"踏板","x":9.25,"y":18.2,"w":3.5,"h":0.18,"gameObject":"70732772","sourceName":"Shelf"},{"id":"700780554","kind":"platform","name":"踏板 2","x":37,"y":13,"w":10,"h":0.18,"gameObject":"700780551","sourceName":"Shelf"},{"id":"704206640","kind":"solid","name":"入口台","x":1,"y":8,"w":3,"h":14,"gameObject":"704206638","sourceName":"Entry"},{"id":"851945045","kind":"platform","name":"踏板 3","x":74,"y":16,"w":6.5,"h":0.18,"gameObject":"851945042","sourceName":"Shelf"},{"id":"1044451662","kind":"wall","name":"保护墙 2","x":83,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1044451660","sourceName":"Right_0_Gap0"},{"id":"1111676543","kind":"wall","name":"保护墙 3","x":1,"y":0,"w":82,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1111676541","sourceName":"Top_0_Gap0"},{"id":"1139883044","kind":"mechanism","name":"滑翔解锁","x":3.5,"y":1.2,"w":3,"h":5.8,"scripts":["WindwardRoomUnlockZone"],"gameObject":"1139883041","sourceName":"Glide"},{"id":"1176712173","kind":"solid","name":"底台","x":9,"y":21,"w":71.5,"h":1,"gameObject":"1176712171","sourceName":"Bed"},{"id":"1207814551","kind":"platform","name":"踏板 4","x":9.25,"y":15.35,"w":3.5,"h":0.18,"gameObject":"1207814548","sourceName":"Shelf"},{"id":"1256619605","kind":"checkpoint","name":"存点","x":37,"y":11.6,"w":10,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.f8","recovery":[42,12.09]},"gameObject":"1256619602","sourceName":"Rest"},{"id":"1311469793","kind":"wall","name":"保护墙 4","x":0,"y":0,"w":1,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1311469791","sourceName":"Left_1_Gap0"},{"id":"1391708878","kind":"platform","name":"踏板 5","x":9.25,"y":9.65,"w":3.5,"h":0.18,"gameObject":"1391708875","sourceName":"Shelf"},{"id":"1624787371","kind":"platform","name":"踏板 6","x":9.25,"y":12.5,"w":3.5,"h":0.18,"gameObject":"1624787368","sourceName":"Shelf"},{"id":"1671655249","kind":"solid","name":"高台","x":4,"y":7,"w":5,"h":15,"gameObject":"1671655247","sourceName":"Rise"},{"id":"1735807948","kind":"wall","name":"保护墙 5","x":0,"y":8,"w":1,"h":16,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1735807946","sourceName":"Left_0_Gap0"},{"id":"1958703833","kind":"wall","name":"保护墙 6","x":1,"y":22,"w":82,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1958703831","sourceName":"Bottom_0_Gap0"},{"id":"2108106706","kind":"solid","name":"东岸","x":80.5,"y":15,"w":2.5,"h":7,"gameObject":"2108106704","sourceName":"East"},{"id":"Recharge62","sourceName":"Recharge","name":"补翼环","kind":"mechanism","x":62,"y":5,"w":6,"h":6,"runtime":true}]},{"id":"wwr-authored-f9fec1e4cd9b4a39838532c0f781f4a5","code":"F9","name":"林口","theme":"Forest","x":588,"y":-24,"w":42,"h":24,"guid":"a29f488e84b79974cb5167ac4746c664","sceneGuid":"d1b4efbf48a4c17479ac9dd40050dfad","ports":[{"id":"Left/1","side":"left","slot":1,"passage":1,"spawn":[2,14.09],"x":0,"y":8,"w":1,"h":7},{"id":"Right/1","side":"right","slot":1,"passage":1,"spawn":[40,14.09],"x":41,"y":8,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":13.69,"w":0.8,"h":0.8},{"id":"70732774","kind":"solid","name":"入口台","x":1,"y":15,"w":2.5,"h":7,"gameObject":"70732772","sourceName":"Entry"},{"id":"436081430","kind":"wall","name":"保护墙","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"436081428","sourceName":"Bottom_0_Gap0"},{"id":"907756302","kind":"mechanism","name":"出风口","x":27,"y":5,"w":9,"h":9,"disabled":true,"gameObject":"907756300","sourceName":"Outlet"},{"id":"1078555132","kind":"wall","name":"保护墙 2","x":0,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1078555130","sourceName":"Left_1_Gap0"},{"id":"1139883044","kind":"checkpoint","name":"存点","x":19,"y":12.6,"w":7,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.f9","recovery":[22.5,13.09]},"gameObject":"1139883041","sourceName":"Rest"},{"id":"1207814550","kind":"solid","name":"Leap","x":3.5,"y":16,"w":1.5,"h":6,"gameObject":"1207814548","sourceName":"Leap"},{"id":"1289470359","kind":"platform","name":"EastDock","x":37,"y":15,"w":4,"h":0.2,"gameObject":"1289470357","sourceName":"EastDock"},{"id":"1391708878","kind":"platform","name":"踏板","x":5,"y":19,"w":3.5,"h":0.18,"gameObject":"1391708875","sourceName":"Shelf"},{"id":"1516247240","kind":"wall","name":"保护墙 3","x":41,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1516247238","sourceName":"Right_1_Gap0"},{"id":"1581592645","kind":"wall","name":"保护墙 4","x":41,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece","EntityWallSurface2D"],"locked":true,"gameObject":"1581592643","sourceName":"Right_0_Gap0"},{"id":"1624787370","kind":"solid","name":"底台","x":19,"y":21,"w":2,"h":1,"gameObject":"1624787368","sourceName":"Bed"},{"id":"1793714564","kind":"platform","name":"踏板 2","x":35,"y":14,"w":4,"h":0.18,"gameObject":"1793714561","sourceName":"Shelf"},{"id":"1859059522","kind":"wall","name":"保护墙 5","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1859059520","sourceName":"Top_0_Gap0"},{"id":"1989929580","kind":"wall","name":"保护墙 6","x":0,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1989929578","sourceName":"Left_0_Gap0"},{"id":"2108106707","kind":"platform","name":"踏板 3","x":19,"y":14,"w":7,"h":0.18,"gameObject":"2108106704","sourceName":"Shelf"},{"id":"Recharge12.65","sourceName":"Recharge","name":"补翼环","kind":"mechanism","x":12.65,"y":10.65,"w":4.7,"h":4.7,"runtime":true},{"id":"Rotor18","sourceName":"Rotor","name":"叶轮","kind":"mechanism","x":18,"y":8.5,"w":2,"h":2,"runtime":true}]},{"id":"wwr-authored-87919f105e194a0b87eecf12ce70334f","code":"FE","name":"远渡","theme":"Forest","x":462,"y":-48,"w":42,"h":24,"guid":"50f303c12e3e73a4db2fb5e571f635c9","sceneGuid":"baba34dc521404946b96e91ed40f93be","ports":[{"id":"Bottom/4","side":"bottom","slot":4,"passage":4,"spawn":[38.25,21.09],"x":35,"y":22,"w":4,"h":2}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":13.69,"w":0.8,"h":0.8},{"id":"45047024","kind":"platform","name":"踏板","x":2,"y":18.5,"w":4,"h":0.18,"gameObject":"45047021","sourceName":"Shelf"},{"id":"53330463","kind":"mechanism","name":"移动载具","x":9,"y":15,"w":5,"h":0.6,"scripts":["WindpathFerryLimit","WindwardCarrierMotion","TranslationSupportLaunchTarget2D","EntityTranslationSupport2D"],"gameObject":"53330455","sourceName":"Mantis"},{"id":"61340292","kind":"wall","name":"保护墙","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"61340290","sourceName":"Top_0_Gap0"},{"id":"132889344","kind":"platform","name":"踏板 2","x":19,"y":15,"w":5,"h":0.18,"gameObject":"132889341","sourceName":"Shelf"},{"id":"286006692","kind":"wall","name":"保护墙 2","x":39,"y":22,"w":2,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"286006690","sourceName":"Bottom_1_Gap0"},{"id":"361254439","kind":"wall","name":"保护墙 3","x":36.25,"y":22,"w":2.75,"h":0.18,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"361254436","sourceName":"Landing_Bottom_4"},{"id":"641283283","kind":"pickup","name":"贴纸 forest-sticker-1","x":21,"y":13.5,"w":1,"h":1,"scripts":["WindwardStickerPickup"],"source":{"pickupId":"forest-sticker-1"},"gameObject":"641283280","sourceName":"Sticker1"},{"id":"654518587","kind":"wall","name":"保护墙 4","x":0,"y":0,"w":1,"h":24,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"654518585","sourceName":"Left_0_Gap0"},{"id":"801404820","kind":"pickup","name":"贴纸 forest-sticker-11","x":37.5,"y":8.5,"w":1,"h":1,"scripts":["WindwardStickerPickup"],"source":{"pickupId":"forest-sticker-11"},"gameObject":"801404817","sourceName":"Sticker11"},{"id":"1108886818","kind":"checkpoint","name":"存点","x":19.5,"y":13.6,"w":4,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.fe","recovery":[21.5,14.09]},"gameObject":"1108886815","sourceName":"Rest"},{"id":"1166384548","kind":"mechanism","name":"移动载具 2","x":25,"y":15,"w":5,"h":0.6,"scripts":["WindpathFerryLimit","WindwardCarrierMotion","TranslationSupportLaunchTarget2D","EntityTranslationSupport2D"],"gameObject":"1166384540","sourceName":"Mantis"},{"id":"1185061067","kind":"wall","name":"保护墙 5","x":1,"y":22,"w":34,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1185061065","sourceName":"Bottom_0_Gap0"},{"id":"1230082599","kind":"wall","name":"保护墙 6","x":41,"y":0,"w":1,"h":24,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1230082597","sourceName":"Right_0_Gap0"},{"id":"1307657412","kind":"mechanism","name":"斜弹菇","x":32,"y":15.15,"w":1,"h":0.4,"scripts":["WindwardMushroom"],"source":{"sourceId":"FE.side.32","direction":"1","up":"0"},"gameObject":"1307657409","sourceName":"side"},{"id":"1603895167","kind":"platform","name":"踏板 3","x":36,"y":10,"w":5,"h":0.18,"gameObject":"1603895164","sourceName":"Shelf"},{"id":"1659571006","kind":"mechanism","name":"风场","x":25,"y":15.1,"w":11,"h":0.9,"scripts":["WindpathCurrent","WindwardWindField"],"source":{"direction":"1"},"disabled":true,"gameObject":"1659571002","sourceName":"Current"},{"id":"1824131277","kind":"mechanism","name":"风场 2","x":9,"y":15.1,"w":9,"h":0.9,"scripts":["WindpathCurrent","WindwardWindField"],"source":{"direction":"1"},"disabled":true,"gameObject":"1824131273","sourceName":"Current"},{"id":"2064730041","kind":"platform","name":"踏板 4","x":31,"y":19.1,"w":3.5,"h":0.18,"gameObject":"2064730038","sourceName":"Shelf"},{"id":"2069794065","kind":"platform","name":"踏板 5","x":1,"y":15,"w":8,"h":0.18,"gameObject":"2069794062","sourceName":"Shelf"}]},{"id":"wwr-authored-74d19c72da1b4998942c2e035d929ce4","code":"S1","name":"云埠","theme":"Summit","x":630,"y":-24,"w":42,"h":24,"guid":"ba06ec72062e7594b803b70b3884241f","sceneGuid":"10be729034c93a74aaecf18ea5576a4a","ports":[{"id":"Left/1","side":"left","slot":1,"passage":1,"spawn":[2,14.09],"x":0,"y":8,"w":1,"h":7},{"id":"Right/2","side":"right","slot":2,"passage":1,"spawn":[40,21.09],"x":41,"y":15,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":4.6,"y":20.69,"w":0.8,"h":0.8},{"id":"112964870","kind":"wall","name":"保护墙","x":0,"y":15,"w":1,"h":9,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"112964868","sourceName":"Left_0_Gap0"},{"id":"158353456","kind":"wall","name":"保护墙 2","x":0,"y":0,"w":1,"h":8,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"158353454","sourceName":"Left_1_Gap0"},{"id":"308522144","kind":"platform","name":"踏板","x":3.4,"y":17.2,"w":1.3,"h":0.18,"gameObject":"308522141","sourceName":"Shelf"},{"id":"459873331","kind":"platform","name":"踏板 2","x":16,"y":20,"w":8,"h":0.18,"gameObject":"459873328","sourceName":"Shelf"},{"id":"697028906","kind":"solid","name":"WestDock","x":1,"y":15,"w":2.3,"h":7,"gameObject":"697028904","sourceName":"WestDock"},{"id":"775341744","kind":"checkpoint","name":"存点","x":4.2,"y":20.6,"w":1.6,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s1","recovery":[5,21.09]},"gameObject":"775341741","sourceName":"Rest"},{"id":"830353123","kind":"platform","name":"踏板 3","x":31,"y":14,"w":8,"h":0.18,"gameObject":"830353120","sourceName":"Shelf"},{"id":"917236787","kind":"wall","name":"保护墙 3","x":41,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"917236785","sourceName":"Right_1_Gap0"},{"id":"1005023280","kind":"wall","name":"保护墙 4","x":41,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1005023278","sourceName":"Right_0_Gap0"},{"id":"1362488814","kind":"mechanism","name":"冲刺解锁","x":6,"y":7,"w":2,"h":15,"scripts":["WindwardRoomUnlockZone"],"gameObject":"1362488811","sourceName":"Dash"},{"id":"1442465822","kind":"solid","name":"闸门","x":34.35,"y":1,"w":0.45,"h":21,"gameObject":"1442465820","sourceName":"Gate"},{"id":"1462707350","kind":"platform","name":"踏板 4","x":3.4,"y":19.55,"w":1.3,"h":0.18,"gameObject":"1462707347","sourceName":"Shelf"},{"id":"1872235400","kind":"wall","name":"保护墙 5","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1872235398","sourceName":"Bottom_0_Gap0"},{"id":"1878941789","kind":"wall","name":"保护墙 6","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1878941787","sourceName":"Top_0_Gap0"},{"id":"2135728264","kind":"checkpoint","name":"存点 2","x":16.5,"y":18.6,"w":7,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s1.mid","recovery":[20,19.09]},"gameObject":"2135728261","sourceName":"Rest"},{"id":"guide-13","kind":"guide","name":"方向提示","runtime":true,"x":12,"y":17.5,"w":2,"h":1},{"id":"guide-27","kind":"guide","name":"方向提示","runtime":true,"x":26,"y":13.5,"w":2,"h":1}]},{"id":"wwr-authored-489590f67acf4b308534922ff3e110b6","code":"S2","name":"迎壁","theme":"Summit","x":672,"y":-24,"w":42,"h":24,"guid":"2f6c2f74674571043a61ee321bfc3e42","sceneGuid":"7aa4621a826bfcb4d8b675768e86e67e","ports":[{"id":"Left/2","side":"left","slot":2,"passage":1,"spawn":[2,21.09],"x":0,"y":15,"w":1,"h":7},{"id":"Right/2","side":"right","slot":2,"passage":1,"spawn":[40,21.09],"x":41,"y":15,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":20.69,"w":0.8,"h":0.8},{"id":"5517794","kind":"platform","name":"踏板","x":26.1,"y":16.6,"w":4.6,"h":0.18,"gameObject":"5517791","sourceName":"Shelf"},{"id":"15698742","kind":"platform","name":"踏板 2","x":26.1,"y":8.5,"w":4.6,"h":0.18,"gameObject":"15698739","sourceName":"Shelf"},{"id":"34020394","kind":"wall","name":"保护墙","x":41,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"34020392","sourceName":"Right_1_Gap0"},{"id":"200800350","kind":"platform","name":"踏板 3","x":18,"y":8,"w":8,"h":0.18,"gameObject":"200800347","sourceName":"Shelf"},{"id":"611122651","kind":"checkpoint","name":"存点","x":13.5,"y":13.6,"w":7,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s2.mid","recovery":[17,14.09]},"gameObject":"611122648","sourceName":"Rest"},{"id":"749160200","kind":"wall","name":"保护墙 2","x":0,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"749160198","sourceName":"Left_1_Gap0"},{"id":"850249872","kind":"platform","name":"踏板 4","x":26.1,"y":13.9,"w":4.6,"h":0.18,"gameObject":"850249869","sourceName":"Shelf"},{"id":"884839280","kind":"checkpoint","name":"存点 2","x":2.2,"y":20.6,"w":1.6,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s2","recovery":[3,21.09]},"gameObject":"884839277","sourceName":"Rest"},{"id":"916646937","kind":"wall","name":"保护墙 3","x":41,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"916646935","sourceName":"Right_0_Gap0"},{"id":"1018496764","kind":"platform","name":"踏板 5","x":26.1,"y":11.2,"w":4.6,"h":0.18,"gameObject":"1018496761","sourceName":"Shelf"},{"id":"1019188494","kind":"solid","name":"西岸","x":12,"y":2,"w":1,"h":13,"gameObject":"1019188492","sourceName":"West"},{"id":"1123692467","kind":"solid","name":"东岸","x":25,"y":8.4,"w":1,"h":13.6,"gameObject":"1123692465","sourceName":"East"},{"id":"1333675684","kind":"wall","name":"保护墙 4","x":0,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1333675682","sourceName":"Left_0_Gap0"},{"id":"1413574096","kind":"wall","name":"保护墙 5","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1413574094","sourceName":"Top_0_Gap0"},{"id":"1681595311","kind":"platform","name":"踏板 6","x":13,"y":15,"w":8,"h":0.18,"gameObject":"1681595308","sourceName":"Shelf"},{"id":"1745405763","kind":"solid","name":"闸门","x":32,"y":1,"w":0.45,"h":21,"gameObject":"1745405761","sourceName":"Gate"},{"id":"1973609787","kind":"wall","name":"保护墙 6","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1973609785","sourceName":"Bottom_0_Gap0"},{"id":"2007971648","kind":"platform","name":"踏板 7","x":17,"y":22,"w":8,"h":0.18,"gameObject":"2007971645","sourceName":"Shelf"},{"id":"2082374904","kind":"platform","name":"踏板 8","x":26.1,"y":19.3,"w":4.6,"h":0.18,"gameObject":"2082374901","sourceName":"Shelf"},{"id":"guide-12","kind":"guide","name":"方向提示","runtime":true,"x":11,"y":17.5,"w":2,"h":1}]},{"id":"wwr-authored-a7ee51d08fa44e6ca35e15f0b733df8d","code":"S3","name":"云梯","theme":"Summit","x":714,"y":-24,"w":42,"h":24,"guid":"30dbdc2c43310e540ad5a38f5d1a2ea3","sceneGuid":"75d1096da338d5146a897a3dabb26531","ports":[{"id":"Left/2","side":"left","slot":2,"passage":1,"spawn":[2,21.09],"x":0,"y":15,"w":1,"h":7},{"id":"Right/2","side":"right","slot":2,"passage":1,"spawn":[40,21.09],"x":41,"y":15,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":20.69,"w":0.8,"h":0.8},{"id":"177086066","kind":"solid","name":"闸门","x":38.5,"y":1,"w":0.4,"h":21,"gameObject":"177086064","sourceName":"Gate"},{"id":"200800350","kind":"checkpoint","name":"存点","x":19.5,"y":16.6,"w":7,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s3.mid","recovery":[23,17.09]},"gameObject":"200800347","sourceName":"Rest"},{"id":"296843701","kind":"wall","name":"保护墙","x":0,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"296843699","sourceName":"Left_1_Gap0"},{"id":"427219026","kind":"mechanism","name":"移动云台","x":22,"y":15,"w":8,"h":0.4,"scripts":["EntityTranslationSupport2D"],"gameObject":"427219021","sourceName":"Shelf"},{"id":"611122651","kind":"platform","name":"踏板","x":19,"y":18,"w":8,"h":0.18,"gameObject":"611122648","sourceName":"Shelf"},{"id":"775365140","kind":"wall","name":"保护墙 2","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"775365138","sourceName":"Bottom_0_Gap0"},{"id":"1019188497","kind":"mechanism","name":"移动云台 2","x":6,"y":18,"w":8,"h":0.4,"scripts":["EntityTranslationSupport2D"],"gameObject":"1019188492","sourceName":"Shelf"},{"id":"1123692468","kind":"platform","name":"踏板 2","x":33,"y":16,"w":5.5,"h":0.18,"gameObject":"1123692465","sourceName":"Shelf"},{"id":"1295396096","kind":"wall","name":"保护墙 3","x":0,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1295396094","sourceName":"Left_0_Gap0"},{"id":"1514626601","kind":"wall","name":"保护墙 4","x":41,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1514626599","sourceName":"Right_1_Gap0"},{"id":"1681595311","kind":"platform","name":"踏板 3","x":15,"y":20,"w":3.5,"h":0.18,"gameObject":"1681595308","sourceName":"Shelf"},{"id":"1810988687","kind":"wall","name":"保护墙 5","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1810988685","sourceName":"Top_0_Gap0"},{"id":"2007971648","kind":"checkpoint","name":"存点 2","x":2.2,"y":20.6,"w":1.6,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s3","recovery":[3,21.09]},"gameObject":"2007971645","sourceName":"Rest"},{"id":"2132234901","kind":"wall","name":"保护墙 6","x":41,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"2132234899","sourceName":"Right_0_Gap0"}]},{"id":"wwr-authored-62b5e94ca6bb44a18cd07f66f63a718f","code":"S4","name":"双环","theme":"Summit","x":756,"y":-24,"w":42,"h":24,"guid":"f527b361ab01d094cb597fd27adcfba5","sceneGuid":"c4f497beade49cb418bce6cec2b3d8e3","ports":[{"id":"Left/2","side":"left","slot":2,"passage":1,"spawn":[2,21.09],"x":0,"y":15,"w":1,"h":7},{"id":"Right/2","side":"right","slot":2,"passage":1,"spawn":[40,21.09],"x":41,"y":15,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":20.69,"w":0.8,"h":0.8},{"id":"32206834","kind":"wall","name":"保护墙","x":0,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"32206832","sourceName":"Left_1_Gap0"},{"id":"38417352","kind":"wall","name":"保护墙 2","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"38417350","sourceName":"Top_0_Gap0"},{"id":"189452153","kind":"hazard","name":"雪堆","x":9,"y":16.5,"w":23,"h":5.5,"scripts":["EntityContactTrap","Entity2D"],"gameObject":"189452149","sourceName":"Snowdrift"},{"id":"389531042","kind":"platform","name":"踏板","x":3.5,"y":14,"w":5.5,"h":0.18,"gameObject":"389531039","sourceName":"Shelf"},{"id":"448319808","kind":"solid","name":"闸门","x":38.3,"y":1,"w":0.4,"h":21,"gameObject":"448319806","sourceName":"Gate"},{"id":"452848295","kind":"platform","name":"踏板 2","x":4,"y":19.3,"w":4,"h":0.18,"gameObject":"452848292","sourceName":"Shelf"},{"id":"454726281","kind":"wall","name":"保护墙 3","x":0,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"454726279","sourceName":"Left_0_Gap0"},{"id":"631016786","kind":"platform","name":"踏板 3","x":34,"y":17,"w":4,"h":0.18,"gameObject":"631016783","sourceName":"Shelf"},{"id":"1107133851","kind":"platform","name":"踏板 4","x":34,"y":19.5,"w":4,"h":0.18,"gameObject":"1107133848","sourceName":"Shelf"},{"id":"1109904145","kind":"checkpoint","name":"存点","x":2.2,"y":20.6,"w":1.6,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s4","recovery":[3,21.09]},"gameObject":"1109904142","sourceName":"Rest"},{"id":"1116417596","kind":"wall","name":"保护墙 4","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1116417594","sourceName":"Bottom_0_Gap0"},{"id":"1192338519","kind":"platform","name":"踏板 5","x":4,"y":16.6,"w":4,"h":0.18,"gameObject":"1192338516","sourceName":"Shelf"},{"id":"1354888508","kind":"platform","name":"踏板 6","x":9,"y":14,"w":23,"h":0.18,"gameObject":"1354888505","sourceName":"Shelf"},{"id":"1726274747","kind":"wall","name":"保护墙 5","x":41,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1726274745","sourceName":"Right_0_Gap0"},{"id":"1869141699","kind":"platform","name":"踏板 7","x":32,"y":16,"w":6,"h":0.18,"gameObject":"1869141696","sourceName":"Shelf"},{"id":"1882537899","kind":"wall","name":"保护墙 6","x":41,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1882537897","sourceName":"Right_1_Gap0"},{"id":"ring-18","kind":"mechanism","name":"补翼环","runtime":true,"x":16,"y":9,"w":4,"h":4},{"id":"ring-29","kind":"mechanism","name":"补翼环","runtime":true,"x":27,"y":10,"w":4,"h":4}]},{"id":"wwr-authored-f3633c39a75644998ad449d05ecb97ea","code":"S5","name":"雪菇","theme":"Summit","x":798,"y":-24,"w":42,"h":24,"guid":"16e003120abfb5c43abd3a590499cc9b","sceneGuid":"17013dd45127950419e1320c8db78908","ports":[{"id":"Left/2","side":"left","slot":2,"passage":1,"spawn":[2,21.09],"x":0,"y":15,"w":1,"h":7},{"id":"Right/2","side":"right","slot":2,"passage":1,"spawn":[40,21.09],"x":41,"y":15,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":20.69,"w":0.8,"h":0.8},{"id":"27686415","kind":"checkpoint","name":"存点","x":16.5,"y":13.6,"w":7,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s5.mid","recovery":[20,14.09]},"gameObject":"27686412","sourceName":"Rest"},{"id":"79619642","kind":"wall","name":"保护墙","x":0,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"79619640","sourceName":"Left_0_Gap0"},{"id":"207795507","kind":"platform","name":"踏板","x":16,"y":15,"w":8,"h":0.18,"gameObject":"207795504","sourceName":"Shelf"},{"id":"671793750","kind":"checkpoint","name":"存点 2","x":2.2,"y":20.6,"w":1.6,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s5","recovery":[3,21.09]},"gameObject":"671793747","sourceName":"Rest"},{"id":"872539502","kind":"hazard","name":"雪堆","x":13,"y":21.65,"w":19,"h":0.35,"scripts":["EntityContactTrap","Entity2D"],"gameObject":"872539498","sourceName":"Snowdrift"},{"id":"956938694","kind":"hazard","name":"雪堆 2","x":8,"y":21.65,"w":1,"h":0.35,"scripts":["EntityContactTrap","Entity2D"],"gameObject":"956938690","sourceName":"Snowdrift"},{"id":"996205317","kind":"platform","name":"踏板 2","x":32,"y":14,"w":6,"h":0.18,"gameObject":"996205314","sourceName":"Shelf"},{"id":"1113446871","kind":"platform","name":"踏板 3","x":34,"y":17,"w":4,"h":0.18,"gameObject":"1113446868","sourceName":"Shelf"},{"id":"1123739822","kind":"wall","name":"保护墙 2","x":41,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1123739820","sourceName":"Right_0_Gap0"},{"id":"1164022997","kind":"wall","name":"保护墙 3","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1164022995","sourceName":"Top_0_Gap0"},{"id":"1345969115","kind":"platform","name":"踏板 4","x":24,"y":14,"w":8,"h":0.18,"gameObject":"1345969112","sourceName":"Shelf"},{"id":"1355528688","kind":"wall","name":"保护墙 4","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1355528686","sourceName":"Bottom_0_Gap0"},{"id":"1387029093","kind":"platform","name":"踏板 5","x":4,"y":20,"w":4,"h":0.18,"gameObject":"1387029090","sourceName":"Shelf"},{"id":"1637718661","kind":"mechanism","name":"弹菇","x":9,"y":20.7,"w":4,"h":0.6,"scripts":["WindwardMushroom"],"source":{"sourceId":"windpath.s5.side","direction":"1","up":"0"},"gameObject":"1637718658","sourceName":"Cap"},{"id":"1639386322","kind":"platform","name":"踏板 6","x":8,"y":15,"w":8,"h":0.18,"gameObject":"1639386319","sourceName":"Shelf"},{"id":"1814579463","kind":"mechanism","name":"弹菇 2","x":24.5,"y":18.7,"w":4,"h":0.6,"scripts":["WindwardMushroom"],"source":{"sourceId":"windpath.s5.up","direction":"1","up":"1"},"gameObject":"1814579460","sourceName":"Cap"},{"id":"1860756561","kind":"platform","name":"踏板 7","x":3,"y":18,"w":5,"h":0.18,"gameObject":"1860756558","sourceName":"Shelf"},{"id":"1870371063","kind":"platform","name":"踏板 8","x":34,"y":19.5,"w":4,"h":0.18,"gameObject":"1870371060","sourceName":"Shelf"},{"id":"1955858113","kind":"wall","name":"保护墙 5","x":41,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1955858111","sourceName":"Right_1_Gap0"},{"id":"2044369467","kind":"solid","name":"闸门","x":38.3,"y":1,"w":0.4,"h":21,"gameObject":"2044369465","sourceName":"Gate"},{"id":"2114879753","kind":"wall","name":"保护墙 6","x":0,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"2114879751","sourceName":"Left_1_Gap0"},{"id":"guide-12","kind":"guide","name":"方向提示","runtime":true,"x":11,"y":18,"w":2,"h":1},{"id":"guide-26","kind":"guide","name":"方向提示","runtime":true,"x":25,"y":15.5,"w":2,"h":1},{"id":"guide-30","kind":"guide","name":"方向提示","runtime":true,"x":29,"y":10.5,"w":2,"h":1}]},{"id":"wwr-authored-134a1aef22bc4a0daa7321f835286380","code":"S6","name":"越岭","theme":"Summit","x":840,"y":-24,"w":84,"h":24,"guid":"4ae0cae09876030459e1a7a2b3abab1c","sceneGuid":"db2cc46d59bdee742a30b0a3bf81a97b","ports":[{"id":"Left/2","side":"left","slot":2,"passage":1,"spawn":[2,21.09],"x":0,"y":15,"w":1,"h":7},{"id":"Right/2","side":"right","slot":2,"passage":1,"spawn":[82,21.09],"x":83,"y":15,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":20.69,"w":0.8,"h":0.8},{"id":"132903482","kind":"wall","name":"保护墙","x":1,"y":22,"w":82,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"132903480","sourceName":"Bottom_0_Gap0"},{"id":"229011742","kind":"platform","name":"踏板","x":76,"y":14,"w":4,"h":0.18,"gameObject":"229011739","sourceName":"Shelf"},{"id":"254024431","kind":"platform","name":"踏板 2","x":77,"y":16.5,"w":4,"h":0.18,"gameObject":"254024428","sourceName":"Shelf"},{"id":"440641022","kind":"checkpoint","name":"存点","x":26.5,"y":17.6,"w":7,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s6.mid","recovery":[30,18.09]},"gameObject":"440641019","sourceName":"Rest"},{"id":"606039357","kind":"platform","name":"踏板 3","x":72,"y":19,"w":8.5,"h":0.18,"gameObject":"606039354","sourceName":"Shelf"},{"id":"628147784","kind":"wall","name":"保护墙 2","x":0,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"628147782","sourceName":"Left_1_Gap0"},{"id":"689077789","kind":"wall","name":"保护墙 3","x":1,"y":0,"w":82,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"689077787","sourceName":"Top_0_Gap0"},{"id":"798335660","kind":"platform","name":"踏板 4","x":3,"y":19,"w":9,"h":0.18,"gameObject":"798335657","sourceName":"Shelf"},{"id":"900470689","kind":"platform","name":"踏板 5","x":10,"y":9,"w":66,"h":0.18,"gameObject":"900470686","sourceName":"Shelf"},{"id":"956938694","kind":"hazard","name":"雪堆","x":56,"y":21.4,"w":16,"h":0.6,"scripts":["EntityContactTrap","Entity2D"],"gameObject":"956938690","sourceName":"Snowdrift"},{"id":"1045541200","kind":"platform","name":"踏板 6","x":48,"y":19,"w":8,"h":0.18,"gameObject":"1045541197","sourceName":"Shelf"},{"id":"1078995558","kind":"wall","name":"保护墙 4","x":83,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1078995556","sourceName":"Right_1_Gap0"},{"id":"1172995383","kind":"platform","name":"踏板 7","x":26,"y":19,"w":8,"h":0.18,"gameObject":"1172995380","sourceName":"Shelf"},{"id":"1179086039","kind":"platform","name":"踏板 8","x":4,"y":16.5,"w":4,"h":0.18,"gameObject":"1179086036","sourceName":"Shelf"},{"id":"1347598394","kind":"platform","name":"踏板 9","x":4,"y":14,"w":4,"h":0.18,"gameObject":"1347598391","sourceName":"Shelf"},{"id":"1367647897","kind":"solid","name":"闸门","x":80.5,"y":1,"w":0.4,"h":21,"gameObject":"1367647895","sourceName":"Gate"},{"id":"1471787849","kind":"platform","name":"踏板 10","x":4,"y":11.5,"w":4,"h":0.18,"gameObject":"1471787846","sourceName":"Shelf"},{"id":"1519128080","kind":"hazard","name":"雪堆 2","x":12,"y":21.4,"w":14,"h":0.6,"scripts":["EntityContactTrap","Entity2D"],"gameObject":"1519128076","sourceName":"Snowdrift"},{"id":"1691467083","kind":"platform","name":"踏板 11","x":4,"y":9,"w":6,"h":0.18,"gameObject":"1691467080","sourceName":"Shelf"},{"id":"1742237148","kind":"platform","name":"踏板 12","x":71,"y":15,"w":6,"h":0.18,"gameObject":"1742237145","sourceName":"Shelf"},{"id":"1814579464","kind":"hazard","name":"雪堆 3","x":34,"y":21.4,"w":14,"h":0.6,"scripts":["EntityContactTrap","Entity2D"],"gameObject":"1814579460","sourceName":"Snowdrift"},{"id":"1895469599","kind":"platform","name":"踏板 13","x":74,"y":11.5,"w":4,"h":0.18,"gameObject":"1895469596","sourceName":"Shelf"},{"id":"1909187479","kind":"wall","name":"保护墙 5","x":83,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1909187477","sourceName":"Right_0_Gap0"},{"id":"1918649137","kind":"wall","name":"保护墙 6","x":0,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1918649135","sourceName":"Left_0_Gap0"},{"id":"1934248470","kind":"checkpoint","name":"存点 2","x":48.5,"y":17.6,"w":7,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s6.second","recovery":[52,18.09]},"gameObject":"1934248467","sourceName":"Rest"},{"id":"2117070662","kind":"checkpoint","name":"存点 3","x":2.2,"y":20.6,"w":1.6,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s6","recovery":[3,21.09]},"gameObject":"2117070659","sourceName":"Rest"},{"id":"ring-21","kind":"mechanism","name":"补翼环","runtime":true,"x":19,"y":13,"w":4,"h":4},{"id":"ring-24","kind":"mechanism","name":"补翼环","runtime":true,"x":22,"y":3,"w":4,"h":4},{"id":"ring-43","kind":"mechanism","name":"补翼环","runtime":true,"x":41,"y":13,"w":4,"h":4},{"id":"ring-42","kind":"mechanism","name":"补翼环","runtime":true,"x":40,"y":6,"w":4,"h":4},{"id":"ring-65","kind":"mechanism","name":"补翼环","runtime":true,"x":63,"y":13,"w":4,"h":4},{"id":"ring-60","kind":"mechanism","name":"补翼环","runtime":true,"x":58,"y":9,"w":4,"h":4}]},{"id":"wwr-authored-94afde4a39034515b677bf8128db25ff","code":"S7","name":"云背","theme":"Summit","x":924,"y":-24,"w":42,"h":24,"guid":"93b994e59df47d742b6c3f6031d184b8","sceneGuid":"cc124699a3583aa459ba488de7f4e5ea","ports":[{"id":"Left/2","side":"left","slot":2,"passage":1,"spawn":[2,21.09],"x":0,"y":15,"w":1,"h":7},{"id":"Right/2","side":"right","slot":2,"passage":1,"spawn":[40,21.09],"x":41,"y":15,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":20.69,"w":0.8,"h":0.8},{"id":"92660458","kind":"wall","name":"保护墙","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"92660456","sourceName":"Top_0_Gap0"},{"id":"163668829","kind":"wall","name":"保护墙 2","x":0,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"163668827","sourceName":"Left_1_Gap0"},{"id":"172558070","kind":"platform","name":"踏板","x":33,"y":16,"w":5,"h":0.18,"gameObject":"172558067","sourceName":"Shelf"},{"id":"217088499","kind":"wall","name":"保护墙 3","x":0,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"217088497","sourceName":"Left_0_Gap0"},{"id":"484148382","kind":"platform","name":"踏板 2","x":10,"y":16,"w":23,"h":0.18,"gameObject":"484148379","sourceName":"Shelf"},{"id":"1225486788","kind":"wall","name":"保护墙 4","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1225486786","sourceName":"Bottom_0_Gap0"},{"id":"1270992884","kind":"wall","name":"保护墙 5","x":41,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1270992882","sourceName":"Right_1_Gap0"},{"id":"1615954310","kind":"checkpoint","name":"存点","x":7.5,"y":17.6,"w":3,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s7","recovery":[9,18.09]},"gameObject":"1615954307","sourceName":"Rest"},{"id":"1791283397","kind":"wall","name":"保护墙 6","x":41,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1791283395","sourceName":"Right_0_Gap0"},{"id":"1979556352","kind":"platform","name":"踏板 3","x":34,"y":19,"w":4,"h":0.18,"gameObject":"1979556349","sourceName":"Shelf"},{"id":"2089616088","kind":"platform","name":"踏板 4","x":4,"y":19,"w":7,"h":0.18,"gameObject":"2089616085","sourceName":"Shelf"},{"id":"Current11","sourceName":"Current","name":"上升风带","kind":"mechanism","x":11,"y":4,"w":22,"h":18,"runtime":true},{"id":"Cornice20","sourceName":"Cornice","name":"顶刺","kind":"hazard","x":20,"y":1,"w":5,"h":6.5,"runtime":true},{"id":"Rock15","sourceName":"Rock","name":"左雪脊","kind":"hazard","x":15,"y":16,"w":2,"h":6,"runtime":true},{"id":"Rock29","sourceName":"Rock","name":"右雪脊","kind":"hazard","x":29,"y":15,"w":2,"h":7,"runtime":true},{"id":"guide-14","kind":"guide","name":"方向提示","runtime":true,"x":13,"y":12.5,"w":2,"h":1},{"id":"guide-23.7","kind":"guide","name":"方向提示","runtime":true,"x":22.7,"y":15.5,"w":2,"h":1}]},{"id":"wwr-authored-c8945443d5cf43f89528d513f2952b17","code":"S8","name":"峰井","theme":"Summit","x":966,"y":-48,"w":42,"h":48,"guid":"eff9269a9c4662d4f94df8119fb14265","sceneGuid":"1f1cf7e9fb2debf40850acd2f49e5b7b","ports":[{"id":"Top/2","side":"top","slot":2,"passage":4,"spawn":[21,0.94],"x":19,"y":0,"w":4,"h":1},{"id":"Left/5","side":"left","slot":5,"passage":1,"spawn":[2,45.09],"x":0,"y":39,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":44.69,"w":0.8,"h":0.8},{"id":"7086217","kind":"wall","name":"保护墙","x":41,"y":0,"w":1,"h":48,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"7086215","sourceName":"Right_0_Gap0"},{"id":"50386004","kind":"platform","name":"踏板","x":13,"y":18,"w":10,"h":0.18,"gameObject":"50386001","sourceName":"Shelf"},{"id":"116714769","kind":"platform","name":"踏板 2","x":3,"y":23,"w":5,"h":0.18,"gameObject":"116714766","sourceName":"Shelf"},{"id":"172002737","kind":"platform","name":"踏板 3","x":3,"y":39,"w":5,"h":0.18,"gameObject":"172002734","sourceName":"Shelf"},{"id":"178085262","kind":"checkpoint","name":"存点","x":13.15,"y":16.6,"w":9.7,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s8.3","recovery":[18,17.09]},"gameObject":"178085259","sourceName":"Rest"},{"id":"183155363","kind":"wall","name":"保护墙 2","x":0,"y":0,"w":1,"h":39,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"183155361","sourceName":"Left_1_Gap0"},{"id":"229395341","kind":"wall","name":"保护墙 3","x":23,"y":0,"w":18,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"229395339","sourceName":"Top_1_Gap0"},{"id":"265435845","kind":"platform","name":"踏板 4","x":3,"y":31,"w":5,"h":0.18,"gameObject":"265435842","sourceName":"Shelf"},{"id":"320051376","kind":"platform","name":"踏板 5","x":14,"y":7,"w":10,"h":0.18,"gameObject":"320051373","sourceName":"Shelf"},{"id":"420981264","kind":"solid","name":"蹬墙面","x":11,"y":24,"w":1,"h":12,"gameObject":"420981262","sourceName":"Kick"},{"id":"428695766","kind":"platform","name":"出口踏板","x":20.175,"y":1.85,"w":1.65,"h":0.18,"gameObject":"428695765","sourceName":"HatchStep"},{"id":"580345863","kind":"platform","name":"踏板 6","x":3,"y":15,"w":5,"h":0.18,"gameObject":"580345860","sourceName":"Shelf"},{"id":"589921811","kind":"wall","name":"保护墙 4","x":0,"y":46,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"589921809","sourceName":"Left_0_Gap0"},{"id":"719029672","kind":"checkpoint","name":"存点 2","x":26.15,"y":36.6,"w":9.7,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s8.1","recovery":[31,37.09]},"gameObject":"719029669","sourceName":"Rest"},{"id":"796684022","kind":"platform","name":"踏板 7","x":26,"y":38,"w":10,"h":0.18,"gameObject":"796684019","sourceName":"Shelf"},{"id":"850300782","kind":"checkpoint","name":"存点 3","x":14.15,"y":5.6,"w":9.7,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s8.4","recovery":[19,6.09]},"gameObject":"850300779","sourceName":"Rest"},{"id":"981669507","kind":"mechanism","name":"弹菇","x":24,"y":13.7,"w":4,"h":0.6,"scripts":["WindwardMushroom"],"source":{"sourceId":"windpath.s8.up","direction":"1","up":"1"},"gameObject":"981669504","sourceName":"Cap"},{"id":"1158928016","kind":"checkpoint","name":"存点 4","x":16.15,"y":28.6,"w":7.7,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s8.2","recovery":[20,29.09]},"gameObject":"1158928013","sourceName":"Rest"},{"id":"1254811765","kind":"platform","name":"踏板 8","x":16,"y":30,"w":8,"h":0.18,"gameObject":"1254811762","sourceName":"Shelf"},{"id":"1356510652","kind":"platform","name":"踏板 9","x":18,"y":4.6,"w":6,"h":0.18,"gameObject":"1356510649","sourceName":"Shelf"},{"id":"1389156143","kind":"wall","name":"保护墙 5","x":1,"y":0,"w":18,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1389156141","sourceName":"Top_0_Gap0"},{"id":"1677596675","kind":"solid","name":"顶口挡板","x":19,"y":1.6,"w":4,"h":0.4,"gameObject":"1677596673","sourceName":"Hatch"},{"id":"1814378130","kind":"wall","name":"保护墙 6","x":1,"y":46,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1814378128","sourceName":"Bottom_0_Gap0"},{"id":"1954570802","kind":"checkpoint","name":"存点 5","x":5.5,"y":44.6,"w":3,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s8","recovery":[7,45.09]},"gameObject":"1954570799","sourceName":"Rest"},{"id":"ring-22","kind":"mechanism","name":"补翼环","runtime":true,"x":20,"y":30,"w":4,"h":4},{"id":"Hub3","sourceName":"Hub","name":"叶轮","kind":"mechanism","x":3,"y":41,"w":2,"h":2,"runtime":true},{"id":"Current24","sourceName":"Current","name":"上升风井","kind":"mechanism","x":24,"y":13,"w":9,"h":17,"runtime":true},{"id":"Cornice24","sourceName":"Cornice","name":"顶刺","kind":"hazard","x":24,"y":10,"w":9,"h":2,"runtime":true},{"id":"jet","kind":"mechanism","name":"喷口风区","runtime":true,"x":8,"y":34,"w":19,"h":10}]},{"id":"wwr-authored-1358ac23ca0c424c98d1e5455efac8b1","code":"S9","name":"晴坡","theme":"Summit","x":966,"y":-72,"w":42,"h":24,"guid":"08a2914c3fc1fe643ae47fd84b3e0fae","sceneGuid":"109a3c740fa25fb4e83509947298389f","ports":[{"id":"Bottom/2","side":"bottom","slot":2,"passage":4,"spawn":[21,21.09],"x":19,"y":22,"w":4,"h":2},{"id":"Right/2","side":"right","slot":2,"passage":1,"spawn":[40,21.09],"x":41,"y":15,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":20.6,"y":20.69,"w":0.8,"h":0.8},{"id":"106156464","kind":"wall","name":"保护墙","x":0,"y":0,"w":1,"h":24,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"106156462","sourceName":"Left_0_Gap0"},{"id":"371563025","kind":"wall","name":"保护墙 2","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"371563023","sourceName":"Top_0_Gap0"},{"id":"744235043","kind":"checkpoint","name":"存点","x":20.25,"y":20.6,"w":1.5,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s9","recovery":[21,21.09]},"gameObject":"744235040","sourceName":"Rest"},{"id":"967724665","kind":"wall","name":"保护墙 3","x":41,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"967724663","sourceName":"Right_0_Gap0"},{"id":"973258585","kind":"wall","name":"保护墙 4","x":23,"y":22,"w":18,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"973258583","sourceName":"Bottom_1_Gap0"},{"id":"981669506","kind":"solid","name":"斜坡","x":23.5,"y":19.5,"w":5.44721,"h":3.39443,"points":[[0.0821,1],[1,0.2635],[0.9179,0],[0,0.7365]],"gameObject":"981669504","sourceName":"Slope"},{"id":"1146081357","kind":"platform","name":"踏板","x":28.5,"y":19.5,"w":2,"h":0.18,"gameObject":"1146081354","sourceName":"Shelf"},{"id":"1356510651","kind":"solid","name":"斜坡 2","x":30.05279,"y":19.5,"w":5.44721,"h":3.39443,"points":[[0,0.2635],[0.9179,1],[1,0.7365],[0.0821,0]],"gameObject":"1356510649","sourceName":"Slope"},{"id":"1563671082","kind":"wall","name":"保护墙 5","x":1,"y":22,"w":18,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1563671080","sourceName":"Bottom_0_Gap0"},{"id":"1677596674","kind":"platform","name":"踏板 2","x":19,"y":22,"w":4,"h":0.18,"gameObject":"1677596673","sourceName":"Shelf"},{"id":"1865489661","kind":"wall","name":"保护墙 6","x":41,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1865489659","sourceName":"Right_1_Gap0"}]},{"id":"wwr-authored-57a60a7a279c4c63a7706c5abacedb16","code":"S10","name":"峰旗","theme":"Summit","x":1008,"y":-72,"w":42,"h":24,"guid":"13cb89eeffe2f084e98a65fd1866c1b5","sceneGuid":"3417a4df29c98004689fdce27af8b09d","ports":[{"id":"Left/2","side":"left","slot":2,"passage":1,"spawn":[2,21.09],"x":0,"y":15,"w":1,"h":7}],"objects":[{"id":"spawn","name":"默认出生","kind":"spawn","x":2.6,"y":20.69,"w":0.8,"h":0.8},{"id":"182610012","kind":"wall","name":"保护墙","x":41,"y":0,"w":1,"h":24,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"182610010","sourceName":"Right_0_Gap0"},{"id":"230585231","kind":"wall","name":"保护墙 2","x":0,"y":22,"w":1,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"230585229","sourceName":"Left_0_Gap0"},{"id":"327270994","kind":"wall","name":"保护墙 3","x":0,"y":0,"w":1,"h":15,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"327270992","sourceName":"Left_1_Gap0"},{"id":"371947619","kind":"solid","name":"斜坡","x":28.50386,"y":18,"w":7.49614,"h":4.86824,"points":[[0,0.17835],[0.93381,1],[1,0.82165],[0.06619,0]],"gameObject":"371947617","sourceName":"Slope"},{"id":"556194504","kind":"platform","name":"踏板","x":15,"y":15.5,"w":5,"h":0.18,"gameObject":"556194501","sourceName":"Shelf"},{"id":"876501812","kind":"solid","name":"斜坡 2","x":9,"y":18,"w":10.37139,"h":4.92848,"points":[[0.03581,1],[1,0.18839],[0.96419,0],[0,0.81161]],"gameObject":"876501810","sourceName":"Slope"},{"id":"981669507","kind":"platform","name":"踏板 2","x":16,"y":13,"w":5,"h":0.18,"gameObject":"981669504","sourceName":"Shelf"},{"id":"1146081357","kind":"platform","name":"踏板 3","x":19,"y":10.5,"w":10,"h":0.18,"gameObject":"1146081354","sourceName":"Shelf"},{"id":"1337742558","kind":"wall","name":"保护墙 4","x":1,"y":0,"w":40,"h":1,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1337742556","sourceName":"Top_0_Gap0"},{"id":"1451579120","kind":"wall","name":"保护墙 5","x":1,"y":22,"w":40,"h":2,"scripts":["WindwardRoomProtectionPiece"],"locked":true,"gameObject":"1451579118","sourceName":"Bottom_0_Gap0"},{"id":"1815525958","kind":"platform","name":"踏板 4","x":19,"y":18,"w":10,"h":0.18,"gameObject":"1815525955","sourceName":"Shelf"},{"id":"1820546803","kind":"checkpoint","name":"存点","x":4,"y":20.6,"w":2,"h":1.4,"scripts":["WindwardCheckpoint"],"source":{"checkpointId":"windpath.s10","recovery":[5,21.09]},"gameObject":"1820546800","sourceName":"Rest"},{"id":"summit","kind":"mechanism","name":"峰旗判定","runtime":true,"x":23.5,"y":12,"w":1,"h":12},{"id":"exit","kind":"mechanism","name":"登顶出口","runtime":true,"x":39,"y":0,"w":3,"h":24}]}],"edges":[{"a":"wwr-authored-fc2f4302b60748a0ae847f30c83b23a9","ap":"Right/1","b":"wwr-authored-5b194475af9247babda3fb58d03688ba","bp":"Left/1"},{"a":"wwr-authored-5b194475af9247babda3fb58d03688ba","ap":"Right/1","b":"wwr-authored-c68e05f991ff4537800064ce15b09946","bp":"Left/1"},{"a":"wwr-authored-c68e05f991ff4537800064ce15b09946","ap":"Right/1","b":"wwr-authored-69439c8a74024a67bf9e4d35ba37bc56","bp":"Left/1"},{"a":"wwr-authored-69439c8a74024a67bf9e4d35ba37bc56","ap":"Right/1","b":"wwr-authored-3e88fe971f3b406b8708c8a3e11b0591","bp":"Left/1"},{"a":"wwr-authored-3e88fe971f3b406b8708c8a3e11b0591","ap":"Right/1","b":"wwr-authored-201ab598ef624d30b17941ef45a8466b","bp":"Left/1"},{"a":"wwr-authored-201ab598ef624d30b17941ef45a8466b","ap":"Right/1","b":"wwr-authored-fe2ba1b0e1da4903a7a33805c9b5ee88","bp":"Left/1"},{"a":"wwr-authored-fe2ba1b0e1da4903a7a33805c9b5ee88","ap":"Right/1","b":"wwr-authored-e29bd531d88d4f5eb3212c0ece57ae92","bp":"Left/1"},{"a":"wwr-authored-e29bd531d88d4f5eb3212c0ece57ae92","ap":"Right/1","b":"wwr-authored-f15ad30188db45c7a3c898874857126b","bp":"Left/1"},{"a":"wwr-authored-f15ad30188db45c7a3c898874857126b","ap":"Right/1","b":"wwr-authored-aca33d94508f4ede9309e07e5dca958e","bp":"Left/1"},{"a":"wwr-authored-201ab598ef624d30b17941ef45a8466b","ap":"Top/4","b":"wwr-authored-dd5b4c5ffb1146ae9866826257421944","bp":"Bottom/4"},{"a":"wwr-authored-e29bd531d88d4f5eb3212c0ece57ae92","ap":"Top/4","b":"wwr-authored-432c4d75dff04518b38573685e4786a6","bp":"Bottom/4"},{"a":"wwr-authored-aca33d94508f4ede9309e07e5dca958e","ap":"Bottom/3","b":"wwr-authored-a2821ec95eed4826a6c201bf8353977c","bp":"Top/3"},{"a":"wwr-authored-aca33d94508f4ede9309e07e5dca958e","ap":"Top/4","b":"wwr-authored-c152b8ca9b43490fbfe65a7d2eaa9603","bp":"Bottom/4"},{"a":"wwr-authored-aca33d94508f4ede9309e07e5dca958e","ap":"Right/1","b":"wwr-authored-8072ad42522645ec810675824de06b14","bp":"Left/1"},{"a":"wwr-authored-8072ad42522645ec810675824de06b14","ap":"Right/1","b":"wwr-authored-45636a968d744b09a2370ba46d9e3790","bp":"Left/1"},{"a":"wwr-authored-45636a968d744b09a2370ba46d9e3790","ap":"Right/0","b":"wwr-authored-c94e223829f34d3b8f687398267b00a9","bp":"Left/0"},{"a":"wwr-authored-c94e223829f34d3b8f687398267b00a9","ap":"Right/1","b":"wwr-authored-f9fec1e4cd9b4a39838532c0f781f4a5","bp":"Left/1"},{"a":"wwr-authored-45636a968d744b09a2370ba46d9e3790","ap":"Top/4","b":"wwr-authored-87919f105e194a0b87eecf12ce70334f","bp":"Bottom/4"},{"a":"wwr-authored-f9fec1e4cd9b4a39838532c0f781f4a5","ap":"Right/1","b":"wwr-authored-74d19c72da1b4998942c2e035d929ce4","bp":"Left/1"},{"a":"wwr-authored-74d19c72da1b4998942c2e035d929ce4","ap":"Right/2","b":"wwr-authored-489590f67acf4b308534922ff3e110b6","bp":"Left/2"},{"a":"wwr-authored-489590f67acf4b308534922ff3e110b6","ap":"Right/2","b":"wwr-authored-a7ee51d08fa44e6ca35e15f0b733df8d","bp":"Left/2"},{"a":"wwr-authored-a7ee51d08fa44e6ca35e15f0b733df8d","ap":"Right/2","b":"wwr-authored-62b5e94ca6bb44a18cd07f66f63a718f","bp":"Left/2"},{"a":"wwr-authored-62b5e94ca6bb44a18cd07f66f63a718f","ap":"Right/2","b":"wwr-authored-f3633c39a75644998ad449d05ecb97ea","bp":"Left/2"},{"a":"wwr-authored-f3633c39a75644998ad449d05ecb97ea","ap":"Right/2","b":"wwr-authored-134a1aef22bc4a0daa7321f835286380","bp":"Left/2"},{"a":"wwr-authored-134a1aef22bc4a0daa7321f835286380","ap":"Right/2","b":"wwr-authored-94afde4a39034515b677bf8128db25ff","bp":"Left/2"},{"a":"wwr-authored-94afde4a39034515b677bf8128db25ff","ap":"Right/2","b":"wwr-authored-c8945443d5cf43f89528d513f2952b17","bp":"Left/5"},{"a":"wwr-authored-c8945443d5cf43f89528d513f2952b17","ap":"Top/2","b":"wwr-authored-1358ac23ca0c424c98d1e5455efac8b1","bp":"Bottom/2"},{"a":"wwr-authored-1358ac23ca0c424c98d1e5455efac8b1","ap":"Right/2","b":"wwr-authored-57a60a7a279c4c63a7706c5abacedb16","bp":"Left/2"}]},mountBoard,mountRoom)</script>
+</body></html>

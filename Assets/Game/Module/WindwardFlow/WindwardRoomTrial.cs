@@ -11,6 +11,7 @@ namespace Game.WindwardFlow
     {
         public WindwardRoomGraph graph;
         public string startRoom, startPort;
+        [NonSerialized] internal WindwardAbilityRun AnalysisSeed;
         public bool includeNeighbors;
 [Tooltip("仅供隔离逐房效果查看；保留真实能力和事件门禁，不判定整条路线可达资格。")]
         public bool authoringReview;
@@ -28,7 +29,9 @@ namespace Game.WindwardFlow
         {
             if (!Enum.IsDefined(typeof(WindwardAbilityTrialMode), abilityMode))
                 throw new InvalidOperationException("未知能力试玩模式。");
-            if (WindwardPlaytestAbilities.Enabled)
+            if (graph?.IsWindpathPilot == true && abilityMode == WindwardAbilityTrialMode.LegacyDiagnostic)
+                throw new InvalidOperationException("风径样房必须使用能力配置。");
+            if (WindwardPlaytestAbilities.Enabled && graph?.IsWindpathPilot != true)
             {
                 if (graph == null) throw new InvalidOperationException("缺少小关图。");
                 var playtest = WindwardPlaytestAbilities.Capture(powers);
@@ -64,7 +67,7 @@ namespace Game.WindwardFlow
             // Single trials close every external gate; they do not certify whole-route progress.
             // CaptureRoutes still validates every declared edge and the selected port stage;
             // runtime preparation independently checks the actual owned qualification.
-            if (routes != null && includeNeighbors && !authoringReview) WindwardRoomAbilityRoute.Analyze(graph, routes, startRoom, startPort, after);
+            if (routes != null && includeNeighbors && !authoringReview) WindwardRoomAbilityRoute.Analyze(graph, routes, startRoom, startPort, after, seed: AnalysisSeed);
             var abilities = routes == null ? null : after ? routes[startRoom].After : routes[startRoom].AtPort(startPort);
             // Unity序列化复制可变字段；资源引用在下面逐个转换为独立副本。
             var layout = WindwardRoomLayout.Solve(graph);

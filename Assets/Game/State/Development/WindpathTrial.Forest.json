@@ -1,0 +1,45 @@
+{
+  "version":1, "rooms":[
+    {
+      "id":4, "code":"F2",
+      "hint":"贴右壁直跳，松跳再向左蹬上蓝台。站稳后贴左壁反向重复",
+      "bounds":[-15,-3,42,24], "spawn":[4,0], "checkpoint":[2.9,7,2.8],
+      "surfaces":[
+        {"kind":"solid","rect":[0.5,-3,5.5,3]},
+        {"kind":"wall","rect":[0.5,0,1,19.5]},
+        {"kind":"exitWall","rect":[6,0,1,14]},
+        {"kind":"oneWay","rect":[1.5,6.82,2.8,0.18]},
+        {"kind":"solid","rect":[7,-3,6,17],"goal":true},
+        {"kind":"solid","rect":[0.5,19.5,12.5,1]}
+      ], "winds":[]
+    },
+    {
+      "id":13, "code":"F8",
+      "hint":"右缘长跳，按住空格滑翔到蓝台上方，松开落旗",
+      "bounds":[-42,-2,84,24], "spawn":[-39,15], "checkpoint":[0,9,10],
+      "extraWave":"Assets/Game/State/Development/WindpathExtraWave.asset",
+      "ring":[23,14,3],
+      "surfaces":[
+        {"kind":"solid","rect":[-41,0,8,15]},
+        {"kind":"blue","rect":[-5,8.8,10,0.2]},
+        {"kind":"solid","rect":[-33,0,73,1]},
+        {"kind":"solid","rect":[40,0,1,20]},
+        {"kind":"landing","rect":[32,5.8,8,0.2],"goal":true}
+      ], "winds":[]
+    },
+    {
+      "id":14, "code":"F9",
+      "hint":"右缘长跳，近顶点朝左挥，转右按住空格穿环展开蓝台，补旗再挥或滑翔落旗",
+      "bounds":[-21,-2,42,24], "spawn":[-19.5,6], "checkpoint":[1.5,8,7],
+      "extraWave":"Assets/Game/State/Development/WindpathExtraWave.asset",
+      "ring":[-6,9,2.35], "wheel":[-2,12.5], "outlet":[6,8,9,9],
+      "surfaces":[
+        {"kind":"runway","rect":[-20,0,4,6]},
+        {"kind":"blue","rect":[-2,7.8,7,0.2]},
+        {"kind":"solid","rect":[-2,0,22,1]},
+        {"kind":"solid","rect":[20,0,1,20]},
+        {"kind":"landing","rect":[16,7.8,4,0.2],"goal":true}
+      ], "winds":[]
+    }
+  ]
+}

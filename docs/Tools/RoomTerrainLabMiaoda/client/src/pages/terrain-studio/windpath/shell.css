@@ -1,0 +1,18 @@
+body{margin:0;background:#0d151e;color:#e2eef4;font:13px/1.55 system-ui,"Microsoft YaHei",sans-serif;display:grid;grid-template-rows:auto minmax(380px,1fr);min-width:960px;height:100vh;color-scheme:dark}
+#bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#14212c;border-bottom:1px solid #2b404e;white-space:nowrap}
+#bar strong{font-size:17px;color:#60dfcf;letter-spacing:1px;margin-right:6px}
+#bar button,#bar select,#guide button{background:#192c38;border:1px solid #364f60;border-radius:6px;font:inherit;color:inherit;padding:7px 10px;cursor:pointer}
+#bar button:hover,#guide button:hover{border-color:#60dfcf}
+#bar button:disabled{opacity:.4;cursor:default}
+#bar [aria-pressed=true]{background:#224443;color:#7ef9e3;border-color:#47958c}
+#bar #export{background:#60dfcf;color:#0d2429;font-weight:700}
+#rooms{width:clamp(132px,15vw,260px);text-overflow:ellipsis}
+#info{font-size:11px;line-height:1.65;color:#99b7c6;margin-right:auto}
+#state.dirty{color:#f7c970}
+#host{min-width:0;min-height:0;overflow:hidden}
+#guide,#notice{background:#142633;border:1px solid #476778;border-radius:10px;color:#e2eef4;box-shadow:0 14px 60px #0008}
+#guide{width:430px;padding:24px;line-height:1.9;font-size:14px}
+#guide::backdrop{background:#03090ec9}
+#guide b{color:#60dfcf}
+#notice:not(:empty){position:fixed;bottom:36px;left:50%;transform:translateX(-50%);padding:9px 20px;color:#f7c970;z-index:100;pointer-events:none}
+@media(max-width:1150px){#bar{gap:4px;padding:8px}#bar button,#bar select{padding:7px}#bar strong{font-size:15px}}

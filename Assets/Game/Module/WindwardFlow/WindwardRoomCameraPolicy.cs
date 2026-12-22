@@ -14,6 +14,7 @@ namespace Game.WindwardFlow
         private Transform _target;
         private Vector2 _position;
         private bool _valid;
+        private bool _alignWellEntry;
         public Rect Boundary=>_boundary;
         public Vector2Int RoomSize=>_size;
         public static float FitHalfHeight(Rect boundary,float aspect)
@@ -21,6 +22,8 @@ namespace Game.WindwardFlow
                 boundary.height*.5f*Mathf.Max(.001f,aspect))/Mathf.Max(.001f,aspect);
         public void Configure(WindwardRoomDefinition room)
         {
+            _alignWellEntry = WindpathPilot.Active && room.PortGridSize == new Vector2Int(1,2) &&
+                System.Array.IndexOf(room.CheckpointIds,"windpath.s8") >= 0;
             _boundary=room.ConnectionBoundary;_size=room.PortGridSize;_geometryVersion=room.PuzzleGeometryVersion;_valid=false;
             if(_geometryVersion>=4 && GetComponent<CinemachineCamera>() is { } camera)
             {
@@ -44,6 +47,13 @@ namespace Game.WindwardFlow
             if(_geometryVersion>=4){var lens=state.Lens;lens.OrthographicSize=FitHalfHeight(framing,lens.Aspect);state.Lens=lens;}
             float half=Mathf.Max(.001f,state.Lens.OrthographicSize);
             var viewport=new Vector2(half*Mathf.Max(.001f,state.Lens.Aspect),half);
+            // Match the fixed S7 centre at the lower end. Preserve the well's top limit and physical seam.
+            if (_alignWellEntry)
+            {
+                float block = WindwardRoomPuzzleStandard.BlockHeight;
+                float adjacentCenter = Mathf.Max(block*.5f,block-half);
+                framing.yMin += Mathf.Max(0,adjacentCenter-half);
+            }
             var goal=Constrain(framing,_size,_target.position,viewport,_geometryVersion>=4);
             if(!_valid||deltaTime<0||!vcam.PreviousStateIsValid){_position=goal;_valid=true;}
             else if(deltaTime>0)_position=Vector2.Lerp(_position,goal,_smoothing<=0?1:1-Mathf.Exp(-deltaTime/_smoothing));

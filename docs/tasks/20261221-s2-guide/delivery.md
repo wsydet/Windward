@@ -1,0 +1,1 @@
+03 AC4 交付。FrameworkScene idle，Console error 0 后 FreshS1 新隔离根 cab2b22efdf34cb194088f7e63dd7265。tools/02/run.csx 用 routes.txt s1 移除截图实走，轨迹 tools/02/run-20261221-230703286.csv。S2 入口 (677.81,2.89)，Mid / low / runway / landing 全 false。时间 1，唯一键盘 native，无键按下，GameView 已聚焦，Play 保留，Console error 0。未修改工程代码资产。

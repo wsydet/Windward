@@ -57,7 +57,7 @@ namespace Game.UI
 
         public override void OnDispose()
         {
-            EmberDebug.Log(TAG, "EUIGamePlayPage 清理");
+            EmberDebug.LogCleanup(TAG, "EUIGamePlayPage 清理");
             Btn_Back.onClick.RemoveAllListeners();
             base.OnDispose();
             OnDisposeUser();
@@ -83,6 +83,19 @@ namespace Game.UI
             RegisterGMActions();
         }
 
+        private const string MovementHint = "A / D 移动 · 空格跳跃（长按更高）";
+
+        private void RefreshMovementHint()
+        {
+            // Save, death and recovery messages share this label and take priority.
+            if (_playerOperation || Txt_Status == null) return;
+            if (WindwardFlow.WindpathSummit.ShowingWallRoute)
+            {
+                if (Txt_Status.text == MovementHint) ReportPlayer(string.Empty);
+            }
+            else if (string.IsNullOrEmpty(Txt_Status.text)) ReportPlayer(MovementHint);
+        }
+
         private void BackToMenu() => Exit(null);
 
         /// <summary>用户打开钩子：框架 OnOpen 结束时调用。</summary>
@@ -94,13 +107,16 @@ namespace Game.UI
         /// <summary>用户显示钩子：框架 OnShow 结束时调用。</summary>
         private void OnShowUser()
         {
-            if (!_playerOperation) ReportPlayer("A / D 移动 · 空格跳跃（长按更高）");
+            WindwardFlow.WindpathSummit.WallRouteChanged -= RefreshMovementHint;
+            WindwardFlow.WindpathSummit.WallRouteChanged += RefreshMovementHint;
+            if (!_playerOperation) ReportPlayer(WindwardFlow.WindpathSummit.ShowingWallRoute ? string.Empty : MovementHint);
             BindLifeNotice();
         }
 
         /// <summary>用户隐藏钩子：框架 OnHide 结束时调用。</summary>
         private void OnHideUser()
         {
+            WindwardFlow.WindpathSummit.WallRouteChanged -= RefreshMovementHint;
             UnbindLifeNotice();
             // 页面被隐藏
         }
@@ -108,6 +124,7 @@ namespace Game.UI
         /// <summary>用户关闭钩子：框架 OnClose 结束时调用。</summary>
         private void OnCloseUser()
         {
+            WindwardFlow.WindpathSummit.WallRouteChanged -= RefreshMovementHint;
             UnbindLifeNotice();
             // 页面被关闭
         }
@@ -115,6 +132,7 @@ namespace Game.UI
         /// <summary>用户释放钩子：框架 OnDispose 结束时调用。</summary>
         private void OnDisposeUser()
         {
+            WindwardFlow.WindpathSummit.WallRouteChanged -= RefreshMovementHint;
             UnbindLifeNotice();
             Btn_Settings?.onClick.RemoveListener(OpenPlayerSettings);
             Btn_Save?.onClick.RemoveListener(SaveProgress);

@@ -1,0 +1,4 @@
+# F8 R1 实施自检
+Windward@b79fd5655be1b8df 初始已编辑态。AC1 对照 evidence/before 仅候选 WindpathTrial.Forest.json 一行 [14,12,3] → [23,14,3]。环心在空隙 2/3，近缘触发时脚底约 12.5，身体与环相交。普通 AssetDatabase.Refresh() + CompilationPipeline.RequestScriptCompilation()，导入次数未知。空返回等30秒首次重连，资产新值、MVID 5959217c-9a99-459a-9e85-5f8cde628a69 未变（仅 JSON），补带事件编译请求13:53:59.995，compilationFinished 13:54:05.710，beforeAssemblyReload 13:54:07.252，重载后 SessionState 读出两事件，编译更新失败均 False，TextAsset 新值，Console error 0，既有菜单警告。Canopy() 启动一次。
+AC2 evidence 下各 txt 首行首字符十六进制掩码 1右2左4跳8J，余数为重复固定帧数，展开拼接 Replay(13,串)，其后结果和抽样。按输入帧计50Hz，跳295，首挥 early/natural/late 319/329/342，补379/378/378，均 strong=True wave=1，前帧 flag=False，补后 extra=True，二挥417。起跳至首挥 0.48/0.68/0.94 秒，至补再 1.20/0.98/0.72 秒，再 0.76/0.78/0.78 秒二挥，均落金台。时间为成功样本非极限窗口。once 不二挥落低台。R 回 (0,9.01) 后 miss 用 ContinueReplay，落低台仅一次生成未开台。重跑 natural 成功 Enter 到14 (-19.50,6.01)。
+AC3 逗号回13 (-39,15.02) ready grounded 无存点零重试，device null 未暂停 Console error 0。仅短回放自检，无真人、全量、主观视觉验收。

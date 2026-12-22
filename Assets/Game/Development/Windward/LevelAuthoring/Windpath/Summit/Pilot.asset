@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3697824784c991d4b92a836ff7643a6b, type: 3}
+  m_Name: Pilot
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerConfig
+  _scheme: {fileID: 3369730583881457839}
+  _graph: {fileID: 0}
+  _powers: {fileID: 0}
+  _enableEffects: 0
+  _inputChannel: 
+  _moveAction: 
+  _jumpAction: 
+  _dashAction: 
+  _scene: PrologueHost
+  _spawn: {x: 7, y: 7.91}
+  _feel: {fileID: 0}
+--- !u!114 &3369730583881457839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 308ee4fa52b40a849a19eb2b54f857e2, type: 3}
+  m_Name: Scheme
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerScheme
+  _graph: {fileID: 11400000, guid: cb68824816e5e034993d16a3d4c61199, type: 2}
+  _feel: {fileID: -480520384853201259, guid: 807358c2f40ab52499be6a6d8ec41ba6, type: 2}
+  _powers: {fileID: 7083570725228997019}
+  _animation: {fileID: 6506609753540613212, guid: 807358c2f40ab52499be6a6d8ec41ba6, type: 2}
+  _actionEffects: {fileID: 4584392680389478533, guid: 807358c2f40ab52499be6a6d8ec41ba6, type: 2}
+  _ruleMode: 0
+  _rules: {fileID: 0}
+  _enableEffects: 1
+  _inputChannel: gameplay
+  _moveAction: Direction
+  _jumpAction: Primary
+  _dashAction: Dash
+  _attackAction: Attack
+  _combo:
+    _groundEntry: 
+    _airEntry: 
+    _dashEntry: 
+    _connections: []
+  _combatGraph:
+    _nodes: []
+    _dashRouteNodeId: 
+    _dashRecoveryNodeId: 
+  _life:
+    _enabled: 1
+    _showHealth: 0
+    _maximum: 100
+    _initial: 100
+    _multiplier: 1
+    _reduction: 0
+    _fixedDamage: 1
+    _damageMode: 0
+    _death: 2
+    _customDeathHandler: windward-death
+  _reactions:
+    _enabled: 0
+    _animation: 1
+    _invulnerability: 0
+    _protectReaction: 1
+    _flash: 1
+    _invulnerabilitySeconds: 0.5
+    _flashAlpha: 0.3
+    _flashHz: 8
+    _damageCategories:
+    - physical
+  _recovery:
+    _health: 0
+    _position: 0
+    _fixedHealth: 100
+    _healthRatio: 1
+    _customPositionProvider: 
+  _delayedAttackPrompt: {fileID: 0}
+--- !u!114 &4084740207512247448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6fb84edf700b804bbf25d74f1d3dac2, type: 3}
+  m_Name: AirDashSkill
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerSkillDefinition
+  _id: air-dash
+  _defaultOpen: 1
+  _cooldownSeconds: 0
+  _limitedUses: 1
+  _maximumUses: 1
+  _refillOnGroundSupport: 0
+--- !u!114 &7083570725228997019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a780c709461a205488a444cba0f6e3ce, type: 3}
+  m_Name: PlayerPowers
+  m_EditorClassIdentifier: Game.Player.Runtime::Game.Player.PlayerPowerConfig
+  _abilities:
+  - _definition: {fileID: 6636602056597506622, guid: 807358c2f40ab52499be6a6d8ec41ba6, type: 2}
+    _enabled: 0
+  - _definition: {fileID: 8348771933199909225, guid: 807358c2f40ab52499be6a6d8ec41ba6, type: 2}
+    _enabled: 1
+  - _definition: {fileID: -6981527714281509972, guid: 807358c2f40ab52499be6a6d8ec41ba6, type: 2}
+    _enabled: 1
+  - _definition: {fileID: 5929997171916976090, guid: 807358c2f40ab52499be6a6d8ec41ba6, type: 2}
+    _enabled: 1
+  - _definition: {fileID: -6836917103897920415, guid: 807358c2f40ab52499be6a6d8ec41ba6, type: 2}
+    _enabled: 1
+  - _definition: {fileID: 8573829048106188541, guid: 807358c2f40ab52499be6a6d8ec41ba6, type: 2}
+    _enabled: 1
+  - _definition: {fileID: -3539747192560823630, guid: 807358c2f40ab52499be6a6d8ec41ba6, type: 2}
+    _enabled: 1
+  _skills:
+  - _definition: {fileID: -8531014817357246989, guid: 807358c2f40ab52499be6a6d8ec41ba6, type: 2}
+    _enabled: 1
+  - _definition: {fileID: 4084740207512247448}
+    _enabled: 1

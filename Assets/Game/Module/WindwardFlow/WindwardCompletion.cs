@@ -7,6 +7,8 @@ namespace Game.WindwardFlow
     public sealed class WindwardCompletionRecord
     {
         public string runId;
+        public int[] stickerTypes = Array.Empty<int>();
+        public string[] collectedPickupIds = Array.Empty<string>();
         public double challengeSeconds;
         public int deaths;
         public WindwardFlagPlacement[] flag = Array.Empty<WindwardFlagPlacement>();
@@ -16,9 +18,10 @@ namespace Game.WindwardFlow
             if (string.IsNullOrWhiteSpace(runId) || runId.Length > 256)
                 throw new ArgumentException("完成记录需要有效轮次。");
             // Reuse product validation without recursively embedding completion history.
-            var data = new WindwardProgress { challengeSeconds = challengeSeconds, deaths = deaths, flag = flag }.Copy();
+            var data = new WindwardProgress { collectedPickupIds = collectedPickupIds ?? Array.Empty<string>(), challengeSeconds = challengeSeconds, deaths = deaths, flag = flag }.Copy();
             return new WindwardCompletionRecord { runId = runId, challengeSeconds = data.challengeSeconds,
-                deaths = data.deaths, flag = data.flag };
+                stickerTypes = (int[])(stickerTypes ?? Array.Empty<int>()).Clone(),
+                collectedPickupIds = data.collectedPickupIds, deaths = data.deaths, flag = data.flag };
         }
     }
 
@@ -37,7 +40,7 @@ namespace Game.WindwardFlow
             if (next.lastCompleted?.runId == runId) throw new InvalidOperationException("新轮次不能复用已完成轮次 ID。");
             next.endingPrevious = next.lastCompleted?.Copy();
             next.lastCompleted = new WindwardCompletionRecord { runId = runId,
-                challengeSeconds = next.challengeSeconds, deaths = next.deaths, flag = next.flag }.Copy();
+                challengeSeconds = next.challengeSeconds, collectedPickupIds = next.collectedPickupIds, deaths = next.deaths, flag = next.flag }.Copy();
             next.completedRunId = runId;
             next.Validate();
             return next;

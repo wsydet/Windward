@@ -1,0 +1,38 @@
+.wp-board {
+  display:grid;
+  grid-template: auto minmax(0,1fr) auto / minmax(0,1fr) 228px;
+  height:100%;
+  background:#0d151e;
+  color:#e2eef4;
+  font:13px/1.55 system-ui,sans-serif;
+}
+.wp-board .wb-bar {
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  background:#14212c;
+  border-block:1px solid #2b404e;
+}
+.wp-board canvas {width:100%;height:100%;touch-action:none;cursor:grab;min-width:0;min-height:0}
+.wp-board canvas:active {cursor:grabbing}
+.wp-board aside {background:#14212c;padding:14px;overflow:auto;border-left:1px solid #2b404e}
+.wp-board h3 {font-size:17px;margin:6px 0}
+.wp-board h4 {margin:16px 0 8px;border-top:1px solid #2b404e;padding-top:12px}
+.wp-board button,.wp-board select {
+  color:inherit;
+  font:inherit;
+  border:1px solid #395361;
+  background:#1c303e;
+  padding:5px 11px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.wp-board aside :is(button,select) {width:100%;margin:5px 0}
+.wp-board button:disabled {opacity:.42;cursor:default}
+.wp-board button:hover:enabled {border-color:#60dfcf}
+.wp-board .wb-bar:last-child button:last-child:enabled {color:#092226;background:#60dfcf}
+.wp-board small,.wp-board span {font-size:12px;color:#a1b8c7}
+.wp-board output {min-width:42px;text-align:center}
+.wp-board strong {flex:1;font-weight:500}

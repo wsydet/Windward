@@ -13,6 +13,16 @@ namespace Game.WindwardFlow
         public bool constrainAperture;
         public bool requireWholeBodyCrossing;
         public float apertureMin, apertureMax;
+        private float _landingRise;
+
+        // Only the well exits onto a raised one-way hatch. Keep the actual seam
+        // and ability gate at the anchor, and observe the last half of the jump.
+        internal void RequireRaisedLanding(float rise)
+        {
+            _landingRise = rise;
+            GetComponent<BoxCollider2D>().offset = Vector2.up * rise;
+        }
+
         private void OnTriggerStay2D(Collider2D other)
         {
             var player = other.GetComponentInParent<PlayerController>();
@@ -35,6 +45,8 @@ namespace Game.WindwardFlow
                     WindwardRoomSide.Left => body.max.x < anchor.x - .02f, WindwardRoomSide.Top => body.min.y > anchor.y + .02f,
                     _ => body.max.y < anchor.y - .02f };
             }
+            if (crossed && _landingRise > 0 && player.Context.Sensors.Shape.bounds.min.y < anchor.y + _landingRise)
+                return;
             if (crossed) content.owner.Cross(content, portKey, player);
         }
     }

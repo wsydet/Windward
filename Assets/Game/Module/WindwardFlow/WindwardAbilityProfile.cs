@@ -17,6 +17,7 @@ namespace Game.WindwardFlow
         public EntityAbilityDefinition[] abilities = Array.Empty<EntityAbilityDefinition>();
         public EntitySkillDefinition[] skills = Array.Empty<EntitySkillDefinition>();
         public bool allowFlagWave;
+        public bool allowGlide;
 
         public WindwardAbilityPlan Describe()
         {
@@ -25,6 +26,7 @@ namespace Game.WindwardFlow
                 throw new InvalidOperationException(name + "：能力版本、基础控制或真实绑定缺失。");
             return new WindwardAbilityPlan(abilities.Select(a => "ability/" + a.Id)
                 .Concat(skills.Select(s => "skill/" + s.Id))
+                .Concat(allowGlide ? new[] { WindwardAbilityPlan.Glide } : Array.Empty<string>())
                 .Concat(allowFlagWave ? new[] { WindwardAbilityPlan.FlagWave } : Array.Empty<string>()));
         }
 
@@ -44,6 +46,7 @@ namespace Game.WindwardFlow
                     throw new InvalidOperationException("允许Skill未实际启用/绑定：" + skill.Id);
             return new WindwardAbilityPlan(abilities.Select(a => "ability/" + a.Id)
                 .Concat(skills.Select(s => "skill/" + s.Id))
+                .Concat(allowGlide ? new[] { WindwardAbilityPlan.Glide } : Array.Empty<string>())
                 .Concat(allowFlagWave ? new[] { WindwardAbilityPlan.FlagWave } : Array.Empty<string>()),
                 config.AbilitySlots.Select(s => "ability/" + s.Definition.Id)
                     .Concat(config.SkillSlots.Select(s => "skill/" + s.Definition.Id)));
@@ -53,6 +56,8 @@ namespace Game.WindwardFlow
     /// <summary>只保存稳定身份；冻结后不再读取Profile或Definition源资产。</summary>
     public sealed class WindwardAbilityPlan
     {
+        public const string Glide = "windward/glide";
+        public bool GlideAllowed => _allowed.Contains(Glide);
         public const string FlagWave = "windward/flag-wave";
         private readonly HashSet<string> _allowed;
         private readonly string[] _managed;
@@ -64,7 +69,7 @@ namespace Game.WindwardFlow
             _allowed = new HashSet<string>(StringComparer.Ordinal);
             foreach (string id in allowed)
                 if (string.IsNullOrWhiteSpace(id) || id.Length > 256 || id.Any(char.IsWhiteSpace) || id.Any(char.IsControl) || !_allowed.Add(id) ||
-                    id != FlagWave && !id.StartsWith("ability/", StringComparison.Ordinal) && !id.StartsWith("skill/", StringComparison.Ordinal))
+                    id != Glide && id != FlagWave && !id.StartsWith("ability/", StringComparison.Ordinal) && !id.StartsWith("skill/", StringComparison.Ordinal))
                     throw new InvalidOperationException("能力身份未知、为空或重复：" + id);
                 else if (id is "ability/" or "skill/") throw new InvalidOperationException("能力稳定ID不能为空。");
             _managed = (managed ?? _allowed).ToArray();
@@ -84,7 +89,7 @@ namespace Game.WindwardFlow
             var skills = Enumerable.Range(0, source.SkillCount).Select(source.GetSkill)
                 .Select(r => new EntityPowerRecord(r.Id, _allowed.Contains("skill/" + r.Id), r.RemainingUses, r.RemainingCooldown)).ToArray();
             foreach (string id in _allowed)
-                if (id != FlagWave && !(id.StartsWith("ability/", StringComparison.Ordinal)
+                if (id != Glide && id != FlagWave && !(id.StartsWith("ability/", StringComparison.Ordinal)
                     ? abilities.Any(r => "ability/" + r.Id == id) : skills.Any(r => "skill/" + r.Id == id)))
                     throw new InvalidOperationException("冻结能力不在玩家快照中：" + id);
             return new EntityPowerSnapshot(abilities, skills);
@@ -92,7 +97,7 @@ namespace Game.WindwardFlow
         public void Apply(EntityAbilitySet abilities, EntitySkillSet skills)
         {
             var writes = new List<(EntityPowerRuntime runtime, bool open)>();
-            foreach (string id in _managed)
+            foreach (string id in _managed.Where(id => id != Glide && id != FlagWave))
             {
                 EntityPowerRuntime runtime;
                 bool found = id.StartsWith("ability/", StringComparison.Ordinal)

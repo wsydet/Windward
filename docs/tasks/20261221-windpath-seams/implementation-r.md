@@ -1,0 +1,2 @@
+031 AC2 实施。原未跟踪源码 WindpathBranchDoor.cs 去除全部输入、移动、速度写入与主动 Cross，保留序列化字段供 layout 迁移。WindpathForest.cs 支房首次进入及复入重置机关，FA/FD 下降到 4.4 以下、FB 到 4 以下时重置一次，FC 不做高度重置。未修改能力、存档及旧路线代码。
+静态清单 runtime-ports.txt 显示 14 房 26 个端口共 13 组双向同锚点，横向 9 组、纵向 4 组。纵向原值为全身跨界，已提醒布局保持与房定义一致。WindwardRoomPortal 在触发器内按开口和越界判定，WindwardRoomChapterParticipant.Cross 资格、目标就绪和镜头所有权检查后更新当前房，不写位置速度。WindwardRoomPresentation 默认 EaseInOut 0.5s，仅出生提交重置 Brain。既有镜头保留。Unity 由 layout 主动编译并现场验证，本记录不签收动态通过性。

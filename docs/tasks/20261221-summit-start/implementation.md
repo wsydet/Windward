@@ -1,0 +1,14 @@
+# 02 建房实施 20261221-summit-start
+Unity Windward@b79fd5655be1b8df，guard null。仅资产，无产品脚本改动。原始 F9、Graph、试点 Level 备份 tools/02/before.tar。01 已完成脚本编译，本阶段普通 AssetDatabase.Refresh()、保存重开、Console error 0，FrameworkScene 干净编辑态。未运行 Play。独立实走、存档、时序与镜头交 03。
+R1/AC1 目录 Assets/Game/Development/Windward/LevelAuthoring/Windpath 下 Summit/{S1,S2,S3}、Dash/FWGD、Pilot.asset，修改同根 Forest/F9、Prologue/Graph.asset，试点 Assets/GameResource/Resources/Config/WindwardFlow/WindpathPilot.asset 改用独立 PlayerConfig → Scheme → Powers → AirDashSkill，1 次、冷却 0、支撑自动补否，原共享定义不改。原森林试玩模板校验拒绝新技能，故首次计划前改用试点自身玩法模板。计划/内容/预设/白盒回执见 docs/implementation/room-production 和 tools/02/receipts.json，运行回执待实测。
+F9 与 S1 使用槽1兼顾高岸，F9 金台由 x37..41 调为35..39、宽4高10，右邻 x39..41 高9的固定出口，保留旧轮与风。S1 左返程踏板，静岸 (5,2)，青翼 x7。S1/S2、S2/S3 槽2。S1及S2过题门 x34.35、32，回访由 returnEntry 默认 x≥34 开启。S2 东侧五阶回程，可经中台右空隙回底。S3 低云至高云交替，底部 x15..18.5 高4可跳回中台。
+三次 Calculate，目标位置不变，分别移动 19/20/21 块，每次新增 1、断开 0，ValidateJoin 与同预览 Commit 成功，旧 18 边保留。tools/02/join.csx 为执行脚本，verify.json 保存重开逐边 ValidateJoin、场景引用、镜头外框和六存点。validate.json 记录全部四房 GUID、默认出生、端口支撑和净空、70 状态。config.json 核验技能同引用及试点 22 路线。
+R2 风险已交主控，01 需让中台存点仅在实际落稳后激活，当前 Deploy 关闭台面碰撞未同步子触发器。回访存点、S2 两墙返回、F9 低路与金台、S3 错过云等仍待实走。无构建、发布、提交或真实存档操作。
+## 02 返工 V03 AC1/AC3
+复现见 acceptance.md R2、221056529。EastDock 原 x39..41 y3..9 提供跳起后的连续可蹬面，令玩家达到 y11.76。Windward@b79fd5655be1b8df guard null，MVID eb1c0e17-840e-4073-9644-648c1d3219db。工具 tools/02/v03.csx，原件 pre-v03.unity。本次仅用 Unity 调整 F9 Content.unity 两物体位置、碰撞与显示尺寸。EastDock 改 x37..41 y8.8..9 悬台，覆盖右侧外框墙上方；Bed 右端缩至 x34，其余底路由原保护底板 y2 支撑，避免贴悬台边缘再蹬。金台、风轮、出口、原图和相邻房未动。往左回底路需跳回一格高的地板。
+普通刷新及重开，tools/02/v03-verify.json、v03-validate.json、v03-config.json 核验22房21边、三接缝、恢复点及70状态通过。v03-v03-receipt.json 指向追加 F9 whitebox 回执。无产品脚本改动，Console error 0，编辑态 FrameworkScene 干净。03 待复验旧按键底路尝试、右端蹬跳、左返、吹轮接金台、双向门与续读，未标运行通过。
+## 02 返工 V04 AC1/AC3
+R3 221557912 峰值 x624.557 y9.946，仅比静止上岸中心 y9.89 高 0.056。V04 将 Bed 从 x19..34 缩至 x19..21，离悬台左沿16格，x21..41 仅保留 y2 外框底板。沿旧轨迹从 y2 反冲预估峰值 y8.946。返程 x21 处需跳上一级或跳过宽2格的台阶。左岸、蓝台、风轮、金台、出口、图均未动。备份 tools/02/pre-v04.unity，脚本 v04.csx；差异仅 Bed 中心、尺寸及视觉。Windward MCP guard null，普通刷新、复开，v04-verify.json、v04-validate.json、v04-receipt.json、v04-config.json。22房21边、三接缝、70状态静态通过，追加 F9 白盒回执。编辑态 FrameworkScene 干净，Console error 0，无脚本变更。03 待实走贴边反冲、冲量起跳、底路蹬墙、左返、吹轮和续读，未签收。
+## 02 返工 V05 AC1/AC3
+R4 222107224 贴 x624.485 再蹬。Windward MCP guard null，tools/02/pre-v05.unity 备份。v05.csx 对 F9 原 EastDock 启用 PlatformEffector2D 单向分组、160°、usedByEffector，保持 x37..41 顶高9、厚0.2 和碰撞。EntitySensors2D.SampleWall 第71行明确过滤单向台。为免下穿后贴实际外框蹬上，单独给 F9 右下保护墙 Right_0_Gap0 配置 EntityWallSurface2D(false)，实体阻挡保留。不改变其他墙、金台、风轮、门和图。
+普通刷新保存重开 tools/02/v05-dock.json 确认 one-way=True top=9 sideWallActions=False，v05-verify.json、v05-validate.json、v05-config.json 检查22房21边、三接缝、出生支撑与70状态，v05-receipt.json 追加 F9 whitebox。Console error 0，FrameworkScene 干净编辑态。仅场景变更，未动运行代码。03 待复测反冲后蹬、右端墙、回返、正常吹轮及读档，门控是否仍有必要以实走结果为准。

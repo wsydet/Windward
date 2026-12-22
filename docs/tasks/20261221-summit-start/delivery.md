@@ -1,0 +1,4 @@
+# 04 AC4 试玩交付
+Windward@b79fd5655be1b8df，2026-12-21。AC1–3 以 acceptance.md R5 为准。guard null，干净编辑态，编译与更新均 false，MVID eb1c0e17-840e-4073-9644-648c1d3219db，Console error 0。通过 WindwardRoomProduction.WriteReceipt 给 F9、S1、S2、S3 各追加 runtime、handoff，引用 docs/design/planning/windpath/summit-start.md，8 路径见 tools/02/delivery-receipts.json。未改产品。
+FreshS1 全新隔离根，首次 Starting，随后 Ready，Console error 0；原生键盘鼠标启用，gameplay 绑定 Keyboard，无虚拟设备，未注入输入。青翼前落地，滑翔可用，未解锁空冲，零贴纸。GameView 聚焦保持 Play，待人工试玩。
+dashOpen=False grant=False mice=Mouse native=True enabled=True simulated= Ready G:\d.UnityProject\Windward\.utmp\windpath-pilot\e5a12d06143e4ef3a12bcd53cee9db6e\WindpathPilot6D room=wwr-authored-74d19c72da1b4998942c2e035d929ce4 position=(635.00, 2.89) grounded=True abilities=ability/wall-jump|ability/wall-slide|windward/flag-wave|windward/glide flag=True pickups=0 bag={} time=1 focus=GameView keyboards=Keyboard native=True enabled=True devices=Keyboard compile=False updating=False

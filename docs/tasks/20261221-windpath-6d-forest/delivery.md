@@ -1,0 +1,3 @@
+Windward@b79fd5655be1b8df 编辑态确认 FrameworkScene，编译和更新均为 false，最终加载程序集 MVID eaf73240-f066-4709-b545-c844cded261d。P5 与 F1–F5、FA–FD 经 WriteReceipt 追加 whitebox/runtime/art/handoff 各十份，40 份文件存在；art 仅记录白盒现状。引用 docs/design/planning/windpath/phase6d-forest.md。独验限制见 acceptance.md。交付阶段没有修改代码或资产。
+
+FreshF1 新隔离档 e6cc971a23104df99e2d709fb4811f95。启动前后 Console 错误零。Ready，菌阶 wwr-authored-201ab598ef624d30b17941ef45a8466b，坐标 (213,9.89)，落地，挥旗可用一次，仅有 windward/flag-wave，无墙跳事件，已收集 0。timeScale 1，未暂停，GameView 聚焦，Direction 启用且游戏设备限定为原生 Keyboard，无模拟键盘。保留 Play 供试玩。证据见 evidence/bfinalidle.txt、bfinalreceipts.txt、bfinalcheck.txt、bdelivery.txt、bdevices.txt、bconsole.txt。

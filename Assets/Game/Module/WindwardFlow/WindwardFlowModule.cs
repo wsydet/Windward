@@ -174,7 +174,28 @@ namespace Game.WindwardFlow
         }
 #endif
 
-        private async UniTask<bool> StartNewCore(WindwardLevel first, PlayerEntryRequest frozenEntry)
+#if UNITY_EDITOR
+        internal async UniTask<bool> StartPilotRoomAsync(WindwardLevel level, string checkpoint)
+        {
+            if (!WindpathPilot.Active || level != WindpathPilot.Level)
+                throw new InvalidOperationException("试点直达只允许使用隔离试点。");
+            var room = level.RoomTrial.graph.nodes.Single(n => n.room.CheckpointIds.Contains(checkpoint)).room;
+            if (!room.HasDefaultSpawn) throw new InvalidOperationException("试点房间缺少默认出生点。");
+            var routes = level.RoomTrial.CaptureRoutes(level.PlayerConfig.Powers);
+            var seed = new WindwardAbilityRun(Guid.NewGuid().ToString("N"), Array.Empty<string>());
+            seed.Grant(routes.Values.Single(r => r.IsUnlock && r.GrantId == "windpath.p2.flag"));
+            if (checkpoint is "windpath.f6" or "windpath.s1" or "windpath.s4" or "windpath.s7")
+                seed.Grant(routes.Values.Single(r => r.IsUnlock && r.GrantId == "windpath.f2.wall"));
+            if (checkpoint is "windpath.s1" or "windpath.s4" or "windpath.s7")
+                seed.Grant(routes.Values.Single(r => r.IsUnlock && r.GrantId == "windpath.f8.glide"));
+            if (checkpoint is "windpath.s4" or "windpath.s7")
+                seed.Grant(routes.Values.Single(r => r.IsUnlock && r.GrantId == "windpath.s1.dash"));
+            seed.BindRoute(level.RoomTrial.graph, routes);
+            using var entry = level.CreatePilotEntry(room.RoomId, seed);
+            return await StartNewCore(level, entry, seed);
+        }
+#endif
+        private async UniTask<bool> StartNewCore(WindwardLevel first, PlayerEntryRequest frozenEntry, WindwardAbilityRun seed = null)
         {
             var lifetime = _frameworkLifetime;
             if (!OwnsSession(lifetime)) return false;
@@ -182,12 +203,13 @@ namespace Game.WindwardFlow
             if (first == null) throw new ArgumentNullException(nameof(first));
             if(first.RoomTrial?.authoringReview==true&&frozenEntry?.IsIsolatedAuthoring!=true&&!_isolatedAuthoringSession)
                 throw new InvalidOperationException("效果查看入口仅用于隔离制作会话，不能创建正式存档或启动正式路线。");
+            WindpathPilot.CheckRoute(first, _isolatedAuthoringSession);
             var existing = await PlayerDataModule.Instance.ReadAsync(0, _codec, lifetime.Cancellation).Completion;
             if (!OwnsSession(lifetime)) return false;
             if (existing.Status != ReadStatus.NotFound)
                 throw new InvalidOperationException("当前槽存在或无法确认空槽；请继续游戏或使用 S6 的独立重开事务。状态：" + existing.Status);
-            _progress = new(); _roomAbilityRun = null; Clock = new();
-            _writes = new CheckpointSaveSession<WindwardProgress>(PlayerDataModule.Instance, _codec, Guid.NewGuid().ToString("N"));
+            _progress = new(); _roomAbilityRun = seed; Clock = new();
+            _writes = new CheckpointSaveSession<WindwardProgress>(PlayerDataModule.Instance, _codec, seed?.RunId ?? Guid.NewGuid().ToString("N"));
             return await EnterCore(first, null, frozenEntry);
         }
         public async UniTask<bool> EnterAsync(WindwardLevel target, CheckpointProgress<WindwardProgress> saved = null)
@@ -304,8 +326,10 @@ namespace Game.WindwardFlow
             if (!OwnsSession(lifetime)) return false;
             if (Active != null || _transitioning) return false;
             if (target == null) throw new ArgumentNullException(nameof(target));
+            WindpathPilot.CheckRoute(target, false);
             var saved = await ReadAsync();
             if (!OwnsSession(lifetime)) return false;
+            if (WindpathPilot.Active) WindpathPilot.CheckSave(saved.Project);
             if (saved.LevelId != target.LevelId) throw new InvalidOperationException("指定关卡不匹配存档，禁止回退新游戏。");
             if (target.RoomTrial != null && target.RoomTrial.abilityMode != WindwardAbilityTrialMode.LegacyDiagnostic && saved.Project.AbilityMigrationPending)
                 throw new InvalidOperationException("此旧档的能力进度待迁移；保留原文件，不自动采用Profile路线。");

@@ -1,0 +1,1 @@
+V01 返工自检通过，交回独验。WindwardFlagActor.cs 在禁旗转允许时重绑接收器，避免重复资格刷新清掉接触。MCP request 前 ca77c063-94a4-4f7d-a28d-06762b1103e8，重载后 65a6ec52-f1db-4161-bbad-b769f646971c，非编译非更新，Console error 0。Fresh 同局键盘模拟 evidence/fix.csv 到 P2 下路，fix2.csv 折返挥旗过门到 P3，失焦停步 fix3.csv，fix4.csv 临时输入焦点保护并恢复，AppliedVelocity 8 共129样本，落地 114.64,13.89，过门2授旗1挥旗1，Console error 0。未验后续房。
